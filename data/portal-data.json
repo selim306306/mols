@@ -1,0 +1,31 @@
+{
+  "school": {
+    "name": "مدرسة مكة المكرمة الرسمية لغات",
+    "shortName": "MOLS",
+    "principal": "",
+    "deputies": [],
+    "educationalAdmin": "",
+    "governorate": "بورسعيد",
+    "libraryDays": "الأحد والخميس"
+  },
+  "librarian": {
+    "name": "محمد حامد",
+    "whatsapp": "201558104222"
+  },
+  "stats": {
+    "books": 0,
+    "loans": 0,
+    "students": 0,
+    "classes": 0
+  },
+  "config": {
+    "geminiKey": ""
+  },
+  "honor": {
+    "student": "",
+    "klass": "",
+    "week": "",
+    "achievement": ""
+  },
+  "books": []
+}

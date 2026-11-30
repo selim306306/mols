@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOLS | مكتبة مدرسة مكة المكرمة الرسمية لغات</title>
+<meta name="description" content="البوابة الرسمية لمكتبة مدرسة مكة المكرمة الرسمية لغات - تصفح الفهرس، احجز كتابك، واسأل المساعد الذكي">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231f3a5f'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23c9a227'>📚</text></svg>">
+</head>
+<body>
+
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      </span>
+      <span class="brand-text">
+        <strong id="brand-school">مكتبة مدرسة مكة المكرمة الرسمية لغات</strong>
+        <small id="brand-short">MOLS Library Portal</small>
+      </span>
+    </a>
+    <nav class="main-nav" id="main-nav">
+      <a href="#catalog">الفهرس</a>
+      <a href="#ai">المساعد الذكي</a>
+      <a href="#reserve">حجز كتاب</a>
+      <a href="#honor">لوحة الشرف</a>
+      <a href="#about">عن المدرسة</a>
+    </nav>
+    <div class="header-actions">
+      <a href="admin.html" class="admin-link" title="لوحة التحكم" aria-label="لوحة التحكم">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="القائمة">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===== Hero + live stats ===== -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="container hero-inner">
+      <p class="hero-kicker">البوابة الرسمية للمكتبة</p>
+      <h1 id="hero-school">مكتبة مدرسة مكة المكرمة الرسمية لغات</h1>
+      <p class="hero-sub">اقرأ أكثر… فالكتاب صديق لا يخون. تصفّح فهرس المكتبة، احجز كتابك، واسأل المساعد الذكي عن أفضل ما تقرأ.</p>
+      <p class="hero-days" id="hero-days"></p>
+      <div class="hero-cta">
+        <a href="#catalog" class="btn btn-gold">تصفح الفهرس</a>
+        <a href="#reserve" class="btn btn-outline-light">احجز كتاباً</a>
+      </div>
+      <div class="stats-grid" id="stats-grid">
+        <div class="stat-card"><span class="stat-num" data-stat="books">0</span><span class="stat-label">كتاب في المكتبة</span></div>
+        <div class="stat-card"><span class="stat-num" data-stat="loans">0</span><span class="stat-label">عملية إعارة</span></div>
+        <div class="stat-card"><span class="stat-num" data-stat="students">0</span><span class="stat-label">طالب وطالبة</span></div>
+        <div class="stat-card"><span class="stat-num" data-stat="classes">0</span><span class="stat-label">فصل دراسي</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Rotating showcase ads (auto-generated from the catalog) ===== -->
+  <section class="section" id="showcase-section" hidden>
+    <div class="container">
+      <div class="section-head">
+        <h2>مختارات من مكتبتنا</h2>
+        <p>بطاقات تتجدد تلقائياً من فهرس المكتبة الحقيقي</p>
+      </div>
+      <div class="showcase" id="showcase"></div>
+    </div>
+  </section>
+
+  <!-- ===== Catalog ===== -->
+  <section class="section section-alt" id="catalog">
+    <div class="container">
+      <div class="section-head">
+        <h2>فهرس المكتبة</h2>
+        <p>ابحث بالعنوان أو المؤلف أو الموضوع</p>
+      </div>
+      <div class="catalog-tools">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="catalog-search" placeholder="اكتب اسم كتاب أو مؤلف أو موضوع…">
+        </div>
+        <div class="topic-chips" id="topic-chips"></div>
+      </div>
+      <p class="catalog-count" id="catalog-count"></p>
+      <div class="books-grid" id="books-grid"></div>
+      <div class="empty-state" id="catalog-empty" hidden>
+        <p>الفهرس قيد التحديث — تابعنا قريباً.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== AI assistant ===== -->
+  <section class="section" id="ai">
+    <div class="container">
+      <div class="section-head">
+        <h2>المساعد الذكي</h2>
+        <p>لا تعرف ماذا تقرأ؟ صف اهتماماتك وسيرشّح لك كتباً من مكتبتنا</p>
+      </div>
+      <div class="ai-box">
+        <div class="ai-messages" id="ai-messages">
+          <div class="ai-msg ai-msg-bot">أهلاً بك في مكتبة المدرسة! 📚 أخبرني: ما الذي تحبه؟ قصص مغامرات؟ علوم؟ تاريخ؟ وسأرشح لك كتاباً من فهرسنا.</div>
+        </div>
+        <form class="ai-form" id="ai-form">
+          <input type="text" id="ai-input" placeholder="مثال: أحب القصص عن الفضاء والعلماء…" autocomplete="off">
+          <button type="submit" class="btn btn-primary" id="ai-send">اسأل</button>
+        </form>
+        <p class="ai-note" id="ai-note" hidden></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Reservation ===== -->
+  <section class="section section-alt" id="reserve">
+    <div class="container">
+      <div class="section-head">
+        <h2>حجز كتاب</h2>
+        <p>اختر كتابك وسنجهزه لك لاستلامه من المكتبة <span id="reserve-days-note"></span></p>
+      </div>
+      <div class="reserve-wrap">
+        <form class="reserve-form card" id="reserve-form">
+          <label>الكتاب
+            <input type="text" id="reserve-book-input" list="books-datalist" placeholder="ابحث عن الكتاب في الفهرس…" required>
+            <datalist id="books-datalist"></datalist>
+          </label>
+          <div class="form-row">
+            <label>الاسم الثلاثي
+              <input type="text" id="reserve-name" placeholder="اسم الطالب / المعلم" required>
+            </label>
+            <label>الصف / الفصل
+              <input type="text" id="reserve-class" placeholder="مثال: الصف السادس - فصل ٢">
+            </label>
+          </div>
+          <div class="form-row">
+            <label>أنت
+              <select id="reserve-type">
+                <option value="طالب">طالب</option>
+                <option value="معلم">معلم</option>
+                <option value="ولي أمر">ولي أمر</option>
+              </select>
+            </label>
+            <label>ملاحظات (اختياري)
+              <input type="text" id="reserve-notes" placeholder="أي تفاصيل إضافية">
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">إرسال الحجز</button>
+          <p class="form-hint">يصل الحجز إلى أمين المكتبة مباشرة، ويُجهَّز الكتاب للاستلام يوم الحضور.</p>
+        </form>
+        <div class="reserve-done card" id="reserve-done" hidden>
+          <div class="done-icon">✓</div>
+          <h3>تم تسجيل حجزك</h3>
+          <p id="reserve-done-text"></p>
+          <a href="#" class="btn btn-primary" id="reserve-whatsapp" target="_blank" rel="noopener">تأكيد الحجز عبر واتساب</a>
+          <button class="btn btn-outline" id="reserve-again">حجز كتاب آخر</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Honor board ===== -->
+  <section class="section" id="honor">
+    <div class="container">
+      <div class="section-head">
+        <h2>لوحة الشرف الأسبوعية</h2>
+        <p>نجم القراءة لهذا الأسبوع</p>
+      </div>
+      <div class="honor-card" id="honor-card">
+        <div class="honor-empty" id="honor-empty">تُعلن لوحة الشرف قريباً — اقرأ أكثر ليكون اسمك هنا! 🏆</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== About / school identity ===== -->
+  <section class="section section-alt" id="about">
+    <div class="container">
+      <div class="section-head">
+        <h2>عن المدرسة والمكتبة</h2>
+      </div>
+      <div class="about-grid" id="about-grid"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="footer-school" id="footer-school"></p>
+    <p class="footer-rights">حقوق النشر والبرمجة محمد حامد 2026 بورسعيد — بالاشتراك مع Instinct</p>
+  </div>
+</footer>
+
+<button class="to-top" id="to-top" aria-label="العودة للأعلى" hidden>
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

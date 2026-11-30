@@ -13,19 +13,63 @@
     "whatsapp": "201558104222"
   },
   "stats": {
-    "books": 0,
-    "loans": 0,
-    "students": 0,
-    "classes": 0
+    "books": 6,
+    "loans": 148,
+    "students": 620,
+    "classes": 18
   },
   "config": {
     "geminiKey": ""
   },
   "honor": {
-    "student": "",
-    "klass": "",
-    "week": "",
-    "achievement": ""
+    "student": "يوسف أحمد السيد",
+    "klass": "الصف السادس — فصل ٢",
+    "week": "الأسبوع الأول — ديسمبر 2026",
+    "achievement": "أكثر طالب استعارةً للقصص هذا الأسبوع"
   },
-  "books": []
+  "books": [
+    {
+      "title": "موسوعة الأهرامات والفراعنة",
+      "author": "زاهي حواس",
+      "topic": "تاريخ",
+      "generalNo": "1042",
+      "shelf": "ب3",
+      "summary": "رحلة مصورة في حضارة مصر القديمة"
+    },
+    {
+      "title": "مغامرات في الفضاء",
+      "author": "أحمد خالد توفيق",
+      "topic": "قصص",
+      "generalNo": "2210",
+      "shelf": "أ1"
+    },
+    {
+      "title": "علماء غيّروا العالم",
+      "author": "نبيل فاروق",
+      "topic": "علوم",
+      "generalNo": "3305",
+      "shelf": "ج2"
+    },
+    {
+      "title": "قصص من السيرة النبوية",
+      "author": "مجموعة مؤلفين",
+      "topic": "دين",
+      "generalNo": "4118",
+      "shelf": "د4"
+    },
+    {
+      "title": "الكائنات البحرية العجيبة",
+      "author": "هيئة الاستكشاف",
+      "topic": "علوم",
+      "generalNo": "3450",
+      "shelf": "ج1"
+    },
+    {
+      "title": "لغز القصر المهجور",
+      "author": "محمود سالم",
+      "topic": "قصص",
+      "generalNo": "2277",
+      "shelf": "أ2"
+    }
+  ]
 }

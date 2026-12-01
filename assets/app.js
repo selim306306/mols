@@ -50,7 +50,13 @@
     var shortName = (d.school && d.school.shortName) || 'MOLS';
     ['brand-school', 'hero-school'].forEach(function (id) { var n = document.getElementById(id); if (n) n.textContent = 'مكتبة ' + school; });
     document.title = shortName + ' | مكتبة ' + school;
-    var bs = $('#brand-short'); if (bs) bs.textContent = shortName + ' Library Portal';
+    var bs = $('#brand-short');
+    if (bs) {
+      var gov = (d.school && d.school.governorate) || '';
+      var edu = (d.school && d.school.educationalAdmin) || '';
+      var sub = [gov ? 'محافظة ' + gov : '', edu].filter(Boolean).join(' - ');
+      bs.textContent = sub || (shortName + ' Library Portal');
+    }
     var fs = $('#footer-school'); if (fs) fs.textContent = 'إدارة ' + school;
     var ao = $('#about-official'); if (ao) ao.textContent = 'إدارة ' + school;
     var days = (d.school && d.school.libraryDays) || '';

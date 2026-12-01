@@ -501,3 +501,15 @@ a { color: var(--teal-dark); text-decoration: none; }
   .chip { font-size: 11px; padding: 4px 8px; }
 }
 @media (prefers-reduced-motion: reduce) { .glass-quote, .glass-quote::after { animation: none; } }
+
+/* ===== Promo v8: color-theory palette (base hue 215 blue, complement amber 27-44, analogous teal 174), WCAG-checked ===== */
+.glass-quote { background: linear-gradient(150deg, rgba(255,255,255,.24), rgba(160,200,255,.08)); border-color: rgba(255,255,255,.5); }
+.glass-r strong { color: #a24a00; }
+.glass-l strong { color: #0b7a6e; }
+.glass-quote strong { text-shadow: 0 3px 0 rgba(8,20,40,.28); }
+.glass-r .glass-ico { background: linear-gradient(135deg,#f6c744,#e8a900); color: #14243d; }
+.glass-l .glass-ico { background: linear-gradient(135deg,#12a594,#0b7a6e); color: #fff; }
+.ribbon { background: linear-gradient(135deg,#f6c744,#e8a900); color: #14243d !important; }
+.c-g { background: linear-gradient(135deg,#12a594,#0b7a6e); color: #fff; }
+.c-p { background: linear-gradient(135deg,#3f78d0,#2a5db0); color: #fff; }
+.c-o { background: linear-gradient(135deg,#f6c744,#e8a900); color: #14243d; }

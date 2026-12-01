@@ -2,8 +2,17 @@
   "school": {
     "name": "مدرسة مكة المكرمة الرسمية لغات",
     "shortName": "MOLS",
-    "principal": "",
-    "deputies": [],
+    "principal": "أ. أحمد حسين",
+    "deputies": [
+      {
+        "role": "وكيل المرحلة الابتدائية",
+        "name": "أ. نسمة عبد الرحمن"
+      },
+      {
+        "role": "وكيل المدرسة",
+        "name": "أ. سالي إبراهيم"
+      }
+    ],
     "educationalAdmin": "",
     "governorate": "بورسعيد",
     "libraryDays": "الأحد والخميس"

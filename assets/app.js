@@ -51,7 +51,8 @@
     ['brand-school', 'hero-school'].forEach(function (id) { var n = document.getElementById(id); if (n) n.textContent = 'مكتبة ' + school; });
     document.title = shortName + ' | مكتبة ' + school;
     var bs = $('#brand-short'); if (bs) bs.textContent = shortName + ' Library Portal';
-    var fs = $('#footer-school'); if (fs) fs.textContent = school;
+    var fs = $('#footer-school'); if (fs) fs.textContent = 'إدارة ' + school;
+    var ao = $('#about-official'); if (ao) ao.textContent = 'إدارة ' + school;
     var days = (d.school && d.school.libraryDays) || '';
     if (days) {
       $('#hero-days').textContent = 'أمين المكتبة موجود يومي ' + days + ' — تُجهَّز الكتب المحجوزة للاستلام في هذين اليومين';
@@ -371,10 +372,16 @@
   /* ---------- about ---------- */
   function renderAbout(d) {
     var s = d.school || {};
+    var deputies = (s.deputies || []).map(function (x) {
+      if (!x) return '';
+      if (typeof x === 'string') return x;
+      if (!x.name) return '';
+      return x.role ? (x.role + ': ' + x.name) : x.name;
+    }).filter(Boolean);
     var items = [
       ['اسم المدرسة', s.name],
       ['مدير المدرسة', s.principal],
-      ['وكلاء المدرسة', (s.deputies || []).filter(Boolean).join(' — ')],
+      ['وكلاء المدرسة', deputies.join('\n')],
       ['الإدارة التعليمية', s.educationalAdmin],
       ['المحافظة', s.governorate],
       ['أمين المكتبة', d.librarian && d.librarian.name],

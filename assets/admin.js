@@ -145,24 +145,36 @@
   function renderDeputies(list) {
     var box = $('#deputies-list');
     box.innerHTML = '';
-    (list.length ? list : ['']).forEach(function (name) {
+    (list.length ? list : [{ role: '', name: '' }]).forEach(function (item) {
+      var o = (typeof item === 'string') ? { role: '', name: item } : (item || {});
       var row = document.createElement('div');
       row.className = 'deputy-row';
-      var input = document.createElement('input');
-      input.value = name || '';
-      input.placeholder = 'اسم الوكيل';
-      input.addEventListener('input', markDirty);
+      var roleIn = document.createElement('input');
+      roleIn.className = 'dep-role';
+      roleIn.value = o.role || '';
+      roleIn.placeholder = 'الصفة — مثال: وكيل المرحلة الابتدائية';
+      roleIn.addEventListener('input', markDirty);
+      var nameIn = document.createElement('input');
+      nameIn.className = 'dep-name';
+      nameIn.value = o.name || '';
+      nameIn.placeholder = 'اسم الوكيل';
+      nameIn.addEventListener('input', markDirty);
       var del = document.createElement('button');
       del.type = 'button'; del.className = 'icon-btn'; del.textContent = '×';
       del.title = 'حذف';
       del.addEventListener('click', function () { row.remove(); markDirty(); });
-      row.appendChild(input); row.appendChild(del);
+      row.appendChild(roleIn); row.appendChild(nameIn); row.appendChild(del);
       box.appendChild(row);
     });
   }
   $('#add-deputy').addEventListener('click', function () {
-    var cur = $$('#deputies-list input').map(function (i) { return i.value; });
-    cur.push('');
+    var cur = $$('#deputies-list .deputy-row').map(function (row) {
+      return {
+        role: row.querySelector('.dep-role').value.trim(),
+        name: row.querySelector('.dep-name').value.trim()
+      };
+    });
+    cur.push({ role: '', name: '' });
     renderDeputies(cur);
   });
 
@@ -183,7 +195,12 @@
       name: $('#f-school-name').value.trim(),
       shortName: $('#f-school-short').value.trim() || 'MOLS',
       principal: $('#f-principal').value.trim(),
-      deputies: $$('#deputies-list input').map(function (i) { return i.value.trim(); }).filter(Boolean),
+      deputies: $$('#deputies-list .deputy-row').map(function (row) {
+        var role = row.querySelector('.dep-role').value.trim();
+        var name = row.querySelector('.dep-name').value.trim();
+        if (!name) return null;
+        return role ? { role: role, name: name } : { name: name };
+      }).filter(Boolean),
       educationalAdmin: $('#f-edu-admin').value.trim(),
       governorate: $('#f-governorate').value.trim(),
       libraryDays: $('#f-library-days').value.trim()

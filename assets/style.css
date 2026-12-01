@@ -846,3 +846,18 @@ body.modal-open { overflow: hidden; }
   .home .footer-rights { font-size: 12px; line-height: 1.6; padding: 8px 56px 0 56px; margin-top: 2px; }
 }
 @media (max-width: 400px) { .home .panel-h h2 { font-size: 12.5px; } .home .panel-h .btn, .home .panel-h a { padding: 4px 8px; } }
+.res-limit { background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; border-radius: 10px; padding: 8px 12px; font-weight: 700; margin: 0 0 10px; font-size: 13.5px; line-height: 1.7; }
+.res-limit[hidden] { display: none; }
+.to-top[hidden] { display: none !important; }
+/* v32: science cards are real links; no-JS fallbacks; uniform about boxes */
+a.sci-card { display: block; text-decoration: none; color: inherit; cursor: pointer; -webkit-tap-highlight-color: rgba(18,165,148,.2); }
+a.sci-card:active { transform: scale(.97); }
+main > #reserve:target { display: block; }
+#catalog:target { display: block; }
+#about .about-grid { grid-auto-rows: 1fr; }
+#about .about-item { min-height: 66px; }
+#about .about-item.wide { min-height: 66px; }
+#about .about-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+#about .about-label { font-size: 12px; font-weight: 700; }
+#about .about-value { font-size: 15px; font-weight: 800; }
+@media (max-width: 640px) { #about .about-value { font-size: 14px; } #about .about-item { min-height: 62px; } }

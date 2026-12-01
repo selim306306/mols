@@ -58,7 +58,7 @@
       var sub = [gov ? 'محافظة ' + gov : '', edu].filter(Boolean).join(' - ');
       bs.textContent = sub || (shortName + ' Library Portal');
     }
-    var fs = $('#footer-school'); if (fs) fs.textContent = 'إدارة ' + school;
+    var fs = $('#footer-school'); if (fs) fs.textContent = school;
     var ao = $('#about-official'); if (ao) ao.hidden = true;
     var days = (d.school && d.school.libraryDays) || '';
     if (days) {
@@ -265,6 +265,18 @@
     if (!r.book || !r.name) return;
     var stored = [];
     try { stored = JSON.parse(localStorage.getItem('mols_reservations') || '[]'); } catch (x) {}
+    /* حد الاستعارة: كتابان (2) كحد أقصى للطالب في نفس الوقت */
+    var MAX_BOOKS = 2;
+    function nm(v) { return String(v || '').replace(/\s+/g, ' ').trim().toLowerCase(); }
+    var active = stored.filter(function (x) { return nm(x.name) === nm(r.name) && x.status !== 'done'; });
+    var msgEl = $('#reserve-limit');
+    if (!msgEl) { msgEl = el('p', 'res-limit'); msgEl.id = 'reserve-limit'; msgEl.setAttribute('role', 'alert'); var f = $('#reserve-form'); f.insertBefore(msgEl, f.querySelector('button[type=submit]')); }
+    if (active.length >= MAX_BOOKS) {
+      msgEl.textContent = 'عذرًا، الحد الأقصى للاستعارة كتابان (2) للطالب في نفس الوقت. سلّم أحد الكتب لأمين المكتبة ثم احجز كتابًا آخر.';
+      msgEl.hidden = false;
+      return;
+    }
+    msgEl.hidden = true;
     stored.push(r);
     localStorage.setItem('mols_reservations', JSON.stringify(stored));
 
@@ -480,6 +492,8 @@
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[href="#reserve"]');
       if (a) { e.preventDefault(); openReserve(); return; }
+      var sc = e.target.closest && e.target.closest('a.sci-card[data-prompt]');
+      if (sc) { var ai = $('#ai-input'); if (ai) ai.value = sc.getAttribute('data-prompt'); }
       var c = e.target.closest && e.target.closest('a[href="#catalog"]');
       if (c) { state.forced = true; renderCatalog(); }
     });

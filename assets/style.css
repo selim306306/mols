@@ -494,7 +494,7 @@ body.home { background: #f3f6fb; }
 .hh-search button svg { display: block; }
 
 .tiles-wrap { padding: 26px 0 6px; }
-.tiles { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+.tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
 .tile { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 2px; padding: 16px 8px 14px; border-radius: 16px; color: #fff; min-height: 124px; box-shadow: 0 10px 22px rgba(9,31,82,.2), inset 0 1px 0 rgba(255,255,255,.28); transition: transform .2s, box-shadow .2s; }
 .tile:hover { transform: translateY(-4px); box-shadow: 0 16px 30px rgba(9,31,82,.28), inset 0 1px 0 rgba(255,255,255,.3); }
 .t-navy { background: linear-gradient(170deg, #1b4aa0 0%, #0e2f70 55%, #091f52 100%); }
@@ -591,6 +591,7 @@ body.home { background: #f3f6fb; }
   .hh-search { left: 5%; width: 90%; bottom: auto; top: 170px; margin-top: 0; position: absolute; transform: none; }
   .hh-search { top: auto; bottom: 14px; }
   .tiles { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .tile:last-child { grid-column: 1 / -1; min-height: 96px; }
   .tile { min-height: 108px; } .tile strong { font-size: 15px; } .tile small { font-size: 11px; }
   .svc { grid-template-columns: 64px 1fr; } .svc-img { display: none; }
   .latest { grid-template-columns: repeat(2, 1fr); }

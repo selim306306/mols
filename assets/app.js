@@ -492,8 +492,6 @@
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[href="#reserve"]');
       if (a) { e.preventDefault(); openReserve(); return; }
-      var sc = e.target.closest && e.target.closest('a.sci-card[data-prompt]');
-      if (sc) { var ai = $('#ai-input'); if (ai) ai.value = sc.getAttribute('data-prompt'); }
       var c = e.target.closest && e.target.closest('a[href="#catalog"]');
       if (c) { state.forced = true; renderCatalog(); }
     });

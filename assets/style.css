@@ -623,3 +623,12 @@ body.home { background: #f3f6fb; }
   .home .nav-toggle { inset-inline-end: 10px; }
 }
 @media (max-width: 640px) { .home .hh-title { padding-top: 118px; } }
+/* v12: real imagery */
+.tile-ico { height: 66px; }
+.tile-ico img { width: 64px; height: 64px; display: block; filter: drop-shadow(0 6px 8px rgba(0,0,0,.28)); }
+.hh-img { object-position: 30% 55%; }
+@media (min-width: 901px) {
+  .hh-hero { height: 360px; }
+  .hh-img { width: auto; height: 142%; max-width: none; top: auto; bottom: 0; object-fit: fill; }
+  .hh-search { bottom: 28px; }
+}

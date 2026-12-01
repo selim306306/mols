@@ -46,6 +46,60 @@
   });
 
   /* ---------- identity ---------- */
+
+  /* ---------- Live site stats (visitor counter + usage, via Worker KV) ---------- */
+  var STATS_URL = 'https://fehras-ai.selim30630.workers.dev';
+  var IS_ADMIN_DEVICE = false;
+  try { IS_ADMIN_DEVICE = !!localStorage.getItem('mols_admin_hash'); } catch (e0) {}
+  function statsPost(payload, cb) {
+    try {
+      fetch(STATS_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.assign({ mode: 'mols-stats' }, payload)),
+        keepalive: true
+      }).then(function (r) { return r.json(); }).then(function (j) { if (cb) cb(j); }).catch(function () {});
+    } catch (e1) {}
+  }
+  function renderLiveStats(s) {
+    if (!s || typeof s.total !== 'number') return;
+    var map = { 'st-total': s.total, 'st-today': s.today, 'st-reserve': s.reserve, 'st-ai': s.ai };
+    Object.keys(map).forEach(function (id) {
+      var n = document.getElementById(id);
+      if (n) countUp(n, map[id] || 0);
+    });
+  }
+  function statsEvent(t) {
+    if (IS_ADMIN_DEVICE) return;
+    if (t.indexOf('sec:') === 0) {
+      try {
+        if (sessionStorage.getItem('mols_' + t)) return;
+        sessionStorage.setItem('mols_' + t, '1');
+      } catch (e2) {}
+    }
+    statsPost({ op: 'event', t: t }, function () {
+      if (t === 'reserve' || t === 'ai') statsPost({ op: 'read' }, renderLiveStats);
+    });
+  }
+  (function initLiveStats() {
+    if (IS_ADMIN_DEVICE) { statsPost({ op: 'read' }, renderLiveStats); return; }
+    var nu = 0;
+    try {
+      if (!localStorage.getItem('mols_vid')) {
+        localStorage.setItem('mols_vid', 'v' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8));
+        nu = 1;
+      }
+    } catch (e3) {}
+    statsPost({ op: 'visit', nu: nu }, renderLiveStats);
+  })();
+  /* section-open tracking (once per session per section) */
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var sec = a.getAttribute('href').slice(1);
+    if (/^(catalog|reserve|ai|about|honor)$/.test(sec)) statsEvent('sec:' + sec);
+  });
+
   function renderIdentity(d) {
     var school = (d.school && d.school.name) || 'مدرسة مكة المكرمة الرسمية لغات';
     var shortName = (d.school && d.school.shortName) || 'MOLS';
@@ -279,6 +333,7 @@
     msgEl.hidden = true;
     stored.push(r);
     localStorage.setItem('mols_reservations', JSON.stringify(stored));
+    statsEvent('reserve');
 
     var phone = (state.data.librarian && state.data.librarian.whatsapp) || '201558104222';
     var wa = 'https://wa.me/' + String(phone).replace(/[^0-9]/g, '') + '?text=' + encodeURIComponent(reservationText(r));
@@ -323,6 +378,7 @@
       aiBusy = false;
       typing.remove();
       addMsg(reply.text, 'bot');
+      statsEvent('ai');
       if (reply.books.length) {
         var box = el('div', 'ai-msg ai-msg-bot');
         var rec = el('div', 'ai-rec-books');

@@ -439,5 +439,35 @@
       });
   });
 
+
+  /* ---------- live site stats (read-only, from Worker KV) ---------- */
+  var STATS_URL = 'https://fehras-ai.selim30630.workers.dev';
+  var SEC_NAMES = { catalog: 'الفهرس', reserve: 'الحجز', ai: 'المساعد الذكي', about: 'عن المدرسة', honor: 'لوحة الشرف' };
+  function loadLiveStats() {
+    var box = $('#ls-total');
+    if (!box) return;
+    fetch(STATS_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ mode: 'mols-stats', op: 'read' })
+    }).then(function (r) { return r.json(); }).then(function (s) {
+      if (!s || typeof s.total !== 'number') return;
+      $('#ls-total').value = s.total;
+      $('#ls-uniq').value = s.uniq;
+      $('#ls-today').value = s.today;
+      $('#ls-week').value = s.week;
+      $('#ls-reserve').value = s.reserve;
+      $('#ls-ai').value = s.ai;
+      var secs = s.sections || {};
+      var parts = Object.keys(secs).map(function (k) { return (SEC_NAMES[k] || k) + ': ' + secs[k]; });
+      $('#ls-secs').textContent = 'الأقسام الأكثر فتحاً: ' + (parts.length ? parts.join('، ') : 'لا بيانات بعد');
+    }).catch(function () {
+      $('#ls-secs').textContent = 'تعذّر جلب الإحصائيات الآن — تحقق من الاتصال.';
+    });
+  }
+  var lsBtn = $('#ls-refresh');
+  if (lsBtn) lsBtn.addEventListener('click', loadLiveStats);
+  loadLiveStats();
+
   initLock();
 })();

@@ -85,6 +85,24 @@
     <!-- stats -->
     <section class="admin-panel" id="panel-stats">
       <div class="card">
+        <h2>إحصائيات الزوار والاستخدام (مباشرة)</h2>
+        <div class="kv">
+          <label>إجمالي الزيارات<input readonly id="ls-total" value="…"></label>
+          <label>الزوار الفريدون<input readonly id="ls-uniq" value="…"></label>
+        </div>
+        <div class="kv">
+          <label>زيارات اليوم<input readonly id="ls-today" value="…"></label>
+          <label>زيارات هذا الأسبوع<input readonly id="ls-week" value="…"></label>
+        </div>
+        <div class="kv">
+          <label>حجوزات عبر الموقع<input readonly id="ls-reserve" value="…"></label>
+          <label>أسئلة المساعد الذكي<input readonly id="ls-ai" value="…"></label>
+        </div>
+        <p class="muted" id="ls-secs">الأقسام الأكثر فتحاً: …</p>
+        <p class="muted">تُسجَّل تلقائياً من موقع المكتبة، ولا تُحتسب زيارات هذا الجهاز (جهاز أمين المكتبة).</p>
+        <button class="btn btn-outline" id="ls-refresh" type="button">تحديث الأرقام</button>
+      </div>
+      <div class="card">
         <h2>إحصائيات تظهر على الصفحة الرئيسية</h2>
         <div class="kv">
           <label>عدد الكتب<input type="number" min="0" id="f-books"></label>

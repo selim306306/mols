@@ -40,6 +40,7 @@
     renderHonor(data);
     renderAbout(data);
     buildDatalist();
+    renderHome(data);
   }).catch(function () {
     $('#catalog-empty').hidden = false;
   });
@@ -82,7 +83,7 @@
       if (!start) start = ts;
       var p = Math.min((ts - start) / dur, 1);
       var eased = 1 - Math.pow(1 - p, 3);
-      node.textContent = Math.round(target * eased).toLocaleString('ar-EG');
+      node.textContent = Math.round(target * eased).toLocaleString('en-US');
       if (p < 1) requestAnimationFrame(step);
     }
     requestAnimationFrame(step);
@@ -185,7 +186,7 @@
     if (!state.books.length) { empty.hidden = false; empty.querySelector('p').textContent = 'الفهرس قيد التحديث — تابعنا قريباً.'; count.textContent = ''; return; }
     if (!list.length) { empty.hidden = false; empty.querySelector('p').textContent = 'لا توجد نتائج مطابقة — جرّب كلمة أخرى.'; count.textContent = ''; return; }
     empty.hidden = true;
-    count.textContent = 'يعرض ' + list.length.toLocaleString('ar-EG') + ' من أصل ' + state.books.length.toLocaleString('ar-EG') + ' كتاباً';
+    count.textContent = 'يعرض ' + list.length.toLocaleString('en-US') + ' من أصل ' + state.books.length.toLocaleString('en-US') + ' كتاباً';
     var MAX = 60;
     list.slice(0, MAX).forEach(function (b, i) {
       var card = el('div', 'book-card');
@@ -255,7 +256,7 @@
       klass: $('#reserve-class').value.trim(),
       type: $('#reserve-type').value,
       notes: $('#reserve-notes').value.trim(),
-      date: new Date().toLocaleString('ar-EG'),
+      date: new Date().toLocaleString('en-US'),
       ts: Date.now(),
       status: 'pending'
     };
@@ -424,6 +425,55 @@
       grid.appendChild(el('p', 'muted', 'ستُضاف بيانات المدرسة قريباً.'));
     }
   }
+
+
+  /* ---------- home (portal front page) ---------- */
+  function renderHome(d) {
+    var dt = $('#tb-date');
+    if (dt) { try { dt.textContent = new Date().toLocaleDateString('ar-EG-u-nu-latn', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) {} }
+    var sch = (d.school && d.school.name) || '';
+    var tn = $('#tb-name'); if (tn && sch) tn.textContent = sch;
+    var lib = d.librarian || {};
+    var wa = lib.whatsapp ? 'https://wa.me/' + String(lib.whatsapp).replace(/\D/g, '') : '';
+    ['svc-wa', 'foot-wa', 'tb-contact'].forEach(function (id) { var a = document.getElementById(id); if (a && wa) { a.href = wa; a.target = '_blank'; a.rel = 'noopener'; } });
+    var sn = $('#svc-name'); if (sn && lib.name) sn.textContent = lib.name;
+    // stats strip: only real, non-zero numbers
+    var s = d.stats || {};
+    var count = { books: Math.max(parseInt(s.books, 10) || 0, state.books.length), students: parseInt(s.students, 10) || 0, loans: parseInt(s.loans, 10) || 0 };
+    var shown = 0;
+    document.querySelectorAll('#strip-stats .ss').forEach(function (n) {
+      var k = n.getAttribute('data-key');
+      if (count[k] > 0) { shown++; countUp(n.querySelector('.stat-num'), count[k]); n.hidden = false; } else { n.hidden = true; }
+    });
+    var ss = $('#strip-stats'); if (ss) ss.hidden = !shown;
+    // latest books: last added, real catalog only
+    var box = $('#latest-books'), empty = $('#latest-empty');
+    if (box) {
+      box.innerHTML = '';
+      var last = state.books.slice(-4).reverse();
+      last.forEach(function (b, i) {
+        var c = el('div', 'lb');
+        var cv = el('div', 'lb-cover', '<span>' + esc((b.title || '؟').trim().charAt(0)) + '</span>');
+        cv.style.background = GRADIENTS[i % GRADIENTS.length];
+        if (b.cover) { var im = el('img'); im.src = b.cover; im.alt = ''; im.loading = 'lazy'; im.onerror = function () { im.remove(); }; cv.appendChild(im); }
+        c.appendChild(cv);
+        c.appendChild(el('strong', null, esc(b.title)));
+        c.appendChild(el('small', null, esc(b.author || b.topic || '')));
+        var a = el('a', null, 'تفاصيل الكتاب'); a.href = '#reserve';
+        a.addEventListener('click', function () { prefillReserve(b.title); });
+        c.appendChild(a);
+        box.appendChild(c);
+      });
+      if (empty) empty.hidden = last.length > 0;
+    }
+  }
+  var hs = $('#hh-search');
+  if (hs) hs.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var q = $('#hh-q').value; var cs = $('#catalog-search');
+    if (cs) { cs.value = q; state.query = q; renderCatalog(); }
+    document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+  });
 
   /* ---------- chrome ---------- */
   var nav = $('#main-nav');

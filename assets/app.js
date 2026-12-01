@@ -510,6 +510,7 @@
     var count = { books: Math.max(parseInt(s.books, 10) || 0, state.books.length), students: parseInt(s.students, 10) || 0, loans: parseInt(s.loans, 10) || 0 };
     var shown = 0;
     document.querySelectorAll('#strip-stats .ss').forEach(function (n) {
+      if (n.querySelector('.lv')) { shown++; n.hidden = false; return; }
       var k = n.getAttribute('data-key');
       if (count[k] > 0) { shown++; countUp(n.querySelector('.stat-num'), count[k]); n.hidden = false; } else { n.hidden = true; }
     });

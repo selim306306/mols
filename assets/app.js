@@ -278,24 +278,34 @@
     $('#reserve-done').hidden = true;
   });
 
-  /* ---------- AI assistant (Gemini only — no local fallback) ---------- */
+  /* ---------- AI assistant (real AI via private Worker, no local fallback) ---------- */
+  var AI_URL = 'https://fehras-ai.selim30630.workers.dev';
+  var aiBusy = false;
   var aiForm = $('#ai-form');
   aiForm.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (aiBusy) return;
     var input = $('#ai-input');
     var text = input.value.trim();
     if (!text) return;
-    var key = state.data && state.data.config && state.data.config.geminiKey;
     var note = $('#ai-note');
-    if (!key) {
+    note.hidden = true;
+    if (!state.books.length) {
       note.hidden = false;
-      note.textContent = 'المساعد الذكي غير مفعّل بعد — سيُفعَّل قريباً بإذن الله.';
+      note.textContent = 'فهرس المكتبة قيد التحديث — سيعمل المساعد بمجرد إضافة الكتب إن شاء الله.';
+      return;
+    }
+    if (text.length > 300) {
+      note.hidden = false;
+      note.textContent = 'اكتب سؤالك في جملة أقصر (حتى ٣٠٠ حرف).';
       return;
     }
     addMsg(text, 'user');
     input.value = '';
+    aiBusy = true;
     var typing = addMsg('يكتب…', 'bot ai-msg-typing');
-    askGemini(text, key).then(function (reply) {
+    askAI(text).then(function (reply) {
+      aiBusy = false;
       typing.remove();
       addMsg(reply.text, 'bot');
       if (reply.books.length) {
@@ -316,9 +326,14 @@
         $('#ai-messages').appendChild(box);
         scrollAi();
       }
-    }).catch(function () {
+    }).catch(function (err) {
+      aiBusy = false;
       typing.remove();
-      addMsg('تعذّر الوصول للمساعد الذكي الآن — تحقق من الاتصال وحاول بعد قليل.', 'bot');
+      if (err && err.limit) {
+        addMsg('وصل المساعد الذكي لحدّه اليومي من الأسئلة، ارجع إليه غداً بإذن الله. وفي الأثناء تصفّح الفهرس واحجز كتابك مباشرة.', 'bot');
+      } else {
+        addMsg('تعذّر الوصول للمساعد الذكي الآن — تحقق من الاتصال وحاول بعد قليل.', 'bot');
+      }
     });
   });
   function addMsg(text, kind) {
@@ -331,34 +346,38 @@
     var box = $('#ai-messages');
     box.scrollTop = box.scrollHeight;
   }
-  function askGemini(userText, key) {
-    var catalog = state.books.slice(0, 250).map(function (b) {
-      return '- ' + b.title + (b.author ? ' | ' + b.author : '') + (b.topic ? ' | ' + b.topic : '');
-    }).join('\n');
-    var prompt =
-      'أنت مساعد مكتبة مدرسية في مدرسة مصرية. تحدث بالعربية البسيطة المناسبة لتلميذ.\n' +
-      'هذا فهرس المكتبة الحقيقي (عنوان | مؤلف | موضوع):\n' + (catalog || '(الفهرس فارغ حالياً)') + '\n\n' +
-      'طلب التلميذ: ' + userText + '\n\n' +
-      'رشّح من الفهرس فقط (ولا تخترع كتباً غير موجودة) كتاباً أو كتابين بحد أقصى، مع سبب قصير مشجع لكل ترشيح. ' +
-      'ابدأ كل ترشيح بسطر يبدأ بـ «كتاب:» ثم العنوان تماماً كما في الفهرس. إن لم يكن بالفهرس ما يناسب، قل ذلك بلطف واقترح أقرب موضوع متاح. اجعل ردك قصيراً ومشجعاً.';
-    var url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=' + encodeURIComponent(key);
-    return fetch(url, {
+  function askAI(userText) {
+    var list = state.books.slice(0, 80);
+    var payload = {
+      mode: 'mols',
+      q: userText,
+      books: list.map(function (b, i) { return { id: String(i + 1), t: b.title || '', a: b.author || '', c: b.topic || '' }; })
+    };
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 25000);
+    return fetch(AI_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+      body: JSON.stringify(payload),
+      signal: ctl ? ctl.signal : undefined
     }).then(function (r) {
-      if (!r.ok) throw new Error('gemini ' + r.status);
+      clearTimeout(timer);
+      if (r.status === 429) { var e = new Error('limit'); e.limit = true; throw e; }
+      if (!r.ok) throw new Error('ai ' + r.status);
       return r.json();
     }).then(function (j) {
-      var text = (((j.candidates || [])[0] || {}).content || {}).parts;
-      text = text && text[0] && text[0].text ? text[0].text : '';
+      if (!j || !j.a) throw new Error('empty');
       var books = [];
-      (text.match(/كتاب:\s*(.+)/g) || []).forEach(function (line) {
-        var t = line.replace(/^كتاب:\s*/, '').trim();
-        var found = state.books.find(function (b) { return b.title && (t.indexOf(b.title) !== -1 || b.title.indexOf(t) !== -1); });
-        if (found && books.indexOf(found) === -1) books.push(found);
+      (j.ids || []).forEach(function (id) {
+        var b = list[parseInt(id, 10) - 1];
+        if (b && books.indexOf(b) === -1) books.push(b);
       });
-      return { text: text || 'لم أستطع الترشيح هذه المرة — حاول صياغة أخرى.', books: books };
+      if (!books.length) {
+        list.forEach(function (b) {
+          if (b.title && b.title.length > 2 && j.a.indexOf(b.title) !== -1 && books.indexOf(b) === -1) books.push(b);
+        });
+      }
+      return { text: j.a, books: books.slice(0, 3) };
     });
   }
 

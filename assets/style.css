@@ -1,11 +1,11 @@
 /* ===== MOLS Library Portal ===== */
 :root {
-  --navy: #1f3a5f;
-  --navy-dark: #152a46;
-  --teal: #12a594;
-  --teal-dark: #0d8478;
-  --gold: #c9a227;
-  --gold-light: #e5c04b;
+  --navy: #8f1d28;
+  --navy-dark: #6b1019;
+  --teal: #d62839;
+  --teal-dark: #b01e2e;
+  --gold: #e8a900;
+  --gold-light: #f6c744;
   --ink: #1e293b;
   --slate: #475569;
   --muted: #94a3b8;
@@ -518,3 +518,50 @@ a { color: var(--teal-dark); text-decoration: none; }
   .stat-card:nth-child(odd) { border-inline-start: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .glass-quote, .hero-bg::before, .hero-bg::after { animation: none; } }
+
+/* ===== Hero v3: crisp vector text, yellow and red ===== */
+.hero-bg {
+  background:
+    radial-gradient(700px 380px at 90% 0%, rgba(214,40,57,.10), transparent 65%),
+    radial-gradient(700px 380px at 5% 10%, rgba(246,199,68,.26), transparent 65%),
+    linear-gradient(180deg, #fffaf0 0%, #fff4e0 60%, #ffffff 100%);
+}
+.hero-bg::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='%23d62839' stroke-width='1.4'%3E%3Cellipse cx='100' cy='100' rx='90' ry='34'/%3E%3Cellipse cx='100' cy='100' rx='90' ry='34' transform='rotate(60 100 100)'/%3E%3Cellipse cx='100' cy='100' rx='90' ry='34' transform='rotate(120 100 100)'/%3E%3C/svg%3E"); opacity: .10; }
+.hero-bg::after {
+  background:
+    radial-gradient(circle 130px at 25% 24%, rgba(214,40,57,.22), transparent 70%),
+    radial-gradient(circle 150px at 78% 20%, rgba(246,199,68,.50), transparent 70%),
+    radial-gradient(circle 110px at 52% 36%, rgba(255,140,60,.22), transparent 70%);
+}
+.glass-quote strong {
+  -webkit-text-stroke: 0; filter: none;
+  background: linear-gradient(100deg, #b01e2e 0%, #d62839 40%, #e8a900 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: #b01e2e;
+}
+.glass-quote small { color: #8a6500; }
+.glass-ico, .glass-l .glass-ico { filter: none; }
+.glass-ico { color: #d62839; }
+.glass-l .glass-ico { color: #e8a900; }
+.hero-kicker { color: #b01e2e; border-color: rgba(214,40,57,.3); background: rgba(255,255,255,.75); }
+.hero h1 { color: #6b1019; }
+.hero-sub { color: #57534e; }
+.hero-days { color: #8a6500; }
+.btn-gold { color: #4a0d14; }
+.btn-outline-light { border-color: #b01e2e; color: #b01e2e; }
+.stat-card { border-inline-start-color: rgba(176,30,46,.18); }
+.stat-label { color: #78716c; }
+.hero-logo { filter: none; box-shadow: 0 10px 24px rgba(107,16,25,.18); }
+.sci-card { background: linear-gradient(160deg, #fffaf0, #fff1f1); border-color: #f4dcc0; }
+.sci-ico { background: linear-gradient(135deg, #d62839, #e8a900); }
+
+/* green accent */
+.glass-r .glass-ico { color: #1a9a5b; }
+.hero-kicker { border-color: rgba(26,154,91,.45); color: #157a47; }
+.sci-card:nth-child(even) .sci-ico { background: linear-gradient(135deg, #1a9a5b, #7cc65a); }
+.section-head h2::after { background: linear-gradient(90deg, #d62839, #e8a900, #1a9a5b); }
+.hero-bg::after {
+  background:
+    radial-gradient(circle 130px at 25% 24%, rgba(214,40,57,.20), transparent 70%),
+    radial-gradient(circle 150px at 78% 20%, rgba(246,199,68,.48), transparent 70%),
+    radial-gradient(circle 110px at 52% 36%, rgba(26,154,91,.20), transparent 70%);
+}

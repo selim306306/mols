@@ -383,8 +383,9 @@ a { color: var(--teal-dark); text-decoration: none; }
   .main-nav.open { display: flex; }
   .nav-toggle { display: grid; place-items: center; background: none; }
   .header-inner { gap: 10px; }
+  .brand-text { min-width: 0; }
   .brand-text small { display: none; }
-  .brand-text strong { font-size: 13.5px; }
+  .brand-text strong { font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 210px; }
   .stats-grid { grid-template-columns: repeat(2, 1fr); }
   .books-grid { grid-template-columns: repeat(2, 1fr); }
   .form-row { grid-template-columns: 1fr; }

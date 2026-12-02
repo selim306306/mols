@@ -285,7 +285,8 @@
     var rawBooks = j.books || j['الكتب'] || j.inventory || j.libraryBooks ||
       (j.data && (j.data.books || j.data['الكتب'])) || [];
     if (!Array.isArray(rawBooks)) { rawBooks = []; warnings.push('لم يُعثر على قائمة كتب في الملف'); }
-    var books = rawBooks.map(function (b) {
+    var books = rawBooks.map(function (b0) {
+      var b = (b0 && typeof b0.v === 'object' && b0.v) ? Object.assign({}, b0, b0.v) : (b0 || {});
       return {
         title: String(pick(b, ['title', 'العنوان', 'اسم الكتاب', 'bookTitle', 'name'])).trim(),
         author: String(pick(b, ['author', 'المؤلف', 'التأليف'])).trim(),
@@ -297,7 +298,7 @@
       };
     }).filter(function (b) { return b.title; });
     var stats = {};
-    var students = j.students || j['الطلاب'] || (j.data && j.data.students);
+    var students = j.students || j.people || j['الطلاب'] || (j.data && j.data.students);
     if (Array.isArray(students)) stats.students = students.length;
     else if (typeof students === 'number') stats.students = students;
     var loans = j.loans || j['الإعارات'] || j.borrowings || (j.data && j.data.loans);

@@ -505,6 +505,7 @@
     var wa = lib.whatsapp ? 'https://wa.me/' + String(lib.whatsapp).replace(/\D/g, '') : '';
     ['svc-wa', 'foot-wa', 'tb-contact'].forEach(function (id) { var a = document.getElementById(id); if (a && wa) { a.href = wa; a.target = '_blank'; a.rel = 'noopener'; } });
     var sn = $('#svc-name'); if (sn && lib.name) sn.textContent = lib.name;
+    var lcn = $('#lib-card-name'); if (lcn && lib.name) lcn.textContent = lib.name;
     // stats strip: only real, non-zero numbers
     var s = d.stats || {};
     var count = { books: Math.max(parseInt(s.books, 10) || 0, state.books.length), students: parseInt(s.students, 10) || 0, loans: parseInt(s.loans, 10) || 0 };
@@ -570,4 +571,15 @@
   var toTop = $('#to-top');
   window.addEventListener('scroll', function () { toTop.hidden = window.scrollY < 500; });
   toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+})();
+
+(function () {
+  var lb = document.getElementById('cert-lb'); if (!lb) return;
+  var im = lb.querySelector('img');
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.cert-btn');
+    if (b) { im.src = b.getAttribute('data-cert'); lb.hidden = false; return; }
+    if (e.target === lb || (e.target.closest && e.target.closest('.cert-x'))) { lb.hidden = true; im.removeAttribute('src'); }
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') lb.hidden = true; });
 })();

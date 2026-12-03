@@ -886,9 +886,9 @@ main > #reserve:target { display: block; }
 }
 
 /* ===== Librarian card ===== */
-.lib-card { display: flex; align-items: center; gap: 18px; margin: 18px 0 6px; padding: 14px; background: #f3f6fb; border: 1px solid var(--line); border-radius: 16px; }
-.lib-card img { width: 140px; height: 140px; flex: 0 0 140px; object-fit: cover; border-radius: 16px; border: 3px solid #c9a227; box-shadow: 0 6px 16px rgba(14,47,112,.22); }
-.lib-card-t { display: grid; gap: 4px; }
-.lib-card-t strong { font-size: 20px; font-weight: 900; color: var(--navy); }
-.lib-card-t small { color: var(--slate); font-size: 14px; }
-@media (max-width: 420px) { .lib-card img { width: 112px; height: 112px; flex-basis: 112px; } }
+.lib-card { display: flex; align-items: center; gap: 22px; margin: 18px 0 6px; padding: 16px; background: #f3f6fb; border: 1px solid var(--line); border-radius: 16px; }
+.lib-card img { width: 220px; height: 220px; flex: 0 0 220px; object-fit: cover; border-radius: 18px; border: 4px solid #c9a227; box-shadow: 0 8px 22px rgba(14,47,112,.28); }
+.lib-card-t { display: grid; gap: 6px; }
+.lib-card-t strong { font-size: 24px; font-weight: 900; color: var(--navy); }
+.lib-card-t small { color: var(--slate); font-size: 15px; }
+@media (max-width: 560px) { .lib-card { flex-direction: column; text-align: center; } .lib-card img { width: 190px; height: 190px; flex-basis: auto; } }

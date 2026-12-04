@@ -126,10 +126,16 @@ header.site .brand{padding:6px 0 2px;color:#F3D77F}
 
 /* v2: جداول متجاوبة — تمنع السكرول الأفقي على الشاشات الضيقة */
 table { max-width: 100%; }
-@media (max-width: 760px) {
-  /* auto layout + كسر الكلمات الطويلة: الجدول يدخل الشاشة والأعمدة تتوزع حسب المحتوى
-     (fixed كان بيخلي العمودين متساويين فيضغط عمود الشرح لكلمة في كل سطر) */
-  table { table-layout: auto; }
-  table td { overflow-wrap: anywhere; }
-  table th { overflow-wrap: normal; }
+
+/* v3: جداول الدمج على الموبايل — تحت 481px كل صف بقى كارت، وكل خلية سطر بعنوان عمودها.
+   مفيش كسر كلمات: النص بياخد عرض الكارت الكامل فالكلمة بتنزل سطر كامل. */
+@media (max-width: 480px) {
+  table.resp { border: 0; }
+  table.resp thead { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  table.resp tbody { display: block; }
+  table.resp tr { display: block; border: 2px solid var(--line); border-radius: 14px; background: #fff; padding: 4px 14px 10px; margin: 0 0 14px; }
+  table.resp td { display: block; width: auto; border: 0; padding: 8px 0 0; }
+  table.resp td + td { border-top: 1px dashed var(--line); margin-top: 8px; }
+  table.resp td::before { content: attr(data-label); display: block; font-weight: 800; font-size: .8em; opacity: .8; margin-bottom: 3px; }
 }
+@media (min-width: 481px) { table.resp { table-layout: auto; } }

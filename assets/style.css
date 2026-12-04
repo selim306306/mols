@@ -908,9 +908,3 @@ main > #reserve.closed { display: none !important; }
   .kg-badge svg { width: 42px; height: 27px; }
   .kg-card p { font-size: 15.5px; }
 }
-
-/* KG banner: announcement only */
-.kg-sec { padding: 22px 0 20px; }
-.kg-card { background: transparent; border: 0; box-shadow: none; padding: 0; text-align: center; max-width: none; }
-.kg-badge { margin-bottom: 0; }
-@media (max-width: 480px) { .kg-sec { padding: 16px 0 14px; } }

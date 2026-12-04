@@ -1,0 +1,4 @@
+firebase/node_modules/
+firebase/firestore-debug.log
+firebase/firestore.test.rules
+firebase/*.log

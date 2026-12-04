@@ -1,0 +1,132 @@
+rules_version = '2';
+// Library portal: reservations and admin. One database, one path per school: /schools/{sid}/...
+// Owner emails below are placeholders; scripts/make-rules.sh puts the real Google account in at deploy time.
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    // ---- who is admin, per school (separate lists = separate permissions) ----
+    function adminEmails(sid) {
+      return {
+        'mols':   ['__OWNER_EMAIL_MOLS__'],
+        'alamin': ['__OWNER_EMAIL_ALAMIN__']
+      }[sid];
+    }
+    function isAdmin(sid) {
+      return request.auth != null
+        && request.auth.token.firebase.sign_in_provider == 'google.com'
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in adminEmails(sid);
+    }
+    function signedIn() { return request.auth != null; }
+
+    // ---- settings ----
+    function settingsPath(sid) { return /databases/$(db)/documents/schools/$(sid)/settings/public; }
+    function maxHoldDays(sid) {
+      return exists(settingsPath(sid)) && ('maxHoldDays' in get(settingsPath(sid)).data)
+        ? get(settingsPath(sid)).data.maxHoldDays : 7;
+    }
+
+    // ---- hold items ----
+    function validItem(sid, it) {
+      return it.keys().hasOnly(['bookId', 'title', 'expiresAt', 'status'])
+        && it.bookId is string && it.bookId.size() > 0 && it.bookId.size() <= 80
+        && it.title is string && it.title.size() > 0 && it.title.size() <= 150
+        && it.status == 'pending'
+        && it.expiresAt is timestamp
+        && it.expiresAt > request.time
+        && it.expiresAt <= request.time + duration.value(maxHoldDays(sid), 'd');
+    }
+    function distinctBooks(items) {
+      return items.size() < 2 || items[0].bookId != items[1].bookId;
+    }
+    function shapeOk(d) {
+      // no phone number, no other fields
+      // consent (parent consent, law 151/2020) is stored with the reservation: flag + timestamp
+      return d.keys().hasOnly(['uid', 'name', 'klass', 'items', 'updatedAt', 'consent', 'consentAt'])
+        && d.name is string && d.name.trim().size() >= 2 && d.name.size() <= 40
+        && d.klass is string && d.klass.trim().size() >= 1 && d.klass.size() <= 30
+        && d.consent == true && d.consentAt is timestamp
+        && d.updatedAt == request.time;
+    }
+
+    match /schools/{sid} {
+
+      match /settings/{doc} {
+        allow read: if true;
+        allow write: if isAdmin(sid) && doc == 'public'
+          && request.resource.data.keys().hasOnly(['holdWorkingDays', 'maxHoldDays', 'updatedAt'])
+          && request.resource.data.holdWorkingDays is int
+          && request.resource.data.holdWorkingDays >= 1 && request.resource.data.holdWorkingDays <= 10
+          && request.resource.data.maxHoldDays is int
+          && request.resource.data.maxHoldDays >= 1 && request.resource.data.maxHoldDays <= 30;
+      }
+
+      match /holds/{key} {
+        // owner of the hold (anonymous device id) or the school admin
+        allow get, list: if isAdmin(sid) || (signedIn() && resource.data.uid == request.auth.uid);
+
+        // new student: exactly one item
+        allow create: if signedIn()
+          && shapeOk(request.resource.data)
+          && request.resource.data.consentAt == request.time
+          && request.resource.data.uid == request.auth.uid
+          && key == request.resource.data.name.trim().lower() + '|' + request.resource.data.klass.trim().lower()
+          && request.resource.data.items is list
+          && request.resource.data.items.size() == 1
+          && validItem(sid, request.resource.data.items[0]);
+        allow create: if isAdmin(sid);
+
+        allow update: if isAdmin(sid)
+          || (signedIn() && resource.data.uid == request.auth.uid
+              && shapeOk(request.resource.data)
+              && request.resource.data.uid == resource.data.uid
+              && request.resource.data.name == resource.data.name
+              && request.resource.data.klass == resource.data.klass
+              && request.resource.data.items is list
+              && request.resource.data.items.size() >= 1 && request.resource.data.items.size() <= 2
+              && distinctBooks(request.resource.data.items)
+              && (
+                   // cancel one item: the new list is a subset of the old one
+                   (request.resource.data.items.size() < resource.data.items.size()
+                    && request.resource.data.consentAt == resource.data.consentAt
+                    && resource.data.items.hasAll(request.resource.data.items))
+                   ||
+                   // add one item at the end; the old items stay untouched
+                   (request.resource.data.items.size() == resource.data.items.size() + 1
+                    && request.resource.data.consentAt == request.time
+                    && request.resource.data.items.hasAll(resource.data.items)
+                    && validItem(sid, request.resource.data.items[request.resource.data.items.size() - 1]))
+                 ));
+
+        allow delete: if isAdmin(sid) || (signedIn() && resource.data.uid == request.auth.uid);
+      }
+
+      // weekly honor board (reserved, not used by the site yet): student name and class, never a phone number or photo
+      match /honor/{doc} {
+        allow read: if true;
+        allow write: if isAdmin(sid) && doc == 'current'
+          && request.resource.data.keys().hasOnly(['student', 'klass', 'week', 'achievement', 'updatedAt'])
+          && request.resource.data.student is string && request.resource.data.student.size() <= 60;
+      }
+
+      // admin operations log: append only
+      match /auditLog/{id} {
+        // a guardian's consent to a reservation is logged by the visitor's device (create only, fixed shape)
+        allow create: if signedIn() && !isAdmin(sid)
+          && request.resource.data.keys().hasOnly(['action', 'target', 'by', 'at', 'consent'])
+          && request.resource.data.action == 'consent-reserve'
+          && request.resource.data.by == 'guardian'
+          && request.resource.data.consent == true
+          && request.resource.data.target is string && request.resource.data.target.size() <= 80
+          && request.resource.data.at == request.time;
+        allow create: if isAdmin(sid)
+          && request.resource.data.keys().hasOnly(['action', 'target', 'by', 'at'])
+          && request.resource.data.at == request.time;
+        allow read: if isAdmin(sid);
+        allow update, delete: if false;
+      }
+    }
+
+    match /{document=**} { allow read, write: if false; }
+  }
+}

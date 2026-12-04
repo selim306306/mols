@@ -1,16 +1,14 @@
-/* ===== MOLS Library Portal — admin.js ===== */
+/* ===== Library Portal — admin.js (shared; reads site/school.config.js) ===== */
 (function () {
   'use strict';
 
-  var GH_REPO = 'selim306306/mols';
+  var CFG = (window.SITE && window.SITE.config) || {};
+  var GH_REPO = CFG.repo || '';
+  var SKEY = function (n) { return window.SITE ? window.SITE.key(n) : 'site_' + n; };
   var GH_PATH = 'data/portal-data.json';
   var GH_BRANCH = 'main';
-  var LS_HASH = 'mols_admin_hash';
-  var LS_SALT = 'mols_admin_salt';
-  var LS_DRAFT = 'mols_admin_draft';
-  var LS_TOKEN = 'mols_gh_token';
-  var LS_SESSION = 'mols_admin_session';
-  var LS_RES = 'mols_reservations';
+  var LS_DRAFT = SKEY('admin_draft');
+  var LS_TOKEN = SKEY('gh_token');
 
   var data = null;       // published data (as loaded)
   var draft = null;      // working copy
@@ -29,68 +27,33 @@
     t.classList.add('show');
     setTimeout(function () { t.classList.remove('show'); }, 2400);
   }
-  function sha256(text) {
-    var enc = new TextEncoder().encode(text);
-    return crypto.subtle.digest('SHA-256', enc).then(function (buf) {
-      return Array.prototype.map.call(new Uint8Array(buf), function (b) {
-        return ('0' + b.toString(16)).slice(-2);
-      }).join('');
+  /* ================= sign-in (Google, owner only) ================= */
+  var lockCard = $('#lock-card'), adminArea = $('#admin-area');
+  var FBX = null;
+  function lockMsg(t) { $('#lock-error').textContent = t || ''; }
+  function initLock() {
+    FBX = window.PortalFB;
+    $('#lock-hint').textContent = 'الدخول بحساب Google الخاص بأمين المكتبة فقط. لا توجد كلمة سر في الموقع.';
+    if (!FBX || !FBX.enabled) { $('#lock-btn').disabled = true; lockMsg('لوحة التحكم غير مفعّلة بعد: خدمة Firebase لم تُضبط لهذه المدرسة.'); return; }
+    FBX.ready.then(function (ok) {
+      if (!ok) { lockMsg('تعذّر الاتصال بالخدمة.'); return; }
+      FBX.admin.onAuth(function (u) {
+        if (!u) { lockCard.hidden = false; adminArea.hidden = true; return; }
+        // prove the account is the registered owner: only the owner can read all holds
+        FBX.admin.list().then(function () { unlock(); }).catch(function () {
+          lockMsg('هذا الحساب (' + u.email + ') غير مسجّل كمدير لهذه المكتبة.');
+          FBX.admin.signOut();
+        });
+      });
     });
   }
-
-  /* ================= lock ================= */
-  var lockCard = $('#lock-card'), adminArea = $('#admin-area');
-  var isSetup = !localStorage.getItem(LS_HASH);
-
-  function initLock() {
-    if (sessionStorage.getItem(LS_SESSION) === '1') { unlock(); return; }
-    if (isSetup) {
-      $('#lock-title').textContent = 'إعداد كلمة السر';
-      $('#lock-sub').textContent = 'أول مرة تدخل لوحة التحكم — اختر كلمة سر قوية لا يعرفها غيرك';
-      $('#lock-pass2').hidden = false;
-      $('#lock-btn').textContent = 'حفظ ودخول';
-      $('#lock-pass').autocomplete = 'new-password';
-      $('#lock-hint').textContent = 'كلمة السر تُحفظ مشفّرة على جهازك ولا تُرسل لأي مكان.';
-    } else {
-      $('#lock-hint').textContent = 'نسيت كلمة السر؟ امسح بيانات الموقع من إعدادات المتصفح ثم أعد الإعداد.';
-    }
-  }
-  $('#lock-btn').addEventListener('click', tryUnlock);
-  $('#lock-pass').addEventListener('keydown', function (e) { if (e.key === 'Enter') tryUnlock(); });
-  $('#lock-pass2').addEventListener('keydown', function (e) { if (e.key === 'Enter') tryUnlock(); });
-
-  function tryUnlock() {
-    var p1 = $('#lock-pass').value, p2 = $('#lock-pass2').value;
-    var err = $('#lock-error');
-    err.textContent = '';
-    if (isSetup) {
-      if (p1.length < 6) { err.textContent = 'كلمة السر يجب ألا تقل عن 6 أحرف'; return; }
-      if (p1 !== p2) { err.textContent = 'كلمتا السر غير متطابقتين'; return; }
-      var salt = String(Date.now()) + Math.random().toString(36).slice(2);
-      sha256(salt + '::' + p1).then(function (h) {
-        localStorage.setItem(LS_SALT, salt);
-        localStorage.setItem(LS_HASH, h);
-        sessionStorage.setItem(LS_SESSION, '1');
-        toast('تم إعداد كلمة السر');
-        unlock();
-      });
-    } else {
-      var salt = localStorage.getItem(LS_SALT) || '';
-      sha256(salt + '::' + p1).then(function (h) {
-        if (h === localStorage.getItem(LS_HASH)) {
-          sessionStorage.setItem(LS_SESSION, '1');
-          unlock();
-        } else {
-          err.textContent = 'كلمة السر غير صحيحة';
-          $('#lock-pass').select();
-        }
-      });
-    }
-  }
+  $('#lock-btn').addEventListener('click', function () {
+    lockMsg(''); FBX = FBX || window.PortalFB;
+    if (FBX && FBX.enabled) FBX.admin.signIn().catch(function (e) { if (e && e.code !== 'auth/popup-closed-by-user') lockMsg('تعذّر تسجيل الدخول.'); });
+  });
   $('#logout-link').addEventListener('click', function (e) {
     e.preventDefault();
-    sessionStorage.removeItem(LS_SESSION);
-    location.reload();
+    if (FBX && FBX.enabled) FBX.admin.signOut().then(function () { location.reload(); }); else location.reload();
   });
 
   function unlock() {
@@ -99,6 +62,7 @@
     $('#logout-link').hidden = false;
     loadData();
     renderReservations();
+    loadHoldSetting();
   }
 
   /* ================= data ================= */
@@ -193,7 +157,7 @@
   function collect() {
     draft.school = {
       name: $('#f-school-name').value.trim(),
-      shortName: $('#f-school-short').value.trim() || 'MOLS',
+      shortName: $('#f-school-short').value.trim() || (CFG.school && CFG.school.shortName) || '',
       principal: $('#f-principal').value.trim(),
       deputies: $$('#deputies-list .deputy-row').map(function (row) {
         var role = row.querySelector('.dep-role').value.trim();
@@ -325,66 +289,60 @@
   });
 
   /* ================= reservations ================= */
-  function getRes() {
-    try { return JSON.parse(localStorage.getItem(LS_RES) || '[]'); } catch (x) { return []; }
-  }
-  function setRes(list) {
-    localStorage.setItem(LS_RES, JSON.stringify(list));
-    renderReservations();
-  }
   var STATUS = { pending: ['قيد الانتظار', 'badge-pending'], ready: ['تم التجهيز', 'badge-ready'], done: ['تم التسليم', 'badge-done'] };
+  var NEXT = { pending: 'ready', ready: 'done', done: 'pending' };
+  var rows = [];
+  function fmt(t) { var ms = t && t.toMillis ? t.toMillis() : +t; return ms ? new Date(ms).toLocaleDateString('ar-EG', { day: 'numeric', month: 'short' }) : '—'; }
+  function loadRows() {
+    return FBX.admin.list().then(function (l) {
+      rows = [];
+      l.forEach(function (h) { (h.items || []).forEach(function (it) { rows.push({ key: h.key, name: h.name, klass: h.klass, it: it }); }); });
+      return rows;
+    });
+  }
   function renderReservations() {
-    var list = getRes().slice().reverse();
     var wrap = $('#res-table-wrap');
-    $('#res-count').textContent = list.length ? '(' + list.length + ')' : '';
-    if (!list.length) { wrap.innerHTML = '<p class="muted">لا توجد حجوزات مسجلة على هذا الجهاز بعد.</p>'; return; }
-    var html = '<table class="res-table"><thead><tr><th>الكتاب</th><th>الاسم</th><th>الصف</th><th>النوع</th><th>التاريخ</th><th>الحالة</th><th></th></tr></thead><tbody>';
-    list.forEach(function (r) {
-      var st = STATUS[r.status] || STATUS.pending;
-      html += '<tr>' +
-        '<td>' + esc(r.book) + '</td>' +
-        '<td>' + esc(r.name) + '</td>' +
-        '<td>' + esc(r.klass || '—') + '</td>' +
-        '<td>' + esc(r.type) + '</td>' +
-        '<td style="white-space:nowrap">' + esc(r.date) + '</td>' +
-        '<td><span class="badge ' + st[1] + '">' + st[0] + '</span></td>' +
-        '<td style="white-space:nowrap">' +
-          '<button class="icon-btn" data-res-next="' + r.ts + '" title="الحالة التالية" style="width:auto;padding:0 10px;font-size:12.5px">تقدّم</button> ' +
-          '<button class="icon-btn" data-res-del="' + r.ts + '" title="حذف">×</button>' +
-        '</td></tr>';
-    });
-    wrap.innerHTML = html + '</tbody></table>';
-    $$('[data-res-next]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var ts = +b.getAttribute('data-res-next');
-        var list = getRes();
-        var r = list.find(function (x) { return x.ts === ts; });
-        if (!r) return;
-        r.status = r.status === 'pending' ? 'ready' : r.status === 'ready' ? 'done' : 'pending';
-        setRes(list);
+    if (!FBX || !FBX.enabled) { wrap.innerHTML = '<p class="muted">خدمة الحجز غير مفعّلة بعد.</p>'; return; }
+    loadRows().then(function (list) {
+      $('#res-count').textContent = list.length ? '(' + list.length + ')' : '';
+      if (!list.length) { wrap.innerHTML = '<p class="muted">لا توجد حجوزات حاليًا.</p>'; return; }
+      var html = '<table class="res-table"><thead><tr><th>الكتاب</th><th>الاسم</th><th>الصف</th><th>ينتهي</th><th>الحالة</th><th></th></tr></thead><tbody>';
+      list.forEach(function (r, i) {
+        var st = STATUS[r.it.status] || STATUS.pending;
+        html += '<tr><td>' + esc(r.it.title) + '</td><td>' + esc(r.name) + '</td><td>' + esc(r.klass) + '</td>' +
+          '<td style="white-space:nowrap">' + fmt(r.it.expiresAt) + '</td>' +
+          '<td><span class="badge ' + st[1] + '">' + st[0] + '</span></td>' +
+          '<td style="white-space:nowrap"><button class="icon-btn" data-res-next="' + i + '" style="width:auto;padding:0 10px;font-size:12.5px;min-height:44px">تقدّم</button> ' +
+          '<button class="icon-btn" data-res-del="' + i + '" title="حذف" style="min-height:44px;min-width:44px">×</button></td></tr>';
       });
-    });
-    $$('[data-res-del]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var ts = +b.getAttribute('data-res-del');
-        setRes(getRes().filter(function (x) { return x.ts !== ts; }));
-      });
-    });
+      wrap.innerHTML = html + '</tbody></table>';
+      $$('[data-res-next]').forEach(function (b) { b.addEventListener('click', function () {
+        var r = rows[+b.getAttribute('data-res-next')];
+        FBX.admin.setStatus(r.key, r.it.bookId, NEXT[r.it.status] || 'ready').then(renderReservations).catch(function () { toast('تعذّر التحديث'); });
+      }); });
+      $$('[data-res-del]').forEach(function (b) { b.addEventListener('click', function () {
+        var r = rows[+b.getAttribute('data-res-del')];
+        FBX.admin.removeItem(r.key, r.it.bookId).then(renderReservations).catch(function () { toast('تعذّر الحذف'); });
+      }); });
+    }).catch(function () { wrap.innerHTML = '<p class="muted">تعذّرت قراءة الحجوزات.</p>'; });
   }
   $('#res-clear-done').addEventListener('click', function () {
-    setRes(getRes().filter(function (r) { return r.status !== 'done'; }));
-    toast('حُذفت الحجوزات المُسلَّمة');
+    FBX.admin.purgeDone().then(function (n) { toast('حُذف ' + n + ' من المُسلَّمة'); renderReservations(); });
+  });
+  $('#res-purge').addEventListener('click', function () {
+    FBX.admin.purgeExpired().then(function (n) { toast('أُلغي ' + n + ' حجزًا منتهيًا'); renderReservations(); });
+  });
+  function loadHoldSetting() {
+    FBX.admin.getSettings().then(function (s) { $('#f-hold-days').value = s.holdWorkingDays; });
+  }
+  $('#save-hold').addEventListener('click', function () {
+    FBX.admin.saveSettings($('#f-hold-days').value).then(function (d) { $('#f-hold-days').value = d; toast('حُفظت المدة: ' + d + ' أيام عمل'); }).catch(function () { toast('تعذّر الحفظ'); });
   });
   $('#res-csv').addEventListener('click', function () {
-    var list = getRes();
-    if (!list.length) { toast('لا توجد حجوزات'); return; }
-    var rows = [['الكتاب', 'الاسم', 'الصف', 'النوع', 'التاريخ', 'الحالة']];
-    list.forEach(function (r) {
-      rows.push([r.book, r.name, r.klass || '', r.type, r.date, (STATUS[r.status] || STATUS.pending)[0]]);
-    });
-    var csv = '﻿' + rows.map(function (r) {
-      return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(',');
-    }).join('\r\n');
+    if (!rows.length) { toast('لا توجد حجوزات'); return; }
+    var out = [['الكتاب', 'الاسم', 'الصف', 'ينتهي', 'الحالة']];
+    rows.forEach(function (r) { out.push([r.it.title, r.name, r.klass, fmt(r.it.expiresAt), (STATUS[r.it.status] || STATUS.pending)[0]]); });
+    var csv = '\ufeff' + out.map(function (r) { return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(','); }).join('\r\n');
     downloadFile('حجوزات-المكتبة.csv', new Blob([csv], { type: 'text/csv;charset=utf-8' }));
   });
 
@@ -450,7 +408,7 @@
     fetch(STATS_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ mode: 'mols-stats', op: 'read' })
+      body: JSON.stringify(Object.assign({ mode: 'mols-stats', op: 'read' }, CFG.workerSite ? { site: CFG.workerSite } : {}))
     }).then(function (r) { return r.json(); }).then(function (s) {
       if (!s || typeof s.total !== 'number') return;
       $('#ls-total').value = s.total;
@@ -470,5 +428,6 @@
   if (lsBtn) lsBtn.addEventListener('click', loadLiveStats);
   loadLiveStats();
 
-  initLock();
+  $('#lock-hint').textContent = 'جارٍ التحميل…';
+  if (window.PortalFB) initLock(); else window.addEventListener('portalfb', initLock);
 })();

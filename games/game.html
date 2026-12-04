@@ -1,0 +1,6 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>لعبة</title><link rel="stylesheet" href="css/kiji.css"></head><body>
+<div class="top"><a class="btn dark" href="index.html" aria-label="رجوع">→</a><h1 id="ti"></h1></div><div class="wrap"><div id="app"></div></div>
+<script src="js/engine.js"></script><script src="js/twem.js"></script><script src="js/games.js"></script><script>
+var id=(location.search.match(/g=(\w+)/)||[])[1],def=Kiji.G[id];
+if(!def){document.getElementById('app').textContent='اللعبة مش موجودة'}else{Kiji.META.forEach(function(m){if(m[0]===id)document.getElementById('ti').textContent=m[1]});Kiji.start(def)}
+</script></body></html>

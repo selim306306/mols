@@ -1,4 +1,4 @@
-/* ===== MOLS Library Portal — app.js ===== */
+/* ===== Library Portal — app.js (shared; reads site/school.config.js) ===== */
 (function () {
   'use strict';
 
@@ -48,15 +48,17 @@
   /* ---------- identity ---------- */
 
   /* ---------- Live site stats (visitor counter + usage, via Worker KV) ---------- */
+  var CFG = (window.SITE && window.SITE.config) || {};
+  var SKEY = function (n) { return window.SITE ? window.SITE.key(n) : 'site_' + n; };
   var STATS_URL = 'https://fehras-ai.selim30630.workers.dev';
   var IS_ADMIN_DEVICE = false;
-  try { IS_ADMIN_DEVICE = !!localStorage.getItem('mols_admin_hash'); } catch (e0) {}
+  try { IS_ADMIN_DEVICE = !!localStorage.getItem(SKEY('admin_hash')); } catch (e0) {}
   function statsPost(payload, cb) {
     try {
       fetch(STATS_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(Object.assign({ mode: 'mols-stats' }, payload)),
+        body: JSON.stringify(Object.assign({ mode: 'mols-stats' }, CFG.workerSite ? { site: CFG.workerSite } : {}, payload)),
         keepalive: true
       }).then(function (r) { return r.json(); }).then(function (j) { if (cb) cb(j); }).catch(function () {});
     } catch (e1) {}
@@ -73,8 +75,8 @@
     if (IS_ADMIN_DEVICE) return;
     if (t.indexOf('sec:') === 0) {
       try {
-        if (sessionStorage.getItem('mols_' + t)) return;
-        sessionStorage.setItem('mols_' + t, '1');
+        if (sessionStorage.getItem(SKEY(t))) return;
+        sessionStorage.setItem(SKEY(t), '1');
       } catch (e2) {}
     }
     statsPost({ op: 'event', t: t }, function () {
@@ -85,8 +87,8 @@
     if (IS_ADMIN_DEVICE) { statsPost({ op: 'read' }, renderLiveStats); return; }
     var nu = 0;
     try {
-      if (!localStorage.getItem('mols_vid')) {
-        localStorage.setItem('mols_vid', 'v' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8));
+      if (!localStorage.getItem(SKEY('vid'))) {
+        localStorage.setItem(SKEY('vid'), 'v' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8));
         nu = 1;
       }
     } catch (e3) {}
@@ -101,8 +103,8 @@
   });
 
   function renderIdentity(d) {
-    var school = (d.school && d.school.name) || 'مدرسة مكة المكرمة الرسمية للغات';
-    var shortName = (d.school && d.school.shortName) || 'MOLS';
+    var school = (d.school && d.school.name) || (CFG.school && CFG.school.name) || '';
+    var shortName = (d.school && d.school.shortName) || (CFG.school && CFG.school.shortName) || '';
     ['brand-school', 'hero-school'].forEach(function (id) { var n = document.getElementById(id); if (n) n.textContent = 'مكتبة ' + school; });
     document.title = shortName + ' | مكتبة ' + school;
     var bs = $('#brand-short');
@@ -116,8 +118,25 @@
     var ao = $('#about-official'); if (ao) ao.hidden = true;
     var days = (d.school && d.school.libraryDays) || '';
     if (days) {
-      $('#hero-days').textContent = 'أمين المكتبة موجود يومي ' + days + ' — تُجهَّز الكتب المحجوزة للاستلام في هذين اليومين';
-      $('#reserve-days-note').textContent = 'يومي ' + days;
+      var many = days.split(' و').length > 2;
+      $('#hero-days').textContent = 'أمين المكتبة موجود ' + (many ? 'أيام ' : 'يومي ') + days + ' — تُجهَّز الكتب المحجوزة للاستلام في ' + (many ? 'هذه الأيام' : 'هذين اليومين');
+      $('#reserve-days-note').textContent = (many ? 'أيام ' : 'يومي ') + days;
+      var dl = days.split(' و').map(function (x) { return x.trim(); }).filter(Boolean);
+      var r2 = document.getElementById('svc-day2');
+      var d1 = document.querySelector('#svc-list .svc-day');
+      if (d1 && dl[0]) d1.textContent = dl[0];
+      if (r2) {
+        if (dl.length < 2) { r2.remove(); }
+        else {
+          r2.querySelector('.svc-day').textContent = dl[1];
+          for (var di = dl.length - 1; di >= 2; di--) {
+            var c = r2.cloneNode(true); c.removeAttribute('id');
+            c.querySelector('.svc-day').textContent = dl[di];
+            r2.parentNode.insertBefore(c, r2.nextSibling);
+          }
+          if (many) r2.querySelector('p').textContent = 'تُجهَّز الكتب المحجوزة للاستلام في هذا اليوم أيضًا.';
+        }
+      }
     }
   }
 
@@ -293,54 +312,70 @@
   function prefillReserve(title) {
     $('#reserve-book-input').value = title || '';
   }
-  function reservationText(r) {
-    return [
-      'حجز كتاب من بوابة المكتبة',
-      'الكتاب: ' + r.book,
-      'الاسم: ' + r.name,
-      'الصف/الفصل: ' + (r.klass || '—'),
-      'النوع: ' + r.type,
-      r.notes ? 'ملاحظات: ' + r.notes : '',
-      'التاريخ: ' + r.date
-    ].filter(Boolean).join('\n');
+  var RES_MSG = {
+    duplicate: 'هذا الكتاب محجوز باسمك بالفعل.',
+    max: 'الحد الأقصى كتابان (2) للطالب في نفس الوقت. ألغِ أحد الحجزين أو سلّم كتابًا ثم احجز.',
+    other_device: 'يوجد حجز بنفس الاسم والفصل من جهاز آخر. تواصل مع أمين المكتبة.',
+    name: 'اكتب الاسم (حرفان على الأقل).',
+    class: 'اختر الصف والفصل.',
+    consent: 'لازم توافق على الإقرار أولًا قبل إرسال الحجز.',
+    network: 'الحجز مش متاح على شبكة المدرسة، جرّب من الموبايل.',
+    book: 'اختر الكتاب.',
+    error: 'تعذّر إرسال الحجز الآن. حاول مرة أخرى بعد قليل.'
+  };
+  (function fillClassSelects() {
+    var C = window.SCHOOL_CONFIG || {}, g = $('#reserve-grade'), s = $('#reserve-section');
+    (C.classes || []).forEach(function (c) { var o = el('option'); o.value = c; o.textContent = c; g.appendChild(o); });
+    (C.sections && C.sections.length ? C.sections : ['1', '2']).forEach(function (c) { var o = el('option'); o.value = c; o.textContent = c; s.appendChild(o); });
+  })();
+  function reserveOff(msg) {
+    var f = $('#reserve-form'), o = $('#reserve-off');
+    if (o) { o.textContent = msg; o.hidden = !msg; }
+    f.querySelectorAll('input,button').forEach(function (x) { x.disabled = !!msg; });
   }
+  function reserveSetup() {
+    var fb = window.PortalFB;
+    if (!fb || !fb.enabled) { reserveOff('الحجز عبر الموقع غير متاح حاليًا. تواصل مع أمين المكتبة في يوم الحضور.'); return; }
+    fb.ready.then(function (ok) {
+      if (!ok) { reserveOff('الحجز غير متاح حاليًا. حاول لاحقًا.'); return; }
+      reserveOff('');
+      fb.admin.getSettings().then(function (s) {
+        var n = $('#reserve-hold-days'); if (n) n.textContent = String(s.holdWorkingDays).replace(/\d/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; });
+      });
+    });
+  }
+  reserveOff('جارٍ تجهيز الحجز…');
+  window.addEventListener('portalfb', reserveSetup);
+  if (window.PortalFB) reserveSetup();
   $('#reserve-form').addEventListener('submit', function (e) {
     e.preventDefault();
-    var r = {
-      book: $('#reserve-book-input').value.trim(),
-      name: $('#reserve-name').value.trim(),
-      klass: $('#reserve-class').value.trim(),
-      type: $('#reserve-type').value,
-      notes: $('#reserve-notes').value.trim(),
-      date: new Date().toLocaleString('en-US'),
-      ts: Date.now(),
-      status: 'pending'
-    };
-    if (!r.book || !r.name) return;
-    var stored = [];
-    try { stored = JSON.parse(localStorage.getItem('mols_reservations') || '[]'); } catch (x) {}
-    /* حد الاستعارة: كتابان (2) كحد أقصى للطالب في نفس الوقت */
-    var MAX_BOOKS = 2;
-    function nm(v) { return String(v || '').replace(/\s+/g, ' ').trim().toLowerCase(); }
-    var active = stored.filter(function (x) { return nm(x.name) === nm(r.name) && x.status !== 'done'; });
+    var fb = window.PortalFB;
+    if (!fb || !fb.enabled) return;
     var msgEl = $('#reserve-limit');
     if (!msgEl) { msgEl = el('p', 'res-limit'); msgEl.id = 'reserve-limit'; msgEl.setAttribute('role', 'alert'); var f = $('#reserve-form'); f.insertBefore(msgEl, f.querySelector('button[type=submit]')); }
-    if (active.length >= MAX_BOOKS) {
-      msgEl.textContent = 'عذرًا، الحد الأقصى للاستعارة كتابان (2) للطالب في نفس الوقت. سلّم أحد الكتب لأمين المكتبة ثم احجز كتابًا آخر.';
-      msgEl.hidden = false;
-      return;
-    }
-    msgEl.hidden = true;
-    stored.push(r);
-    localStorage.setItem('mols_reservations', JSON.stringify(stored));
-    statsEvent('reserve');
-
-    var phone = (state.data.librarian && state.data.librarian.whatsapp) || '201558104222';
-    var wa = 'https://wa.me/' + String(phone).replace(/[^0-9]/g, '') + '?text=' + encodeURIComponent(reservationText(r));
-    $('#reserve-whatsapp').href = wa;
-    $('#reserve-done-text').textContent = 'سجّلنا حجز «' + r.book + '» باسم ' + r.name + '. اضغط زر واتساب ليصل الحجز إلى أمين المكتبة فوراً.';
-    $('#reserve-form').hidden = true;
-    $('#reserve-done').hidden = false;
+    var book = $('#reserve-book-input').value.trim(), name = $('#reserve-name').value, klass = $('#reserve-grade').value && $('#reserve-section').value ? $('#reserve-grade').value + ' - ' + $('#reserve-section').value : '';
+    var consent = $('#reserve-consent').checked;
+    if (!book) { msgEl.textContent = RES_MSG.book; msgEl.hidden = false; return; }
+    if (!klass) { msgEl.textContent = RES_MSG.class; msgEl.hidden = false; return; }
+    if (!consent) { msgEl.textContent = RES_MSG.consent; msgEl.hidden = false; return; }
+    var btn = $('#reserve-form button[type=submit]'); btn.disabled = true;
+    fb.reserve(name, klass, book, consent).then(function (r) {
+      btn.disabled = false;
+      if (!r.ok) {
+        msgEl.textContent = RES_MSG[r.code] || RES_MSG.error;
+        if (r.code === 'network') {
+          var wa = (window.SCHOOL_CONFIG && window.SCHOOL_CONFIG.librarian && window.SCHOOL_CONFIG.librarian.whatsapp) || '';
+          if (wa) { msgEl.appendChild(document.createTextNode(' ')); var l = el('a'); l.href = 'https://wa.me/' + wa; l.rel = 'noopener'; l.textContent = 'أو راسل أمين المكتبة على واتساب'; msgEl.appendChild(l); }
+        }
+        msgEl.hidden = false; return;
+      }
+      msgEl.hidden = true;
+      statsEvent('reserve');
+      var d = r.expiresAt, ds = d.toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' });
+      $('#reserve-done-text').textContent = 'سجّلنا طلب حجز «' + book + '». يؤكده أمين المكتبة عند حضورك، ويُلغى تلقائيًا بعد نهاية يوم ' + ds + ' إذا لم تستلمه.';
+      $('#reserve-form').hidden = true;
+      $('#reserve-done').hidden = false;
+    });
   });
   $('#reserve-again').addEventListener('click', function () {
     $('#reserve-form').reset();

@@ -1,0 +1,6 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>عالم الطفل</title><link rel="stylesheet" href="css/kiji.css"></head><body>
+<div class="top"><a class="btn dark" href="../" aria-label="رجوع للمكتبة">→</a><h1>عالم الطفل</h1></div><div class="wrap"><div class="sec">ألعاب</div><div class="grid" id="g"></div><div class="sec">أصحاب الهمم: أدوات مساعدة</div><div class="grid" id="t"></div>
+<div class="note">الأصوات بتعتمد على صوت الجهاز العربي. بعض الأجهزة ممكن تعرض الكلمة بدل الصوت.</div><div class="note">المستويات: المتوسط والصعب بيتفتحوا بعد ٣ جلسات في المستوى اللي قبله، أو المعلم يفتحهم من زر «المعلم» جوه أي لعبة.</div><div class="note">الرسومات: Twemoji (حقوق Twitter/X وبرخصة CC-BY 4.0، twemoji.twitter.com). اللعب كله على جهازك، بدون إنترنت وبدون حسابات وبدون أسماء أطفال.</div></div>
+<script src="js/engine.js"></script><script src="js/twem.js"></script><script src="js/games.js"></script><script>
+Kiji.META.forEach(function(m){var a=document.createElement('a');a.className='card';a.href='game.html?g='+m[0];var best=Kiji.store.get('best.'+m[0],0);a.innerHTML='<div class="em">'+m[2]+'</div><b>'+m[1]+'</b><small>'+m[3]+(m[4]?' · '+m[4]:'')+(best?' · ★'+Kiji.num(best):'')+'</small>';document.getElementById(m[5]==='g'?'g':'t').appendChild(a)});
+</script></body></html>

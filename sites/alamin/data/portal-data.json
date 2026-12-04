@@ -1,0 +1,31 @@
+{
+  "school": {
+    "name": "مدرسة الأمين الابتدائية",
+    "shortName": "ALAMIN",
+    "principal": "الأستاذ محمد كمالي",
+    "deputies": [],
+    "educationalAdmin": "إدارة شمال التعليمية",
+    "governorate": "بورسعيد",
+    "libraryDays": "الأحد والثلاثاء والأربعاء"
+  },
+  "librarian": {
+    "name": "محمد حامد",
+    "whatsapp": "201558104222"
+  },
+  "stats": {
+    "books": 0,
+    "loans": 0,
+    "students": 0,
+    "classes": 0
+  },
+  "config": {
+    "geminiKey": ""
+  },
+  "honor": {
+    "student": "",
+    "klass": "",
+    "week": "",
+    "achievement": ""
+  },
+  "books": []
+}

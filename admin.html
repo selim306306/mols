@@ -3,15 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>لوحة التحكم | MOLS</title>
+<title>لوحة التحكم</title>
 <meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/tajawal-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css?v=1">
 <link rel="stylesheet" href="assets/style.css">
-<link rel="icon" href="assets/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/palette.css?v=2">
+<link rel="icon" href="site/favicon.ico" sizes="any" data-cfg-href="assets.favicon">
+<link rel="icon" type="image/png" sizes="32x32" href="site/favicon-32.png" data-cfg-href="assets.favicon32">
+<link rel="apple-touch-icon" href="site/apple-touch-icon.png" data-cfg-href="assets.appleTouch">
+<script src="site/school.config.js"></script>
 <meta name="theme-color" content="#1f3a5f">
 </head>
 <body>
@@ -19,8 +20,8 @@
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="index.html">
-      <img class="brand-logo" src="assets/logo.webp" alt="شعار مدرسة مكة المكرمة الرسمية للغات" width="44" height="44">
-      <span class="brand-text"><strong>لوحة تحكم المكتبة</strong><small>MOLS Admin</small></span>
+      <img class="brand-logo" src="site/logo.webp" data-cfg-src="assets.logo" data-cfg-alt="school.name" data-alt-prefix="شعار " alt="" width="44" height="44">
+      <span class="brand-text"><strong>لوحة تحكم المكتبة</strong><small data-cfg="school.shortName" data-suffix=" Admin"></small></span>
     </a>
     <nav class="main-nav" style="margin-inline-start:auto">
       <a href="index.html">عرض الموقع</a>
@@ -33,12 +34,10 @@
 
   <!-- Lock screen -->
   <div class="lock-card card" id="lock-card">
-    <img class="lock-logo" src="assets/logo.webp" alt="شعار مدرسة مكة المكرمة الرسمية للغات" width="92" height="92">
+    <img class="lock-logo" src="site/logo.webp" data-cfg-src="assets.logo" data-cfg-alt="school.name" data-alt-prefix="شعار " alt="" width="92" height="92">
     <h1 id="lock-title">لوحة التحكم</h1>
     <p id="lock-sub">هذه المنطقة مخصصة لأمين المكتبة فقط</p>
-    <input type="password" id="lock-pass" placeholder="كلمة السر" autocomplete="current-password">
-    <input type="password" id="lock-pass2" placeholder="تأكيد كلمة السر" hidden autocomplete="new-password">
-    <button class="btn btn-primary btn-block" id="lock-btn">دخول</button>
+    <button class="btn btn-primary btn-block" id="lock-btn">الدخول بحساب Google</button>
     <div class="lock-error" id="lock-error"></div>
     <p class="muted" id="lock-hint" style="margin-top:14px"></p>
   </div>
@@ -61,8 +60,8 @@
         <h2>بيانات المدرسة</h2>
         <label>اسم المدرسة<input id="f-school-name"></label>
         <div class="kv">
-          <label>الاسم المختصر (إنجليزي)<input id="f-school-short" placeholder="MOLS"></label>
-          <label>موعد حضور أمين المكتبة<input id="f-library-days" placeholder="الاثنين والخميس"></label>
+          <label>الاسم المختصر (إنجليزي)<input id="f-school-short" placeholder=""></label>
+          <label>موعد حضور أمين المكتبة<input id="f-library-days" placeholder="مثال: الأحد والثلاثاء"></label>
         </div>
         <div class="kv">
           <label>مدير المدرسة<input id="f-principal"></label>
@@ -151,11 +150,13 @@
     <section class="admin-panel" id="panel-reservations">
       <div class="card">
         <h2>الحجوزات الواردة</h2>
-        <p class="muted" style="margin-bottom:14px">الحجوزات تصلك على واتساب فوراً، وتُسجَّل هنا أيضاً على هذا الجهاز لمتابعة التجهيز والتسليم.</p>
+        <p class="muted" style="margin-bottom:14px">الحجز بالاسم والفصل فقط. الحجوزات التي تنتهي مدتها تُلغى تلقائيًا.</p>
+        <div style="display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-bottom:14px"><label style="margin:0">مدة الإلغاء التلقائي (أيام عمل)<input type="number" id="f-hold-days" min="1" max="10" value="3" style="width:110px"></label><button class="btn btn-outline" id="save-hold" type="button">حفظ المدة</button></div>
         <div id="res-table-wrap"></div>
         <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
           <button class="btn btn-outline" id="res-csv" type="button">تنزيل كشف Excel (CSV)</button>
           <button class="btn btn-outline" id="res-clear-done" type="button">حذف المُسلَّمة</button>
+          <button class="btn btn-outline" id="res-purge" type="button">إلغاء المنتهية الآن</button>
         </div>
       </div>
     </section>
@@ -195,6 +196,9 @@
 </main>
 
 <div class="toast" id="toast"></div>
-<script src="assets/admin.js?v=36"></script>
+<script src="assets/site-config.js?v=2"></script>
+<script src="assets/reserve-logic.js"></script>
+<script type="module" src="assets/fb.js?v=2"></script>
+<script src="assets/admin.js?v=38"></script>
 </body>
 </html>

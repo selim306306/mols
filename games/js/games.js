@@ -1,0 +1,79 @@
+(function(){
+var K=Kiji;
+var LET=[['أ','أرنب','🐰',1],['ب','بطة','🦆',1],['م','موز','🍌',1],['ل','ليمون','🍋',1],['ك','كتاب','📖',1],['س','سمكة','🐟',1],['ف','فيل','🐘',1],['و','وردة','🌹',1],['د','دجاجة','🐔',1],['ق','قطة','🐱',1],
+['ن','نحلة','🐝',2],['ش','شمس','☀️',2],['ز','زرافة','🦒',2],['ر','رز','🍚',2],['ه','هلال','🌙',2],['ي','يد','✋',2],['ع','عنب','🍇',2],['ص','صاروخ','🚀',2],['ط','طائرة','✈️',2],
+['ت','تفاحة','🍎',3],['ث','ثعلب','🦊',3],['ج','جمل','🐪',3],['ح','حصان','🐴',3],['خ','خروف','🐑',3],['ذ','ذرة','🌽',3],['ض','ضفدع','🐸',3],['ظ','ظرف','✉️',3],['غ','غزال','🦌',3]];
+var FAM=[['ب','ت','ث','ن','ي'],['ج','ح','خ'],['د','ذ'],['ر','ز'],['س','ش'],['ص','ض'],['ط','ظ'],['ع','غ'],['ف','ق']];
+function pool(l){return LET.filter(function(x){return x[3]<=l+1})}
+function distract(c,l,n){var pl=pool(l).map(function(x){return x[0]}).filter(function(z){return z!==c});var out=[];
+ if(l===2){FAM.forEach(function(f){if(f.indexOf(c)>=0)f.forEach(function(z){if(z!==c&&out.indexOf(z)<0)out.push(z)})});out=K.shuffle(out)}
+ K.shuffle(pl).forEach(function(z){if(out.length<n&&out.indexOf(z)<0)out.push(z)});return out.slice(0,n)}
+var L2={'ب':[['بطة','🦆'],['بقرة','🐄']],'ج':[['جمل','🐪'],['جزر','🥕']],'ف':[['فيل','🐘'],['فراولة','🍓']],'ق':[['قطة','🐱'],['قرد','🐵']],'ن':[['نحلة','🐝'],['نمر','🐯']],'س':[['سمكة','🐟'],['ساعة','⏰']],'ش':[['شمس','☀️'],['شجرة','🌳']],'ح':[['حصان','🐴'],['حلزون','🐌']],'ك':[['كتاب','📖'],['كلب','🐶']],'م':[['موز','🍌'],['مفتاح','🔑']],'ع':[['عنب','🍇'],['عين','👁️']],'ل':[['ليمون','🍋'],['لبن','🥛']]};
+var ALL=LET.map(function(x){return x[0]});
+function opt(h,ok,s){return {h:h+(s?'<small>'+s+'</small>':''),ok:ok}}
+function A(t,l){return K.pick(t,l)}
+var G={};
+G.lettermatch={id:'lettermatch',t:'match',gen:function(l){var n=[3,4,5][l];return {prompt:'وصّل الحرف بصورته: المس الحرف ثم الصورة',pairs:A(pool(l),n).map(function(x){return {l:x[0],r:x[2]+'<small>'+x[1]+'</small>'}})}}};
+G.lettergrab={id:'lettergrab',t:'choose',gen:function(l){var n=[2,3,4][l],pl=pool(l),c=pl[K.rnd(pl.length)][0];var o=[c].concat(distract(c,l,n-1));return {prompt:'المس الحرف: <b style="font-size:40px">'+c+'</b>',options:o.map(function(x){return opt(x,x===c)})}}};
+G.samesound={id:'samesound',t:'choose',gen:function(l){var ks=Object.keys(L2),k=ks[K.rnd(ks.length)],w=K.shuffle(L2[k]),n=[2,3,4][l];var others=[];K.shuffle(ks.filter(function(z){return z!==k})).slice(0,n-1).forEach(function(z){others.push(L2[z][K.rnd(2)])});
+ return {prompt:'مين بيبدأ بنفس صوت الصورة دي؟',show:w[0][1]+'<div style="font-size:20px">'+w[0][0]+'</div>',options:[opt(w[1][1],true,w[1][0])].concat(others.map(function(o){return opt(o[1],false,o[0])}))}}};
+G.listen={id:'listen',t:'choose',note:'الصوت بيشتغل لو الجهاز فيه صوت عربي. لو مفيش، بتظهر كلمة معاها الحرف.',gen:function(l){var n=[2,3,4][l],pl=pool(l),x=pl[K.rnd(pl.length)];var o=[x[0]].concat(distract(x[0],l,n-1));
+ return {prompt:K.hasSpeech()?'اسمع الحرف واختار':'الحرف اللي في أول كلمة: '+x[1]+' '+x[2],say:'حرف '+x[0]+' مثل '+x[1],options:o.map(function(z){return opt(z,z===x[0])})}}};
+var WORDS=[['أرنب','🐰'],['قطة','🐱'],['بطة','🦆'],['فيل','🐘'],['جمل','🐪'],['عنب','🍇'],['موز','🍌'],['سمكة','🐟'],['نحلة','🐝'],['شمس','☀️'],['كتاب','📖'],['ليمون','🍋']];
+G.missing={id:'missing',t:'choose',gen:function(l){var w=WORDS[K.rnd(WORDS.length)],chars=w[0].split('').filter(function(c){return 'ةء'.indexOf(c)<0});var m=chars[K.rnd(chars.length)];var idx=w[0].indexOf(m);var disp=w[0].split('').map(function(c,i){return i===idx?'<span style="border-bottom:4px solid #D9A52C;padding:0 14px">&nbsp;</span>':'<span>'+c+'</span>'}).join(' ');
+ var n=[2,3,4][l];var o=[m].concat(distract(m,l,n+2).filter(function(z){return w[0].indexOf(z)<0}).slice(0,n-1));
+ return {prompt:'إيه الحرف الناقص؟',show:w[1]+'<div style="font-size:44px;direction:rtl">'+disp+'</div>',options:o.map(function(z){return opt(z,z===m)})}}};
+var NUMEM=['⭐','🍎','🐟','🎈','🌸'];
+G.count={id:'count',t:'choose',gen:function(l){var max=[3,5,9][l],n=1+K.rnd(max),e=NUMEM[K.rnd(NUMEM.length)];var o=[n];while(o.length<3){var z=1+K.rnd(Math.max(max,3)+1);if(o.indexOf(z)<0)o.push(z)}
+ return {prompt:'عدّ واختار الرقم',show:'<div style="font-size:42px;line-height:1.3">'+new Array(n+1).join(e)+'</div>',options:o.map(function(z){return opt(K.num(z),z===n)})}}};
+G.nummatch={id:'nummatch',t:'match',gen:function(l){var n=[3,4,5][l],ns=A([1,2,3,4,5,6,7,8,9],n),e=NUMEM[K.rnd(NUMEM.length)];return {prompt:'وصّل الرقم بعدد الأشياء',pairs:ns.map(function(z){return {l:K.num(z),r:'<span style="font-size:22px">'+new Array(z+1).join(e)+'</span>'}})}}};
+var OBJ=['🍎','🚗','⭐','🐟','🏠','🎈','🐢','🔔','🦋','🌙'];
+G.shadow={id:'shadow',t:'match',gen:function(l){var n=[3,4,5][l];return {prompt:'وصّل الصورة بظلها',pairs:A(OBJ,n).map(function(x){return {l:x,r:'<span class="shadow">'+x+'</span>'}})}}};
+var GRP={'فواكه':['🍎','🍌','🍇','🍓','🍊'],'حيوانات':['🐱','🐶','🐘','🐑','🐴'],'مواصلات':['🚗','🚌','✈️','🚲','🚂'],'أدوات مدرسة':['✏️','📖','📏','🎒','✂️']};
+G.odd={id:'odd',t:'choose',gen:function(l){var ks=Object.keys(GRP),a=ks[K.rnd(4)],b=ks.filter(function(z){return z!==a})[K.rnd(3)];var n=[2,3,3][l];var s=A(GRP[a],n),od=GRP[b][K.rnd(5)];
+ return {prompt:'مين الدخيل؟ (مش من نفس النوع)',options:s.map(function(x){return opt(x,false)}).concat([opt(od,true)])}}};
+G.memory={id:'memory',t:'memory',pool:['🐰','🐱','🦆','🐘','🍎','🍌','🍇','🐟','🐝','🌹','🚗','⭐']};
+var SEQ=[['🌱','🌿','🌻'],['🥚','🐣','🐥'],['🚰','🧼','🙌'],['🌅','🏫','🌙'],['🥛','🍞','🪥','😴'],['🛏️','👕','🎒','🚌']];
+G.order={id:'order',t:'order',gen:function(l){var pool=l===0?SEQ.slice(0,4):SEQ;var s=pool[K.rnd(pool.length)];return {prompt:'رتّب الصور: إيه اللي حصل الأول؟',steps:s}}};
+G.maze={id:'maze',t:'maze'};
+
+/* tools */
+function toolWrap(body,html){body.innerHTML=html}
+G.schedule={id:'schedule',t:'custom',note:'أداة مساعدة للمعلم وولي الأمر، مش تشخيص ولا علاج. تتعدل حسب كل طفل. بدون أي بيانات شخصية.',run:function(b,K){
+ var cards=[['🎒','وصلنا'],['📖','حصة'],['🍎','فسحة'],['🎨','نشاط'],['📚','مكتبة'],['🏠','رجوع']];var sch=K.store.get('sched',[]);
+ function draw(){b.innerHTML='<div class="prompt">جدول يومي بالصور. اختار النشاط بالترتيب</div><div class="opts" id="p"></div><div class="prompt" style="margin-top:12px">جدولنا</div><div class="opts" id="s"></div><button class="btn" id="clr" style="margin-top:10px">امسح الجدول</button>';
+  cards.forEach(function(c){var e=document.createElement('button');e.className='opt';e.innerHTML=c[0]+'<small>'+c[1]+'</small>';e.onclick=function(){sch.push({c:c,d:0});K.store.set('sched',sch);K.good();draw()};document.getElementById('p').appendChild(e)});
+  sch.forEach(function(x,i){var e=document.createElement('button');e.className='opt'+(x.d?' done':'');e.innerHTML=x.c[0]+'<small>'+x.c[1]+(x.d?' ✓':'')+'</small>';e.onclick=function(){x.d=x.d?0:1;K.store.set('sched',sch);K.good();draw()};document.getElementById('s').appendChild(e)});
+  document.getElementById('clr').onclick=function(){sch=[];K.store.set('sched',sch);draw()}}draw()}};
+G.iwant={id:'iwant',t:'custom',note:'أداة مساعدة للتواصل، مش تشخيص ولا علاج. اللي عايز يضيف بطاقات يرجع للمعلم أو الأخصائي.',run:function(b,K){
+ var C=[['💧','ماء'],['🚻','حمام'],['🍽️','أكل'],['😴','راحة'],['🆘','مساعدة'],['👍','أيوه'],['👎','لأ'],['🎈','ألعب']];
+ b.innerHTML='<div class="prompt">أنا عايز…</div><div class="opts" id="o"></div><div class="stage bigcard" id="big" style="display:none"></div>';
+ C.forEach(function(c){var e=document.createElement('button');e.className='opt';e.innerHTML=c[0]+'<small>'+c[1]+'</small>';e.onclick=function(){var g=document.getElementById('big');g.style.display='block';g.innerHTML=c[0]+'<div style="font-size:30px">أنا عايز: '+c[1]+'</div>';K.say('أنا عايز '+c[1]);K.good()};document.getElementById('o').appendChild(e)})}};
+G.ready={id:'ready',t:'custom',note:'أداة مساعدة للانتقال بين الأنشطة، مش تشخيص ولا علاج.',run:function(b,K){
+ var A=[['📖','قراءة'],['🎨','تلوين'],['🧩','لعب'],['🍎','فسحة'],['🎒','رجوع']];var now=0,next=1;
+ function draw(){b.innerHTML='<div class="prompt">جاهز للتغيير؟</div><div class="two"><div class="rb on" style="display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:44px">'+A[now][0]+'<small style="font-size:18px">الآن: '+A[now][1]+'</small></div><div class="rb" style="display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:44px">'+(A[next]?A[next][0]+'<small style="font-size:18px">بعد كده: '+A[next][1]+'</small>':'🏁<small style="font-size:18px">خلاص</small>')+'</div></div><div class="ready"><button class="rb" id="fin">انتهيت ✓</button><button class="btn" id="rs">من الأول</button></div>';
+  document.getElementById('fin').onclick=function(){K.good();if(next<A.length){now=next;next++}else{now=A.length-1;next=A.length}draw()};document.getElementById('rs').onclick=function(){now=0;next=1;draw()}}draw()}};
+G.feelings={id:'feelings',t:'custom',note:'أداة مساعدة، مش تشخيص ولا علاج. بطاقات الصور تتغير حسب الطفل.',run:function(b,K){
+ var F=[['😀','فرحان','أقول لحد إني فرحان'],['😢','زعلان','أطلب حضن أو مكان هادي'],['😠','متضايق','آخد نفس عميق وأعدّ لحد ٥'],['😨','خايف','أقف جنب حد أعرفه'],['😴','تعبان','أطلب راحة'],['🤩','متحمس','أستنى دوري']];
+ b.innerHTML='<div class="prompt">إيه شعورك دلوقتي؟</div><div class="opts" id="o"></div><div class="stage" id="big" style="display:none"></div>';
+ F.forEach(function(c){var e=document.createElement('button');e.className='opt';e.innerHTML=c[0]+'<small>'+c[1]+'</small>';e.onclick=function(){var g=document.getElementById('big');g.style.display='block';g.innerHTML='<div class="big">'+c[0]+'</div><div style="font-size:24px">أنا '+c[1]+'</div><div style="font-size:18px;margin-top:6px">ممكن: '+c[2]+'</div>';K.say('أنا '+c[1]);K.good()};document.getElementById('o').appendChild(e)})}};
+
+var META=[
+['lettermatch','توصيل الحرف بصورته','🐰','قراءة','سهل','g'],
+['lettergrab','صيد الحرف','🔤','قراءة','سهل','g'],
+['samesound','مين يبدأ بنفس الصوت؟','🔊','وعي صوتي','متوسط','g'],
+['listen','اسمع واختار','👂','تمييز سمعي','متوسط','g'],
+['missing','كلمة ناقصة بالصورة','🧩','استعداد قرائي','متوسط','g'],
+['count','عدّ واختار الرقم','🔢','العد','سهل','g'],
+['nummatch','الرقم والكمية','٣','ربط عددي','سهل','g'],
+['shadow','الأشكال والظلال','🐢','إدراك بصري','سهل','g'],
+['odd','مين الدخيل؟','🧐','تصنيف','متوسط','g'],
+['memory','لعبة الذاكرة','🃏','ذاكرة','سهل','g'],
+['order','إيه اللي حصل الأول؟','🌱','تسلسل','متوسط','g'],
+['maze','متاهة بالإصبع','🥕','تآزر بصري حركي','سهل','g'],
+['schedule','جدول الصور اليومي','📅','أدوات الدمج','','t'],
+['iwant','أنا عايز','🗣️','أدوات الدمج','','t'],
+['ready','جاهز للتغيير','🔄','أدوات الدمج','','t'],
+['feelings','بطاقات المشاعر','😀','أدوات الدمج','','t']];
+Kiji.G=G;Kiji.META=META;
+})();

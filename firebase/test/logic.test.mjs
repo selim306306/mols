@@ -1,0 +1,11 @@
+import { createRequire } from 'node:module';
+import assert from 'node:assert/strict';
+const L = createRequire(import.meta.url)('../../assets/reserve-logic.js');
+let n = 0; const ok = (name, fn) => { fn(); n++; console.log('PASS  ' + name); };
+ok('key matches the rule (trim + lower, slash removed)', () => assert.equal(L.studentKey('  Ahmed   Ali ', '3/2'), 'ahmed ali|3-2'));
+ok('same child typed twice gives the same key', () => assert.equal(L.studentKey('أحمد  علي', 'الصف 3'), L.studentKey(' أحمد علي ', 'الصف 3')));
+ok('3 working days from Thursday 2026-12-03 ends Tuesday 2026-12-08 (Fri+Sat weekend)', () => { const e = L.holdExpiry(new Date(2026, 11, 3, 10), 3); assert.deepEqual([e.getFullYear(), e.getMonth(), e.getDate(), e.getDay()], [2026, 11, 8, 2]); });
+ok('3 working days from Sunday 2026-12-06 ends Wednesday 2026-12-09', () => { const e = L.holdExpiry(new Date(2026, 11, 6, 10), 3); assert.equal(e.getDate(), 9); });
+ok('server window covers the longest case (3 days over a weekend = 5 calendar days)', () => assert.ok(L.maxHoldDaysFor(3) >= 5));
+ok('expired check', () => { assert.ok(L.isExpired({ expiresAt: Date.now() - 1000 })); assert.ok(!L.isExpired({ expiresAt: Date.now() + 100000 })); });
+console.log(n + ' passed'); 

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لعبة الذاكرة بالحروف</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Tajawal","Cairo",system-ui,sans-serif;background:#eef2f9;color:#1f3a5f;min-height:100vh}
+.wrap{max-width:520px;margin:0 auto;padding:16px 14px 28px}
+h1{font-size:24px;margin:6px 0 4px;text-align:center}
+p.sub{margin:0 0 14px;text-align:center;color:#51627a;font-size:16px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;font-weight:800;font-size:17px}
+.btn{font:inherit;font-weight:800;font-size:16px;min-height:48px;padding:0 20px;border-radius:999px;border:0;background:#1f3a5f;color:#fff;border-bottom:3px solid #c9a227;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(min-width:420px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{aspect-ratio:1;min-height:76px;border:0;border-radius:16px;font:inherit;cursor:pointer;perspective:600px;background:none;padding:0}
+.in{position:relative;width:100%;height:100%;transition:transform .35s;transform-style:preserve-3d;display:block}
+.card.open .in,.card.done .in{transform:rotateY(180deg)}
+.f,.b{position:absolute;inset:0;border-radius:16px;display:grid;place-items:center;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.b{background:linear-gradient(160deg,#2a4d7c,#1f3a5f);border:3px solid #c9a227;color:#e5c04b;font-size:30px;font-weight:900}
+.f{transform:rotateY(180deg);background:#fff;border:3px solid #f0b13c;font-size:44px;font-weight:900;color:#1f3a5f}
+.card.done .f{background:#e6f7f2;border-color:#12a594;color:#0d7a68}
+.win{display:none;margin-top:16px;padding:16px;border-radius:18px;background:#fff;border:3px solid #12a594;text-align:center;font-size:20px;font-weight:900}
+.win.show{display:block}
+.win .btn{margin-top:10px}
+.back{display:block;text-align:center;margin-top:18px;color:#1f3a5f;font-weight:800}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>لعبة الذاكرة بالحروف</h1>
+  <p class="sub">اقلب بطاقتين، ولو الحرفين زي بعض يفضلوا مفتوحين.</p>
+  <div class="bar"><span>المحاولات: <span id="moves">٠</span></span><button class="btn" id="again" type="button">ابدأ من جديد</button></div>
+  <div class="grid" id="grid" aria-label="بطاقات اللعبة"></div>
+  <div class="win" id="win" role="status"><div>برافو! خلّصت اللعبة في <span id="wm">٠</span> محاولة</div><button class="btn" id="again2" type="button">العب تاني</button></div>
+  <a class="back" href="../index.html#kg-games">رجوع إلى الموقع</a>
+</div>
+<script>
+(function(){
+var L="ا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي".split(" ");
+var AI="٠١٢٣٤٥٦٧٨٩";
+function ar(n){return String(n).replace(/\d/g,function(d){return AI[d]})}
+var grid=document.getElementById("grid"),mv=document.getElementById("moves"),win=document.getElementById("win"),wm=document.getElementById("wm");
+var first=null,lock=false,moves=0,found=0;
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function start(){
+  grid.innerHTML="";win.classList.remove("show");first=null;lock=false;moves=0;found=0;mv.textContent=ar(0);
+  var pick=shuffle(L.slice()).slice(0,6);
+  var deck=shuffle(pick.concat(pick));
+  deck.forEach(function(ch){
+    var b=document.createElement("button");b.type="button";b.className="card";b.dataset.ch=ch;b.setAttribute("aria-label","بطاقة مقلوبة");
+    b.innerHTML='<span class="in"><span class="b">؟</span><span class="f">'+ch+'</span></span>';
+    b.addEventListener("click",function(){flip(b)});grid.appendChild(b);
+  });
+}
+function flip(c){
+  if(lock||c.classList.contains("open")||c.classList.contains("done"))return;
+  c.classList.add("open");
+  if(!first){first=c;return}
+  moves++;mv.textContent=ar(moves);
+  if(first.dataset.ch===c.dataset.ch){
+    first.classList.replace("open","done");c.classList.replace("open","done");first=null;found++;
+    if(found===6){wm.textContent=ar(moves);win.classList.add("show")}
+  }else{
+    lock=true;var a=first;first=null;
+    setTimeout(function(){a.classList.remove("open");c.classList.remove("open");lock=false},800);
+  }
+}
+document.getElementById("again").addEventListener("click",start);
+document.getElementById("again2").addEventListener("click",start);
+start();
+})();
+</script>
+</body>
+</html>

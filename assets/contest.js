@@ -2,11 +2,11 @@
 (function () {
   'use strict';
   var URL_ = 'https://fehras-ai.selim30630.workers.dev';
-  var SITE = /\/alamin(\/|$)/.test(location.pathname) ? 'alamin' : 'mols';
+  var SITE = ((window.SITE && window.SITE.config.id) || '');
   var root = document.getElementById('contest');
   if (!root) return;
   var cfg = { enabled: false, hidden: [] };
-  var libWa = '201558104222';
+  var libWa = (window.SITE && window.SITE.config.librarian && window.SITE.config.librarian.whatsapp) || '';
   var state = { week: null };
   var track = 'students';
 
@@ -47,6 +47,7 @@
     var out = w;
     out += cur ? '<h3 class="cn-h">المتصدرون هذا الأسبوع</h3>' + cur : '<p class="cn-empty">لا توجد نتائج بعد هذا الأسبوع. كن أول المشاركين!</p>';
     if (last) out += '<h3 class="cn-h">أبطال الأسبوع الماضي</h3>' + last;
+    if (cur || last) out += '<p class="cn-note cn-board-line">يُعرض اسم الطالب وفصله فقط بموافقة ولي الأمر، ويُحذفان بطلبه في أي وقت.</p>';
     return out;
   }
 
@@ -71,17 +72,20 @@
     return '<div class="cn-book"><label>اسم الكتاب ' + (i + 1) + (i === 0 ? ' <b class="cn-req" aria-hidden="true">*</b>' : '') + '<input type="text" class="cn-bt" maxlength="80"' + (i === 0 ? ' required' : '') + '></label>' +
       '<label>المؤلف <small>(اختياري)</small><input type="text" class="cn-ba" maxlength="50"></label></div>';
   }
+  function cfgSC() { return (window.SITE && window.SITE.config) || window.SCHOOL_CONFIG || {}; }
+  function gradeOpts() { return '<option value="">اختر الصف</option>' + (cfgSC().classes || []).map(function (c) { return '<option>' + esc(c) + '</option>'; }).join(''); }
+  function secOpts() { var a = cfgSC().sections && cfgSC().sections.length ? cfgSC().sections : ['1', '2']; return '<option value="">اختر الفصل</option>' + a.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join(''); }
   function showForm(err) {
     quizMode(false);
     var m = $('#cn-main'); var T = track === 'teachers';
     m.innerHTML = '<h3 class="cn-h">المشاركة في المسابقة</h3>' +
       '<form id="cn-form" novalidate>' +
       '<label>الاسم كما سيظهر في لوحة الشرف <b class="cn-req" aria-hidden="true">*</b><input type="text" id="cn-name" maxlength="40" autocomplete="name" required></label>' +
-      (T ? '<label>المادة الدراسية <small>(اختياري)</small><input type="text" id="cn-class" maxlength="30" placeholder="مثال: لغة عربية"></label>' : '<label>الصف والفصل <b class="cn-req" aria-hidden="true">*</b><input type="text" id="cn-class" maxlength="30" placeholder="مثال: الصف الخامس - فصل ٢" required></label>') +
-      '<label>رقم واتساب <b class="cn-req" aria-hidden="true">*</b> <small>(مصري فعّال، للتسجيل)</small><input type="tel" id="cn-phone" inputmode="numeric" maxlength="14" placeholder="01XXXXXXXXX" dir="ltr" required></label>' +
+      (T ? '<label>المادة الدراسية <small>(اختياري)</small><input type="text" id="cn-class" maxlength="30" placeholder="مثال: لغة عربية"></label>' : '<label>الصف <b class="cn-req" aria-hidden="true">*</b><select id="cn-grade" required>' + gradeOpts() + '</select></label><label>الفصل <b class="cn-req" aria-hidden="true">*</b><select id="cn-section" required>' + secOpts() + '</select></label>') +
       (T ? '<p class="cn-note">أسئلة عامة وتربوية وثقافية، تختلف من مشارك لآخر وتتجدد كل أسبوع. لا توجد كتب تكتبها.</p>' : '<div class="cn-books" id="cn-books">' + bookRow(0) + '</div>' +
       '<button type="button" class="btn btn-outline cn-add" id="cn-add">+ كتاب آخر</button>') +
-      '<p class="cn-note">رقمك لا يُنشر ولا يظهر لأحد. يصل إلى أمين المكتبة فقط عند إرسال نتيجتك. ' + (T ? 'الاسم والمادة يظهران' : 'الاسم والصف يظهران') + ' على لوحة الشرف.</p>' +
+      '<p class="cn-note" id="cn-data-line">' + (T ? 'المحفوظ: الاسم والمادة فقط، ويُحذفان بعد إعلان النتيجة بأسبوع على الأكثر.' : 'المحفوظ: اسم الطالب وفصله فقط، ويُحذفان بعد إعلان النتيجة بأسبوع على الأكثر.') + '</p>' +
+      (T ? '' : '<label class="cn-consent"><input type="checkbox" id="cn-consent" required> <span>أنا ولي أمر الطالب/الطالبة وأوافق على حفظ اسمه وفصله لغرض المسابقة فقط، وعلى إعلانهما إذا فاز، ويُحذفان بعد إعلان النتيجة بأسبوع على الأكثر.</span></label>') +
       '<p class="cn-err" id="cn-err" role="alert">' + esc(err || '') + '</p>' +
       '<button type="submit" class="btn btn-gold btn-block" id="cn-go">ابدأ الاختبار</button></form>';
     var n = 1;
@@ -93,11 +97,11 @@
     $('#cn-form').addEventListener('submit', function (ev) {
       ev.preventDefault();
       var books = [].slice.call(root.querySelectorAll('.cn-book')).map(function (r) { return { t: $('.cn-bt', r).value.trim(), a: $('.cn-ba', r).value.trim() }; }).filter(function (x) { return x.t; });
-      var data = { op: 'quiz', name: $('#cn-name').value.trim(), klass: $('#cn-class').value.trim(), phone: $('#cn-phone').value.trim(), books: books };
+      var data = { op: 'quiz', name: $('#cn-name').value.trim(), klass: T ? $('#cn-class').value.trim() : ($('#cn-grade').value && $('#cn-section').value ? $('#cn-grade').value + ' - ' + $('#cn-section').value : ''), books: books };
       var e = '';
       if (data.name.length < 3) e = 'اكتب اسمك كاملًا.';
-      else if (!data.klass && !T) e = 'اكتب صفك وفصلك.';
-      else if (!/^(\+?20|0020|0)?1[0125]\d{8}$/.test(data.phone.replace(/[٠-٩]/g, function (c) { return String(c.charCodeAt(0) - 1632); }).replace(/\s|-/g, ''))) e = 'اكتب رقم موبايل مصري صحيح عليه واتساب.';
+      else if (!data.klass && !T) e = 'اختر الصف والفصل.';
+      else if (!T && !($('#cn-consent') && $('#cn-consent').checked)) e = 'لازم تؤكد موافقة ولي الأمر عشان تبدأ.';
       else if (!books.length && !T) e = 'اكتب اسم كتاب واحد على الأقل.';
       if (e) { $('#cn-err').textContent = e; return; }
       var btn = $('#cn-go'); btn.disabled = true; btn.textContent = 'جارٍ تجهيز الأسئلة… قد يستغرق دقيقة';
@@ -160,7 +164,7 @@
   function showResult(data, r, g, ans, reviews) {
     quizMode(false);
     var books = r.items.map(function (x) { return x.title; }); var TT = track === 'teachers';
-    var t = (TT ? 'نتيجتي في مسابقة المعلمين - ' : 'نتيجتي في المسابقة الأسبوعية - ') + school() + '\nالاسم: ' + data.name + '\n' + (TT ? 'المادة: ' + (data.klass || '-') : 'الصف: ' + data.klass) + '\nرقمي: ' + data.phone + '\n' + (TT ? 'المحاور: ' : 'الكتب: ') + books.join('، ') + '\nالنتيجة: ' + g.score + ' من ' + g.total;
+    var t = (TT ? 'نتيجتي في مسابقة المعلمين - ' : 'نتيجتي في المسابقة الأسبوعية - ') + school() + '\nالاسم: ' + data.name + '\n' + (TT ? 'المادة: ' + (data.klass || '-') : 'الصف: ' + data.klass) + '\n' + '\n' + (TT ? 'المحاور: ' : 'الكتب: ') + books.join('، ') + '\nالنتيجة: ' + g.score + ' من ' + g.total;
     $('#cn-main').innerHTML = '<div class="cn-result"><div class="cn-big">' + g.score + '<small>من ' + g.total + '</small></div>' +
       '<p class="cn-cheer">أحسنت يا ' + esc(data.name.split(' ')[0]) + '! ترتيبك الآن ' + g.rank + ' من ' + g.entries + '.</p>' +
       '<p class="cn-note">لتأكيد مشاركتك أرسل نتيجتك للأمين عبر واتساب ليتواصل معك إن فزت.</p>' +

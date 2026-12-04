@@ -35,17 +35,22 @@
     head.appendChild(el('h1', null, esc('منهج المكتبة — ' + g.name)));
     head.appendChild(el('p', 'sub', esc(g.intro || 'منهج التربية المكتبية للعام الدراسي 2026/2027 — الفصل الدراسي الأول')));
     var meta = el('ul', 'cv-meta');
-    ['المادة: التربية المكتبية', 'العام الدراسي: 2026/2027', 'الفصل الدراسي: الأول', 'عدد الدروس: ' + countLessons(g)]
-      .forEach(function (t) { meta.appendChild(el('li', null, esc(t))); });
+    var metaItems = ['المادة: التربية المكتبية', 'العام الدراسي: 2026/2027', 'الفصل الدراسي: الأول'];
+    metaItems.push(countLessons(g) ? ('عدد الدروس: ' + countLessons(g)) : 'التوزيع الشهري المعتمد فقط');
+    metaItems.forEach(function (t) { meta.appendChild(el('li', null, esc(t))); });
     head.appendChild(meta);
     if (g.source) head.appendChild(el('p', 'cv-src', esc('المصدر: ' + g.source)));
     root.appendChild(head);
 
     var actions = el('div', 'cv-actions');
-    var pb = el('button', 'cv-btn', 'طباعة المنهج (A4)');
-    pb.type = 'button';
-    pb.addEventListener('click', function () { window.print(); });
-    actions.appendChild(pb);
+    var pbS = el('button', 'cv-btn', 'طباعة للتلاميذ (بدون مفاتيح)');
+    pbS.type = 'button';
+    pbS.addEventListener('click', function () { printMode('student'); });
+    actions.appendChild(pbS);
+    var pbT = el('button', 'cv-btn gold', 'طباعة للمعلم (بالمفاتيح)');
+    pbT.type = 'button';
+    pbT.addEventListener('click', function () { printMode('teacher'); });
+    actions.appendChild(pbT);
     var openAll = el('button', 'cv-btn ghost', 'فتح كل الشروح');
     openAll.type = 'button';
     openAll.addEventListener('click', function () { toggleAll(true); });
@@ -99,7 +104,7 @@
       var sec = el('section', 'cv-unit');
       sec.appendChild(el('h2', null, esc(u.title || ('الوحدة ' + (ui + 1)))));
       (u.lessons || []).forEach(function (l, li) {
-        sec.appendChild(lessonNode(l, ui, li));
+        sec.appendChild(lessonNode(l, ui, li, g));
       });
       root.appendChild(sec);
     });
@@ -131,7 +136,7 @@
     for (var i = 0; i < list.length; i++) list[i].open = open;
   }
 
-  function lessonNode(l, ui, li) {
+  function lessonNode(l, ui, li, g) {
     var art = el('article', 'cv-lesson');
     var h = el('h3');
     h.appendChild(el('span', 'num', esc('الدرس ' + (li + 1))));
@@ -162,6 +167,8 @@
       art.appendChild(d);
     }
 
+    art.appendChild(planNode(l, g));
+
     if (l.quiz && l.quiz.length) {
       var dq = el('details', 'cv-fold');
       var sq = document.createElement('summary');
@@ -169,9 +176,11 @@
       dq.appendChild(sq);
       var bq = el('div', 'cv-fold-body');
       l.quiz.forEach(function (q, i) { bq.appendChild(questionNode(q, i)); });
-      bq.appendChild(keyNode(l.quiz));
       dq.appendChild(bq);
       art.appendChild(dq);
+      var kw = el('div', 'cv-key-wrap teacher-only');
+      kw.appendChild(keyNode(l.quiz));
+      art.appendChild(kw);
     }
     return art;
   }
@@ -208,10 +217,14 @@
     head.appendChild(el('h3', null, esc(ex.title)));
     head.appendChild(el('span', 'badge', esc('الزمن: ' + (ex.minutes || 15) + ' دقيقة')));
     head.appendChild(el('span', 'badge', esc('الدرجة: ' + (ex.marks || 10))));
-    var btn = el('button', 'cv-btn gold', 'طباعة الامتحان فقط');
-    btn.type = 'button';
-    btn.addEventListener('click', function () { printOne(box); });
-    head.appendChild(btn);
+    var btnS = el('button', 'cv-btn gold', 'طباعة الامتحان للتلاميذ');
+    btnS.type = 'button';
+    btnS.addEventListener('click', function () { printOne(box, 'student'); });
+    head.appendChild(btnS);
+    var btnT = el('button', 'cv-btn gold', 'طباعة الامتحان للمعلم');
+    btnT.type = 'button';
+    btnT.addEventListener('click', function () { printOne(box, 'teacher'); });
+    head.appendChild(btnT);
     box.appendChild(head);
 
     var eh = el('div', 'cv-exam-head');
@@ -227,23 +240,103 @@
     (ex.questions || []).forEach(function (q, i) { box.appendChild(questionNode(q, i)); });
 
     if (ex.key && ex.key.length) {
-      var d = el('details', 'cv-fold');
-      var s = document.createElement('summary');
-      s.textContent = 'مفتاح الإجابة (للمعلم)';
-      d.appendChild(s);
-      var b = el('div', 'cv-fold-body');
+      var kw = el('div', 'cv-key-wrap teacher-only');
       var k = el('div', 'cv-key');
+      k.appendChild(el('p', null, '<b>مفتاح الإجابة (للمعلم)</b>'));
       var ol = el('ol');
       ex.key.forEach(function (a) { ol.appendChild(el('li', null, '<b></b>' + esc(a))); });
       k.appendChild(ol);
-      b.appendChild(k);
-      d.appendChild(b);
-      box.appendChild(d);
+      kw.appendChild(k);
+      box.appendChild(kw);
     }
     return box;
   }
 
-  function printOne(box) {
+  function printMode(mode) {
+    document.body.classList.remove('print-student', 'print-teacher');
+    document.body.classList.add('print-' + mode);
+    window.print();
+  }
+
+  /* خطة تحضير المعلم: مولدة من أهداف الدرس ومثاله داخل المكتبة */
+  function toolsFor(l, g) {
+    var t = (l.title || '') + ' ' + ((l.explain && l.explain.example) || '') + ' ' + ((l.outcomes || []).join(' '));
+    var items = ['السبورة والطباشير', 'بطاقات ورقية للكلمات المفتاحية'];
+    if (/فهرس|فهرسة|بطاق/.test(t)) items.push('صندوق الفهارس أو شاشة الفهرس الإلكتروني');
+    if (/تصنيف|رف|ترتيب|أرقام|أقسام|دولاب/.test(t)) items.push('عيّنة كتب من أرفف أقسام مختلفة');
+    if (/استعار|إعارة/.test(t)) items.push('استمارة استعارة مطبوعة');
+    if (/معجم|قاموس|مرجع|مراجع|ببليوجراف|كشاف|مستخلص|موجز|دورية|أطلس|كتاب سنوي|كتب سنوية/.test(t)) items.push('نماذج من المراجع على طاولة العرض');
+    if (/بحث|جوجل|إنترنت|رقمي|موقع|حاسب|بيانات|بنك/.test(t)) items.push('حاسب أو جهاز عرض متصل بالإنترنت');
+    if (/قصة|حكاية|مطوية|عرض|رسام/.test(t)) items.push('كتاب قصة أو ورق مقوى للأنشطة');
+    if (g.stage === 'kg' || g.stage === 'primary') items.push('صور ملونة وأنشطة قصيرة');
+    var out = [], seen = {};
+    items.forEach(function (x) { if (!seen[x]) { seen[x] = 1; out.push(x); } });
+    return out;
+  }
+
+  function planNode(l, g) {
+    var d = el('details', 'cv-fold cv-plan');
+    var sm = document.createElement('summary');
+    sm.textContent = 'خطة تحضير المعلم (للمعلم)';
+    d.appendChild(sm);
+    var b = el('div', 'cv-fold-body');
+
+    b.appendChild(el('h4', null, 'الأهداف السلوكية'));
+    var ul = el('ul', 'plan-obj');
+    var outs = (l.outcomes && l.outcomes.length) ? l.outcomes : ['يعرف التلميذ موضوع الدرس: ' + (l.title || '')];
+    outs.forEach(function (o) {
+      var t = String(o);
+      ul.appendChild(el('li', null, esc(/^ي/.test(t) ? ('أن يكون التلميذ قادرًا على أن ' + t) : ('أن يكون التلميذ قادرًا على ' + t))));
+    });
+    b.appendChild(ul);
+
+    b.appendChild(el('h4', null, 'الأدوات والوسائل'));
+    var ut = el('ul', 'plan-tools');
+    toolsFor(l, g).forEach(function (x) { ut.appendChild(el('li', null, esc(x))); });
+    b.appendChild(ut);
+
+    b.appendChild(el('h4', null, 'خطوات الدرس (حصة 35 دقيقة)'));
+    var tb = el('table', 'cv-tbl plan-tbl');
+    var th = document.createElement('thead');
+    th.innerHTML = '<tr><th>الخطوة</th><th>الزمن</th><th>ما يفعله المعلم</th></tr>';
+    tb.appendChild(th);
+    var tbody = document.createElement('tbody');
+    var idea = (l.explain && l.explain.idea) ? l.explain.idea : ('فكرة الدرس: ' + (l.title || ''));
+    var ex = (l.explain && l.explain.example) ? l.explain.example : 'ينفّذ نشاطًا عمليًا داخل المكتبة على موضوع الدرس.';
+    var rows = [
+      ['تمهيد', '٥ دقائق', 'سؤال افتتاحي: ماذا تعرف عن «' + (l.title || '') + '»؟ واكتب على السبورة كلمتين من إجابات التلاميذ.'],
+      ['عرض', '١٥ دقيقة', idea + ' ثم اشرح بالتفصيل مع كتاب أو نموذج في يدك.'],
+      ['نشاط', '١٠ دقائق', ex.replace(/^في مكتبتنا\s*/, '')],
+      ['تقويم', '٥ دقائق', 'اسأل السؤال الأول والثاني من أسئلة الدرس، ثم اطلب من تلميذ أن يشرح الفكرة لزميله في جملتين.'],
+      ['واجب', '—', 'يكتب التلميذ ثلاث جمل عن الدرس مع مثال واحد من مكتبة المدرسة.']
+    ];
+    rows.forEach(function (r) {
+      var tr = document.createElement('tr');
+      tr.appendChild(td('الخطوة', r[0]));
+      tr.appendChild(td('الزمن', r[1]));
+      tr.appendChild(td('ما يفعله المعلم', r[2]));
+      tbody.appendChild(tr);
+    });
+    tb.appendChild(tbody);
+    b.appendChild(tb);
+    b.appendChild(el('p', 'plan-note', 'لو الحصة ٤٥ دقيقة: زوّد العرض إلى ٢٠ دقيقة والنشاط إلى ١٥ دقيقة. لو الحصة ٣٠ دقيقة: اختصر التمهيد إلى ٣ دقائق والعرض إلى ١٢.'));
+
+    b.appendChild(el('h4', null, 'الربط بمكتبة المدرسة'));
+    b.appendChild(el('p', null, 'ينتقل المعلم مع التلاميذ إلى المكتبة وينفّذ النشاط كما هو مكتوب: ' + ex.replace(/^في مكتبتنا\s*/, '')));
+
+    b.appendChild(el('h4', null, 'ملاحظة فروق فردية'));
+    var diff = (g.stage === 'kg' || g.stage === 'primary')
+      ? 'التلاميذ الذين يقرأون ببطء: اقرأ معهم السؤال بصوت عالٍ واقبل الإجابة الشفهية. والمتفوقون: اطلب منهم مثالًا إضافيًا من رفوف المكتبة.'
+      : 'من يجد صعوبة: أعطه السؤال مع خيارين فقط. والمتفوقون: اطلب منهم البحث في الفهرس أو المرجع عن مثال إضافي وتوثيقه.';
+    b.appendChild(el('p', null, diff));
+
+    d.appendChild(b);
+    return d;
+  }
+
+  function printOne(box, mode) {
+    document.body.classList.remove('print-student', 'print-teacher');
+    document.body.classList.add('print-' + (mode || 'student'));
     var all = document.querySelectorAll('.cv-exam');
     for (var i = 0; i < all.length; i++) all[i].classList.remove('is-print-target');
     box.classList.add('is-print-target');

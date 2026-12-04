@@ -131,7 +131,7 @@ details.cv-fold>summary:focus-visible{outline:3px solid var(--cn-d);outline-offs
 @page{size:A4;margin:16mm 14mm}
 @media print{
   html,body{background:#fff!important;color:#000!important;font-size:11.5pt}
-  .hdr-c,.cv-bar,.cv-actions,.cv-foot,.cv-exam .cv-btn,details.cv-fold>summary::after{display:none!important}
+  .hdr-c,.cv-bar,.cv-actions,.cv-foot,.cv-exam .cv-btn,details.cv-fold>summary::after,.skip{display:none!important}
   .wrap{max-width:none;padding:0}
   .cv-head{border:0;border-bottom:2px solid #000;border-radius:0;box-shadow:none;padding:0 0 8px;margin:0 0 10px}
   .cv-head h1{font-size:16pt;color:#000}
@@ -163,4 +163,19 @@ body.print-one .cv-exam{display:none!important}
 body.print-one .cv-exam.is-print-target{display:block!important;border:0;padding:0}
 @media print{
   body.print-one .cv-exam.is-print-target{display:block!important}
+}
+
+/* مفتاح الإجابة وخطة المعلم: ظاهرة على الشاشة للمعلم، وتُخفى في طباعة التلاميذ */
+.cv-key-wrap{margin:8px 0 0;padding:10px 12px;border:1px dashed #D9A52C;border-radius:12px;background:#FFFBF0}
+.cv-key-wrap::before{content:"للمعلم فقط";display:inline-block;font-size:12px;font-weight:800;color:#8A5A00;background:#F3D77F;border-radius:999px;padding:1px 8px;margin-bottom:4px}
+.cv-plan{border-color:#D9A52C}
+.cv-plan>summary{color:#7A4E00}
+.plan-tbl td,.plan-tbl th{font-size:14px}
+.plan-note{font-size:13px;color:#5B4A1E}
+@media print{
+  body.print-student .teacher-only{display:none!important}
+  .cv-key-wrap{border:1px solid #000;background:none;border-radius:0;padding:6px 8px}
+  .cv-key-wrap::before{background:none;color:#000;padding:0}
+  .cv-plan{border:1px solid #000}
+  .plan-tbl td,.plan-tbl th{border:1px solid #000;font-size:10.5pt}
 }

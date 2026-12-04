@@ -188,8 +188,10 @@
     var a = document.querySelector('.cn-tag');
     if (!a) {
       a = document.createElement('a'); a.className = 'cn-tag'; a.href = '#contest';
+      var hid = {c:false,f:false}; function upd(){ a.classList.toggle('cn-tag-hide', hid.c || hid.f); }
+      if ('IntersectionObserver' in window) { new IntersectionObserver(function (e) { hid.c = e[0].isIntersecting; upd(); }, { threshold: 0.25 }).observe(sec); var ft = document.querySelector('.site-footer'); if (ft) new IntersectionObserver(function (e) { hid.f = e[0].isIntersecting; upd(); }, { threshold: 0.05 }).observe(ft); }
       a.setAttribute('aria-label', 'مسابقة القراءة الأسبوعية');
-      var tw=document.querySelector('.tiles-wrap');if(tw&&tw.parentNode)tw.parentNode.insertBefore(a,tw);else document.body.appendChild(a);
+      document.body.appendChild(a);
       
     }
     a.innerHTML = '<span class="cn-tag-hole"></span><span class="cn-tag-t"><svg class="cn-tag-ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M10 17h4"/></svg> مسابقة القراءة</span><span class="cn-tag-s">' + (open ? 'المشاركة مفتوحة' : 'قريبًا') + '</span>';

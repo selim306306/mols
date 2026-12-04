@@ -203,10 +203,17 @@ body{overflow-x:hidden;overflow-x:clip}
 #about .about-item .about-label,.about-item .about-label{color:#475569}
 .col-soon .col-pv i,.col-pv i{color:#475569}
 
-/* contest ribbon: in-flow slim strip, never covers anything */
-.cn-tag{position:static!important;transform:none!important;display:flex!important;flex-direction:row!important;align-items:center;justify-content:center;gap:10px;width:auto;max-width:none!important;margin:14px auto 0;padding:8px 18px!important;border-radius:999px;font-size:14px!important;width:fit-content;text-decoration:none;animation:none!important}
-.cn-tag::after,.cn-tag-hole{display:none!important}
-.cn-tag-s{margin-top:0!important}
+/* contest ribbon: small floating pill in a safe corner */
+.cn-tag{position:fixed!important;top:auto!important;bottom:calc(14px + env(safe-area-inset-bottom,0px))!important;left:calc(10px + env(safe-area-inset-left,0px))!important;right:auto!important;z-index:900;display:flex!important;flex-direction:row!important;align-items:center;gap:8px;width:fit-content;max-width:40vw!important;margin:0!important;padding:7px 12px!important;border-radius:999px!important;font-size:13px!important;line-height:1.2;text-decoration:none;overflow:hidden;transform-origin:left bottom;transform:none;animation:cn-pulse 3.2s ease-in-out infinite!important;will-change:transform;transition:opacity .25s,transform .25s}
+.cn-tag::after{content:"";position:absolute;top:0;bottom:0;left:0;width:26px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:translateX(-60px);animation:cn-sweep 4.2s ease-in-out infinite!important}
+.cn-tag-hole{display:none!important}
+.cn-tag-s{margin:0!important;font-size:11px!important}
+.cn-tag-t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cn-tag.cn-tag-hide{opacity:0;pointer-events:none;transform:translateY(20px) scale(.9)!important;animation:none!important}
+@keyframes cn-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+@keyframes cn-sweep{0%,55%{transform:translateX(-60px)}100%{transform:translateX(220px)}}
+@media (max-width:719px){.cn-tag{max-width:40vw!important;padding:6px 10px!important;font-size:12px!important}.cn-tag-s{display:none!important}}
+@media (prefers-reduced-motion:reduce){.cn-tag,.cn-tag::after{animation:none!important}}
 .home main>.tiles-wrap .tiles{display:grid;grid-template-columns:1fr;gap:14px}
 @media (min-width:700px){.home main>.tiles-wrap .tiles{grid-template-columns:repeat(3,1fr)}}
 .tile.t-navy .tile-ico svg{color:#F3D77F!important;stroke:#F3D77F}.tile.t-gold .tile-ico svg{color:#0B2A66;stroke:#0B2A66}

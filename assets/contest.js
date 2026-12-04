@@ -154,9 +154,20 @@
     ]).then(function (a) {
       cfg.enabled = !!(a[0] && a[0].enabled); cfg.hidden = (a[0] && a[0].hidden) || [];
       var w = a[1] && a[1].librarian && a[1].librarian.whatsapp; if (w) libWa = String(w).replace(/\D/g, '');
-      if (!cfg.enabled) return renderSoon();
+      addTag(cfg.enabled); if (!cfg.enabled) return renderSoon();
       api({ op: 'board' }).then(function (b) { renderOpen(b && b.week ? b : null); }).catch(function () { renderOpen(null); });
     });
+  }
+  function addTag(open) {
+    var sec = document.getElementById('contest'); if (!sec) return;
+    var a = document.querySelector('.cn-tag');
+    if (!a) {
+      a = document.createElement('a'); a.className = 'cn-tag'; a.href = '#contest';
+      a.setAttribute('aria-label', 'مسابقة القراءة الأسبوعية');
+      document.body.appendChild(a);
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { a.classList.toggle('cn-tag-hide', e[0].isIntersecting); }, { threshold: 0.25 }).observe(sec);
+    }
+    a.innerHTML = '<span class="cn-tag-hole"></span><span class="cn-tag-t">\u{1F3C6} مسابقة القراءة</span><span class="cn-tag-s">' + (open ? 'شارك الآن' : 'قريبًا') + '</span>';
   }
   init();
 })();

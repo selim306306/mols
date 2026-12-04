@@ -35,3 +35,13 @@
 #contest .cn-big small { font-size: 16px; color: var(--slate); margin-inline-start: 6px; }
 #contest .btn { text-align: center; }
 #contest .cn-src { color: var(--slate); font-size: 12.5px; margin: -2px 0 10px; }
+
+.cn-tag { position: absolute; left: 8px; top: 122px; z-index: 150; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 9px 12px 7px; background: linear-gradient(135deg, #c9a227, #e8c65a 55%, #c9a227); color: #0a1f4d; border: 2px solid #0a1f4d; border-radius: 10px 10px 12px 12px; text-decoration: none; font-weight: 900; font-size: 13px; line-height: 1.25; box-shadow: 0 6px 16px rgba(10,31,77,.35); transform-origin: 50% -6px; transform: rotate(-8deg); animation: cn-sway 3.6s ease-in-out infinite; overflow: hidden; max-width: 130px; text-align: center; }
+.cn-tag::after { content: ""; position: absolute; top: 0; bottom: 0; width: 26px; left: -40px; background: linear-gradient(100deg, transparent, rgba(255,255,255,.65), transparent); animation: cn-shine 4.2s ease-in-out infinite; }
+.cn-tag-hole { width: 9px; height: 9px; border-radius: 50%; background: #0a1f4d; margin-bottom: 3px; box-shadow: 0 0 0 2px rgba(255,255,255,.55); }
+.cn-tag-s { font-size: 11px; background: #0a1f4d; color: #f3d77a; border-radius: 999px; padding: 1px 9px; margin-top: 2px; }
+.cn-tag-hide { opacity: 0; pointer-events: none; transition: opacity .25s; }
+@keyframes cn-sway { 0%, 100% { transform: rotate(-11deg); } 50% { transform: rotate(-4deg); } }
+@keyframes cn-shine { 0%, 55% { left: -40px; } 100% { left: 150px; } }
+@media (max-width: 400px) { .cn-tag { font-size: 12px; padding: 8px 9px 6px; max-width: 104px; top: 160px; } }
+@media (prefers-reduced-motion: reduce) { .cn-tag, .cn-tag::after { animation: none; } }

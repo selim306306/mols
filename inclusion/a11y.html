@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مراجعة الإتاحة | الدمج وذوو الهمم</title>
+<link rel="stylesheet" href="assets/style.css"></head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="site"><div class="wrap"><div class="brand-row"><a class="home-link" href="../index.html"><img class="bl" src="../site/logo.webp" alt="" width="48" height="48"><span class="bn" id="school-name"></span></a><a class="home-back" href="../index.html">→ الرئيسية</a></div><p class="brand"><a href="inclusion.html">الدمج وذوو الهمم</a></p>
+<nav aria-label="أقسام الدمج"><a href="inclusion.html">الرئيسية</a><a href="hearing.html">ضعاف السمع</a><a href="autism.html">التوحّد</a><a href="intellectual.html">إعاقة ذهنية وصعوبات تعلّم</a><a href="motor.html">إعاقات حركية</a><a href="visual.html">ضعف بصري</a><a href="teacher.html">للمعلم والأم</a></nav></div></header>
+<div class="tools" role="region" aria-label="أدوات العرض"><div class="wrap">
+<button type="button" id="t-minus" aria-label="تصغير الخط">أ −</button>
+<button type="button" id="t-plus" aria-label="تكبير الخط">أ +</button>
+<button type="button" id="t-contrast" aria-pressed="false">تباين عالٍ</button>
+<button type="button" id="t-switch" aria-pressed="false">تنقّل بمفتاح واحد</button>
+</div></div>
+<main id="main" tabindex="-1"><div class="wrap">
+<h1>مراجعة الإتاحة</h1>
+<p class="lead">ما فحصناه فعلًا، وما لم نفحصه. المرجع: WCAG 2.2.</p>
+<h2>القائمة</h2><table><thead><tr><th>البند</th><th>الحالة وطريقة الفحص</th></tr></thead><tbody><tr><td>تباين عالٍ</td><td>تم وفُحص حسابيًا (الجدول أدناه). في كل صفحة زر «تباين عالٍ». فحص يدوي بالعين على لقطات شاشة.</td></tr><tr><td>خط كبير</td><td>الخط الأساسي 18 بكسل، وأزرار «أ +» حتى 180٪. عناوين القصص 32 بكسل. فُحص على لقطات الشاشة.</td></tr><tr><td>أزرار كبيرة</td><td>الحد الأدنى 56×56 بكسل لكل الأزرار، وأزرار اللعب نحو 150 بكسل. (WCAG 2.2 معيار 2.5.8 يطلب 24 بكسل كحد أدنى.) فُحص في ملف CSS.</td></tr><tr><td>تنقّل بالكيبورد</td><td>كل الأدوات أزرار وروابط حقيقية. حلقة تركيز برتقالية سميكة (WCAG 2.4.7 / 2.4.11). وصلة «تخطَّ إلى المحتوى». فُحصت بنية الصفحات آليًا ولم تُجرَّب يدويًا على كل لعبة.</td></tr><tr><td>نص بديل لكل صورة</td><td>152 صورة في صفحات HTML، وكلها بسمة alt: وصف في الصور المعبّرة، وفارغة عمدًا في الزخرفية المكررة بجوار نص. كل ملف SVG فيه title وaria-label. فُحص آليًا.</td></tr><tr><td>لا وميض ولا حركة</td><td>لا @keyframes ولا animation ولا transition ولا مؤقتات (setTimeout/setInterval) في أي ملف. WCAG 2.3.1 مُحقَّق.</td></tr><tr><td>لا اعتماد على الصوت</td><td>لا audio ولا video ولا Audio API ولا speechSynthesis. الجرس في القصص يُستبدل بإشارة مرئية. فُحص آليًا.</td></tr><tr><td>لا سحب وإفلات</td><td>كل التفاعلات بضغطة واحدة (WCAG 2.5.7).</td></tr><tr><td>مفيش موارد خارجية</td><td>لا صور ولا خطوط ولا سكربتات من الإنترنت. خط Tajawal محلي. الروابط الخارجية الوحيدة هي المصادر في صفحة المعلم والأقسام.</td></tr><tr><td>RTL والمصطلحات</td><td>كل الصفحات lang=ar dir=rtl. المصطلحات: «ذوو الهمم»، «ضعاف السمع»، «الصم».</td></tr></tbody></table>
+<h2>قياسات التباين</h2><table><thead><tr><th>الزوج</th><th>النسبة</th><th>المطلوب</th></tr></thead><tbody><tr><td>نص عادي #111 على أبيض</td><td>18.9:1</td><td>الحد الأدنى 4.5:1</td></tr><tr><td>رابط #0a3a8a على أبيض</td><td>10.6:1</td><td>الحد الأدنى 4.5:1</td></tr><tr><td>ترويسة: ذهبي على كحلي</td><td>9.3:1</td><td>الحد الأدنى 4.5:1</td></tr><tr><td>تغذية راجعة صحيحة (أخضر غامق) على أبيض</td><td>6.6:1</td><td>الحد الأدنى 4.5:1</td></tr><tr><td>تغذية راجعة خطأ (بني غامق) على أبيض</td><td>6.8:1</td><td>الحد الأدنى 4.5:1</td></tr><tr><td>وضع التباين العالي: أبيض على أسود</td><td>21:1</td><td>الحد الأدنى 4.5:1</td></tr><tr><td>وضع التباين العالي: روابط صفراء على أسود</td><td>16.1:1</td><td>الحد الأدنى 4.5:1</td></tr></tbody></table>
+<div class="box warn"><h3>ما لم نفحصه</h3><ul><li>قارئ شاشة حقيقي (NVDA, VoiceOver, TalkBack).</li><li>مفتاح خارجي (switch) أو تتبع العين.</li><li>اختبار مع طلاب حقيقيين من الفئات المذكورة.</li><li>تباين ألوان الرسوم نفسها (الوجوه والأشياء) لمن لديه عمى ألوان: الرسوم لا تعتمد على اللون وحده، لكننا لم نختبرها بمحاكي عمى الألوان.</li></ul></div>
+<p><a href="teacher.html#sources">المصادر</a></p>
+</div></main>
+<footer class="foot"><div class="wrap"><p>كل الصور مرسومة محليًا (SVG) والموقع بلا صوت وبلا وميض وبلا مؤقتات. المحتوى للمساندة التعليمية ولا يغني عن تقييم متخصص.</p><p><a href="../index.html">العودة إلى موقع المكتبة</a> · <a href="../kids.html">ركن الأطفال</a></p></div></footer>
+<script src="../site/school.config.js"></script>
+<script>(function(){var c=window.SCHOOL_CONFIG;var n=document.getElementById("school-name");if(c&&c.school&&n)n.textContent=c.school.name||""})();</script>
+<script src="assets/common.js"></script>
+</body></html>

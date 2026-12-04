@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الجدول اليومي البصري | الدمج وذوو الهمم</title>
+<link rel="stylesheet" href="assets/style.css"></head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="site"><div class="wrap"><div class="brand-row"><a class="home-link" href="../index.html"><img class="bl" src="../site/logo.webp" alt="" width="48" height="48"><span class="bn" id="school-name"></span></a><a class="home-back" href="../index.html">→ الرئيسية</a></div><p class="brand"><a href="inclusion.html">الدمج وذوو الهمم</a></p>
+<nav aria-label="أقسام الدمج"><a href="inclusion.html">الرئيسية</a><a href="hearing.html">ضعاف السمع</a><a href="autism.html">التوحّد</a><a href="intellectual.html">إعاقة ذهنية وصعوبات تعلّم</a><a href="motor.html">إعاقات حركية</a><a href="visual.html">ضعف بصري</a><a href="teacher.html">للمعلم والأم</a></nav></div></header>
+<div class="tools" role="region" aria-label="أدوات العرض"><div class="wrap">
+<button type="button" id="t-minus" aria-label="تصغير الخط">أ −</button>
+<button type="button" id="t-plus" aria-label="تكبير الخط">أ +</button>
+<button type="button" id="t-contrast" aria-pressed="false">تباين عالٍ</button>
+<button type="button" id="t-switch" aria-pressed="false">تنقّل بمفتاح واحد</button>
+</div></div>
+<main id="main" tabindex="-1"><div class="wrap">
+<h1>الجدول اليومي البصري</h1>
+<p class="lead">اضغط على أي خانة لاختيار بطاقة. يُحفظ الجدول على هذا الجهاز فقط. للطباعة الفارغة اضغط «اطبع فارغًا» ثم الصق البطاقات المطبوعة.</p>
+<div class="noprint"><button type="button" id="print-blank">اطبع فارغًا</button> <button type="button" onclick="window.print()">اطبع كما هو</button> <button type="button" id="clear">امسح الجدول</button></div>
+<h2>الآن ثم بعد ذلك</h2>
+<div class="firstthen" id="ft"></div>
+<h2>جدول اليوم</h2>
+<div class="sched" id="sched"></div>
+<dialog id="dlg" aria-label="اختر بطاقة"><h2>اختر بطاقة</h2><div class="picker" id="picker"></div><button type="button" id="dclose">إغلاق</button> <button type="button" id="dempty">إفراغ الخانة</button></dialog>
+<div class="box noprint"><p><strong>طريقة الاستخدام:</strong> ابدأ بثلاث خانات فقط، ثم زدها حسب قدرة الطفل. بعد كل نشاط يضع الطفل علامة ✓ بنفسه أو ينقل البطاقة إلى «انتهى». حذّر مسبقًا (بصورة أو ورقة) قبل أي تغيير في الجدول.</p></div>
+</div></main>
+<footer class="foot"><div class="wrap"><p>كل الصور مرسومة محليًا (SVG) والموقع بلا صوت وبلا وميض وبلا مؤقتات. المحتوى للمساندة التعليمية ولا يغني عن تقييم متخصص.</p><p><a href="../index.html">العودة إلى موقع المكتبة</a> · <a href="../kids.html">ركن الأطفال</a></p></div></footer>
+<script src="../site/school.config.js"></script>
+<script>(function(){var c=window.SCHOOL_CONFIG;var n=document.getElementById("school-name");if(c&&c.school&&n)n.textContent=c.school.name||""})();</script>
+<script src="assets/common.js"></script><script>
+(function(){
+var CARDS=[{"k": "need", "l": "أحتاج", "c": "أساسية"}, {"k": "want", "l": "أريد", "c": "أساسية"}, {"k": "help", "l": "مساعدة", "c": "أساسية"}, {"k": "water", "l": "ماء", "c": "أساسية"}, {"k": "food", "l": "طعام", "c": "أساسية"}, {"k": "toilet", "l": "حمّام", "c": "أساسية"}, {"k": "sick", "l": "تعبان", "c": "أساسية"}, {"k": "pain", "l": "ألم", "c": "أساسية"}, {"k": "sleep", "l": "نوم", "c": "أساسية"}, {"k": "rest", "l": "استراحة", "c": "أساسية"}, {"k": "wash", "l": "غسل اليدين", "c": "أساسية"}, {"k": "eatlunch", "l": "وجبة المدرسة", "c": "أساسية"}, {"k": "stop", "l": "توقف", "c": "تحكم"}, {"k": "more", "l": "أكثر", "c": "تحكم"}, {"k": "done", "l": "انتهيت", "c": "تحكم"}, {"k": "yes", "l": "نعم", "c": "تحكم"}, {"k": "no", "l": "لا", "c": "تحكم"}, {"k": "maybe", "l": "ربما", "c": "تحكم"}, {"k": "wait", "l": "انتظر", "c": "تحكم"}, {"k": "turn", "l": "دوري", "c": "تحكم"}, {"k": "happy", "l": "سعيد", "c": "مشاعر"}, {"k": "sad", "l": "حزين", "c": "مشاعر"}, {"k": "angry", "l": "غاضب", "c": "مشاعر"}, {"k": "scared", "l": "خائف", "c": "مشاعر"}, {"k": "tired", "l": "متعب", "c": "مشاعر"}, {"k": "confused", "l": "مرتبك", "c": "مشاعر"}, {"k": "book", "l": "كتاب", "c": "مدرسة"}, {"k": "pen", "l": "قلم", "c": "مدرسة"}, {"k": "paper", "l": "ورقة", "c": "مدرسة"}, {"k": "bag", "l": "حقيبة", "c": "مدرسة"}, {"k": "scissors", "l": "مقص", "c": "مدرسة"}, {"k": "colors", "l": "ألوان", "c": "مدرسة"}, {"k": "line", "l": "طابور", "c": "مدرسة"}, {"k": "class", "l": "الفصل", "c": "مدرسة"}, {"k": "library", "l": "المكتبة", "c": "مدرسة"}, {"k": "play", "l": "لعب", "c": "مدرسة"}, {"k": "bus", "l": "الحافلة", "c": "مدرسة"}, {"k": "home", "l": "البيت", "c": "مدرسة"}, {"k": "hello", "l": "مرحبًا", "c": "اجتماعية"}, {"k": "thanks", "l": "شكرًا", "c": "اجتماعية"}, {"k": "sorry", "l": "آسف", "c": "اجتماعية"}, {"k": "please", "l": "من فضلك", "c": "اجتماعية"}, {"k": "me", "l": "أنا", "c": "اجتماعية"}, {"k": "you", "l": "أنت", "c": "اجتماعية"}, {"k": "together", "l": "نلعب معًا", "c": "اجتماعية"}, {"k": "share", "l": "نتشارك", "c": "اجتماعية"}, {"k": "tap", "l": "أنادي زميلي", "c": "اجتماعية"}, {"k": "notunderstand", "l": "لم أفهم", "c": "تواصل"}, {"k": "repeat", "l": "أعد من فضلك", "c": "تواصل"}, {"k": "write", "l": "اكتب لي", "c": "تواصل"}, {"k": "slow", "l": "ببطء", "c": "تواصل"}, {"k": "lookatme", "l": "انظر إليّ", "c": "تواصل"}, {"k": "hearing", "l": "أنا ضعيف السمع", "c": "تواصل"}, {"k": "sign", "l": "بالإشارة", "c": "تواصل"}, {"k": "light", "l": "فكرة", "c": "تواصل"}, {"k": "quiet", "l": "هدوء", "c": "تواصل"}], N=8, ls=INC.ls;
+var st=JSON.parse(ls.get('inc-sched')||'null')||{s:[],f:[null,null]};
+function save(){ls.set('inc-sched',JSON.stringify(st))}
+function lab(k){var c=CARDS.filter(function(x){return x.k===k})[0];return c?c.l:''}
+var cur=null;
+function box(kind,i,cls){var k=kind==='s'?st.s[i]:st.f[i];var b=document.createElement('button');b.type='button';b.className=cls;b.setAttribute('data-scan','1');
+ if(k){b.innerHTML='<img src="cards/'+k+'.svg" alt=""><span>'+lab(k)+'</span>';b.setAttribute('aria-label','الخانة '+(i+1)+': '+lab(k)+'. اضغط للتغيير')}
+ else{b.innerHTML='<span class="noprint">اضغط لاختيار بطاقة</span>';b.setAttribute('aria-label','الخانة '+(i+1)+' فارغة. اضغط لاختيار بطاقة')}
+ b.onclick=function(){cur={kind:kind,i:i};document.getElementById('dlg').showModal()};return b}
+function render(blank){
+ var s=document.getElementById('sched');s.innerHTML='';
+ for(var i=0;i<N;i++){var r=document.createElement('div');r.className='srow';
+  var n=document.createElement('div');n.className='snum';n.textContent=String(i+1);
+  var tk=document.createElement('div');tk.className='stick';tk.textContent='☐';tk.setAttribute('aria-hidden','true');
+  r.appendChild(n);var b=blank?(function(){var d=document.createElement('div');d.className='sbox';return d})():box('s',i,'sbox');r.appendChild(b);r.appendChild(tk);s.appendChild(r)}
+ var f=document.getElementById('ft');f.innerHTML='';
+ ['الآن','بعد ذلك'].forEach(function(t,i){var d=document.createElement('div');var h=document.createElement('h3');h.textContent=t;h.style.textAlign='center';
+  var b=blank?(function(){var x=document.createElement('div');x.className='ft';return x})():box('f',i,'ft');d.appendChild(h);d.appendChild(b);f.appendChild(d)})
+}
+var p=document.getElementById('picker');
+CARDS.forEach(function(c){var b=document.createElement('button');b.type='button';b.innerHTML='<img src="cards/'+c.k+'.svg" alt=""><span>'+c.l+'</span>';
+ b.onclick=function(){if(cur.kind==='s')st.s[cur.i]=c.k;else st.f[cur.i]=c.k;save();render();document.getElementById('dlg').close()};p.appendChild(b)});
+document.getElementById('dclose').onclick=function(){document.getElementById('dlg').close()};
+document.getElementById('dempty').onclick=function(){if(cur.kind==='s')st.s[cur.i]=null;else st.f[cur.i]=null;save();render();document.getElementById('dlg').close()};
+document.getElementById('clear').onclick=function(){st={s:[],f:[null,null]};save();render()};
+document.getElementById('print-blank').onclick=function(){render(true);window.print();render()};
+render();
+})();
+</script>
+</body></html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة التواصل على الشاشة | الدمج وذوو الهمم</title>
+<link rel="stylesheet" href="assets/style.css"></head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="site"><div class="wrap"><div class="brand-row"><a class="home-link" href="../index.html"><img class="bl" src="../site/logo.webp" alt="" width="48" height="48"><span class="bn" id="school-name"></span></a><a class="home-back" href="../index.html">→ الرئيسية</a></div><p class="brand"><a href="inclusion.html">الدمج وذوو الهمم</a></p>
+<nav aria-label="أقسام الدمج"><a href="inclusion.html">الرئيسية</a><a href="hearing.html">ضعاف السمع</a><a href="autism.html">التوحّد</a><a href="intellectual.html">إعاقة ذهنية وصعوبات تعلّم</a><a href="motor.html">إعاقات حركية</a><a href="visual.html">ضعف بصري</a><a href="teacher.html">للمعلم والأم</a></nav></div></header>
+<div class="tools" role="region" aria-label="أدوات العرض"><div class="wrap">
+<button type="button" id="t-minus" aria-label="تصغير الخط">أ −</button>
+<button type="button" id="t-plus" aria-label="تكبير الخط">أ +</button>
+<button type="button" id="t-contrast" aria-pressed="false">تباين عالٍ</button>
+<button type="button" id="t-switch" aria-pressed="false">تنقّل بمفتاح واحد</button>
+</div></div>
+<main id="main" tabindex="-1"><div class="wrap">
+<h1>لوحة التواصل على الشاشة</h1>
+<p class="lead">اضغط البطاقات لتكوين جملة قصيرة، ثم اعرض الشاشة للمعلم أو الأم. لا يوجد صوت: الجملة مكتوبة ومصوّرة.</p>
+<div class="box"><p>مثال: «أريد» ثم «ماء». أو «أنا» ثم «أحتاج» ثم «استراحة».</p></div>
+<h2>جملتي</h2>
+<div class="strip" id="strip" aria-live="polite"><span id="empty">لم تختر بطاقات بعد.</span></div>
+<p class="sentence" id="sentence" aria-live="polite"></p>
+<div><button type="button" id="undo">تراجع</button> <button type="button" id="clearb">مسح الكل</button> <button type="button" id="full">عرض بملء الشاشة</button></div>
+<h2>البطاقات</h2>
+<div class="tabs" role="group" aria-label="فئات البطاقات" id="tabs"></div>
+<div class="picker" id="grid"></div>
+</div></main>
+<footer class="foot"><div class="wrap"><p>كل الصور مرسومة محليًا (SVG) والموقع بلا صوت وبلا وميض وبلا مؤقتات. المحتوى للمساندة التعليمية ولا يغني عن تقييم متخصص.</p><p><a href="../index.html">العودة إلى موقع المكتبة</a> · <a href="../kids.html">ركن الأطفال</a></p></div></footer>
+<script src="../site/school.config.js"></script>
+<script>(function(){var c=window.SCHOOL_CONFIG;var n=document.getElementById("school-name");if(c&&c.school&&n)n.textContent=c.school.name||""})();</script>
+<script src="assets/common.js"></script><script>
+(function(){
+var CARDS=[{"k": "need", "l": "أحتاج", "c": "أساسية"}, {"k": "want", "l": "أريد", "c": "أساسية"}, {"k": "help", "l": "مساعدة", "c": "أساسية"}, {"k": "water", "l": "ماء", "c": "أساسية"}, {"k": "food", "l": "طعام", "c": "أساسية"}, {"k": "toilet", "l": "حمّام", "c": "أساسية"}, {"k": "sick", "l": "تعبان", "c": "أساسية"}, {"k": "pain", "l": "ألم", "c": "أساسية"}, {"k": "sleep", "l": "نوم", "c": "أساسية"}, {"k": "rest", "l": "استراحة", "c": "أساسية"}, {"k": "wash", "l": "غسل اليدين", "c": "أساسية"}, {"k": "eatlunch", "l": "وجبة المدرسة", "c": "أساسية"}, {"k": "stop", "l": "توقف", "c": "تحكم"}, {"k": "more", "l": "أكثر", "c": "تحكم"}, {"k": "done", "l": "انتهيت", "c": "تحكم"}, {"k": "yes", "l": "نعم", "c": "تحكم"}, {"k": "no", "l": "لا", "c": "تحكم"}, {"k": "maybe", "l": "ربما", "c": "تحكم"}, {"k": "wait", "l": "انتظر", "c": "تحكم"}, {"k": "turn", "l": "دوري", "c": "تحكم"}, {"k": "happy", "l": "سعيد", "c": "مشاعر"}, {"k": "sad", "l": "حزين", "c": "مشاعر"}, {"k": "angry", "l": "غاضب", "c": "مشاعر"}, {"k": "scared", "l": "خائف", "c": "مشاعر"}, {"k": "tired", "l": "متعب", "c": "مشاعر"}, {"k": "confused", "l": "مرتبك", "c": "مشاعر"}, {"k": "book", "l": "كتاب", "c": "مدرسة"}, {"k": "pen", "l": "قلم", "c": "مدرسة"}, {"k": "paper", "l": "ورقة", "c": "مدرسة"}, {"k": "bag", "l": "حقيبة", "c": "مدرسة"}, {"k": "scissors", "l": "مقص", "c": "مدرسة"}, {"k": "colors", "l": "ألوان", "c": "مدرسة"}, {"k": "line", "l": "طابور", "c": "مدرسة"}, {"k": "class", "l": "الفصل", "c": "مدرسة"}, {"k": "library", "l": "المكتبة", "c": "مدرسة"}, {"k": "play", "l": "لعب", "c": "مدرسة"}, {"k": "bus", "l": "الحافلة", "c": "مدرسة"}, {"k": "home", "l": "البيت", "c": "مدرسة"}, {"k": "hello", "l": "مرحبًا", "c": "اجتماعية"}, {"k": "thanks", "l": "شكرًا", "c": "اجتماعية"}, {"k": "sorry", "l": "آسف", "c": "اجتماعية"}, {"k": "please", "l": "من فضلك", "c": "اجتماعية"}, {"k": "me", "l": "أنا", "c": "اجتماعية"}, {"k": "you", "l": "أنت", "c": "اجتماعية"}, {"k": "together", "l": "نلعب معًا", "c": "اجتماعية"}, {"k": "share", "l": "نتشارك", "c": "اجتماعية"}, {"k": "tap", "l": "أنادي زميلي", "c": "اجتماعية"}, {"k": "notunderstand", "l": "لم أفهم", "c": "تواصل"}, {"k": "repeat", "l": "أعد من فضلك", "c": "تواصل"}, {"k": "write", "l": "اكتب لي", "c": "تواصل"}, {"k": "slow", "l": "ببطء", "c": "تواصل"}, {"k": "lookatme", "l": "انظر إليّ", "c": "تواصل"}, {"k": "hearing", "l": "أنا ضعيف السمع", "c": "تواصل"}, {"k": "sign", "l": "بالإشارة", "c": "تواصل"}, {"k": "light", "l": "فكرة", "c": "تواصل"}, {"k": "quiet", "l": "هدوء", "c": "تواصل"}], cats=[], chosen=[], cur=null;
+CARDS.forEach(function(c){if(cats.indexOf(c.c)<0)cats.push(c.c)});
+var tabs=document.getElementById('tabs'),grid=document.getElementById('grid'),strip=document.getElementById('strip'),sen=document.getElementById('sentence');
+function show(cat){cur=cat;grid.innerHTML='';
+ [].forEach.call(tabs.children,function(b){b.setAttribute('aria-pressed',b.textContent===cat)});
+ CARDS.filter(function(c){return c.c===cat}).forEach(function(c){var b=document.createElement('button');b.type='button';b.setAttribute('data-scan','1');
+  b.innerHTML='<img src="cards/'+c.k+'.svg" alt=""><span>'+c.l+'</span>';
+  b.onclick=function(){if(chosen.length<6){chosen.push(c);draw()}};grid.appendChild(b)})}
+cats.forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c;b.setAttribute('aria-pressed','false');b.onclick=function(){show(c)};tabs.appendChild(b)});
+function draw(){strip.innerHTML='';if(!chosen.length){strip.innerHTML='<span>لم تختر بطاقات بعد.</span>'}
+ chosen.forEach(function(c){var d=document.createElement('div');d.className='pcard';d.innerHTML='<img src="cards/'+c.k+'.svg" alt="" width="120" height="120"><span>'+c.l+'</span>';strip.appendChild(d)});
+ sen.textContent=chosen.map(function(c){return c.l}).join(' ')}
+document.getElementById('undo').onclick=function(){chosen.pop();draw()};
+document.getElementById('clearb').onclick=function(){chosen=[];draw()};
+document.getElementById('full').onclick=function(){var e=document.getElementById('strip');if(e.requestFullscreen)e.requestFullscreen()};
+show(cats[0]);
+})();
+</script>
+</body></html>

@@ -139,3 +139,5 @@ table { max-width: 100%; }
   table.resp td::before { content: attr(data-label); display: block; font-weight: 800; font-size: .8em; opacity: .8; margin-bottom: 3px; }
 }
 @media (min-width: 481px) { table.resp { table-layout: auto; } }
+/* v3b: في الطباعة لا يقع العنوان آخر صفحة بعيدًا عن قائمته */
+@media print { h2, h3 { break-after: avoid; } }

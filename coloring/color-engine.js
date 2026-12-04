@@ -285,7 +285,6 @@
   function selftest(app, q) {
     setTimeout(function () {
       var sw = [].slice.call(document.querySelectorAll('.swatch'));
-      var byOrig = function (id) { return document.querySelector('[data-region="' + id + '"]').getAttribute('data-orig'); };
       var all = app.regions.map(function (r) { return r; });
       var half = q.indexOf('full') >= 0 ? all.length - 2 : Math.floor(all.length * 0.6);
       all.slice(0, half).forEach(function (r) { app.fill(r.getAttribute('data-region'), r.getAttribute('data-orig')); });

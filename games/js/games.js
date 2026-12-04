@@ -38,7 +38,6 @@ G.order={id:'order',t:'order',gen:function(l){var pool=l===0?SEQ.slice(0,4):SEQ;
 G.maze={id:'maze',t:'maze'};
 
 /* tools */
-function toolWrap(body,html){body.innerHTML=html}
 G.schedule={id:'schedule',t:'custom',note:'أداة مساعدة للمعلم وولي الأمر، مش تشخيص ولا علاج. تتعدل حسب كل طفل. بدون أي بيانات شخصية.',run:function(b,K){
  var cards=[['🎒','وصلنا'],['📖','حصة'],['🍎','فسحة'],['🎨','نشاط'],['📚','مكتبة'],['🏠','رجوع']];var sch=K.store.get('sched',[]);
  function draw(){b.innerHTML='<div class="prompt">جدول يومي بالصور. اختار النشاط بالترتيب</div><div class="opts" id="p"></div><div class="prompt" style="margin-top:12px">جدولنا</div><div class="opts" id="s"></div><button class="btn" id="clr" style="margin-top:10px">امسح الجدول</button>';

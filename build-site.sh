@@ -12,7 +12,7 @@ src="$(cd "$(dirname "$0")" && pwd)"
 [ -d "$src/sites/$id/site" ] || { echo "no sites/$id/site"; exit 1; }
 mkdir -p "$out"
 (cd "$src" && tar --exclude=./.git --exclude=./site --exclude=./sites --exclude=./data --exclude=./README.md \
-  --exclude=./build-site.sh --exclude=./tools-make-thumbs.sh --exclude=./node_modules --exclude=./firebase -cf - .) | (cd "$out" && tar -xf -)
+  --exclude=./build-site.sh --exclude=./tools-make-thumbs.sh --exclude=./node_modules --exclude=./firebase --exclude=./worksheets -cf - .) | (cd "$out" && tar -xf -)
 rm -rf "$out/site"; mkdir -p "$out/site"; cp -r "$src/sites/$id/site/." "$out/site/"
 if [ ! -d "$out/data" ] && [ -d "$src/sites/$id/data" ]; then cp -r "$src/sites/$id/data" "$out/data"; fi
 echo "built $id -> $out"

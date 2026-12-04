@@ -1,0 +1,162 @@
+/* المسابقة الأسبوعية لأحسن قارئ — ملف مستقل. الحالة من data/contest.json (enabled). لا يُخزَّن رقم الهاتف على الإنترنت، يُرسل للأمين عبر واتساب فقط. */
+(function () {
+  'use strict';
+  var URL_ = 'https://fehras-ai.selim30630.workers.dev';
+  var SITE = /\/alamin(\/|$)/.test(location.pathname) ? 'alamin' : 'mols';
+  var root = document.getElementById('contest');
+  if (!root) return;
+  var cfg = { enabled: false, hidden: [] };
+  var libWa = '201558104222';
+  var state = { week: null };
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function $(sel, el) { return (el || root).querySelector(sel); }
+  function school() { var h = document.getElementById('brand-school'); return h ? h.textContent.trim() : ''; }
+  function api(payload) {
+    return fetch(URL_, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ mode: 'mols-contest', site: SITE }, payload)) })
+      .then(function (r) { return r.json().catch(function () { return { ok: false, why: 'bad' }; }).then(function (j) { j._status = r.status; return j; }); });
+  }
+  function head(sub) {
+    return '<div class="section-head"><h2>المسابقة الأسبوعية لأحسن قارئ</h2><p>' + esc(sub) + '</p></div>';
+  }
+  function dmy(iso) { var p = iso.split('-'); return p[2] + '/' + p[1]; }
+
+  function renderSoon() {
+    root.innerHTML = '<div class="container">' + head('اقرأ، جاوب، وليكن اسمك على لوحة الشرف') +
+      '<div class="cn-card cn-soon"><span class="cn-badge">قريبًا</span>' +
+      '<p>مسابقة أسبوعية: اقرأ أي عدد من الكتب، وجاوب أسئلة قصيرة عنها، وصاحب أعلى درجة يدخل لوحة الشرف.</p></div></div>';
+  }
+
+  function renderBoard(b) {
+    var hide = cfg.hidden || [];
+    function rows(list) {
+      list = (list || []).filter(function (e) { return hide.indexOf(e.id) < 0; });
+      if (!list.length) return '';
+      return '<ol class="cn-list">' + list.slice(0, 5).map(function (e, i) {
+        return '<li><span class="cn-rk">' + (i + 1) + '</span><span class="cn-nm">' + esc(e.n) + '<small>' + esc(e.c) + '</small></span><span class="cn-sc">' + e.s + '<small>من ' + e.t + '</small></span></li>';
+      }).join('') + '</ol>';
+    }
+    var cur = rows(b && b.current);
+    var last = b && b.lastWeek ? rows(b.lastWeek.top) : '';
+    var w = b && b.week ? '<p class="cn-week">أسبوع ' + dmy(b.week.start) + ' إلى ' + dmy(b.week.end) + ' (من السبت إلى الجمعة)</p>' : '';
+    var out = w;
+    out += cur ? '<h3 class="cn-h">المتصدرون هذا الأسبوع</h3>' + cur : '<p class="cn-empty">لا توجد نتائج بعد هذا الأسبوع. كن أول المشاركين!</p>';
+    if (last) out += '<h3 class="cn-h">أبطال الأسبوع الماضي</h3>' + last;
+    return out;
+  }
+
+  function renderOpen(b) {
+    root.innerHTML = '<div class="container">' + head('اقرأ أي عدد من الكتب (كتاب واحد على الأقل) وجاوب أسئلة قصيرة عنها') +
+      '<div class="cn-grid"><div class="cn-card" id="cn-board">' + renderBoard(b) + '</div>' +
+      '<div class="cn-card" id="cn-main"></div></div></div>';
+    showForm();
+  }
+
+  function bookRow(i) {
+    return '<div class="cn-book"><input type="text" class="cn-bt" maxlength="80" placeholder="اسم الكتاب ' + (i + 1) + '"' + (i === 0 ? ' required' : '') + '>' +
+      '<input type="text" class="cn-ba" maxlength="50" placeholder="المؤلف (اختياري)"></div>';
+  }
+  function showForm(err) {
+    var m = $('#cn-main');
+    m.innerHTML = '<h3 class="cn-h">شارك الآن</h3>' +
+      '<form id="cn-form" novalidate>' +
+      '<label>الاسم<input type="text" id="cn-name" maxlength="40" autocomplete="name" required></label>' +
+      '<label>الصف والفصل<input type="text" id="cn-class" maxlength="30" placeholder="مثال: الصف الخامس - فصل ٢" required></label>' +
+      '<label>رقم واتساب (يجب أن يكون عليه واتساب)<input type="tel" id="cn-phone" inputmode="numeric" maxlength="14" placeholder="01XXXXXXXXX" dir="ltr" required></label>' +
+      '<div class="cn-books" id="cn-books">' + bookRow(0) + '</div>' +
+      '<button type="button" class="btn btn-outline cn-add" id="cn-add">+ كتاب آخر</button>' +
+      '<p class="cn-note">رقمك لا يُنشر ولا يظهر لأحد. يصل إلى أمين المكتبة فقط عند إرسال نتيجتك. الاسم والفصل يظهران على لوحة الشرف.</p>' +
+      '<p class="cn-err" id="cn-err" role="alert">' + esc(err || '') + '</p>' +
+      '<button type="submit" class="btn btn-gold btn-block" id="cn-go">ابدأ الاختبار</button></form>';
+    var n = 1;
+    $('#cn-add').addEventListener('click', function () {
+      if (n >= 5) { this.hidden = true; return; }
+      $('#cn-books').insertAdjacentHTML('beforeend', bookRow(n)); n++;
+      if (n >= 5) this.hidden = true;
+    });
+    $('#cn-form').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var books = [].slice.call(root.querySelectorAll('.cn-book')).map(function (r) { return { t: $('.cn-bt', r).value.trim(), a: $('.cn-ba', r).value.trim() }; }).filter(function (x) { return x.t; });
+      var data = { op: 'quiz', name: $('#cn-name').value.trim(), klass: $('#cn-class').value.trim(), phone: $('#cn-phone').value.trim(), books: books };
+      var e = '';
+      if (data.name.length < 3) e = 'اكتب اسمك كاملًا.';
+      else if (!data.klass) e = 'اكتب صفك وفصلك.';
+      else if (!/^(\+?20|0020|0)?1[0125]\d{8}$/.test(data.phone.replace(/[٠-٩]/g, function (c) { return String(c.charCodeAt(0) - 1632); }).replace(/\s|-/g, ''))) e = 'اكتب رقم موبايل مصري صحيح عليه واتساب.';
+      else if (!books.length) e = 'اكتب اسم كتاب واحد على الأقل.';
+      if (e) { $('#cn-err').textContent = e; return; }
+      var btn = $('#cn-go'); btn.disabled = true; btn.textContent = 'جارٍ تجهيز الأسئلة… قد يستغرق دقيقة';
+      api(data).then(function (r) {
+        if (r.ok) return startQuiz(data, r);
+        var msg = r.why === 'already' ? 'سجّلنا مشاركتك هذا الأسبوع بالفعل. تعود فرصتك السبت القادم.' :
+          (r.why === 'ip' || r.why === 'cap') ? 'عدد المحاولات اليوم كبير. جرّب غدًا من فضلك.' : 'تعذّر تجهيز الأسئلة الآن. جرّب بعد قليل.';
+        showForm(msg);
+      }).catch(function () { showForm('لا يوجد اتصال بالإنترنت. جرّب مرة أخرى.'); });
+    });
+  }
+
+  function waLink(text) { return 'https://wa.me/' + libWa + '?text=' + encodeURIComponent(text); }
+
+  function startQuiz(data, r) {
+    var m = $('#cn-main');
+    var reviews = r.items.filter(function (x) { return x.status === 'review'; });
+    var quizzes = r.items.filter(function (x) { return x.status === 'quiz'; });
+    function revBlock() {
+      if (!reviews.length) return '';
+      return '<div class="cn-review"><b>كتب لم نحتسبها:</b><ul>' + reviews.map(function (x) { return '<li>' + esc(x.title) + '</li>'; }).join('') +
+        '</ul><p>لم نجد لهذه الكتب مصدرًا موثوقًا نبني عليه أسئلة صحيحة، ولن نضع أسئلة بالتخمين، فتم تجاوزها تلقائيًا ولا تدخل في درجتك. جرّب كتابة العنوان كما هو معروف (مثال: «الأيام» وليس «كتاب الأيام»).</p></div>';
+    }
+    if (!quizzes.length) {
+      m.innerHTML = '<h3 class="cn-h">لم نجد أسئلة لكتبك</h3>' + revBlock() + '<button type="button" class="btn btn-outline cn-add" id="cn-back">رجوع</button>';
+      $('#cn-back').addEventListener('click', function () { showForm(); });
+      return;
+    }
+    var html = '<h3 class="cn-h">الاختبار</h3><p class="cn-note">اختر إجابة واحدة لكل سؤال. لا يمكن إعادة الاختبار هذا الأسبوع.</p><form id="cn-quiz">';
+    var qn = 0;
+    quizzes.forEach(function (it) {
+      html += '<fieldset class="cn-fs"><legend>' + esc(it.title) + '</legend>' + (it.src ? '<p class="cn-src">الأسئلة من نص ويكيبيديا: ' + esc(it.src) + '</p>' : '');
+      it.questions.forEach(function (q) {
+        html += '<div class="cn-q"><p>' + (qn + 1) + '. ' + esc(q.q) + '</p>';
+        q.o.forEach(function (o, k) { html += '<label class="cn-opt"><input type="radio" name="q' + qn + '" value="' + k + '"><span>' + esc(o) + '</span></label>'; });
+        html += '</div>'; qn++;
+      });
+      html += '</fieldset>';
+    });
+    html += '<p class="cn-err" id="cn-err" role="alert"></p><button type="submit" class="btn btn-gold btn-block" id="cn-fin">تسليم الإجابات</button></form>' + revBlock();
+    m.innerHTML = html;
+    m.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    $('#cn-quiz').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var ans = [];
+      for (var i = 0; i < qn; i++) { var c = root.querySelector('input[name="q' + i + '"]:checked'); if (!c) { $('#cn-err').textContent = 'جاوب كل الأسئلة قبل التسليم (ناقص سؤال ' + (i + 1) + ').'; return; } ans.push(+c.value); }
+      var b = $('#cn-fin'); b.disabled = true; b.textContent = 'جارٍ التصحيح…';
+      api({ op: 'grade', token: r.token, answers: ans }).then(function (g) {
+        if (!g.ok) { $('#cn-err').textContent = g.why === 'expired' ? 'انتهت مهلة الاختبار. ابدأ من جديد غدًا.' : 'تعذّر التصحيح. حاول مرة أخرى.'; b.disabled = false; b.textContent = 'تسليم الإجابات'; return; }
+        showResult(data, r, g, ans, reviews);
+        api({ op: 'board' }).then(function (bb) { if (bb && bb.week) $('#cn-board').innerHTML = renderBoard(bb); }).catch(function () {});
+      }).catch(function () { $('#cn-err').textContent = 'لا يوجد اتصال. حاول مرة أخرى.'; b.disabled = false; b.textContent = 'تسليم الإجابات'; });
+    });
+  }
+
+  function showResult(data, r, g, ans, reviews) {
+    var books = r.items.map(function (x) { return x.title; });
+    var t = 'نتيجتي في المسابقة الأسبوعية - ' + school() + '\nالاسم: ' + data.name + '\nالصف: ' + data.klass + '\nرقمي: ' + data.phone + '\nالكتب: ' + books.join('، ') + '\nالنتيجة: ' + g.score + ' من ' + g.total;
+    $('#cn-main').innerHTML = '<div class="cn-result"><div class="cn-big">' + g.score + '<small>من ' + g.total + '</small></div>' +
+      '<p>أحسنت يا ' + esc(data.name.split(' ')[0]) + '! ترتيبك الآن ' + g.rank + ' من ' + g.entries + ' هذا الأسبوع.</p>' +
+      '<p class="cn-note">لتأكيد مشاركتك أرسل نتيجتك للأمين عبر واتساب ليتواصل معك إن فزت.</p>' +
+      '<a class="btn btn-gold btn-block" target="_blank" rel="noopener" href="' + waLink(t) + '">أرسل نتيجتي للأمين</a></div>';
+    $('#cn-main').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function init() {
+    Promise.all([
+      fetch('data/contest.json?_=' + Date.now()).then(function (r) { return r.json(); }).catch(function () { return {}; }),
+      fetch('data/portal-data.json').then(function (r) { return r.json(); }).catch(function () { return {}; })
+    ]).then(function (a) {
+      cfg.enabled = !!(a[0] && a[0].enabled); cfg.hidden = (a[0] && a[0].hidden) || [];
+      var w = a[1] && a[1].librarian && a[1].librarian.whatsapp; if (w) libWa = String(w).replace(/\D/g, '');
+      if (!cfg.enabled) return renderSoon();
+      api({ op: 'board' }).then(function (b) { renderOpen(b && b.week ? b : null); }).catch(function () { renderOpen(null); });
+    });
+  }
+  init();
+})();

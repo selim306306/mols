@@ -1,0 +1,37 @@
+/* المسابقة الأسبوعية — ملف مستقل */
+#contest .cn-grid { display: grid; gap: 18px; grid-template-columns: 1fr; max-width: 860px; margin: 0 auto; }
+@media (min-width: 900px) { #contest .cn-grid { grid-template-columns: 1fr 1.2fr; max-width: 1000px; } }
+#contest .cn-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px 18px; min-width: 0; }
+#contest .cn-soon { max-width: 520px; margin: 0 auto; text-align: center; border-top: 4px solid var(--gold); }
+#contest .cn-badge { display: inline-block; background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: var(--navy-dark); font-weight: 900; padding: 4px 18px; border-radius: 999px; margin-bottom: 10px; }
+#contest .cn-soon p { color: var(--slate); }
+#contest .cn-h { color: var(--navy); font-size: 18px; font-weight: 900; margin: 4px 0 12px; }
+#contest .cn-week, #contest .cn-note, #contest .cn-empty { color: var(--slate); font-size: 14px; margin-bottom: 10px; }
+#contest .cn-list { list-style: none; margin-bottom: 14px; }
+#contest .cn-list li { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+#contest .cn-rk { flex: 0 0 30px; height: 30px; border-radius: 50%; background: var(--navy); color: #fff; display: grid; place-items: center; font-weight: 900; font-size: 14px; }
+#contest .cn-list li:first-child .cn-rk { background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: var(--navy-dark); }
+#contest .cn-nm { flex: 1; min-width: 0; font-weight: 800; overflow-wrap: anywhere; }
+#contest .cn-nm small, #contest .cn-sc small { display: block; font-weight: 500; color: var(--slate); font-size: 12px; }
+#contest .cn-sc { flex: 0 0 auto; text-align: center; font-weight: 900; font-size: 20px; color: var(--navy); }
+#contest label { display: block; font-weight: 700; margin-bottom: 12px; font-size: 14px; }
+#contest input[type=text], #contest input[type=tel] { display: block; width: 100%; margin-top: 4px; padding: 11px 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; background: #fff; color: var(--ink); }
+#contest .cn-book { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; margin-bottom: 8px; }
+#contest .cn-book input { margin-top: 0; min-width: 0; }
+@media (max-width: 420px) { #contest .cn-book { grid-template-columns: 1fr; } }
+#contest .cn-add { margin: 4px 0 12px; }
+#contest .cn-err { color: #b42318; font-weight: 700; min-height: 1.2em; margin-bottom: 8px; }
+#contest .cn-fs { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-bottom: 14px; min-width: 0; }
+#contest .cn-fs legend { padding: 0 8px; font-weight: 900; color: var(--navy); }
+#contest .cn-q { margin-bottom: 14px; }
+#contest .cn-q p { font-weight: 700; margin-bottom: 6px; }
+#contest .cn-opt { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; margin-bottom: 6px; font-weight: 500; cursor: pointer; }
+#contest .cn-opt input { width: 20px; height: 20px; accent-color: var(--navy); flex: 0 0 auto; }
+#contest .cn-opt:has(input:checked) { border-color: var(--gold); background: #fffaf0; }
+#contest .cn-review { background: #f8fafc; border: 1px dashed var(--muted); border-radius: 12px; padding: 12px; margin-top: 14px; }
+#contest .cn-review ul { margin: 6px 22px; }
+#contest .cn-result { text-align: center; }
+#contest .cn-big { font-size: 56px; font-weight: 900; color: var(--navy); line-height: 1.1; }
+#contest .cn-big small { font-size: 16px; color: var(--slate); margin-inline-start: 6px; }
+#contest .btn { text-align: center; }
+#contest .cn-src { color: var(--slate); font-size: 12.5px; margin: -2px 0 10px; }

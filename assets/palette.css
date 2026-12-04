@@ -253,3 +253,5 @@ body{overflow-x:hidden;overflow-x:clip}
   .brand-meta{margin-top:6px;line-height:1.42}
   .brand-meta span{font-size:11.5px;font-weight:700}
 }
+.ph-ar{display:inline-flex;align-items:center;vertical-align:-2px}
+.ph-ar svg{display:block}

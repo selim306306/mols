@@ -26,6 +26,13 @@ if [ -f "$wsjs" ]; then
   # static PDF hrefs must point at this school's folder even before ws.js runs
   sed -i "s|href=\"pdf/[a-z-]*/|href=\"pdf/$id/|g" "$out"/worksheets/*.html
 fi
+# اسم المدرسة داخل الهيدر المشترك (كل موقع باسمه)
+nm=$(sed -n "s/.*name: '\([^']*\)'.*/\1/p" "$src/sites/$id/site/school.config.js" | head -1)
+if [ -n "$nm" ]; then
+  for f in $(grep -rl 'hdr-c__name' "$out" --include='*.html'); do
+    sed -i "s|<h1 class=\"hdr-c__name\" id=\"hdr-school\">[^<]*</h1>|<h1 class=\"hdr-c__name\" id=\"hdr-school\">مكتبة ${nm}</h1>|" "$f"
+  done
+fi
 rm -rf "$out/site"; mkdir -p "$out/site"; cp -r "$src/sites/$id/site/." "$out/site/"
 if [ ! -d "$out/data" ] && [ -d "$src/sites/$id/data" ]; then cp -r "$src/sites/$id/data" "$out/data"; fi
 echo "built $id -> $out"

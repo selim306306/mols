@@ -610,9 +610,9 @@
   });
 
   /* ---------- chrome ---------- */
-  var nav = $('#main-nav');
-  $('#nav-toggle').addEventListener('click', function () { nav.classList.toggle('open'); });
-  nav.addEventListener('click', function (e) { if (e.target.tagName === 'A') nav.classList.remove('open'); });
+  var nav = $('#main-nav'), navToggle = $('#nav-toggle');
+  if (nav && navToggle) navToggle.addEventListener('click', function () { nav.classList.toggle('open'); });
+  if (nav) nav.addEventListener('click', function (e) { if (e.target.tagName === 'A') nav.classList.remove('open'); });
   var toTop = $('#to-top');
   window.addEventListener('scroll', function () { toTop.hidden = window.scrollY < 500; });
   toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });

@@ -73,3 +73,23 @@
 #contest .cn-tabs { display: flex; gap: 8px; justify-content: center; margin: 0 auto 18px; max-width: 520px; }
 #contest .cn-tabs button { flex: 1; min-height: 48px; border-radius: 12px; border: 2px solid var(--navy); background: #fff; color: var(--navy); font: inherit; font-weight: 800; cursor: pointer; }
 #contest .cn-tabs button[aria-selected="true"] { background: var(--navy); color: #fff; box-shadow: inset 0 -3px 0 var(--gold); }
+
+/* ---- جولة مراجعة التصميم: نقاط لمس أكبر، تباين أوضح، تبويبات أهدأ ---- */
+#contest input[type=text], #contest input[type=tel] { border: 1.5px solid #7b8699; }
+#contest input[type=text]:focus-visible, #contest input[type=tel]:focus-visible { outline: 0; border-color: var(--navy); box-shadow: 0 0 0 3px rgba(201, 162, 39, .5); }
+#contest .cn-opt { min-height: 56px; padding: 8px 12px; border: 1.5px solid #7b8699; margin-bottom: 10px; }
+#contest .cn-opt input { width: 24px; height: 24px; }
+#contest .cn-opt:has(input:focus-visible) { border-color: var(--navy); box-shadow: 0 0 0 3px rgba(201, 162, 39, .5); }
+#contest .cn-opt:has(input:checked) { border-width: 2px; padding: 7px 11px; }
+#contest .cn-tabs button { border: 1px solid rgba(31, 58, 95, .25); }
+#contest .cn-tabs button[aria-selected="true"] { border-color: var(--navy); box-shadow: inset 0 0 0 1px var(--navy), inset 0 -3px 0 var(--gold); }
+#contest .section-head h2 { font-size: 26px; }
+#contest .cn-h { font-size: 18px; }
+@media (max-width: 400px) {
+  #contest .cn-card { padding: 12px; box-shadow: none; }
+  #contest .cn-fs { border: 0; padding: 0; margin-bottom: 14px; }
+  #contest .cn-fs legend { padding: 0; margin-bottom: 6px; }
+  .home main > .tiles-wrap .tile-ico { box-shadow: none !important; }
+  .home main.cn-quiz { grid-template-columns: minmax(0, 1fr); }
+  .home main.cn-quiz > .tiles-wrap { display: none; }
+}

@@ -22,9 +22,9 @@
   function dmy(iso) { var p = iso.split('-'); return p[2] + '/' + p[1]; }
 
   function renderSoon() {
-    root.innerHTML = '<div class="container">' + head('اقرأ، جاوب، وليكن اسمك على لوحة الشرف') +
+    root.innerHTML = '<div class="container">' + head('اقرأ، جاوب، وانضم للوحة الشرف كل أسبوع') +
       '<div class="cn-card cn-soon"><span class="cn-badge">قريبًا</span>' +
-      '<p>مسابقة أسبوعية: اقرأ أي عدد من الكتب، وجاوب أسئلة قصيرة عنها، وصاحب أعلى درجة يدخل لوحة الشرف.</p></div></div>';
+      '<p>اقرأ وجاوب أسئلة قصيرة، وأعلى درجة تدخل لوحة الشرف.</p></div></div>';
   }
 
   function renderBoard(b) {
@@ -47,22 +47,22 @@
 
   function renderOpen(b) {
     root.innerHTML = '<div class="container">' + head('اقرأ أي عدد من الكتب (كتاب واحد على الأقل) وجاوب أسئلة قصيرة عنها') +
-      '<div class="cn-grid"><div class="cn-card" id="cn-board">' + renderBoard(b) + '</div>' +
-      '<div class="cn-card" id="cn-main"></div></div></div>';
+      '<div class="cn-grid"><div class="cn-card" id="cn-main"></div>' +
+      '<div class="cn-card" id="cn-board">' + renderBoard(b) + '</div></div></div>';
     showForm();
   }
 
   function bookRow(i) {
-    return '<div class="cn-book"><input type="text" class="cn-bt" maxlength="80" placeholder="اسم الكتاب ' + (i + 1) + '"' + (i === 0 ? ' required' : '') + '>' +
-      '<input type="text" class="cn-ba" maxlength="50" placeholder="المؤلف (اختياري)"></div>';
+    return '<div class="cn-book"><label>اسم الكتاب ' + (i + 1) + (i === 0 ? ' <b class="cn-req" aria-hidden="true">*</b>' : '') + '<input type="text" class="cn-bt" maxlength="80"' + (i === 0 ? ' required' : '') + '></label>' +
+      '<label>المؤلف <small>(اختياري)</small><input type="text" class="cn-ba" maxlength="50"></label></div>';
   }
   function showForm(err) {
     var m = $('#cn-main');
     m.innerHTML = '<h3 class="cn-h">شارك الآن</h3>' +
       '<form id="cn-form" novalidate>' +
-      '<label>الاسم<input type="text" id="cn-name" maxlength="40" autocomplete="name" required></label>' +
-      '<label>الصف والفصل<input type="text" id="cn-class" maxlength="30" placeholder="مثال: الصف الخامس - فصل ٢" required></label>' +
-      '<label>رقم واتساب (يجب أن يكون عليه واتساب)<input type="tel" id="cn-phone" inputmode="numeric" maxlength="14" placeholder="01XXXXXXXXX" dir="ltr" required></label>' +
+      '<label>الاسم <b class="cn-req" aria-hidden="true">*</b><input type="text" id="cn-name" maxlength="40" autocomplete="name" required></label>' +
+      '<label>الصف والفصل <b class="cn-req" aria-hidden="true">*</b><input type="text" id="cn-class" maxlength="30" placeholder="مثال: الصف الخامس - فصل ٢" required></label>' +
+      '<label>رقم واتساب <b class="cn-req" aria-hidden="true">*</b> <small>(يجب أن يكون عليه واتساب)</small><input type="tel" id="cn-phone" inputmode="numeric" maxlength="14" placeholder="01XXXXXXXXX" dir="ltr" required></label>' +
       '<div class="cn-books" id="cn-books">' + bookRow(0) + '</div>' +
       '<button type="button" class="btn btn-outline cn-add" id="cn-add">+ كتاب آخر</button>' +
       '<p class="cn-note">رقمك لا يُنشر ولا يظهر لأحد. يصل إلى أمين المكتبة فقط عند إرسال نتيجتك. الاسم والفصل يظهران على لوحة الشرف.</p>' +
@@ -110,7 +110,7 @@
       $('#cn-back').addEventListener('click', function () { showForm(); });
       return;
     }
-    var html = '<h3 class="cn-h">الاختبار</h3><p class="cn-note">اختر إجابة واحدة لكل سؤال. لا يمكن إعادة الاختبار هذا الأسبوع.</p><form id="cn-quiz">';
+    var html = '<h3 class="cn-h">الاختبار</h3><div class="cn-prog" aria-live="polite"><div class="cn-prog-bar"><i id="cn-pbar"></i></div><span id="cn-ptxt"></span></div><p class="cn-note">اختر إجابة واحدة لكل سؤال. لا يمكن إعادة الاختبار هذا الأسبوع.</p><form id="cn-quiz">';
     var qn = 0;
     quizzes.forEach(function (it) {
       html += '<fieldset class="cn-fs"><legend>' + esc(it.title) + '</legend>' + (it.src ? '<p class="cn-src">الأسئلة من نص ويكيبيديا: ' + esc(it.src) + '</p>' : '');
@@ -121,9 +121,11 @@
       });
       html += '</fieldset>';
     });
-    html += '<p class="cn-err" id="cn-err" role="alert"></p><button type="submit" class="btn btn-gold btn-block" id="cn-fin">تسليم الإجابات</button></form>' + revBlock();
+    html += revBlock() + '<p class="cn-err" id="cn-err" role="alert"></p><button type="submit" class="btn btn-gold btn-block" id="cn-fin">تسليم الإجابات</button></form>';
     m.innerHTML = html;
     m.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    function prog() { var d = 0; for (var i = 0; i < qn; i++) if (root.querySelector('input[name="q' + i + '"]:checked')) d++; $('#cn-pbar').style.width = (qn ? d * 100 / qn : 0) + '%'; $('#cn-ptxt').textContent = 'سؤال ' + Math.min(d + 1, qn) + ' من ' + qn; }
+    $('#cn-quiz').addEventListener('change', prog); prog();
     $('#cn-quiz').addEventListener('submit', function (ev) {
       ev.preventDefault();
       var ans = [];
@@ -141,7 +143,7 @@
     var books = r.items.map(function (x) { return x.title; });
     var t = 'نتيجتي في المسابقة الأسبوعية - ' + school() + '\nالاسم: ' + data.name + '\nالصف: ' + data.klass + '\nرقمي: ' + data.phone + '\nالكتب: ' + books.join('، ') + '\nالنتيجة: ' + g.score + ' من ' + g.total;
     $('#cn-main').innerHTML = '<div class="cn-result"><div class="cn-big">' + g.score + '<small>من ' + g.total + '</small></div>' +
-      '<p>أحسنت يا ' + esc(data.name.split(' ')[0]) + '! ترتيبك الآن ' + g.rank + ' من ' + g.entries + ' هذا الأسبوع.</p>' +
+      '<p class="cn-cheer">أحسنت يا ' + esc(data.name.split(' ')[0]) + '! ترتيبك الآن ' + g.rank + ' من ' + g.entries + '.</p>' +
       '<p class="cn-note">لتأكيد مشاركتك أرسل نتيجتك للأمين عبر واتساب ليتواصل معك إن فزت.</p>' +
       '<a class="btn btn-gold btn-block" target="_blank" rel="noopener" href="' + waLink(t) + '">أرسل نتيجتي للأمين</a></div>';
     $('#cn-main').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -167,7 +169,7 @@
       document.body.appendChild(a);
       if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { a.classList.toggle('cn-tag-hide', e[0].isIntersecting); }, { threshold: 0.25 }).observe(sec);
     }
-    a.innerHTML = '<span class="cn-tag-hole"></span><span class="cn-tag-t">\u{1F3C6} مسابقة القراءة</span><span class="cn-tag-s">' + (open ? 'شارك الآن' : 'قريبًا') + '</span>';
+    a.innerHTML = '<span class="cn-tag-hole"></span><span class="cn-tag-t"><svg class="cn-tag-ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M10 17h4"/></svg> مسابقة القراءة</span><span class="cn-tag-s">' + (open ? 'شارك الآن' : 'قريبًا') + '</span>';
   }
   init();
 })();

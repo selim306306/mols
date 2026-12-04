@@ -26,8 +26,40 @@ p.sub{margin:0 0 14px;text-align:center;color:#51627a;font-size:16px}
 .win .btn{margin-top:10px}
 .back{display:block;text-align:center;margin-top:18px;color:#1f3a5f;font-weight:800}
 </style>
+
+<link rel="stylesheet" href="../assets/header-final.css?v=1"><link rel="preload" href="../assets/fonts/tajawal-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/fonts/fonts.css?v=1">
 </head>
 <body>
+<header class="hdr-c" dir="rtl">
+  <input type="checkbox" id="hdr-c-chk" class="hdr-c__chk">
+  <div class="hdr-c__top">
+    <p class="hdr-c__gov"><span>محافظة بورسعيد</span><span>إدارة شمال التعليمية</span></p>
+    <time class="hdr-c__date" datetime="2026-12-04">الجمعة، 4 ديسمبر 2026</time>
+    <label class="hdr-c__burger" for="hdr-c-chk" aria-label="القائمة"><span></span></label>
+  </div>
+  <div class="hdr-c__band">
+    <img class="hdr-c__logo" src="../site/logo.webp" alt="شعار المدرسة" width="56" height="56">
+    <div>
+      <h1 class="hdr-c__name" id="hdr-school">مكتبة مدرسة مكة المكرمة الرسمية للغات</h1>
+      <p class="hdr-c__tag">بوابتك إلى المعرفة والإبداع</p>
+    </div>
+  </div>
+
+  <nav class="hdr-c__nav" aria-label="القائمة الرئيسية">
+    <ul>
+      <li><a href="../index.html#catalog">الفهرس</a></li>
+      <li><a href="../index.html#ai">المساعد الذكي</a></li>
+      <li><a href="../index.html#reserve">حجز كتاب</a></li>
+      <li><a href="../index.html#honor">لوحة الشرف</a></li>
+      <li><a href="../kids.html" aria-current="page">ركن الأطفال</a></li>
+      <li><a href="../inclusion/inclusion.html">الدمج وأصحاب الهمم</a></li>
+      <li><a href="../index.html#about">عن المدرسة</a></li>
+      <li><a href="../index.html#certs">الشهادات</a></li>
+    </ul>
+  </nav>
+</header>
+<script>(function(){var t=document.querySelector(".hdr-c__date");if(t){var d=new Date(),p=function(n){return(n<10?"0":"")+n};t.setAttribute("datetime",d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate()));try{t.textContent=new Intl.DateTimeFormat("ar-EG-u-nu-latn",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(d)}catch(e){}}var h=document.getElementById("hdr-school"),c=window.SCHOOL_CONFIG;if(h&&c&&c.school&&c.school.name)h.textContent="مكتبة "+c.school.name;})();</script>
 <div class="wrap">
   <h1>لعبة الذاكرة بالحروف</h1>
   <p class="sub">اقلب بطاقتين، ولو الحرفين زي بعض يفضلوا مفتوحين.</p>

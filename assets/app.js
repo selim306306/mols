@@ -101,7 +101,7 @@
   });
 
   function renderIdentity(d) {
-    var school = (d.school && d.school.name) || 'مدرسة مكة المكرمة الرسمية لغات';
+    var school = (d.school && d.school.name) || 'مدرسة مكة المكرمة الرسمية للغات';
     var shortName = (d.school && d.school.shortName) || 'MOLS';
     ['brand-school', 'hero-school'].forEach(function (id) { var n = document.getElementById(id); if (n) n.textContent = 'مكتبة ' + school; });
     document.title = shortName + ' | مكتبة ' + school;

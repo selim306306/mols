@@ -184,3 +184,10 @@ body{overflow-x:hidden;overflow-x:clip}
   .home .hh-title h1{font-size:16px;line-height:1.4}
   .home .brand-logo{width:44px;height:44px}
 }
+
+/* librarian card: balanced side-by-side on desktop */
+@media (min-width:701px){
+ .lib-card{justify-content:center;gap:36px;padding:20px 24px}
+ .lib-card img{width:180px;flex:0 0 180px}
+ .lib-card-t{text-align:start;align-content:center;min-width:220px}
+}

@@ -43,7 +43,7 @@
     }
     var cur = rows(b && b.current);
     var last = b && b.lastWeek ? rows(b.lastWeek.top) : '';
-    var w = b && b.week ? '<p class="cn-week">أسبوع ' + dmy(b.week.start) + ' إلى ' + dmy(b.week.end) + ' (من السبت إلى الجمعة)</p>' : '';
+    var w = b && b.week ? '<p class="cn-week">أسبوع ' + dmy(b.week.start) + ' إلى ' + dmy(b.week.end) + ' (السبت – الجمعة)</p>' : '';
     var out = w;
     out += cur ? '<h3 class="cn-h">المتصدرون هذا الأسبوع</h3>' + cur : '<p class="cn-empty">لا توجد نتائج بعد هذا الأسبوع. كن أول المشاركين!</p>';
     if (last) out += '<h3 class="cn-h">أبطال الأسبوع الماضي</h3>' + last;
@@ -78,7 +78,7 @@
       '<form id="cn-form" novalidate>' +
       '<label>الاسم كما سيظهر في لوحة الشرف <b class="cn-req" aria-hidden="true">*</b><input type="text" id="cn-name" maxlength="40" autocomplete="name" required></label>' +
       (T ? '<label>المادة الدراسية <small>(اختياري)</small><input type="text" id="cn-class" maxlength="30" placeholder="مثال: لغة عربية"></label>' : '<label>الصف والفصل <b class="cn-req" aria-hidden="true">*</b><input type="text" id="cn-class" maxlength="30" placeholder="مثال: الصف الخامس - فصل ٢" required></label>') +
-      '<label>رقم واتساب <b class="cn-req" aria-hidden="true">*</b> <small>(يجب أن يكون عليه واتساب)</small><input type="tel" id="cn-phone" inputmode="numeric" maxlength="14" placeholder="01XXXXXXXXX" dir="ltr" required></label>' +
+      '<label>رقم واتساب <b class="cn-req" aria-hidden="true">*</b> <small>(مصري فعّال، للتسجيل)</small><input type="tel" id="cn-phone" inputmode="numeric" maxlength="14" placeholder="01XXXXXXXXX" dir="ltr" required></label>' +
       (T ? '<p class="cn-note">اختبار من أسئلة عامة وتربوية وثقافية، نفس الأسئلة لكل المعلمين هذا الأسبوع. لا توجد كتب تكتبها.</p>' : '<div class="cn-books" id="cn-books">' + bookRow(0) + '</div>' +
       '<button type="button" class="btn btn-outline cn-add" id="cn-add">+ كتاب آخر</button>') +
       '<p class="cn-note">رقمك لا يُنشر ولا يظهر لأحد. يصل إلى أمين المكتبة فقط عند إرسال نتيجتك. ' + (T ? 'الاسم والمادة يظهران' : 'الاسم والصف يظهران') + ' على لوحة الشرف.</p>' +
@@ -127,7 +127,7 @@
       $('#cn-back').addEventListener('click', function () { showForm(); });
       return;
     }
-    var html = '<h3 class="cn-h">الاختبار</h3><div class="cn-prog" aria-live="polite"><div class="cn-prog-bar"><i id="cn-pbar"></i></div><span id="cn-ptxt"></span></div><p class="cn-note">اختر إجابة واحدة لكل سؤال. المحاولة محاولة واحدة كل أسبوع، فلا يمكن إعادة الاختبار قبل السبت القادم.</p><form id="cn-quiz">';
+    var html = '<h3 class="cn-h">الاختبار</h3><div class="cn-prog" aria-live="polite"><div class="cn-prog-bar"><i id="cn-pbar"></i></div><span id="cn-ptxt"></span></div><p class="cn-note">اختر إجابة واحدة لكل سؤال. محاولة واحدة أسبوعيًا لكل مشارك، ولا يمكن إعادة الاختبار قبل السبت القادم.</p><form id="cn-quiz">';
     var qn = 0;
     quizzes.forEach(function (it) {
       html += '<fieldset class="cn-fs"><legend>' + esc(it.title) + '</legend>' + (it.src ? '<p class="cn-src">المصدر: مقالة ويكيبيديا («' + esc(it.src) + '»)</p>' : '');

@@ -539,13 +539,20 @@
   }
   /* ---------- booking popup + catalog reveal ---------- */
   var resSec = $('#reserve');
-  function openReserve() { resSec.classList.add('open'); document.body.classList.add('modal-open'); var i = $('#reserve-book-input'); if (i && !i.value) { try { i.focus({ preventScroll: true }); } catch (e) {} } }
-  function closeReserve() { resSec.classList.remove('open'); document.body.classList.remove('modal-open'); }
+  function openReserve() { resSec.classList.remove('closed'); resSec.classList.add('open'); document.body.classList.add('modal-open'); var i = $('#reserve-book-input'); if (i && !i.value) { try { i.focus({ preventScroll: true }); } catch (e) {} } }
+  function closeReserve() {
+    resSec.classList.remove('open'); resSec.classList.add('closed'); document.body.classList.remove('modal-open');
+    if (location.hash === '#reserve') { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+  }
+  window.addEventListener('hashchange', function () { if (location.hash === '#reserve') openReserve(); });
+  if (location.hash === '#reserve') setTimeout(openReserve, 0);
   (function () {
     var cb = el('button', 'res-close', '✕'); cb.type = 'button'; cb.setAttribute('aria-label', 'إغلاق');
-    cb.addEventListener('click', closeReserve);
+    cb.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); closeReserve(); });
+    cb.addEventListener('touchend', function (e) { e.preventDefault(); e.stopPropagation(); closeReserve(); }, { passive: false });
     var box = resSec.querySelector('.container'); box.insertBefore(cb, box.firstChild);
     resSec.addEventListener('click', function (e) { if (e.target === resSec) closeReserve(); });
+    resSec.addEventListener('touchend', function (e) { if (e.target === resSec) { e.preventDefault(); closeReserve(); } }, { passive: false });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeReserve(); });
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[href="#reserve"]');

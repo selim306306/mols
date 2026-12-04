@@ -127,6 +127,9 @@ header.site .brand{padding:6px 0 2px;color:#F3D77F}
 /* v2: جداول متجاوبة — تمنع السكرول الأفقي على الشاشات الضيقة */
 table { max-width: 100%; }
 @media (max-width: 760px) {
-  table { table-layout: fixed; }
-  table th, table td { overflow-wrap: anywhere; }
+  /* auto layout + كسر الكلمات الطويلة: الجدول يدخل الشاشة والأعمدة تتوزع حسب المحتوى
+     (fixed كان بيخلي العمودين متساويين فيضغط عمود الشرح لكلمة في كل سطر) */
+  table { table-layout: auto; }
+  table td { overflow-wrap: anywhere; }
+  table th { overflow-wrap: normal; }
 }

@@ -20,7 +20,7 @@
   function headText() {
     return track === 'teachers'
       ? { t: 'المسابقة الأسبوعية للمعلمين', d: 'أسئلة تربوية وثقافية عامة لمعلمينا الأفاضل، تتجدد كل أسبوع' }
-      : { t: 'المسابقة الأسبوعية لأحسن قارئ', d: 'اقرأ أي عدد من الكتب (كتاب واحد على الأقل) وجاوب أسئلة قصيرة عنها' };
+      : { t: 'المسابقة الأسبوعية لأحسن قارئ', d: 'اقرأ أي عدد من الكتب (كتاب واحد على الأقل) وجاوب أسئلة قصيرة عنها، وتختلف الأسئلة من طالب لآخر' };
   }
   function head() { var x = headText(); return '<div class="section-head"><h2>' + x.t + '</h2><p>' + esc(x.d) + '</p></div>'; }
   function quizMode(on) { var mn = document.querySelector('main'); if (mn) mn.classList.toggle('cn-quiz', !!on); }
@@ -79,7 +79,7 @@
       '<label>الاسم كما سيظهر في لوحة الشرف <b class="cn-req" aria-hidden="true">*</b><input type="text" id="cn-name" maxlength="40" autocomplete="name" required></label>' +
       (T ? '<label>المادة الدراسية <small>(اختياري)</small><input type="text" id="cn-class" maxlength="30" placeholder="مثال: لغة عربية"></label>' : '<label>الصف والفصل <b class="cn-req" aria-hidden="true">*</b><input type="text" id="cn-class" maxlength="30" placeholder="مثال: الصف الخامس - فصل ٢" required></label>') +
       '<label>رقم واتساب <b class="cn-req" aria-hidden="true">*</b> <small>(مصري فعّال، للتسجيل)</small><input type="tel" id="cn-phone" inputmode="numeric" maxlength="14" placeholder="01XXXXXXXXX" dir="ltr" required></label>' +
-      (T ? '<p class="cn-note">اختبار من أسئلة عامة وتربوية وثقافية، نفس الأسئلة لكل المعلمين هذا الأسبوع. لا توجد كتب تكتبها.</p>' : '<div class="cn-books" id="cn-books">' + bookRow(0) + '</div>' +
+      (T ? '<p class="cn-note">أسئلة عامة وتربوية وثقافية، تختلف من مشارك لآخر وتتجدد كل أسبوع. لا توجد كتب تكتبها.</p>' : '<div class="cn-books" id="cn-books">' + bookRow(0) + '</div>' +
       '<button type="button" class="btn btn-outline cn-add" id="cn-add">+ كتاب آخر</button>') +
       '<p class="cn-note">رقمك لا يُنشر ولا يظهر لأحد. يصل إلى أمين المكتبة فقط عند إرسال نتيجتك. ' + (T ? 'الاسم والمادة يظهران' : 'الاسم والصف يظهران') + ' على لوحة الشرف.</p>' +
       '<p class="cn-err" id="cn-err" role="alert">' + esc(err || '') + '</p>' +

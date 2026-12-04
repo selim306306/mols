@@ -107,13 +107,16 @@
     var shortName = (d.school && d.school.shortName) || (CFG.school && CFG.school.shortName) || '';
     ['brand-school', 'hero-school'].forEach(function (id) { var n = document.getElementById(id); if (n) n.textContent = 'مكتبة ' + school; });
     document.title = shortName + ' | مكتبة ' + school;
+    var gov = (d.school && d.school.governorate) || (CFG.school && CFG.school.governorate) || '';
+    var edu = (d.school && d.school.educationalAdmin) || (CFG.school && CFG.school.administration) || '';
+    var govTxt = gov ? 'محافظة ' + gov : '';
     var bs = $('#brand-short');
     if (bs) {
-      var gov = (d.school && d.school.governorate) || '';
-      var edu = (d.school && d.school.educationalAdmin) || '';
-      var sub = [gov ? 'محافظة ' + gov : '', edu].filter(Boolean).join(' - ');
+      var sub = [govTxt, edu].filter(Boolean).join(' - ');
       bs.textContent = sub || (shortName + ' Library Portal');
     }
+    var bgv = document.getElementById('brand-gov'); if (bgv) bgv.textContent = govTxt;
+    var bad = document.getElementById('brand-admin'); if (bad) bad.textContent = edu;
     var fs = $('#footer-school'); if (fs) fs.textContent = school;
     var ao = $('#about-official'); if (ao) ao.hidden = true;
     var days = (d.school && d.school.libraryDays) || '';

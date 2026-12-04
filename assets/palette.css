@@ -236,3 +236,20 @@ body{overflow-x:hidden;overflow-x:clip}
 .feat-txt small{font-size:15px;line-height:1.5;color:#F3D77F}
 .feat-go{font-size:26px;font-weight:900;color:#F3D77F}
 .feat-more{justify-self:start;min-height:44px;display:inline-flex;align-items:center;color:#0B2A66;font-weight:800;text-decoration:underline}
+.ar{width:16px;height:16px;flex:none;margin-inline-start:6px;vertical-align:-2px}
+.ar-lead{margin-inline-start:0;margin-inline-end:6px}
+.cn-welcome{cursor:default;pointer-events:none}
+/* ---- header: white name plate + two white meta lines (owner request) ---- */
+.hh-title h1.brand-plate,.home .hh-title h1.brand-plate{
+  display:inline-block;max-width:100%;background:#fff;color:var(--navy-900,#0B2A66);
+  border-radius:14px;padding:5px 14px!important;padding-inline:14px!important;
+  font-size:20px;font-weight:800;line-height:1.35;
+  box-shadow:0 6px 16px -6px rgba(0,0,0,.45);
+  text-align:start;overflow-wrap:anywhere;word-break:normal}
+.brand-meta{display:flex;flex-direction:column;gap:0;margin-top:7px;line-height:1.5}
+.brand-meta span{display:block;color:#fff;font-size:13.5px;font-weight:700;letter-spacing:.1px}
+@media (max-width:719px){
+  .hh-title h1.brand-plate,.home .hh-title h1.brand-plate{font-size:15px;padding:4px 11px!important;padding-inline:11px!important;border-radius:11px}
+  .brand-meta{margin-top:6px;line-height:1.42}
+  .brand-meta span{font-size:11.5px;font-weight:700}
+}

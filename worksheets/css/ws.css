@@ -70,3 +70,5 @@ body{margin:0;background:#e9edf3;font-family:KufiK,LatK,sans-serif;color:var(--i
 }
 
 .pn{direction:ltr;unicode-bidi:isolate}
+.ar{width:13px;height:13px;flex:none;margin-inline-start:5px;vertical-align:-1px}
+.ar-lead{margin-inline-start:0;margin-inline-end:5px}

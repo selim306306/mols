@@ -4,7 +4,17 @@
   var URL_ = 'https://fehras-ai.selim30630.workers.dev';
   var SITE = ((window.SITE && window.SITE.config.id) || '');
   var root = document.getElementById('contest');
-  if (!root) return;
+  if (!root) {
+    // school without the contest feature: a calm welcome line fills the hero so the gap does not come back
+    var host0 = document.querySelector('.hh-copy');
+    if (host0 && !host0.querySelector('.cn-welcome')) {
+      var w0 = document.createElement('span');
+      w0.className = 'cn-cta cn-cta-soon cn-welcome';
+      w0.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-7a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h7z"/></svg><span>أهلًا بك .. المكتبة في خدمتك</span>';
+      host0.appendChild(w0);
+    }
+    return;
+  }
   var cfg = { enabled: false, hidden: [] };
   var libWa = (window.SITE && window.SITE.config.librarian && window.SITE.config.librarian.whatsapp) || '';
   var state = { week: null };

@@ -12,7 +12,20 @@ src="$(cd "$(dirname "$0")" && pwd)"
 [ -d "$src/sites/$id/site" ] || { echo "no sites/$id/site"; exit 1; }
 mkdir -p "$out"
 (cd "$src" && tar --exclude=./.git --exclude=./site --exclude=./sites --exclude=./data --exclude=./README.md \
-  --exclude=./build-site.sh --exclude=./tools-make-thumbs.sh --exclude=./node_modules --exclude=./firebase --exclude=./worksheets -cf - .) | (cd "$out" && tar -xf -)
+  --exclude=./build-site.sh --exclude=./tools-make-thumbs.sh --exclude=./node_modules --exclude=./firebase -cf - .) | (cd "$out" && tar -xf -)
+# worksheets: school name file + only this school's PDFs
+# school files live in sites/<id>/worksheets/ (fallback: worksheets/school-<id>.js at the root)
+wsjs="$src/sites/$id/worksheets/school-$id.js"; [ -f "$wsjs" ] || wsjs="$src/worksheets/school-$id.js"
+if [ -f "$wsjs" ]; then
+  cp "$wsjs" "$out/worksheets/school.js"
+  # this school's PDFs (root copy first, then the per-school source folder)
+  if [ ! -d "$out/worksheets/pdf/$id" ] && [ -d "$src/sites/$id/worksheets/pdf/$id" ]; then
+    mkdir -p "$out/worksheets/pdf"; cp -r "$src/sites/$id/worksheets/pdf/$id" "$out/worksheets/pdf/$id"
+  fi
+  for d in "$out"/worksheets/pdf/*/; do [ "$(basename "$d")" = "$id" ] || rm -rf "$d"; done
+  # static PDF hrefs must point at this school's folder even before ws.js runs
+  sed -i "s|href=\"pdf/[a-z-]*/|href=\"pdf/$id/|g" "$out"/worksheets/*.html
+fi
 rm -rf "$out/site"; mkdir -p "$out/site"; cp -r "$src/sites/$id/site/." "$out/site/"
 if [ ! -d "$out/data" ] && [ -d "$src/sites/$id/data" ]; then cp -r "$src/sites/$id/data" "$out/data"; fi
 echo "built $id -> $out"

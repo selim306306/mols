@@ -9,6 +9,8 @@
   var gov = S.governorate ? 'محافظة ' + S.governorate : '';
   C.derived = {
     libraryName: S.name ? 'مكتبة ' + S.name : 'مكتبة المدرسة',
+    gov: gov,
+    admin: S.administration || '',
     subtitle: [gov, S.administration].filter(Boolean).join(' - ')
   };
   C.librarian = C.librarian || {};
@@ -36,4 +38,6 @@
   document.querySelectorAll('[data-feature]').forEach(function (n) { if (F[n.getAttribute('data-feature')] === false) n.remove(); });
   var bs = document.getElementById('brand-school'); if (bs) bs.textContent = C.derived.libraryName;
   var bsh = document.getElementById('brand-short'); if (bsh) bsh.textContent = C.derived.subtitle;
+  var bgv = document.getElementById('brand-gov'); if (bgv) bgv.textContent = C.derived.gov;
+  var bad = document.getElementById('brand-admin'); if (bad) bad.textContent = C.derived.admin;
 })();

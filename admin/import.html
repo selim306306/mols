@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>استيراد الكتب</title>
+<meta name="robots" content="noindex">
+<link rel="preload" href="../assets/fonts/tajawal-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/fonts/fonts.css?v=1">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/palette.css?v=17">
+<link rel="stylesheet" href="../assets/import.css?v=1">
+<link rel="icon" href="../site/favicon.ico" sizes="any" data-cfg-href="assets.favicon">
+<script src="../site/school.config.js"></script>
+<meta name="theme-color" content="#1f3a5f">
+</head>
+<body>
+
+<header class="imp-bar">
+  <div class="imp-bar-in">
+    <a class="imp-back" href="../admin.html">رجوع للوحة التحكم</a>
+    <span class="imp-title">استيراد الكتب من فهرس</span>
+  </div>
+</header>
+
+<main class="imp-shell">
+
+  <div class="lock-card card" id="lock-card">
+    <h1>استيراد الكتب</h1>
+    <p>هذه الصفحة لأمين المكتبة فقط</p>
+    <button class="btn btn-primary btn-block" id="lock-btn">الدخول بحساب Google</button>
+    <div class="lock-error" id="lock-error"></div>
+    <p class="muted" id="lock-hint" style="margin-top:14px"></p>
+  </div>
+
+  <div id="imp-area" hidden>
+
+    <section class="card imp-step">
+      <h2><span class="imp-n">1</span> اختار الملف</h2>
+      <p class="muted">ملف Excel ‏(.xlsx) أو CSV من برنامج «فهرس». مش لازم ترتب الأعمدة، البرنامج بيتعرف على الأسماء.</p>
+      <div class="imp-drop" id="drop">
+        <input type="file" id="file" accept=".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+        <button class="btn btn-primary" id="pick">اختار ملف</button>
+        <span class="muted" id="fname">مفيش ملف مختار</span>
+      </div>
+      <p class="muted imp-small">محتاج قالب؟ <a href="template.csv" download>نزّل template.csv</a> واملا فيه بيانات الكتب.</p>
+      <div class="imp-msg" id="file-msg"></div>
+    </section>
+
+    <section class="card imp-step" id="preview-step" hidden>
+      <h2><span class="imp-n">2</span> مراجعة قبل الحفظ</h2>
+      <div class="imp-facts" id="facts"></div>
+      <div class="imp-cols" id="cols"></div>
+
+      <div class="imp-block" id="problems-block" hidden>
+        <h3>أسطر محتاجة مراجعة</h3>
+        <div class="imp-table-wrap">
+          <table class="imp-table" id="problems"></table>
+        </div>
+      </div>
+
+      <div class="imp-block" id="books-block">
+        <h3>أول الكتب اللي هتتحفظ</h3>
+        <div class="imp-table-wrap">
+          <table class="imp-table" id="books"></table>
+        </div>
+      </div>
+
+      <div class="imp-mode">
+        <label><input type="radio" name="mode" value="merge" checked> إضافة وتحديث (بيسيب الكتب القديمة زي ما هي)</label>
+        <label><input type="radio" name="mode" value="replace"> استبدال الفهرس كله بالملف ده</label>
+      </div>
+
+      <div class="imp-actions">
+        <button class="btn btn-primary" id="save" disabled>احفظ الفهرس وانشره</button>
+        <span class="muted" id="save-note"></span>
+      </div>
+      <div class="imp-msg" id="save-msg"></div>
+    </section>
+
+    <section class="card imp-step" id="done-step" hidden>
+      <h2><span class="imp-n">✓</span> تم الحفظ</h2>
+      <div class="imp-facts" id="done-facts"></div>
+      <p class="muted" id="done-note"></p>
+      <div class="imp-actions">
+        <a class="btn btn-primary" href="../index.html" target="_blank" rel="noopener">افتح الموقع</a>
+        <a class="btn" href="../admin.html">لوحة التحكم</a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<script src="../assets/site-config.js?v=3"></script>
+<script src="../assets/reserve-logic.js"></script>
+<script src="../assets/fb.js?v=2" type="module"></script>
+<script src="../assets/import-core.js?v=1"></script>
+<script src="../assets/import-admin.js?v=1"></script>
+</body>
+</html>

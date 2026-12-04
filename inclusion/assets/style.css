@@ -123,3 +123,10 @@ header.site .home-link .bl{width:48px;height:48px;border-radius:50%;background:#
 header.site .home-back{padding:8px 16px;border:2px solid var(--gold);border-radius:999px;min-height:44px;display:inline-flex;align-items:center;font-weight:700;font-size:1rem}
 header.site .brand{padding:6px 0 2px;color:#F3D77F}
 .foot a{color:var(--link);font-weight:700}
+
+/* v2: جداول متجاوبة — تمنع السكرول الأفقي على الشاشات الضيقة */
+table { max-width: 100%; }
+@media (max-width: 760px) {
+  table { table-layout: fixed; }
+  table th, table td { overflow-wrap: anywhere; }
+}

@@ -107,7 +107,7 @@
     $('#cn-form').addEventListener('submit', function (ev) {
       ev.preventDefault();
       var books = [].slice.call(root.querySelectorAll('.cn-book')).map(function (r) { return { t: $('.cn-bt', r).value.trim(), a: $('.cn-ba', r).value.trim() }; }).filter(function (x) { return x.t; });
-      var data = { op: 'quiz', name: $('#cn-name').value.trim(), klass: T ? $('#cn-class').value.trim() : ($('#cn-grade').value && $('#cn-section').value ? $('#cn-grade').value + ' - ' + $('#cn-section').value : ''), books: books };
+      var data = { op: 'quiz', consent: !T && !!($('#cn-consent') && $('#cn-consent').checked), name: $('#cn-name').value.trim(), klass: T ? $('#cn-class').value.trim() : ($('#cn-grade').value && $('#cn-section').value ? $('#cn-grade').value + ' - ' + $('#cn-section').value : ''), books: books };
       var e = '';
       if (data.name.length < 3) e = 'اكتب اسمك كاملًا.';
       else if (!data.klass && !T) e = 'اختر الصف والفصل.';

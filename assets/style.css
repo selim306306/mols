@@ -313,3 +313,6 @@
 /* v69: صفّ العدّ بتاع نشاط الأرقام — ٥ في السطر بدل ما يقع عنصر لوحده */
 .kga-emojis{ display: grid; grid-template-columns: repeat(5, auto); gap: 2px 12px; justify-content: center; align-items: center; font-size: 30px; line-height: 1.3; }
 @media (max-width: 380px){ .kga-emojis{ font-size: 25px; gap: 2px 9px; } }
+
+/* v70: أي أيقونة جوه زرار مش محدّد لها مقاس تفضل ١٨px ومتتمدّدش */
+.col-btn > svg:not([width]), .kg-print > svg:not([width]), .gm-card svg:not([width]):not(.ar){ width: 18px; height: 18px; flex: 0 0 auto; }

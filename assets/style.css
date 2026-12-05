@@ -227,3 +227,19 @@
 .footer-credit{ margin: 4px 0 0; padding: 0 12px; text-align: center; font-size: 12px; line-height: 1.7; color: inherit; }
 .home .site-footer .footer-credit{ color: #fff; text-align: center; }
 @media (max-width: 640px){ .footer-credit{ font-size: 11px; } }
+
+/* ===== wave 1: play first ===== */
+.kg-card .kg-lead{ font-size:18px; color:#0f5b47; font-weight:700; }
+.kg-cta{ display:flex; gap:12px; flex-wrap:wrap; margin:16px 0 6px; }
+.kg-btn{ display:inline-flex; align-items:center; justify-content:center; min-height:52px; padding:0 26px; border-radius:14px; font-size:18px; font-weight:900; text-decoration:none; border:2px solid transparent; }
+.kg-btn--play{ background:var(--navy); color:#fff; box-shadow:0 3px 0 #0b2447; }
+.kg-btn--color{ background:#fff; color:var(--navy); border-color:#f0b13c; box-shadow:0 3px 0 #f6d98a; }
+.kg-btn:active{ transform:translateY(1px); }
+.kg-card .kg-note{ font-size:15.5px; font-weight:600; color:var(--slate); }
+.gm-card--play{ border-color:#0f7a63; }
+.gm-card--play .col-btn{ background:#0f7a63; border-bottom:3px solid #f0b13c; }
+.gm-card--print{ border-color:#dbe3ee; border-style:dashed; background:#f8fafc; box-shadow:none; }
+.gm-card--print b{ color:#2a3f5f; }
+.gm-card--print .col-print{ min-height:44px; background:#fff; color:#2a3f5f; border:2px solid #cfd9e6; font-weight:800; }
+@media (max-width:480px){ .kg-cta{ flex-direction:column; } .kg-btn{ width:100%; min-height:48px; font-size:16.5px; } }
+.feat-play{ grid-column:1/-1; background:radial-gradient(240px 160px at 85% 0%,rgba(243,215,127,.5),transparent 70%),linear-gradient(150deg,#0f7a63,#08463a); }

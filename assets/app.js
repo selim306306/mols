@@ -686,8 +686,25 @@
   if (nav && navToggle) navToggle.addEventListener('click', function () { nav.classList.toggle('open'); });
   if (nav) nav.addEventListener('click', function (e) { if (e.target.tagName === 'A') nav.classList.remove('open'); });
   var toTop = $('#to-top');
-  window.addEventListener('scroll', function () { toTop.hidden = window.scrollY < 500; });
+  // v66: الزرار العائم ميقفش فوق كروت الفهرس على الموبايل (بيختفي جوه الفهرس ويرجع بعديه)
+  function syncTop() {
+    if (!toTop) return;
+    var show = window.scrollY >= 500;
+    if (show && window.innerWidth <= 720) {
+      var cat = document.getElementById('catalog');
+      if (cat && !cat.hidden) {
+        var r = toTop.getBoundingClientRect(), q = cat.getBoundingClientRect();
+        if (!(q.bottom < r.top || q.top > r.bottom)) show = false;
+      }
+    }
+    toTop.hidden = !show;
+  }
+  window.addEventListener('scroll', syncTop);
+  window.addEventListener('resize', syncTop);
+  setTimeout(syncTop, 800);
   toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  var catTopLink = document.getElementById('cat-top-link');
+  if (catTopLink) catTopLink.addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
 })();
 
 (function () {

@@ -255,3 +255,8 @@
   .to-top, #to-top{ inset-inline-end: 12px; bottom: 16px; }
   #catalog .books-grid{ padding-bottom: 88px; }
 }
+
+/* v66: رابط العودة لأعلى في آخر الفهرس (بدل الزرار العائم اللي بيختفي جوه الفهرس) */
+.cat-top{ text-align:center; margin: 6px 0 4px; }
+.cat-top a{ display:inline-flex; align-items:center; min-height:44px; padding:0 18px; border-radius:999px; border:1.5px solid rgba(14,47,112,.25); color: var(--navy); font-weight:800; font-size:14.5px; text-decoration:none; }
+.cat-top a:hover{ border-color: var(--teal); color: var(--teal-dark); }

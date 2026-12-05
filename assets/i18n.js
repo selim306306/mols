@@ -329,12 +329,23 @@
     return out.replace(/\s+/g, ' ').trim();
   }
 
-  var INF = [[' من أصل ', ' of '], [' كتاباً', ' books'], ['الرف: ', 'Shelf: '], [' — تُجهَّز الكتب المحجوزة للاستلام في هذه الأيام', ' — reserved books are prepared for pickup on those days']];
+  var INF = [[' من أصل ', ' of '], [' كتاباً', ' books'], ['الرف: ', 'Shelf: '], ['وكيل المرحلة الابتدائية: ', 'Primary stage deputy: '], ['وكيل المدرسة: ', 'School deputy: '], [' — تُجهَّز الكتب المحجوزة للاستلام في هذه الأيام', ' — reserved books are prepared for pickup on those days']];
   var DIGITS = {'\u0660':'0','\u0661':'1','\u0662':'2','\u0663':'3','\u0664':'4','\u0665':'5','\u0666':'6','\u0667':'7','\u0668':'8','\u0669':'9','\u06F0':'0','\u06F1':'1','\u06F2':'2','\u06F3':'3','\u06F4':'4','\u06F5':'5','\u06F6':'6','\u06F7':'7','\u06F8':'8','\u06F9':'9'};
   function latn(s) { return s.replace(/[\u0660-\u0669\u06F0-\u06F9]/g, function (c) { return DIGITS[c] || c; }); }
+  var UNIT = {en:['unit','units'],fr:['unité','unités'],de:['Einheit','Einheiten'],es:['unidad','unidades']};
+  var LESS = {en:['lesson','lessons'],fr:['leçon','leçons'],de:['Lektion','Lektionen'],es:['lección','lecciones']};
+  var EXAM = {en:['exam','exams'],fr:['examen','examens'],de:['Prüfung','Prüfungen'],es:['examen','exámenes']};
+  function pick(pair,n){ return n==1?pair[0]:pair[1]; }
   var SLOT = { en: 'Slot N is empty. Tap to choose a card', fr: 'La case N est vide. Touchez pour choisir une carte', de: 'Feld N ist leer. Zum Auswählen einer Karte tippen', es: 'El hueco N está vacío. Toca para elegir una tarjeta' };
   function tr(bs, lang) {
     var d = D[lang] || D.ar, work = bs, out;
+    if (lang !== 'ar') {
+      var cnt = bs.match(/^([\u0660-\u0669\d]+)\s*وحدات\s*·\s*([\u0660-\u0669\d]+)\s*دروس\s*·\s*([\u0660-\u0669\d]+)\s*امتحان$/);
+      if (cnt) {
+        var n1=+latn(cnt[1]), n2=+latn(cnt[2]), n3=+latn(cnt[3]);
+        return n1+' '+pick(UNIT[lang]||UNIT.en,n1)+' · '+n2+' '+pick(LESS[lang]||LESS.en,n2)+' · '+n3+' '+pick(EXAM[lang]||EXAM.en,n3);
+      }
+    }
     if (lang !== 'ar' && /^[\u060C\u061B\u061F\s]+$/.test(bs)) return bs.replace(/\u060C/g, ',').replace(/\u061B/g, ';').replace(/\u061F/g, '?');
     for (var ii = 0; ii < INF.length; ii++) work = work.split(INF[ii][0]).join(INF[ii][1]);
     var key = TXT[work] || TXT[bs];
@@ -486,6 +497,15 @@
         AO.set(el, store);
       }
     })();
+    if (lang !== 'ar') {
+      var dw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), dn;
+      while ((dn = dw.nextNode())) {
+        var dv = dn.nodeValue || '';
+        if (!/[\u0660-\u0669\u06F0-\u06F9]/.test(dv)) continue;
+        var nv = latn(dv);
+        if (nv !== dv) dn.nodeValue = nv;
+      }
+    }
     var miss = [];
     Object.keys(D.ar).forEach(function (k) { if (!d[k]) miss.push(k); });
     if (miss.length) { try { console.warn('i18n missing (' + lang + '):', miss.join(',')); } catch (e) {} }
@@ -1593,7 +1613,7 @@
     "dq_016": {ar:"لا سحب وإفلات",en:"No drag and drop",fr:"Pas de glisser-déposer",de:"Kein Ziehen und Ablegen",es:"Sin arrastrar y soltar"},
     "dq_017": {ar:"كل التفاعلات بضغطة واحدة (WCAG 2.5.7).",en:"Every interaction is a single press (WCAG 2.5.7).",fr:"Toutes les interactions se font d un seul appui (WCAG 2.5.7).",de:"Alle Interaktionen sind ein einzelner Tipp (WCAG 2.5.7).",es:"Todas las interacciones son una sola pulsación (WCAG 2.5.7)."},
     "dq_018": {ar:"مفيش موارد خارجية",en:"No external resources",fr:"Aucune ressource externe",de:"Keine externen Ressourcen",es:"Sin recursos externos"},
-    "dq_019": {ar:"لا صور ولا خطوط ولا سكربتات من الإنترنت. خط Tajawal محلي. الروابط الخارجية الوحيدة هي المصادر في صفحة المعلم والأقسام.",en:"No images, fonts or scripts from the internet. The Tajawal font is local. The only external links are the sources on the teacher page and the sections.",fr:"Aucune image, police ou script venant d internet. La police Tajawal est locale. Les seuls liens externes sont les sources de la page enseignant et des sections.",de:"Keine Bilder, Schriften oder Skripte aus dem Internet. Die Schrift Tajawal ist lokal. Externe Links gibt es nur zu den Quellen auf der Lehrerseite und in den Bereichen.",es:"Sin imágenes, fuentes ni scripts de internet. La fuente Tajawal es local. Los únicos enlaces externos son las fuentes de la página del docente y de las secciones."},
+    "dq_019": {ar:"لا صور ولا خطوط ولا سكربتات من الإنترنت. خط Tajawal محلي. الروابط الخارجية الوحيدة هي المصادر في صفحة المعلم والأقسام.",en:"No images, fonts or scripts from the internet. The Tajawal font is local. The only external links are the sources listed on the teacher page and on the section pages.",fr:"Aucune image, police ou script venant d internet. La police Tajawal est locale. Les seuls liens externes sont les sources citées sur la page enseignant et dans les pages des sections.",de:"Keine Bilder, Schriften oder Skripte aus dem Internet. Die Schrift Tajawal ist lokal. Externe Links gibt es nur zu den Quellen, die auf der Lehrerseite und auf den Bereichsseiten genannt sind.",es:"Sin imágenes, fuentes ni scripts de internet. La fuente Tajawal es local. Los únicos enlaces externos son las fuentes citadas en la página del docente y en las páginas de las secciones."},
     "dq_020": {ar:"RTL والمصطلحات",en:"RTL and terminology",fr:"RTL et terminologie",de:"RTL und Begriffe",es:"RTL y terminología"},
     "dq_021": {ar:"كل الصفحات lang=ar dir=rtl. المصطلحات: «ذوو الهمم»، «ضعاف السمع»، «الصم».",en:"All pages are lang=ar dir=rtl. Terminology: people of determination, children with hearing loss, deaf.",fr:"Toutes les pages sont lang=ar dir=rtl. Terminologie : personnes en situation de handicap, malentendants, sourds.",de:"Alle Seiten sind lang=ar dir=rtl. Begriffe: Menschen mit Beeinträchtigung, Kinder mit Hörverlust, gehörlos.",es:"Todas las páginas son lang=ar dir=rtl. Terminología: personas con capacidades diferentes, con pérdida auditiva, sordas."},
     "dq_022": {ar:"قياسات التباين",en:"Contrast measurements",fr:"Mesures de contraste",de:"Kontrastmessungen",es:"Mediciones de contraste"},
@@ -1788,6 +1808,68 @@
     "ab_strat_aria": {ar:"الاستراتيجية التي يقوم عليها الموقع",en:"The strategy behind the site",fr:"La stratégie du site",de:"Die Strategie hinter der Website",es:"La estrategia del sitio"}
   };
   Object.keys(X14).forEach(function (k) { ['ar','en','fr','de','es'].forEach(function (l) { if (D[l] && X14[k][l]) D[l][k] = X14[k][l]; }); TXT[X14[k].ar] = k; });
+
+  var X15 = {
+    "cv_sub":{ar:"منهج التربية المكتبية 2026/2027 مرتبًا بالمراحل والصفوف: الأهداف، وحدات، دروس، شرح لكل درس للتلاميذ، وامتحانات بمفاتيح إجابة.",en:"The library-education curriculum for 2026/2027, arranged by stage and grade: goals, units, lessons, an explanation of every lesson for students, and exams with answer keys.",fr:"Le programme d éducation documentaire 2026/2027, classé par cycle et par classe : objectifs, unités, leçons, une explication de chaque leçon pour les élèves, et des examens avec corrigés.",de:"Der Lehrplan für Bibliothekskunde 2026/2027, nach Stufen und Klassen geordnet: Ziele, Einheiten, Lektionen, eine Erklärung jeder Lektion für die Schülerinnen und Schüler sowie Prüfungen mit Lösungen.",es:"El plan de educación bibliotecaria 2026/2027, ordenado por etapas y grados: objetivos, unidades, lecciones, una explicación de cada lección para los estudiantes y exámenes con claves de respuestas."},
+    "cv_subject":{ar:"المادة: التربية المكتبية",en:"Subject: Library education",fr:"Matière : Éducation documentaire",de:"Fach: Bibliothekskunde",es:"Materia: Educación bibliotecaria"},
+    "cv_year":{ar:"العام الدراسي: 2026/2027",en:"School year: 2026/2027",fr:"Année scolaire : 2026/2027",de:"Schuljahr: 2026/2027",es:"Curso escolar: 2026/2027"},
+    "cv_term":{ar:"الفصل الدراسي: الأول",en:"Term: first",fr:"Trimestre : premier",de:"Halbjahr: erstes",es:"Trimestre: primero"},
+    "cv_stage_kg":{ar:"رياض الأطفال",en:"Kindergarten",fr:"Maternelle",de:"Kindergarten",es:"Jardín de infancia"},
+    "cv_stage_pri":{ar:"المرحلة الابتدائية",en:"Primary stage",fr:"Cycle primaire",de:"Grundstufe",es:"Etapa primaria"},
+    "cv_stage_prep":{ar:"المرحلة الإعدادية",en:"Preparatory stage",fr:"Cycle préparatoire",de:"Mittelstufe",es:"Etapa preparatoria"},
+    "cv_stage_sec":{ar:"المرحلة الثانوية",en:"Secondary stage",fr:"Cycle secondaire",de:"Oberstufe",es:"Etapa secundaria"},
+    "cv_open":{ar:"افتح المنهج ←",en:"Open the curriculum →",fr:"Ouvrir le programme →",de:"Lehrplan öffnen →",es:"Abrir el plan →"},
+    "cv_note":{ar:"ملاحظة:",en:"Note:",fr:"Remarque :",de:"Hinweis:",es:"Nota:"},
+    "cv_month":{ar:"التوزيع الشهري المعتمد فقط — الشرح والامتحانات لسه",en:"Approved monthly plan only — the explanations and exams are not ready yet",fr:"Seule la répartition mensuelle approuvée — les explications et les examens ne sont pas encore prêts",de:"Nur die genehmigte Monatsverteilung — Erklärungen und Prüfungen folgen noch",es:"Solo la distribución mensual aprobada: las explicaciones y los exámenes aún no están"},
+    "cv_src":{ar:"المحتوى منقول من المناهج التي أرسلها أمين المكتبة (كتب وزارة التربية والتعليم وتعليمات التوجيه)، والشرح والأسئلة مكتوبة للطلاب على كل درس. الصفوف التي لم يصل منهجها بعد تظهر هنا فور وصوله.",en:"The content is taken from the curricula sent by the librarian (Ministry of Education books and guidance notes), and the explanations and questions are written for students for every lesson. Grades whose curriculum has not arrived yet appear here as soon as it does.",fr:"Le contenu provient des programmes envoyés par le bibliothécaire (manuels du ministère de l Éducation et notes d orientation) ; les explications et les questions sont rédigées pour les élèves, leçon par leçon. Les classes dont le programme n est pas encore arrivé apparaissent ici dès sa réception.",de:"Die Inhalte stammen aus den vom Bibliothekar gesendeten Lehrplänen (Bücher des Bildungsministeriums und Hinweise der Schulaufsicht); die Erklärungen und Fragen sind für die Schülerinnen und Schüler zu jeder Lektion geschrieben. Klassen, deren Lehrplan noch nicht vorliegt, erscheinen hier, sobald er eintrifft.",es:"El contenido procede de los planes enviados por el bibliotecario (libros del Ministerio de Educación e indicaciones de la inspección); las explicaciones y preguntas están escritas para los estudiantes en cada lección. Los grados cuyo plan aún no ha llegado aparecen aquí en cuanto llegue."},
+    "cv_stages_aria":{ar:"مراحل المنهج",en:"Curriculum stages",fr:"Cycles du programme",de:"Lehrplanstufen",es:"Etapas del plan"},
+    "kg_letter_prompt":{ar:"المس الحرف اللي الكلمة بتبدأ بيه",en:"Tap the letter the word starts with",fr:"Touchez la lettre par laquelle le mot commence",de:"Tippe den Buchstaben an, mit dem das Wort beginnt",es:"Toca la letra con la que empieza la palabra"},
+    "kg_count_prompt":{ar:"عُدّ الصور واختار الرقم",en:"Count the pictures and choose the number",fr:"Comptez les images et choisissez le nombre",de:"Zähle die Bilder und wähle die Zahl",es:"Cuenta las imágenes y elige el número"},
+    "kg_word_prompt":{ar:"كوّن الكلمة: المس الحروف بالترتيب",en:"Build the word: tap the letters in order",fr:"Formez le mot : touchez les lettres dans l ordre",de:"Bilde das Wort: tippe die Buchstaben der Reihe nach an",es:"Forma la palabra: toca las letras en orden"},
+    "kg_sent_prompt":{ar:"كوّن الجملة: المس الكلمات بالترتيب",en:"Build the sentence: tap the words in order",fr:"Formez la phrase : touchez les mots dans l ordre",de:"Bilde den Satz: tippe die Wörter der Reihe nach an",es:"Forma la frase: toca las palabras en orden"},
+    "kg_tabs_aria":{ar:"أقسام الأنشطة وأوراق العمل",en:"Activity and worksheet sections",fr:"Sections d activités et de fiches",de:"Bereiche für Aktivitäten und Arbeitsblätter",es:"Secciones de actividades y fichas"},
+    "kg_search_aria":{ar:"بحث في الأنشطة",en:"Search activities",fr:"Rechercher dans les activités",de:"Aktivitäten durchsuchen",es:"Buscar en las actividades"},
+    "kg_section_aria":{ar:"القسم",en:"Section",fr:"Section",de:"Bereich",es:"Sección"},
+    "kg_chips_aria":{ar:"أقسام KG",en:"KG sections",fr:"Sections KG",de:"KG-Bereiche",es:"Secciones de KG"},
+    "kg_search_ph":{ar:"ابحث في الأنشطة",en:"Search activities",fr:"Rechercher des activités",de:"Aktivitäten suchen",es:"Buscar actividades"},
+    "ix_ai_prompt":{ar:"لا تعرف ماذا تقرأ؟ صف اهتماماتك وسيرشّح لك كتباً من مكتبتنا",en:"Not sure what to read? Describe your interests and we will suggest books from our library.",fr:"Vous ne savez pas quoi lire ? Décrivez vos goûts et nous vous proposerons des livres de notre bibliothèque.",de:"Sie wissen nicht, was Sie lesen sollen? Beschreiben Sie Ihre Interessen, und wir schlagen Bücher aus unserer Bibliothek vor.",es:"¿No sabes qué leer? Cuéntanos qué te interesa y te sugeriremos libros de nuestra biblioteca."},
+    "ix_ai_welcome":{ar:"أهلاً بك في مكتبة المدرسة! 📚 أخبرني: ما الذي تحبه؟ قصص مغامرات؟ علوم؟ تاريخ؟ وسأرشح لك books من فهرسنا.",en:"Welcome to the school library! 📚 Tell me: what do you like? Adventure stories? Science? History? I will suggest books from our catalogue.",fr:"Bienvenue à la bibliothèque de l école ! 📚 Dites-moi : qu aimez-vous ? Des récits d aventure ? Les sciences ? L histoire ? Je vous proposerai des livres de notre catalogue.",de:"Willkommen in der Schulbibliothek! 📚 Sag mir: Was magst du? Abenteuergeschichten? Naturwissenschaften? Geschichte? Ich schlage dir Bücher aus unserem Katalog vor.",es:"¡Bienvenido a la biblioteca escolar! 📚 Dime: ¿qué te gusta? ¿Historias de aventuras? ¿Ciencias? ¿Historia? Te recomendaré libros de nuestro catálogo."},
+    "ix_honor_h2":{ar:"لوحة الشرف الأسبوعية",en:"Weekly honour board",fr:"Tableau d honneur hebdomadaire",de:"Wöchentliche Ehrentafel",es:"Cuadro de honor semanal"},
+    "ix_honor_p":{ar:"نجم القراءة لهذا الأسبوع",en:"Reading star of the week",fr:"L étoile de la lecture de la semaine",de:"Lese-Star der Woche",es:"Estrella de la lectura de la semana"},
+    "ix_honor_empty":{ar:"تُعلن لوحة الشرف قريباً — اقرأ أكثر ليكون اسمك هنا! 🏆",en:"The honour board will be announced soon — read more so your name appears here! 🏆",fr:"Le tableau d honneur sera annoncé bientôt — lisez davantage pour que votre nom figure ici ! 🏆",de:"Die Ehrentafel wird bald bekannt gegeben — lies mehr, damit dein Name hier steht! 🏆",es:"El cuadro de honor se anunciará pronto: lee más para que tu nombre aparezca aquí. 🏆"},
+    "ix_about_h2":{ar:"عن المدرسة والمكتبة",en:"About the school and the library",fr:"À propos de l école et de la bibliothèque",de:"Über die Schule und die Bibliothek",es:"Sobre la escuela y la biblioteca"},
+    "ix_days":{ar:"يومي الاثنين والخميس",en:"Mondays and Thursdays",fr:"Les lundis et jeudis",de:"Montags und donnerstags",es:"Lunes y jueves"},
+    "ix_certs_h2":{ar:"شهادات وإنجازات أمين المكتبة",en:"Librarian certificates and achievements",fr:"Certificats et réalisations du bibliothécaire",de:"Zeugnisse und Leistungen des Bibliothekars",es:"Certificados y logros del bibliotecario"},
+    "ix_certs_p":{ar:"الأستاذ محمد حامد، أخصائي مكتبات",en:"Mr Mohamed Hamed, librarian",fr:"M. Mohamed Hamed, bibliothécaire",de:"Herr Mohamed Hamed, Bibliothekar",es:"Sr. Mohamed Hamed, bibliotecario"},
+    "ix_ach_h3":{ar:"إنجازات موثّقة",en:"Documented achievements",fr:"Réalisations documentées",de:"Belegte Leistungen",es:"Logros documentados"},
+    "ix_ach1":{ar:"المركز الخامس على مستوى الجمهورية في مسابقة الأخصائي المثالي، العام الدراسي 2023 / 2024.",en:"Fifth place nationwide in the Ideal Librarian competition, school year 2023 / 2024.",fr:"Cinquième place au niveau national au concours du bibliothécaire modèle, année scolaire 2023 / 2024.",de:"Fünfter Platz landesweit im Wettbewerb Vorbildlicher Bibliothekar, Schuljahr 2023 / 2024.",es:"Quinto puesto a nivel nacional en el concurso del bibliotecario modelo, curso 2023 / 2024."},
+    "ix_ach2":{ar:"إتمام تدريب eLibraryUSA، إبريل 2026.",en:"Completed the eLibraryUSA training, April 2026.",fr:"Formation eLibraryUSA terminée, avril 2026.",de:"eLibraryUSA-Schulung abgeschlossen, April 2026.",es:"Formación eLibraryUSA completada, abril de 2026."},
+    "ix_ach3":{ar:"المشاركة في برنامج المهارات الرقمية للجمهور المتخصص، المركز الأمريكي بالقاهرة، 25 و26 إبريل 2026.",en:"Took part in the digital skills programme for specialist audiences, the American Center in Cairo, 25 and 26 April 2026.",fr:"Participation au programme de compétences numériques pour publics spécialisés, Centre américain du Caire, 25 et 26 avril 2026.",de:"Teilnahme am Programm Digitale Kompetenzen für Fachpublikum, Amerikanisches Zentrum in Kairo, 25. und 26. April 2026.",es:"Participación en el programa de competencias digitales para públicos especializados, Centro Americano de El Cairo, 25 y 26 de abril de 2026."},
+    "ix_cert_hint":{ar:"اضغط على أي شهادة لتكبيرها.",en:"Tap any certificate to enlarge it.",fr:"Touchez un certificat pour l agrandir.",de:"Tippe ein Zeugnis an, um es zu vergrößern.",es:"Toca cualquier certificado para ampliarlo."},
+    "ix_cap1":{ar:"شهادة شكر وتقدير: المركز الخامس، الأخصائي المثالي 2023 / 2024",en:"Certificate of appreciation: fifth place, Ideal Librarian 2023 / 2024",fr:"Certificat de remerciement : cinquième place, bibliothécaire modèle 2023 / 2024",de:"Anerkennungsurkunde: fünfter Platz, Vorbildlicher Bibliothekar 2023 / 2024",es:"Certificado de agradecimiento: quinto puesto, bibliotecario modelo 2023 / 2024"},
+    "ix_cap2":{ar:"شهادة إتمام تدريب eLibraryUSA",en:"eLibraryUSA training completion certificate",fr:"Certificat de fin de formation eLibraryUSA",de:"Teilnahmebescheinigung eLibraryUSA",es:"Certificado de finalización de la formación eLibraryUSA"},
+    "ix_cap3":{ar:"شهادة مشاركة: المهارات الرقمية، المركز الأمريكي بالقاهرة",en:"Certificate of participation: digital skills, the American Center in Cairo",fr:"Certificat de participation : compétences numériques, Centre américain du Caire",de:"Teilnahmebescheinigung: Digitale Kompetenzen, Amerikanisches Zentrum in Kairo",es:"Certificado de participación: competencias digitales, Centro Americano de El Cairo"},
+    "ix_search_aria":{ar:"بحث في الفهرس",en:"Search the catalogue",fr:"Rechercher dans le catalogue",de:"Im Katalog suchen",es:"Buscar en el catálogo"},
+    "ix_search_btn":{ar:"بحث",en:"Search",fr:"Rechercher",de:"Suchen",es:"Buscar"},
+    "ix_feat_aria":{ar:"أقسام مميزة",en:"Featured sections",fr:"Sections en vedette",de:"Ausgewählte Bereiche",es:"Secciones destacadas"},
+    "ix_tiles_aria":{ar:"خدمات المكتبة",en:"Library services",fr:"Services de la bibliothèque",de:"Bibliotheksdienste",es:"Servicios de la biblioteca"},
+    "ix_grp1":{ar:"مجموعة 1",en:"Group 1",fr:"Groupe 1",de:"Gruppe 1",es:"Grupo 1"},
+    "ix_grp2":{ar:"مجموعة 2",en:"Group 2",fr:"Groupe 2",de:"Gruppe 2",es:"Grupo 2"},
+    "ix_grp3":{ar:"مجموعة 3",en:"Group 3",fr:"Groupe 3",de:"Gruppe 3",es:"Grupo 3"},
+    "ix_grp4":{ar:"مجموعة 4",en:"Group 4",fr:"Groupe 4",de:"Gruppe 4",es:"Grupo 4"},
+    "ix_grp5":{ar:"مجموعة 5",en:"Group 5",fr:"Groupe 5",de:"Gruppe 5",es:"Grupo 5"},
+    "ix_zoom1":{ar:"تكبير شهادة الشكر والتقدير",en:"Enlarge the certificate of appreciation",fr:"Agrandir le certificat de remerciement",de:"Anerkennungsurkunde vergrößern",es:"Ampliar el certificado de agradecimiento"},
+    "ix_zoom2":{ar:"تكبير شهادة eLibraryUSA",en:"Enlarge the eLibraryUSA certificate",fr:"Agrandir le certificat eLibraryUSA",de:"eLibraryUSA-Urkunde vergrößern",es:"Ampliar el certificado eLibraryUSA"},
+    "ix_zoom3":{ar:"تكبير شهادة المركز الأمريكي بالقاهرة",en:"Enlarge the American Center in Cairo certificate",fr:"Agrandir le certificat du Centre américain du Caire",de:"Urkunde des Amerikanischen Zentrums in Kairo vergrößern",es:"Ampliar el certificado del Centro Americano de El Cairo"},
+    "ix_alt1":{ar:"شهادة شكر وتقدير من الإدارة العامة للمكتبات: المركز الخامس في مسابقة الأخصائي المثالي",en:"Certificate of appreciation from the General Administration of Libraries: fifth place in the Ideal Librarian competition",fr:"Certificat de remerciement de la direction générale des bibliothèques : cinquième place au concours du bibliothécaire modèle",de:"Anerkennungsurkunde der Generalverwaltung der Bibliotheken: fünfter Platz im Wettbewerb Vorbildlicher Bibliothekar",es:"Certificado de agradecimiento de la Dirección General de Bibliotecas: quinto puesto en el concurso del bibliotecario modelo"},
+    "ix_alt2":{ar:"شهادة إتمام تدريب eLibraryUSA",en:"eLibraryUSA training completion certificate",fr:"Certificat de fin de formation eLibraryUSA",de:"Teilnahmebescheinigung eLibraryUSA",es:"Certificado de finalización de la formación eLibraryUSA"},
+    "ix_alt3":{ar:"شهادة مشاركة من المركز الأمريكي بالقاهرة في المهارات الرقمية",en:"Certificate of participation from the American Center in Cairo in digital skills",fr:"Certificat de participation du Centre américain du Caire en compétences numériques",de:"Teilnahmebescheinigung des Amerikanischen Zentrums in Kairo für Digitale Kompetenzen",es:"Certificado de participación del Centro Americano de El Cairo en competencias digitales"},
+    "ix_ph1":{ar:"اكتب اسم كتاب أو مؤلف أو موضوع…",en:"Type a book title, author or subject…",fr:"Saisissez un titre, un auteur ou un sujet…",de:"Buchtitel, Autor oder Thema eingeben…",es:"Escribe un título, autor o tema…"},
+    "ix_ph2":{ar:"مثال: أحب القصص عن الفضاء والعلماء…",en:"Example: I like stories about space and scientists…",fr:"Exemple : j aime les histoires sur l espace et les scientifiques…",de:"Beispiel: Ich mag Geschichten über das Weltall und Wissenschaftler…",es:"Ejemplo: me gustan las historias sobre el espacio y los científicos…"},
+    "ix_ph3":{ar:"ابحث عن الكتاب في الفهرس…",en:"Search for the book in the catalogue…",fr:"Cherchez le livre dans le catalogue…",de:"Suche das Buch im Katalog…",es:"Busca el libro en el catálogo…"},
+    "ix_ph4":{ar:"اسم الطالب / المعلم",en:"Student / teacher name",fr:"Nom de l élève / de l enseignant",de:"Name der Schülerin oder des Schülers / der Lehrkraft",es:"Nombre del estudiante / docente"}
+  };
+  Object.keys(X15).forEach(function (k) { ['ar','en','fr','de','es'].forEach(function (l) { if (D[l] && X15[k][l]) D[l][k] = X15[k][l]; }); TXT[X15[k].ar] = k; });
 
   function boot() { build(); apply(get());
     var t; try { new MutationObserver(function(){ clearTimeout(t); t = setTimeout(function(){ sweep(get()); }, 200); }).observe(document.body, { childList: true, subtree: true, characterData: true }); } catch (e) {}

@@ -1,3 +1,10 @@
+  function kgaCount(a, b) {
+    var l = 'ar';
+    try { l = sessionStorage.getItem('mols.lang') || 'ar'; } catch (e) {}
+    if (l === 'ar') return num(a) + ' من ' + num(b);
+    var ofw = { en: ' of ', fr: ' sur ', de: ' von ', es: ' de ' }[l] || ' of ';
+    return a + ofw + b;
+  }
 /* أنشطة KG التفاعلية — حروف عربي، ABC، أرقام، كوّن كلمة، كوّن جملة
    كلها لمس على الموبايل، وتعمل أوفلاين بدون أي مكتبة خارجية. */
 (function () {
@@ -63,7 +70,7 @@
     var i = 0, right = 0;
     function paint() {
       var it = items[i];
-      ui.count.textContent = num(i + 1) + ' من ' + num(items.length);
+      ui.count.textContent = kgaCount(i + 1, items.length);
       ui.prompt.innerHTML = opts.prompt;
       ui.stage.innerHTML = '';
       ui.opts.innerHTML = '';
@@ -120,7 +127,7 @@
     function paint() {
       var parts = items[i];
       var pos = 0;
-      ui.count.textContent = num(i + 1) + ' من ' + num(items.length);
+      ui.count.textContent = kgaCount(i + 1, items.length);
       ui.prompt.innerHTML = opts.prompt;
       ui.stage.innerHTML = '<div class="kga-slots" id="kga-slots"></div>';
       ui.opts.innerHTML = '';

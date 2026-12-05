@@ -323,11 +323,11 @@
 [dir="auto"]{unicode-bidi:plaintext;text-align:start}
 
 /* language switcher (i18n) */
-.mols-langwrap{display:flex;align-items:center;gap:6px;margin-inline-start:auto}
-.mols-langwrap select{font-family:inherit;font-size:13px;font-weight:700;color:#12335f;background:#fff;border:1.5px solid #c9d6e8;border-radius:10px;padding:5px 8px;cursor:pointer;max-width:130px}
+.mols-langwrap{display:flex;align-items:center;gap:4px;margin-inline-start:auto;flex:0 0 auto}
+.mols-langwrap select{font-family:inherit;font-size:11px;font-weight:700;color:#12335f;background:#fff;border:1px solid #c9d6e8;border-radius:8px;padding:2px 4px;cursor:pointer;max-width:92px;height:26px;line-height:1}
 .mols-langwrap select:focus-visible{outline:3px solid #d9a52c;outline-offset:2px}
 html:not([lang="ar"]) .hdr-c__top{font-size:12px}
-html:not([lang="ar"]) .hdr-c__gov,html:not([lang="ar"]) .hdr-c__by{white-space:normal;line-height:1.25}
+html:not([lang="ar"]) .hdr-c__gov,html:not([lang="ar"]) .hdr-c__by{white-space:nowrap;line-height:1.25}
 html:not([lang="ar"]) .hdr-c__name{font-size:19px;line-height:1.3}
 /* LTR: flip the RTL arrow glyphs so they point forward */
 html[dir="ltr"] .feat-go svg,html[dir="ltr"] .ph-ar svg,html[dir="ltr"] .hh-hero a svg{transform:scaleX(-1)}

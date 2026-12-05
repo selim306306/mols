@@ -34,13 +34,13 @@ G.count={id:'count',t:'choose',gen:function(l){var max=[3,5,9][l],n=1+K.rnd(max)
  return {prompt:EN()?'Count and choose the number':'عدّ واختار الرقم',show:'<div style="font-size:42px;line-height:1.3">'+new Array(n+1).join(e)+'</div>',options:o.map(function(z){return opt(EN()?String(z):K.num(z),z===n)})}}};
 G.nummatch={id:'nummatch',t:'match',gen:function(l){var n=[3,4,5][l],ns=A([1,2,3,4,5,6,7,8,9],n),e=NUMEM[K.rnd(NUMEM.length)];return {prompt:EN()?'Match the number with the count':'وصّل الرقم بعدد الأشياء',pairs:ns.map(function(z){return {l:EN()?String(z):K.num(z),r:'<span style="font-size:22px">'+new Array(z+1).join(e)+'</span>'}})}}};
 var OBJ=['🍎','🚗','⭐','🐟','🏠','🎈','🐢','🔔','🦋','🌙'];
-G.shadow={id:'shadow',t:'match',gen:function(l){var n=[3,4,5][l];return {prompt:'وصّل الصورة بظلها',pairs:A(OBJ,n).map(function(x){return {l:x,r:'<span class="shadow">'+x+'</span>'}})}}};
+G.shadow={id:'shadow',t:'match',gen:function(l){var n=[3,4,5][l];return {prompt:EN()?'Match the picture with its shadow':'وصّل الصورة بظلها',pairs:A(OBJ,n).map(function(x){return {l:x,r:'<span class="shadow">'+x+'</span>'}})}}};
 var GRP={'فواكه':['🍎','🍌','🍇','🍓','🍊'],'حيوانات':['🐱','🐶','🐘','🐑','🐴'],'مواصلات':['🚗','🚌','✈️','🚲','🚂'],'أدوات مدرسة':['✏️','📖','📏','🎒','✂️']};
 G.odd={id:'odd',t:'choose',gen:function(l){var ks=Object.keys(GRP),a=ks[K.rnd(4)],b=ks.filter(function(z){return z!==a})[K.rnd(3)];var n=[2,3,3][l];var s=A(GRP[a],n),od=GRP[b][K.rnd(5)];
- return {prompt:'مين الدخيل؟ (مش من نفس النوع)',options:s.map(function(x){return opt(x,false)}).concat([opt(od,true)])}}};
+ return {prompt:EN()?'Which one does not belong?':'مين الدخيل؟ (مش من نفس النوع)',options:s.map(function(x){return opt(x,false)}).concat([opt(od,true)])}}};
 G.memory={id:'memory',t:'memory',pool:['🐰','🐱','🦆','🐘','🍎','🍌','🍇','🐟','🐝','🌹','🚗','⭐']};
 var SEQ=[['🌱','🌿','🌻'],['🥚','🐣','🐥'],['🚰','🧼','🙌'],['🌅','🏫','🌙'],['🥛','🍞','🪥','😴'],['🛏️','👕','🎒','🚌']];
-G.order={id:'order',t:'order',gen:function(l){var pool=l===0?SEQ.slice(0,4):SEQ;var s=pool[K.rnd(pool.length)];return {prompt:'رتّب الصور: إيه اللي حصل الأول؟',steps:s}}};
+G.order={id:'order',t:'order',gen:function(l){var pool=l===0?SEQ.slice(0,4):SEQ;var s=pool[K.rnd(pool.length)];return {prompt:EN()?'Put the pictures in order: what happened first?':'رتّب الصور: إيه اللي حصل الأول؟',steps:s}}};
 G.maze={id:'maze',t:'maze'};
 
 /* tools */

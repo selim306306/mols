@@ -3,7 +3,7 @@
   'use strict';
 
   var DATA_URL = 'data/portal-data.json?v=' + Date.now();
-  var state = { data: null, books: [], topic: '', query: '', showcaseIdx: 0, showcaseTimer: null };
+  var state = { data: null, books: [], topic: '', query: '', showcaseIdx: 0, showcaseTimer: null, demo: '' };
 
   var GRADIENTS = [
     'linear-gradient(150deg,#1f3a5f,#12a594)',
@@ -42,6 +42,7 @@
     renderAbout(data);
     buildDatalist();
     renderHome(data);
+    loadDemoCatalog();
   }).catch(function () {
     $('#catalog-empty').hidden = false;
   });
@@ -512,6 +513,53 @@
     });
   }
 
+  /* ---------- بيانات تجريبية ----------
+     كل الكتب المعروضة قبل وصول كتالوج فهرس الرسمي بتتقرأ من ملف واحد منفصل عن الكود:
+     data/demo-catalog.json  —  لما يوصل الكتالوج الحقيقي: استبدل books جوه الملف ده
+     وغيّر demo إلى false، ومش محتاج تلمس أي كود ولا تصميم. */
+  var DEMO_URL = 'data/demo-catalog.json';
+  function loadDemoCatalog() {
+    if (state.books.length) return;
+    fetch(DEMO_URL + '?v=' + Date.now()).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (!j || !Array.isArray(j.books) || !j.books.length) return;
+      state.books = j.books;
+      state.demo = j.demo === false ? '' : (j.demoNote || 'بيانات تجريبية');
+      renderShowcase();
+      renderTopics();
+      renderCatalog();
+      buildDatalist();
+      renderHome(state.data || {});
+      renderDemoNote();
+    }).catch(function () {});
+  }
+  function renderDemoNote() {
+    if (!state.demo) return;
+    if (!document.getElementById('demo-note-showcase')) {
+      var head = document.querySelector('#showcase-section .section-head');
+      if (head) {
+        var p = el('p', 'muted', esc(state.demo));
+        p.id = 'demo-note-showcase'; p.style.marginTop = '8px';
+        head.appendChild(p);
+      }
+    }
+    if (!document.getElementById('demo-note-latest')) {
+      var le = document.getElementById('latest-empty');
+      if (le && le.parentNode) {
+        var q = el('p', 'muted', esc(state.demo));
+        q.id = 'demo-note-latest'; q.style.margin = '10px 16px 16px'; q.style.textAlign = 'center';
+        le.parentNode.insertBefore(q, le.nextSibling);
+      }
+    }
+    if (!document.getElementById('demo-note-catalog')) {
+      var ch = document.querySelector('#catalog .section-head');
+      if (ch) {
+        var r = el('p', 'muted', esc(state.demo));
+        r.id = 'demo-note-catalog'; r.style.marginTop = '8px';
+        ch.appendChild(r);
+      }
+    }
+  }
+
   /* ---------- honor board ---------- */
   function renderHonor(d) {
     var h = d.honor || {};
@@ -568,7 +616,9 @@
     var lcn = $('#lib-card-name'); if (lcn && lib.name) lcn.textContent = lib.name;
     // stats strip: only real, non-zero numbers
     var s = d.stats || {};
-    var count = { books: Math.max(parseInt(s.books, 10) || 0, state.books.length), students: parseInt(s.students, 10) || 0, loans: parseInt(s.loans, 10) || 0 };
+    var realBooks = parseInt(s.books, 10) || 0;
+    // في وضع البيانات التجريبية لا نحسب كتب العرض في عدّاد المكتبة (العدّاد للأرقام الحقيقية فقط)
+    var count = { books: state.demo ? realBooks : Math.max(realBooks, state.books.length), students: parseInt(s.students, 10) || 0, loans: parseInt(s.loans, 10) || 0 };
     var shown = 0;
     document.querySelectorAll('#strip-stats .ss').forEach(function (n) {
       if (n.querySelector('.lv')) { shown++; n.hidden = false; return; }

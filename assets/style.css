@@ -260,3 +260,52 @@
 .cat-top{ text-align:center; margin: 6px 0 4px; }
 .cat-top a{ display:inline-flex; align-items:center; min-height:44px; padding:0 18px; border-radius:999px; border:1.5px solid rgba(14,47,112,.25); color: var(--navy); font-weight:800; font-size:14.5px; text-decoration:none; }
 .cat-top a:hover{ border-color: var(--teal); color: var(--teal-dark); }
+
+/* v67: أنشطة KG التفاعلية (حروف، ABC، أرقام، كوّن كلمة، كوّن جملة) */
+.kga{ background: linear-gradient(180deg,#ffffff,#f7fafc); border: 1.5px solid #dfe7f1; border-radius: 18px; padding: 16px 14px 12px; box-shadow: 0 6px 22px rgba(31,58,95,.07); }
+.kga-prompt{ text-align:center; font-weight: 800; color: var(--navy); font-size: 16.5px; line-height: 1.6; }
+.kga-stage{ display:flex; flex-direction:column; align-items:center; gap: 4px; margin: 10px 0 12px; min-height: 76px; justify-content:center; }
+.kga-emoji{ font-size: 58px; line-height: 1.1; }
+.kga-word{ font-size: 22px; font-weight: 800; color: var(--navy-dark); letter-spacing: .5px; }
+.kga-emojis{ font-size: 34px; line-height: 1.5; text-align:center; word-break: break-word; max-width: 100%; }
+.kga-opts{ display:flex; flex-wrap: wrap; gap: 10px; justify-content:center; }
+.kga-opt{ min-width: 74px; min-height: 58px; padding: 6px 18px; border-radius: 14px; border: 2px solid rgba(31,58,95,.18); background:#fff; color: var(--navy); font: inherit; font-size: 26px; font-weight: 800; cursor: pointer; transition: .15s; touch-action: manipulation; }
+.kga-opt:hover{ border-color: var(--teal); }
+.kga-opt.is-ok{ background:#0f7a63; border-color:#0f7a63; color:#fff; }
+.kga-opt.is-no{ border-color:#dc2626; background:#fef2f2; animation: kgaShake .4s; }
+.kga-opt:disabled{ opacity:.55; }
+.kga-opt.is-ok:disabled{ opacity:1; }
+.kga-chip{ min-height: 52px; padding: 8px 18px; border-radius: 14px; border: 2px solid rgba(31,58,95,.18); background:#fff; color: var(--navy); font: inherit; font-size: 20px; font-weight: 800; cursor: pointer; touch-action: manipulation; transition:.15s; }
+.kga-chip:hover{ border-color: var(--gold); }
+.kga-chip.is-used{ opacity: .25; pointer-events: none; }
+.kga-chip.is-no{ border-color:#dc2626; background:#fef2f2; animation: kgaShake .4s; }
+.kga-slots{ display:flex; flex-wrap: wrap; gap: 8px; justify-content:center; direction: rtl; }
+.kga-slot{ min-width: 54px; min-height: 54px; display:inline-flex; align-items:center; justify-content:center; padding: 4px 12px; border-radius: 12px; border: 2px dashed rgba(31,58,95,.25); background:#f8fafc; color: var(--navy); font-size: 20px; font-weight: 800; }
+.kga-slot.is-filled{ border-style: solid; border-color:#0f7a63; background:#e8f6f2; }
+.kga-fb{ text-align:center; min-height: 26px; font-weight: 800; font-size: 15px; margin-top: 8px; }
+.kga-fb.is-ok{ color:#0f7a63; }
+.kga-fb.is-no{ color:#b91c1c; }
+.kga-bar{ display:flex; align-items:center; justify-content: space-between; gap: 10px; margin-top: 6px; }
+.kga-count{ font-size: 13.5px; font-weight: 700; color: var(--muted); }
+.kga-next{ min-height: 46px; padding: 0 22px; border-radius: 999px; border: 0; background: var(--navy); color:#fff; font: inherit; font-weight: 800; font-size: 15px; cursor: pointer; touch-action: manipulation; }
+.kga-next:hover{ background: var(--teal-dark); }
+.kga-win{ font-size: 30px; font-weight: 800; color: var(--gold); }
+.kg-print-row{ display:flex; justify-content:center; margin-top: 12px; }
+.kg-print{ display:inline-flex; align-items:center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid rgba(31,58,95,.22); color: var(--navy); font-weight: 800; font-size: 14.5px; }
+.kg-print:hover{ border-color: var(--teal); color: var(--teal-dark); }
+.kg-print svg{ width: 18px; height: 18px; }
+@keyframes kgaShake{ 0%,100%{ transform: translateX(0); } 25%{ transform: translateX(-5px); } 75%{ transform: translateX(5px); } }
+@media (max-width: 420px){
+  .kga{ padding: 14px 10px 10px; }
+  .kga-emoji{ font-size: 50px; }
+  .kga-opt{ min-width: 64px; min-height: 54px; font-size: 23px; }
+  .kga-chip{ font-size: 18px; padding: 8px 14px; }
+}
+
+/* v67b: الزرار العائم يختفي وهو فوق أي كارت (بدل ما يغطيه) */
+.to-top.is-under{ opacity: 0 !important; visibility: hidden; pointer-events: none; transform: translateY(8px); }
+.to-top{ transition: opacity .18s, transform .18s, background .2s; }
+
+/* v67c: مرساة صحيحة لأقسام KG الجديدة تحت شريط الشرائح الثابت */
+#kg-en, #kg-num, #kg-word, #kg-sent, #kg-sheets { scroll-margin-top: 150px; }
+@media (max-width: 760px){ #kg-en, #kg-num, #kg-word, #kg-sent, #kg-sheets { scroll-margin-top: 130px; } }

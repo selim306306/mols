@@ -248,3 +248,10 @@
 
 /* deep-link landing: keep target sections clear of the sticky chips bar */
 #kg-games, #kg-coloring, #kg-worksheets, #coloring, #inc { scroll-margin-top: 140px; }
+
+/* v65: زرار «العودة للأعلى» ميقعدش فوق كروت الفهرس على الموبايل */
+.to-top, #to-top{ inset-inline-start: auto; inset-inline-end: 20px; bottom: 20px; }
+@media (max-width: 720px){
+  .to-top, #to-top{ inset-inline-end: 12px; bottom: 16px; }
+  #catalog .books-grid{ padding-bottom: 88px; }
+}

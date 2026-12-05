@@ -337,3 +337,7 @@ html[dir="ltr"] .feat-go{display:inline-block;transform:scaleX(-1)}
 .lb a{display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;line-height:1.15;padding:0 6px;min-height:38px}
 /* credit stays on one line in every language */
 .hdr-c__by{white-space:nowrap;font-size:10.5px;line-height:1.2}
+
+/* overrides: must win over component rules */
+.hdr-c__top .hdr-c__by{white-space:nowrap !important;font-size:10px !important;line-height:1.1 !important;max-width:none !important}
+.lb > a,.lb a{display:flex !important;align-items:center !important;justify-content:center !important;text-align:center !important;font-size:11px !important;line-height:1.1 !important;padding:0 4px !important;min-height:36px !important;height:auto !important}

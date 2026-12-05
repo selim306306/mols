@@ -6,9 +6,15 @@ var LET=[['أ','أرنب','🐰',1],['ب','بطة','🦆',1],['م','موز','�
 var FAM=[['ب','ت','ث','ن','ي'],['ج','ح','خ'],['د','ذ'],['ر','ز'],['س','ش'],['ص','ض'],['ط','ظ'],['ع','غ'],['ف','ق']];
 var LET_EN=[['A','Apple','🍎',1],['B','Ball','⚽',1],['C','Cat','🐱',1],['D','Dog','🐶',1],['E','Egg','🥚',1],['F','Fish','🐟',1],['G','Goat','🐐',1],['H','Hat','🎩',1],['I','Ice','🍦',1],['J','Jam','🍓',1],['K','Kite','🪁',1],['L','Lion','🦁',1],['M','Moon','🌙',1],['N','Nest','🪹',1],['O','Orange','🍊',1],['P','Pen','🖊️',2],['Q','Queen','👑',2],['R','Rabbit','🐰',2],['S','Sun','☀️',2],['T','Tree','🌳',2],['U','Umbrella','☂️',2],['V','Van','🚐',2],['W','Watch','⌚',2],['X','Box','🎁',3],['Y','Yarn','🧶',3],['Z','Zebra','🦓',3]];
 var FAM_EN=[['B','D','P'],['M','N'],['F','V'],['S','Z'],['C','K'],['G','J'],['U','V'],['I','Y'],['A','E'],['O','U'],['W','M'],['L','R']];
+var LET_FR=[['A','Avion','✈️',1],['B','Ballon','🎈',1],['C','Chat','🐱',1],['D','Dauphin','🐬',1],['E','Éléphant','🐘',1],['F','Fleur','🌸',1],['G','Gâteau','🍰',1],['H','Hibou','🦉',1],['I','Igloo','🏔️',1],['J','Jardin','🌳',1],['K','Kangourou','🦘',1],['L','Lion','🦁',1],['M','Montagne','⛰️',2],['N','Nuage','☁️',2],['O','Orange','🍊',2],['P','Poisson','🐟',2],['Q','Quatre','4️⃣',2],['R','Renard','🦊',2],['S','Soleil','☀️',2],['T','Train','🚂',2],['U','Uniforme','👕',3],['V','Voiture','🚗',3],['W','Wagon','🚃',3],['X','Xylophone','🎹',3],['Y','Yaourt','🥛',3],['Z','Zèbre','🦓',3]];
+var LET_DE=[['A','Apfel','🍎',1],['B','Ball','⚽',1],['C','Computer','💻',1],['D','Delfin','🐬',1],['E','Elefant','🐘',1],['F','Fisch','🐟',1],['G','Gabel','🍴',1],['H','Haus','🏠',1],['I','Igel','🦔',1],['J','Joghurt','🥛',1],['K','Katze','🐱',1],['L','Lampe','💡',1],['M','Mond','🌙',2],['N','Nase','👃',2],['O','Orange','🍊',2],['P','Pferd','🐴',2],['Q','Quelle','💧',2],['R','Rose','🌹',2],['S','Sonne','☀️',2],['T','Tisch','🪑',2],['U','Uhr','⌚',3],['V','Vogel','🐦',3],['W','Wolke','☁️',3],['X','Xylophon','🎹',3],['Y','Yak','🐂',3],['Z','Zebra','🦓',3]];
+var WORDS_FR=[['chat','🐱'],['soleil','☀️'],['chien','🐶'],['stylo','🖊️'],['poisson','🐟'],['livre','📖'],['lune','🌙'],['étoile','⭐'],['lait','🥛'],['main','✋'],['arbre','🌳'],['bateau','🚢']];
+var WORDS_DE=[['Katze','🐱'],['Sonne','☀️'],['Hund','🐶'],['Stift','🖊️'],['Fisch','🐟'],['Buch','📖'],['Mond','🌙'],['Stern','⭐'],['Milch','🥛'],['Hand','✋'],['Baum','🌳'],['Schiff','🚢']];
+var COLORS=[{ar:'أحمر',en:'red',fr:'rouge',de:'rot',hex:'#d62828'},{ar:'أزرق',en:'blue',fr:'bleu',de:'blau',hex:'#1d4ed8'},{ar:'أخضر',en:'green',fr:'vert',de:'grün',hex:'#15803d'},{ar:'أصفر',en:'yellow',fr:'jaune',de:'gelb',hex:'#eab308'},{ar:'أسود',en:'black',fr:'noir',de:'schwarz',hex:'#111827'},{ar:'أبيض',en:'white',fr:'blanc',de:'weiß',hex:'#f8fafc'},{ar:'برتقالي',en:'orange',fr:'orange',de:'orange',hex:'#ea580c'},{ar:'بني',en:'brown',fr:'brun',de:'braun',hex:'#78350f'}];
 var L2_EN={'B':[['Ball','⚽'],['Book','📖']],'C':[['Cat','🐱'],['Cake','🍰']],'D':[['Dog','🐶'],['Duck','🦆']],'F':[['Fish','🐟'],['Fox','🦊']],'H':[['Hat','🎩'],['Horse','🐴']],'L':[['Lion','🦁'],['Leaf','🍃']],'M':[['Moon','🌙'],['Milk','🥛']],'P':[['Pen','🖊️'],['Pig','🐷']],'S':[['Sun','☀️'],['Star','⭐']],'T':[['Tree','🌳'],['Train','🚂']]};
-function EN(){return K.lang()==='en'}
-function LETX(){return EN()?LET_EN:LET}
+function GL(){return K.lang()||'ar'}
+function EN(){return GL()==='en'}
+function LETX(){var g=GL();return g==='en'?LET_EN:g==='fr'?LET_FR:g==='de'?LET_DE:LET}
 function pool(l){return LETX().filter(function(x){return x[3]<=l+1})}
 function distract(c,l,n){var pl=pool(l).map(function(x){return x[0]}).filter(function(z){return z!==c});var out=[];
  if(l===2){(EN()?FAM_EN:FAM).forEach(function(f){if(f.indexOf(c)>=0)f.forEach(function(z){if(z!==c&&out.indexOf(z)<0)out.push(z)})});out=K.shuffle(out)}
@@ -20,19 +26,24 @@ function A(t,l){return K.pick(t,l)}
 var G={};
 G.lettermatch={id:'lettermatch',t:'match',gen:function(l){var n=[3,4,5][l];return {prompt:EN()?'Match the letter with its picture: tap the letter then the picture':'وصّل الحرف بصورته: المس الحرف ثم الصورة',pairs:A(pool(l),n).map(function(x){return {l:x[0],r:x[2]+'<small>'+x[1]+'</small>'}})}}};
 G.lettergrab={id:'lettergrab',t:'choose',gen:function(l){var n=[2,3,4][l],pl=pool(l),c=pl[K.rnd(pl.length)][0];var o=[c].concat(distract(c,l,n-1));return {prompt:(EN()?'Tap the letter: ':'المس الحرف: ')+'<b style="font-size:40px">'+c+'</b>',options:o.map(function(x){return opt(x,x===c)})}}};
-G.samesound={id:'samesound',t:'choose',gen:function(l){var L2X=EN()?L2_EN:L2;var ks=Object.keys(L2X),k=ks[K.rnd(ks.length)],w=K.shuffle(L2X[k]),n=[2,3,4][l];var others=[];K.shuffle(ks.filter(function(z){return z!==k})).slice(0,n-1).forEach(function(z){others.push(L2X[z][K.rnd(2)])});
+G.samesound={id:'samesound',t:'choose',gen:function(l){var g=GL();if(g==='fr'||g==='de'){var n2=[2,3,4][l],pl2=pool(l),x2=pl2[K.rnd(pl2.length)];var oth=K.shuffle(pl2.filter(function(z){return z[0]!==x2[0]})).slice(0,n2-1);
+ return {prompt:'مين بيبدأ بنفس الحرف؟',show:x2[2]+'<div style="font-size:20px">'+x2[1]+'</div>',options:[opt(x2[2],true,x2[1])].concat(oth.map(function(o){return opt(o[2],false,o[1])}))}}
+ var L2X=EN()?L2_EN:L2;var ks=Object.keys(L2X),k=ks[K.rnd(ks.length)],w=K.shuffle(L2X[k]),n=[2,3,4][l];var others=[];K.shuffle(ks.filter(function(z){return z!==k})).slice(0,n-1).forEach(function(z){others.push(L2X[z][K.rnd(2)])});
  return {prompt:EN()?'Which one starts with the same sound?':'مين بيبدأ بنفس صوت الصورة دي؟',show:w[0][1]+'<div style="font-size:20px">'+w[0][0]+'</div>',options:[opt(w[1][1],true,w[1][0])].concat(others.map(function(o){return opt(o[1],false,o[0])}))}}};
 G.listen={id:'listen',t:'choose',note:'الصوت بيشتغل لو الجهاز فيه صوت عربي. لو مفيش، بتظهر كلمة معاها الحرف.',gen:function(l){var n=[2,3,4][l],pl=pool(l),x=pl[K.rnd(pl.length)];var o=[x[0]].concat(distract(x[0],l,n-1));
  return {prompt:K.hasSpeech()?(EN()?'Listen and choose':'اسمع الحرف واختار'):(EN()?'The letter that starts the word: '+x[1]+' '+x[2]:'الحرف اللي في أول كلمة: '+x[1]+' '+x[2]),say:(EN()?'Letter '+x[0]+' for '+x[1]:'حرف '+x[0]+' مثل '+x[1]),options:o.map(function(z){return opt(z,z===x[0])})}}};
 var WORDS=[['أرنب','🐰'],['قطة','🐱'],['بطة','🦆'],['فيل','🐘'],['جمل','🐪'],['عنب','🍇'],['موز','🍌'],['سمكة','🐟'],['نحلة','🐝'],['شمس','☀️'],['كتاب','📖'],['ليمون','🍋']];
 var WORDS_EN=[['cat','🐱'],['sun','☀️'],['dog','🐶'],['pen','🖊️'],['fish','🐟'],['book','📖'],['moon','🌙'],['star','⭐'],['milk','🥛'],['hand','✋'],['tree','🌳'],['ship','🚢']];
-G.missing={id:'missing',t:'choose',gen:function(l){var w=(EN()?WORDS_EN:WORDS)[K.rnd((EN()?WORDS_EN:WORDS).length)],chars=w[0].split('').filter(function(c){return 'ةء'.indexOf(c)<0});var m=chars[K.rnd(chars.length)];var idx=w[0].indexOf(m);var disp=w[0].split('').map(function(c,i){return i===idx?'<span style="border-bottom:4px solid #D9A52C;padding:0 14px">&nbsp;</span>':'<span>'+c+'</span>'}).join(' ');
+function WORDX(){var g=GL();return g==='en'?WORDS_EN:g==='fr'?WORDS_FR:g==='de'?WORDS_DE:WORDS}
+G.colors={id:'colors',t:'choose',gen:function(l){var g=GL(),n=[2,3,4][l],sh=K.shuffle(COLORS),c=sh[0],others=sh.slice(1,n),lb=function(x){return x[g]||x.en},sw=function(x){return '<span style="display:block;width:66px;height:66px;border-radius:14px;background:'+x.hex+';border:2px solid #0f2a4a"></span>'};
+ return {prompt:'اختار اللون: <b style="font-size:26px">'+lb(c)+'</b>',options:[{h:sw(c),ok:true}].concat(others.map(function(x){return {h:sw(x),ok:false}}))}}};
+G.missing={id:'missing',t:'choose',gen:function(l){var WX=WORDX(),w=WX[K.rnd(WX.length)],chars=w[0].split('').filter(function(c){return 'ةء'.indexOf(c)<0});var m=chars[K.rnd(chars.length)];var idx=w[0].indexOf(m);var disp=w[0].split('').map(function(c,i){return i===idx?'<span style="border-bottom:4px solid #D9A52C;padding:0 14px">&nbsp;</span>':'<span>'+c+'</span>'}).join(' ');
  var n=[2,3,4][l];var o=[m].concat(distract(m,l,n+2).filter(function(z){return w[0].indexOf(z)<0}).slice(0,n-1));
- return {prompt:EN()?'Which letter is missing?':'إيه الحرف الناقص؟',show:w[1]+'<div style="font-size:44px;direction:'+(EN()?'ltr':'rtl')+'">'+disp+'</div>',options:o.map(function(z){return opt(z,z===m)})}}};
+ return {prompt:'إيه الحرف الناقص؟',show:w[1]+'<div style="font-size:44px;direction:'+(GL()==='ar'?'rtl':'ltr')+'">'+disp+'</div>',options:o.map(function(z){return opt(z,z===m)})}}};
 var NUMEM=['⭐','🍎','🐟','🎈','🌸'];
 G.count={id:'count',t:'choose',gen:function(l){var max=[3,5,9][l],n=1+K.rnd(max),e=NUMEM[K.rnd(NUMEM.length)];var o=[n];while(o.length<3){var z=1+K.rnd(Math.max(max,3)+1);if(o.indexOf(z)<0)o.push(z)}
- return {prompt:EN()?'Count and choose the number':'عدّ واختار الرقم',show:'<div style="font-size:42px;line-height:1.3">'+new Array(n+1).join(e)+'</div>',options:o.map(function(z){return opt(EN()?String(z):K.num(z),z===n)})}}};
-G.nummatch={id:'nummatch',t:'match',gen:function(l){var n=[3,4,5][l],ns=A([1,2,3,4,5,6,7,8,9],n),e=NUMEM[K.rnd(NUMEM.length)];return {prompt:EN()?'Match the number with the count':'وصّل الرقم بعدد الأشياء',pairs:ns.map(function(z){return {l:EN()?String(z):K.num(z),r:'<span style="font-size:22px">'+new Array(z+1).join(e)+'</span>'}})}}};
+ return {prompt:EN()?'Count and choose the number':'عدّ واختار الرقم',show:'<div style="font-size:42px;line-height:1.3">'+new Array(n+1).join(e)+'</div>',options:o.map(function(z){return opt(GL()==='ar'?K.num(z):String(z),z===n)})}}};
+G.nummatch={id:'nummatch',t:'match',gen:function(l){var n=[3,4,5][l],ns=A([1,2,3,4,5,6,7,8,9],n),e=NUMEM[K.rnd(NUMEM.length)];return {prompt:EN()?'Match the number with the count':'وصّل الرقم بعدد الأشياء',pairs:ns.map(function(z){return {l:GL()==='ar'?K.num(z):String(z),r:'<span style="font-size:22px">'+new Array(z+1).join(e)+'</span>'}})}}};
 var OBJ=['🍎','🚗','⭐','🐟','🏠','🎈','🐢','🔔','🦋','🌙'];
 G.shadow={id:'shadow',t:'match',gen:function(l){var n=[3,4,5][l];return {prompt:EN()?'Match the picture with its shadow':'وصّل الصورة بظلها',pairs:A(OBJ,n).map(function(x){return {l:x,r:'<span class="shadow">'+x+'</span>'}})}}};
 var GRP={'فواكه':['🍎','🍌','🍇','🍓','🍊'],'حيوانات':['🐱','🐶','🐘','🐑','🐴'],'مواصلات':['🚗','🚌','✈️','🚲','🚂'],'أدوات مدرسة':['✏️','📖','📏','🎒','✂️']};
@@ -71,6 +82,7 @@ var META=[
 ['missing','كلمة ناقصة بالصورة','🧩','استعداد قرائي','متوسط','g'],
 ['count','عدّ واختار الرقم','🔢','العد','سهل','g'],
 ['nummatch','الرقم والكمية','٣','ربط عددي','سهل','g'],
+['colors','الألوان','🎨','ألوان','سهل','g'],
 ['shadow','الأشكال والظلال','🐢','إدراك بصري','سهل','g'],
 ['odd','مين الدخيل؟','🧐','تصنيف','متوسط','g'],
 ['memory','لعبة الذاكرة','🃏','ذاكرة','سهل','g'],

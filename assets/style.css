@@ -319,3 +319,5 @@
 
 /* v71: كروت الألعاب ٤ في السطر على الشاشات الكبيرة بدل ٣ + كارت لوحده */
 @media (min-width: 1100px){ #kg-games .gm-grid{ grid-template-columns: repeat(4, 1fr); } }
+
+[dir="auto"]{unicode-bidi:plaintext;text-align:start}

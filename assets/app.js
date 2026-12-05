@@ -724,3 +724,12 @@
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') lb.hidden = true; });
 })();
+
+/* bidi: Latin text inside an RTL page keeps its own LTR direction */
+(function(){var LAT=/[A-Za-z\u00C0-\u024F]/,AR=/[\u0600-\u06FF]/;
+function tag(e){try{var t=(e.textContent||"").trim();if(!t||t.length>400)return;if(AR.test(t))return;if(!LAT.test(t))return;if(e.getAttribute("dir"))return;e.setAttribute("dir","auto")}catch(x){}}
+function run(r){(r||document).querySelectorAll("p,li,h1,h2,h3,h4,h5,h6,span,small,label,legend,td,th,figcaption,blockquote,option").forEach(tag)}
+window.molsBidi=run;
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){run()});else run();
+var tt;try{new MutationObserver(function(){clearTimeout(tt);tt=setTimeout(function(){run()},250)}).observe(document.documentElement,{childList:true,subtree:true})}catch(x){}
+})();

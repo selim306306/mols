@@ -14,7 +14,7 @@
       search_ph: 'ابحث عن كتاب أو مؤلف أو موضوع ...', lang: 'اللغة'
     },
     en: {
-      gov1:'Port Said Governorate', gov2:'North Education Administration', by:'Built and maintained by Mohamed Hamed', school_name:'Makkah Official Language School Library',
+      gov1:'Port-Saïd', gov2:'Nord', by:'Mohamed Hamed', school_name:'Makkah Official Language School Library',
       nav_home: 'Home', nav_catalog: 'Catalog', nav_ai: 'AI Assistant', nav_reserve: 'Reserve a book',
       nav_honor: 'Honor Board', nav_kids: 'Kids Corner', nav_inclusion: 'Inclusion',
       nav_curriculum: 'Library Curriculum', nav_about_school: 'About the school', nav_certs: 'Certificates',
@@ -23,7 +23,7 @@
       search_ph: 'Search for a book, an author or a topic ...', lang: 'Language'
     },
     fr: {
-      gov1:'Gouvernorat de Port-Saïd', gov2:'Administration de l\'éducation du Nord', by:'Conçu et maintenu par Mohamed Hamed', school_name:'Bibliothèque de l\'école officielle de langues de La Mecque',
+      gov1:'Port-Saïd', gov2:'Nord', by:'Mohamed Hamed', school_name:'Bibliothèque de l\'école officielle de langues de La Mecque',
       nav_home: 'Accueil', nav_catalog: 'Catalogue', nav_ai: 'Assistant IA', nav_reserve: 'Réserver un livre',
       nav_honor: "Tableau d'honneur", nav_kids: 'Espace enfants', nav_inclusion: 'Inclusion',
       nav_curriculum: 'Programme de la bibliothèque', nav_about_school: "À propos de l'école", nav_certs: 'Certificats',
@@ -32,7 +32,7 @@
       search_ph: 'Rechercher un livre, un auteur ou un thème ...', lang: 'Langue'
     },
     de: {
-      gov1:'Gouvernement Port Said', gov2:'Bildungsverwaltung Nord', by:'Erstellt und gepflegt von Mohamed Hamed', school_name:'Bibliothek der Offiziellen Sprachschule Mekka',
+      gov1:'Port Said', gov2:'Nord', by:'Mohamed Hamed', school_name:'Bibliothek der Offiziellen Sprachschule Mekka',
       nav_home: 'Startseite', nav_catalog: 'Katalog', nav_ai: 'KI-Assistent', nav_reserve: 'Buch reservieren',
       nav_honor: 'Ehrentafel', nav_kids: 'Kinderbereich', nav_inclusion: 'Inklusion',
       nav_curriculum: 'Bibliothekscurriculum', nav_about_school: 'Über die Schule', nav_certs: 'Zertifikate',
@@ -41,7 +41,7 @@
       search_ph: 'Buch, Autor oder Thema suchen ...', lang: 'Sprache'
     },
     es: {
-      gov1:'Gobernación de Port Said', gov2:'Administración de Educación del Norte', by:'Creado y mantenido por Mohamed Hamed', school_name:'Biblioteca de la Escuela Oficial de Idiomas de La Meca',
+      gov1:'Port Said', gov2:'Norte', by:'Mohamed Hamed', school_name:'Biblioteca de la Escuela Oficial de Idiomas de La Meca',
       nav_home: 'Inicio', nav_catalog: 'Catálogo', nav_ai: 'Asistente IA', nav_reserve: 'Reservar un libro',
       nav_honor: 'Cuadro de honor', nav_kids: 'Rincón infantil', nav_inclusion: 'Inclusión',
       nav_curriculum: 'Plan de la biblioteca', nav_about_school: 'Sobre la escuela', nav_certs: 'Certificados',
@@ -83,6 +83,10 @@
     if (nm && d.school_name) txt(nm, d.school_name);
     var q = document.getElementById('hh-q');
     if (q && d.search_ph) q.setAttribute('placeholder', d.search_ph);
+    var top = document.querySelector('.hdr-c__top');
+    if (top) top.setAttribute('dir', 'rtl');
+    var band = document.querySelector('.hdr-c__band');
+    if (band) band.setAttribute('dir', 'rtl');
     var sel = document.getElementById('mols-lang');
     if (sel) { sel.value = lang; sel.setAttribute('aria-label', d.lang || 'Language'); }
     var miss = [];

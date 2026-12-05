@@ -72,3 +72,13 @@ body{margin:0;background:#e9edf3;font-family:KufiK,LatK,sans-serif;color:var(--i
 .pn{direction:ltr;unicode-bidi:isolate}
 .ar{width:13px;height:13px;flex:none;margin-inline-start:5px;vertical-align:-1px}
 .ar-lead{margin-inline-start:0;margin-inline-end:5px}
+/* معاينة الشاشة على الموبايل: تصغير ورقة A4 لتناسب العرض بدل القص (الطباعة لا تتأثر) */
+@media screen and (max-width:820px){.sheets{zoom:.95}}
+@media screen and (max-width:760px){.sheets{zoom:.88}}
+@media screen and (max-width:700px){.sheets{zoom:.8}}
+@media screen and (max-width:640px){.sheets{zoom:.74}}
+@media screen and (max-width:560px){.sheets{zoom:.62}}
+@media screen and (max-width:480px){.sheets{zoom:.5}}
+@media screen and (max-width:420px){.sheets{zoom:.46}}
+@media screen and (max-width:380px){.sheets{zoom:.4}}
+@media screen and (max-width:340px){.sheets{zoom:.36}}

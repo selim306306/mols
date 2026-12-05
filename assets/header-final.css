@@ -66,3 +66,15 @@
 .mols-langwrap{display:flex;align-items:center;gap:4px;margin-inline-start:auto;flex:0 0 auto}
 .mols-langwrap select{font-family:inherit;font-size:11px;font-weight:700;color:#12335f;background:#fff;border:1px solid #c9d6e8;border-radius:8px;padding:2px 4px;cursor:pointer;max-width:92px;height:26px;line-height:1}
 .mols-langwrap select:focus-visible{outline:3px solid #d9a52c;outline-offset:2px}
+
+/* skip link: hidden until focused (all pages) */
+.skip{position:absolute;right:8px;top:-300px;background:#fff;color:#000;padding:12px 18px;border:3px solid #000;z-index:10}
+.skip:focus{top:8px}
+/* header top row: let long translations wrap instead of colliding */
+.hdr-c__top{flex-wrap:wrap;row-gap:2px}
+.hdr-c__gov{min-width:0}
+html[lang]:not([lang="ar"]) .hdr-c__by{white-space:normal;font-size:10px;line-height:1.15;max-width:44%}
+html[lang]:not([lang="ar"]) body{overflow-wrap:break-word}
+/* button and tag labels centred in every language */
+.cv-open,.cv-actions .cv-btn,.cv-bar a,.ad-tag,.col-btn,.gm-card .col-btn{text-align:center;justify-content:center;display:inline-flex;align-items:center}
+.ad-tag{display:inline-block;text-align:center}

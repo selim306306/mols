@@ -8,7 +8,10 @@ var K={
  pick:function(a,n){return K.shuffle(a).slice(0,n)},
  good:function(){tone(660,.15);setTimeout(function(){tone(880,.2)},120);if(navigator.vibrate)try{navigator.vibrate(20)}catch(e){}},
  bad:function(){tone(220,.25,'triangle')},
- say:function(t){try{if(!window.speechSynthesis)return false;var u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u);return true}catch(e){return false}},
+ say:function(t){try{if(!window.speechSynthesis)return false;var u=new SpeechSynthesisUtterance(t);u.lang=K.lang()==='en'?'en-US':'ar-SA';u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u);return true}catch(e){return false}},
+ lang:function(){return K.store.get('lang','ar')},
+ setLang:function(v){K.store.set('lang',v)},
+ numL:function(n){return String(n)},
  hasSpeech:function(){return !!window.speechSynthesis},
  num:function(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})},
  store:{get:function(k,d){try{var v=localStorage.getItem('kiji.'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem('kiji.'+k,JSON.stringify(v))}catch(e){}}}
@@ -32,6 +35,9 @@ function shell(def,level,body,extra){
   $('#gate').innerHTML='<div class="prompt" style="font-size:16px">للمعلم أو ولي الأمر: '+K.num(a)+' × '+K.num(c)+' = ؟</div><div class="lv" id="go"></div>';
   o.forEach(function(v){var b=document.createElement('button');b.className='btn';b.textContent=K.num(v);b.onclick=function(){if(v===right){K.store.set('teacher',true);start(def,level)}else{$('#gate').innerHTML=''}};$('#go').appendChild(b)})};
  if(def.t!=='custom')lv.appendChild(t);
+ var lb=document.createElement('button');lb.className='btn';lb.textContent=K.lang()==='en'?'EN':'ع';lb.setAttribute('aria-label',K.lang()==='en'?'Switch to Arabic':'التبديل للإنجليزية');
+ lb.onclick=function(){K.setLang(K.lang()==='en'?'ar':'en');start(def,level)};
+ lv.appendChild(lb);
  $('#again').onclick=function(){start(def,level)};
 }
 function stars(n){var s='';for(var i=0;i<ROUNDS;i++)s+=i<n?'★':'☆';return s}

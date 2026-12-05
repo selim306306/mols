@@ -116,7 +116,7 @@ details.cv-fold>summary:focus-visible{outline:3px solid var(--cn-d);outline-offs
 .cv-card:hover{border-color:var(--cn)}
 .cv-card strong{font-size:17px;color:var(--cn-d);font-weight:900}
 .cv-card small{color:var(--cink2);font-size:14px;font-weight:600}
-.cv-card .go{margin-top:4px;font-weight:900;color:var(--cg-t);font-size:14px}
+.cv-card .go{margin-top:4px;font-weight:900;color:var(--cg-t);font-size:14px;display:block;text-align:center}
 .cv-card[aria-disabled="true"]{opacity:.6;border-style:dashed;border-top-color:var(--cline)}
 .cv-note{background:#FFFBF0;border:1px solid var(--cg);border-radius:14px;padding:12px 16px;font-size:15px}
 .cv-note b{color:var(--cg-t)}

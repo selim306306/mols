@@ -341,3 +341,17 @@ html[dir="ltr"] .feat-go{display:inline-block;transform:scaleX(-1)}
 /* overrides: must win over component rules */
 .hdr-c__top .hdr-c__by{white-space:nowrap !important;font-size:10px !important;line-height:1.1 !important;max-width:none !important}
 .lb > a,.lb a{display:flex !important;align-items:center !important;justify-content:center !important;text-align:center !important;font-size:11px !important;line-height:1.1 !important;padding:0 4px !important;min-height:36px !important;height:auto !important}
+
+/* genre tag on showcase cards: centre the label */
+.ad-tag{text-align:center;justify-content:center}
+
+/* LTR only: the translated credit line needs its own row on narrow screens so it cannot overlap the governorate block. Arabic layout is untouched. */
+@media (max-width:430px){html:not([lang="ar"]) .hdr-c__top .hdr-c__by{flex:1 1 100%;order:4;text-align:center;font-size:9.5px !important;line-height:1.2 !important;white-space:nowrap !important}}
+
+/* LTR languages: these two blocks are authored RTL, so their trailing full stop and link order flip. Keep them LTR when the page is not Arabic. */
+html:not([lang="ar"]) .strat-note,html:not([lang="ar"]) .strat-src{direction:ltr;text-align:left}
+
+/* Separator between the source links: Arabic comma in Arabic, Latin comma elsewhere. */
+html:not([lang="ar"]) .strat-src .src-sep{font-size:0}
+html:not([lang="ar"]) .strat-src .src-sep::after{content:", ";font-size:14px}
+html:not([lang="ar"]) .strat-src > a:first-of-type{margin-inline-start:.3em}

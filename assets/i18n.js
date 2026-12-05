@@ -5,6 +5,7 @@
   var LANGS = [['ar', 'العربية'], ['en', 'English'], ['fr', 'Français'], ['de', 'Deutsch'], ['es', 'Español']];
   var D = {
     ar: {
+      cta_contest:'شارك في مسابقة القراءة', sec_hours:'مواعيد وخدمات المكتبة', sec_new:'أحدث الكتب', sec_picks:'مختارات من مكتبتنا', more_all:'عرض الكل', more_reserve:'احجز الآن', card_kids:'ركن الأطفال والألعاب',
       gov1:'محافظة بورسعيد', gov2:'إدارة شمال التعليمية', by:'إعداد وتطوير محمد حامد', school_name:'مكتبة مدرسة مكة المكرمة الرسمية للغات',
       nav_home: 'الرئيسية', nav_catalog: 'الفهرس', nav_ai: 'المساعد الذكي', nav_reserve: 'حجز كتاب',
       nav_honor: 'لوحة الشرف', nav_kids: 'ركن الأطفال', nav_inclusion: 'الدمج وأصحاب الهمم',
@@ -14,6 +15,7 @@
       search_ph: 'ابحث عن كتاب أو مؤلف أو موضوع ...', lang: 'اللغة'
     },
     en: {
+      cta_contest:'Join the reading contest', sec_hours:'Library hours and services', sec_new:'Newest books', sec_picks:'Selections from our library', more_all:'View all', more_reserve:'Reserve now', card_kids:'Kids corner and games',
       gov1:'Port-Saïd', gov2:'Nord', by:'Mohamed Hamed', school_name:'Makkah Official Language School Library',
       nav_home: 'Home', nav_catalog: 'Catalog', nav_ai: 'AI Assistant', nav_reserve: 'Reserve a book',
       nav_honor: 'Honor Board', nav_kids: 'Kids Corner', nav_inclusion: 'Inclusion',
@@ -23,6 +25,7 @@
       search_ph: 'Search for a book, an author or a topic ...', lang: 'Language'
     },
     fr: {
+      cta_contest:'Participez au concours de lecture', sec_hours:'Horaires et services', sec_new:'Nouveautés', sec_picks:'Sélection de notre bibliothèque', more_all:'Tout voir', more_reserve:'Réserver', card_kids:'Espace enfants et jeux',
       gov1:'Port-Saïd', gov2:'Nord', by:'Mohamed Hamed', school_name:'Bibliothèque de l\'école officielle de langues de La Mecque',
       nav_home: 'Accueil', nav_catalog: 'Catalogue', nav_ai: 'Assistant IA', nav_reserve: 'Réserver un livre',
       nav_honor: "Tableau d'honneur", nav_kids: 'Espace enfants', nav_inclusion: 'Inclusion',
@@ -32,6 +35,7 @@
       search_ph: 'Rechercher un livre, un auteur ou un thème ...', lang: 'Langue'
     },
     de: {
+      cta_contest:'Am Lese-Wettbewerb teilnehmen', sec_hours:'Öffnungszeiten und Angebote', sec_new:'Neueste Bücher', sec_picks:'Auswahl aus unserer Bibliothek', more_all:'Alle anzeigen', more_reserve:'Jetzt reservieren', card_kids:'Kinderbereich und Spiele',
       gov1:'Port Said', gov2:'Nord', by:'Mohamed Hamed', school_name:'Bibliothek der Offiziellen Sprachschule Mekka',
       nav_home: 'Startseite', nav_catalog: 'Katalog', nav_ai: 'KI-Assistent', nav_reserve: 'Buch reservieren',
       nav_honor: 'Ehrentafel', nav_kids: 'Kinderbereich', nav_inclusion: 'Inklusion',
@@ -41,6 +45,7 @@
       search_ph: 'Buch, Autor oder Thema suchen ...', lang: 'Sprache'
     },
     es: {
+      cta_contest:'Participa en el concurso de lectura', sec_hours:'Horarios y servicios', sec_new:'Libros recientes', sec_picks:'Selección de nuestra biblioteca', more_all:'Ver todo', more_reserve:'Reservar ahora', card_kids:'Rincón infantil y juegos',
       gov1:'Port Said', gov2:'Norte', by:'Mohamed Hamed', school_name:'Biblioteca de la Escuela Oficial de Idiomas de La Meca',
       nav_home: 'Inicio', nav_catalog: 'Catálogo', nav_ai: 'Asistente IA', nav_reserve: 'Reservar un libro',
       nav_honor: 'Cuadro de honor', nav_kids: 'Rincón infantil', nav_inclusion: 'Inclusión',
@@ -50,6 +55,28 @@
       search_ph: 'Busca un libro, un autor o un tema ...', lang: 'Idioma'
     }
   };
+  var TXT = {
+    'شارك في مسابقة القراءة': 'cta_contest', 'مواعيد وخدمات المكتبة': 'sec_hours',
+    'أحدث الكتب': 'sec_new', 'مختارات من مكتبتنا': 'sec_picks', 'عرض الكل': 'more_all',
+    'احجز الآن': 'more_reserve', 'ركن الأطفال والألعاب': 'card_kids'
+  };
+  var orig = new WeakMap();
+  function sweep(lang) {
+    var d = D[lang] || D.ar;
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    var n;
+    while ((n = w.nextNode())) {
+      var el = n.parentElement;
+      if (!el) continue;
+      var tg = el.tagName;
+      if (tg === 'SCRIPT' || tg === 'STYLE' || tg === 'OPTION' || tg === 'TITLE') continue;
+      if (!orig.has(n)) orig.set(n, n.nodeValue);
+      var base = orig.get(n), key = TXT[(base || '').trim()];
+      if (!key) continue;
+      var v = lang === 'ar' ? base : (d[key] || base.trim());
+      if (n.nodeValue !== v) n.nodeValue = v;
+    }
+  }
   var NAV = {
     'index.html': 'nav_home', 'index.html#catalog': 'nav_catalog', 'index.html#ai': 'nav_ai',
     'index.html#reserve': 'nav_reserve', 'index.html#honor': 'nav_honor', 'kids.html': 'nav_kids',
@@ -89,6 +116,7 @@
     if (band) band.setAttribute('dir', 'rtl');
     var sel = document.getElementById('mols-lang');
     if (sel) { sel.value = lang; sel.setAttribute('aria-label', d.lang || 'Language'); }
+    sweep(lang);
     var miss = [];
     Object.keys(D.ar).forEach(function (k) { if (!d[k]) miss.push(k); });
     if (miss.length) { try { console.warn('i18n missing (' + lang + '):', miss.join(',')); } catch (e) {} }
@@ -112,7 +140,9 @@
     host.insertBefore(wrap, host.firstChild);
   }
 
-  function boot() { build(); apply(get()); }
+  function boot() { build(); apply(get());
+    var t; try { new MutationObserver(function(){ clearTimeout(t); t = setTimeout(function(){ sweep(get()); }, 200); }).observe(document.body, { childList: true, subtree: true, characterData: true }); } catch (e) {}
+  }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
   window.molsI18n = { apply: apply, dict: D, langs: LANGS };
 })();

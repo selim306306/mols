@@ -1427,5 +1427,7 @@
     var t; try { new MutationObserver(function(){ clearTimeout(t); t = setTimeout(function(){ sweep(get()); }, 200); }).observe(document.body, { childList: true, subtree: true, characterData: true }); } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  // Sections rendered after boot (contest CTA, library cards) need the same pass.
+  window.addEventListener('load', function () { setTimeout(function () { try { apply(get()); } catch (e) {} }, 500); });
   window.molsI18n = { apply: apply, dict: D, langs: LANGS };
 })();

@@ -117,6 +117,13 @@
           <label>رقم واتساب لاستقبال الحجوزات<input id="f-librarian-wa" dir="ltr" placeholder="2015XXXXXXXX"></label>
         </div>
       </div>
+      <div class="card">
+        <h2>الصفوف والمسابقة</h2>
+        <label>الصفوف الدراسية (كل صف في سطر)<textarea id="f-classes" rows="8" placeholder="KG1&#10;KG2&#10;الأول الابتدائي"></textarea></label>
+        <label>الفصول داخل كل صف (بينها فاصلة)<input id="f-sections" placeholder="1, 2"></label>
+        <label style="display:flex;align-items:center;gap:10px"><input type="checkbox" id="f-contest" style="width:auto;min-height:auto;margin:0"> تشغيل مسابقة القراءة على الموقع</label>
+        <p class="muted">هذه القيم تظهر للطلاب في نموذج الحجز وفي صفحة المسابقة. تعديلها يحتاج «نشر» من تبويب النشر. مدة الاحتفاظ بالحجز تُضبط من تبويب «الحجوزات».</p>
+      </div>
     </section>
 
     <!-- stats -->
@@ -237,6 +244,6 @@
 <script src="assets/site-config.js?v=3"></script>
 <script src="assets/reserve-logic.js"></script>
 <script type="module" src="assets/fb.js?v=2"></script>
-<script src="assets/admin.js?v=38"></script>
+<script src="assets/admin.js?v=39"></script>
 </body>
 </html>

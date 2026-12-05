@@ -103,6 +103,11 @@
     $('#f-honor-week').value = h.week || '';
     $('#f-honor-achievement').value = h.achievement || '';
     $('#f-gemini-key').value = c.geminiKey || '';
+    var cg = (Array.isArray(c.classes) && c.classes.length) ? c.classes : (CFG.classes || []);
+    var cs = (Array.isArray(c.sections) && c.sections.length) ? c.sections : (CFG.sections || []);
+    $('#f-classes').value = cg.join('\n');
+    $('#f-sections').value = cs.join(', ');
+    $('#f-contest').checked = (typeof c.contest === 'boolean') ? c.contest : !(CFG.features && CFG.features.contest === false);
     renderDeputies(s.deputies || []);
   }
 
@@ -185,7 +190,12 @@
       week: $('#f-honor-week').value.trim(),
       achievement: $('#f-honor-achievement').value.trim()
     };
-    draft.config = { geminiKey: $('#f-gemini-key').value.trim() };
+    draft.config = {
+      geminiKey: $('#f-gemini-key').value.trim(),
+      classes: $('#f-classes').value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean),
+      sections: $('#f-sections').value.split(/[,،]/).map(function (x) { return x.trim(); }).filter(Boolean),
+      contest: !!$('#f-contest').checked
+    };
     localStorage.setItem(LS_DRAFT, JSON.stringify(draft));
   }
   function updateDraftStatus() {
@@ -193,9 +203,10 @@
     $('#draft-status').textContent = dirty ? 'توجد تعديلات غير منشورة — لا تنسَ النشر' : 'لا توجد تعديلات غير منشورة';
     $('#draft-status').style.color = dirty ? '#b45309' : '';
   }
-  $$('#admin-area input, #admin-area select').forEach(function (i) {
-    if (i.id === 'f-gh-token') return;
+  $$('#admin-area input, #admin-area select, #admin-area textarea').forEach(function (i) {
+    if (i.id === 'f-gh-token' || i.id === 'f-hold-days') return;
     i.addEventListener('input', markDirty);
+    i.addEventListener('change', markDirty);
   });
   $('#discard-draft').addEventListener('click', function () {
     localStorage.removeItem(LS_DRAFT);

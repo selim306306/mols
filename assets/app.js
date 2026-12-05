@@ -32,6 +32,7 @@
   fetch(DATA_URL).then(function (r) { return r.json(); }).then(function (data) {
     state.data = data;
     state.books = Array.isArray(data.books) ? data.books : [];
+    applyPublishedConfig(data);
     renderIdentity(data);
     renderStats(data);
     renderShowcase();
@@ -326,11 +327,32 @@
     book: 'اختر الكتاب.',
     error: 'تعذّر إرسال الحجز الآن. حاول مرة أخرى بعد قليل.'
   };
-  (function fillClassSelects() {
+  function fillClassSelects() {
     var C = window.SCHOOL_CONFIG || {}, g = $('#reserve-grade'), s = $('#reserve-section');
+    if (!g || !s) return;
+    var kg = g.querySelector('option[value=""]'), ks = s.querySelector('option[value=""]');
+    g.innerHTML = ''; if (kg) g.appendChild(kg);
+    s.innerHTML = ''; if (ks) s.appendChild(ks);
     (C.classes || []).forEach(function (c) { var o = el('option'); o.value = c; o.textContent = c; g.appendChild(o); });
     (C.sections && C.sections.length ? C.sections : ['1', '2']).forEach(function (c) { var o = el('option'); o.value = c; o.textContent = c; s.appendChild(o); });
-  })();
+  }
+  fillClassSelects();
+  /* الصفوف والفصول والمسابقة تُدار من لوحة التحكم: قيم data/portal-data.json تغلب ملف الإعدادات */
+  function applyPublishedConfig(data) {
+    var C = window.SCHOOL_CONFIG, c = (data && data.config) || {};
+    if (!C) return;
+    var grades = Array.isArray(c.classes) ? c.classes.filter(Boolean) : [];
+    var secs = Array.isArray(c.sections) ? c.sections.filter(Boolean) : [];
+    var changed = false;
+    if (grades.length) { C.classes = grades; changed = true; }
+    if (secs.length) { C.sections = secs; changed = true; }
+    if (typeof c.contest === 'boolean') {
+      C.features = C.features || {};
+      C.features.contest = c.contest;
+      if (!c.contest) document.querySelectorAll('[data-feature="contest"]').forEach(function (n) { n.remove(); });
+    }
+    if (changed) fillClassSelects();
+  }
   function reserveOff(msg) {
     var f = $('#reserve-form'), o = $('#reserve-off');
     if (o) { o.textContent = msg; o.hidden = !msg; }

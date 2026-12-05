@@ -151,10 +151,10 @@
     var html = '<h3 class="cn-h">الاختبار' + esc(subjTxt) + '</h3><div class="cn-prog" aria-live="polite"><div class="cn-prog-bar"><i id="cn-pbar"></i></div><span id="cn-ptxt"></span></div><p class="cn-note">اختر إجابة واحدة لكل سؤال. محاولة واحدة أسبوعيًا لكل مشارك، ولا يمكن إعادة الاختبار قبل السبت القادم.</p><form id="cn-quiz">';
     var qn = 0;
     quizzes.forEach(function (it) {
-      html += '<fieldset class="cn-fs"><legend>' + esc(it.title) + '</legend>' + (it.src ? '<p class="cn-src">المصدر: مقالة ويكيبيديا («' + esc(it.src) + '»)</p>' : '');
+      html += '<fieldset class="cn-fs"><legend dir="auto">' + esc(it.title) + '</legend>' + (it.src ? '<p class="cn-src">المصدر: مقالة ويكيبيديا («' + esc(it.src) + '»)</p>' : '');
       it.questions.forEach(function (q) {
-        html += '<div class="cn-q"><p>' + (qn + 1) + '. ' + esc(q.q) + '</p>';
-        q.o.forEach(function (o, k) { html += '<label class="cn-opt"><input type="radio" name="q' + qn + '" value="' + k + '"><span>' + esc(o) + '</span></label>'; });
+        html += '<div class="cn-q"><p dir="auto">' + (qn + 1) + '. ' + esc(q.q) + '</p>';
+        q.o.forEach(function (o, k) { html += '<label class="cn-opt"><input type="radio" name="q' + qn + '" value="' + k + '"><span dir="auto">' + esc(o) + '</span></label>'; });
         html += '</div>'; qn++;
       });
       html += '</fieldset>';

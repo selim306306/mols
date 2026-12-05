@@ -91,3 +91,6 @@
 /* v11: شكل خانة اختيار المادة زي باقي الحقول */
 #contest select { width: 100%; min-height: 44px; padding: 11px 12px; border: 1.5px solid #7b8699; border-radius: 10px; font: inherit; font-weight: 700; background: #fff; color: var(--ink); }
 #contest select:focus-visible { outline: 0; border-color: var(--navy); box-shadow: 0 0 0 3px rgba(201,162,39,.5); }
+
+/* bidi: Latin question/option text inside an RTL page */
+.cn-q p[dir="auto"],.cn-opt span[dir="auto"],.cn-fs legend[dir="auto"],.cn-res p[dir="auto"]{unicode-bidi:plaintext;text-align:start}

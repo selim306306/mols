@@ -331,3 +331,4 @@ html:not([lang="ar"]) .hdr-c__gov,html:not([lang="ar"]) .hdr-c__by{white-space:n
 html:not([lang="ar"]) .hdr-c__name{font-size:19px;line-height:1.3}
 /* LTR: flip the RTL arrow glyphs so they point forward */
 html[dir="ltr"] .feat-go svg,html[dir="ltr"] .ph-ar svg,html[dir="ltr"] .hh-hero a svg{transform:scaleX(-1)}
+html[dir="ltr"] .feat-go{display:inline-block;transform:scaleX(-1)}

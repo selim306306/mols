@@ -163,6 +163,93 @@
   }
 };
   Object.keys(EXTRA).forEach(function (k) { Object.keys(EXTRA[k]).forEach(function (l) { if (D[l]) D[l][k] = EXTRA[k][l]; }); });
+  var EXTRA2 = {
+  "card_res_t": {
+    "ar": "حجز الكتب",
+    "en": "Book reservations",
+    "fr": "Réservations",
+    "de": "Buchreservierungen",
+    "es": "Reservas de libros"
+  },
+  "every_week": {
+    "ar": "كل أسبوع",
+    "en": "Every week",
+    "fr": "Chaque semaine",
+    "de": "Jede Woche",
+    "es": "Cada semana"
+  },
+  "for_contact": {
+    "ar": "للتواصل",
+    "en": "Contact",
+    "fr": "Contact",
+    "de": "Kontakt",
+    "es": "Contacto"
+  },
+  "librarian": {
+    "ar": "أمين المكتبة",
+    "en": "Librarian",
+    "fr": "Bibliothécaire",
+    "de": "Bibliothekar",
+    "es": "Bibliotecario"
+  },
+  "stat_books": {
+    "ar": "كتب المكتبة",
+    "en": "Library books",
+    "fr": "Livres de la bibliothèque",
+    "de": "Bücher der Bibliothek",
+    "es": "Libros de la biblioteca"
+  },
+  "stat_visits": {
+    "ar": "زيارات الموقع",
+    "en": "Site visits",
+    "fr": "Visites du site",
+    "de": "Website-Besuche",
+    "es": "Visitas al sitio"
+  },
+  "stat_today": {
+    "ar": "زيارات اليوم",
+    "en": "Today's visits",
+    "fr": "Visites aujourd'hui",
+    "de": "Besuche heute",
+    "es": "Visitas de hoy"
+  },
+  "stat_res": {
+    "ar": "حجوزات الموقع",
+    "en": "Site reservations",
+    "fr": "Réservations du site",
+    "de": "Reservierungen",
+    "es": "Reservas del sitio"
+  },
+  "stat_ai": {
+    "ar": "أسئلة المساعد",
+    "en": "Assistant questions",
+    "fr": "Questions à l'assistant",
+    "de": "Fragen an den Assistenten",
+    "es": "Preguntas al asistente"
+  },
+  "reserve_it": {
+    "ar": "احجزه الآن",
+    "en": "Reserve it now",
+    "fr": "Réservez-le",
+    "de": "Jetzt reservieren",
+    "es": "Resérvalo ahora"
+  },
+  "empty_latest": {
+    "ar": "يظهر هنا أحدث ما يُضاف إلى فهرس المكتبة.",
+    "en": "The newest additions to the library catalog appear here.",
+    "fr": "Les dernières nouveautés du catalogue apparaissent ici.",
+    "de": "Die neuesten Einträge im Katalog erscheinen hier.",
+    "es": "Aquí aparecen las últimas novedades del catálogo."
+  },
+  "note_cards": {
+    "ar": "بطاقات تتجدد تلقائياً من فهرس المكتبة الحقيقي",
+    "en": "Cards refresh automatically from the real library catalog",
+    "fr": "Les fiches se renouvellent automatiquement depuis le vrai catalogue",
+    "de": "Die Karten aktualisieren sich automatisch aus dem echten Katalog",
+    "es": "Las tarjetas se renuevan automáticamente del catálogo real"
+  }
+};
+  Object.keys(EXTRA2).forEach(function (k) { Object.keys(EXTRA2[k]).forEach(function (l) { if (D[l]) D[l][k] = EXTRA2[k][l]; }); });
   var TXT = {
     'شارك في مسابقة القراءة': 'cta_contest', 'مواعيد وخدمات المكتبة': 'sec_hours',
     'أحدث الكتب': 'sec_new', 'مختارات من مكتبتنا': 'sec_picks', 'عرض الكل': 'more_all',
@@ -181,6 +268,18 @@
     'تواصل مع أمين المكتبة عبر واتساب': 'cta_whatsapp',
     'تفاصيل الكتاب': 'book_details',
     'الأسس العلمية للموقع': 'card_basis_t',
+    'حجز الكتب': 'card_res_t',
+    'كل أسبوع': 'every_week',
+    'للتواصل': 'for_contact',
+    'أمين المكتبة': 'librarian',
+    'كتب المكتبة': 'stat_books',
+    'زيارات الموقع': 'stat_visits',
+    'زيارات اليوم': 'stat_today',
+    'حجوزات الموقع': 'stat_res',
+    'أسئلة المساعد': 'stat_ai',
+    'احجزه الآن': 'reserve_it',
+    'يظهر هنا أحدث ما يُضاف إلى فهرس المكتبة.': 'empty_latest',
+    'بطاقات تتجدد تلقائياً من فهرس المكتبة الحقيقي': 'note_cards',
     'المساعد الذكي': 'nav_ai',
     'منهج المكتبة': 'nav_curriculum',
     'الدمج وأصحاب الهمم': 'nav_inclusion',

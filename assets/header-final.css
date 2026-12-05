@@ -58,3 +58,6 @@
 @media (min-width:1024px){.hdr-c__logo{width:92px;height:92px}}
 /* الموبايل: «الرئيسية» أول عنصر في القائمة (على الديسكتوب القائمة الأفقية كما هي) */
 @media (min-width:1024px){.hdr-c__home{display:none}}
+/* عنصر «عن الموقع» أضاف عنصرًا عاشرًا: نضغط المسافات الجانبية فقط (الخط والارتفاع كما هما) */
+@media (min-width:1024px){.hdr-c__nav a{white-space:nowrap}}
+@media (min-width:1024px) and (max-width:1279px){.hdr-c__nav a{padding-left:9px;padding-right:9px}}

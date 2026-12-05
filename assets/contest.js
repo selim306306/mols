@@ -57,7 +57,7 @@
     var out = w;
     out += cur ? '<h3 class="cn-h">المتصدرون هذا الأسبوع</h3>' + cur : '<p class="cn-empty">لا توجد نتائج بعد هذا الأسبوع. كن أول المشاركين!</p>';
     if (last) out += '<h3 class="cn-h">أبطال الأسبوع الماضي</h3>' + last;
-    if (cur || last) out += '<p class="cn-note cn-board-line">يُعرض اسم الطالب وفصله فقط بموافقة ولي الأمر، ويُحذفان بطلبه في أي وقت.</p>';
+    if (cur || last) out += '<p class="cn-note cn-board-line"><b>موافقة ولي الأمر مطلوبة قبل النشر.</b> لا يُعرض اسم الطالب وفصله إلا بعد موافقته، ويُحذفان بطلبه في أي وقت.</p>';
     return out;
   }
 
@@ -95,7 +95,7 @@
       (T ? '<p class="cn-note">أسئلة عامة وتربوية وثقافية، تختلف من مشارك لآخر وتتجدد كل أسبوع. لا توجد كتب تكتبها.</p>' : '<div class="cn-books" id="cn-books">' + bookRow(0) + '</div>' +
       '<button type="button" class="btn btn-outline cn-add" id="cn-add">+ كتاب آخر</button>') +
       '<p class="cn-note" id="cn-data-line">' + (T ? 'المحفوظ: الاسم والمادة فقط، ويُحذفان بعد إعلان النتيجة بأسبوع على الأكثر.' : 'المحفوظ: اسم الطالب وفصله فقط، ويُحذفان بعد إعلان النتيجة بأسبوع على الأكثر.') + '</p>' +
-      (T ? '' : '<label class="cn-consent"><input type="checkbox" id="cn-consent" required> <span>أنا ولي أمر الطالب/الطالبة وأوافق على حفظ اسمه وفصله لغرض المسابقة فقط، وعلى إعلانهما إذا فاز، ويُحذفان بعد إعلان النتيجة بأسبوع على الأكثر.</span></label>') +
+      (T ? '' : '<p class="cn-need"><b>موافقة ولي الأمر مطلوبة قبل النشر.</b> لن يظهر اسم الطالب أو فصله في لوحة الشرف حتى يضغط ولي الأمر على علامة الموافقة.</p><label class="cn-consent"><input type="checkbox" id="cn-consent" required> <span>أنا ولي أمر الطالب/الطالبة وأوافق على حفظ اسمه وفصله لغرض المسابقة فقط، وعلى إعلانهما إذا فاز، ويُحذفان بعد إعلان النتيجة بأسبوع على الأكثر.</span></label>') +
       '<p class="cn-err" id="cn-err" role="alert">' + esc(err || '') + '</p>' +
       '<button type="submit" class="btn btn-gold btn-block" id="cn-go">ابدأ الاختبار</button></form>';
     var n = 1;

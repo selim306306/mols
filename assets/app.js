@@ -167,6 +167,15 @@
     requestAnimationFrame(step);
   }
 
+  /* translate a UI label from the site dictionary (runtime-rendered strings) */
+  function cnT(key, fallback) {
+    try {
+      var l = (window.sessionStorage && sessionStorage.getItem('mols.lang')) || 'ar';
+      var d = window.molsI18n && window.molsI18n.dict && window.molsI18n.dict[l];
+      return (d && d[key]) || fallback;
+    } catch (e) { return fallback; }
+  }
+
   /* ---------- showcase: compact tabs + one card ---------- */
   function renderShowcase() {
     var wrap = $('#showcase'), section = $('#showcase-section');
@@ -257,7 +266,12 @@
       var body = el('div', 'sc-body');
       if (b.topic) body.appendChild(el('span', 'sc-tag', esc(b.topic)));
       body.appendChild(el('div', 'sc-title', esc(b.title)));
-      if (b.author) body.appendChild(el('div', 'sc-author', 'تأليف: ' + esc(b.author)));
+      if (b.author) {
+        var au = el('div', 'sc-author');
+        au.appendChild(el('span', 'sc-by', cnT('cn_by_prefix', 'تأليف: ')));
+        au.appendChild(el('bdi', null, esc(b.author)));
+        body.appendChild(au);
+      }
       var a = el('a', 'sc-cta', 'احجز الآن');
       a.href = '#reserve';
       a.addEventListener('click', function () { prefillReserve(b.title); });

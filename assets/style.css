@@ -380,6 +380,9 @@ html[lang="ar"] .sc-nav svg{transform:scaleX(-1)}
 .sc-dots button{width:7px;height:7px;border-radius:999px;border:0;padding:0;cursor:pointer;background:var(--line);transition:.2s}
 .sc-dots button.on{width:18px;background:var(--teal)}
 .sc-count{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+/* non-Arabic: the showcase block lays out LTR even if an ancestor is RTL */
+html:not([lang="ar"]) #showcase-section{direction:ltr}
+html:not([lang="ar"]) .sc-author{direction:ltr;unicode-bidi:isolate}
 @media (min-width:641px){
   .sc-card{justify-content:center;gap:20px;padding:14px 20px}
   .sc-body{flex:0 1 auto;max-width:340px}

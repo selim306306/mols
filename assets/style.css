@@ -354,4 +354,3 @@ html:not([lang="ar"]) .strat-note,html:not([lang="ar"]) .strat-src{direction:ltr
 /* Separator between the source links: Arabic comma in Arabic, Latin comma elsewhere. */
 html:not([lang="ar"]) .strat-src .src-sep{font-size:0}
 html:not([lang="ar"]) .strat-src .src-sep::after{content:", ";font-size:14px}
-html:not([lang="ar"]) .strat-src > a:first-of-type{margin-inline-start:.3em}

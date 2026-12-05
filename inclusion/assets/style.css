@@ -145,3 +145,7 @@ table { max-width: 100%; }
 /* long translated labels must shrink inside the flex row instead of widening the page */
 .tool>strong,.tool>span,.tool>p,.tool>b{min-width:0;overflow-wrap:break-word;hyphens:auto}
 .tool{flex-wrap:wrap}
+
+/* LTR: table cells and card text should read from the start, not be centred as in the RTL layout. */
+html:not([lang="ar"]) .resp th,html:not([lang="ar"]) .resp td{text-align:start}
+html:not([lang="ar"]) .resp td::before{text-align:start}

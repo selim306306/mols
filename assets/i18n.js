@@ -329,9 +329,30 @@
     return out.replace(/\s+/g, ' ').trim();
   }
 
+  var INF = [[' من أصل ', ' of '], [' كتاباً', ' books'], ['الرف: ', 'Shelf: '], [' — تُجهَّز الكتب المحجوزة للاستلام في هذه الأيام', ' — reserved books are prepared for pickup on those days']];
+  var DIGITS = {'\u0660':'0','\u0661':'1','\u0662':'2','\u0663':'3','\u0664':'4','\u0665':'5','\u0666':'6','\u0667':'7','\u0668':'8','\u0669':'9','\u06F0':'0','\u06F1':'1','\u06F2':'2','\u06F3':'3','\u06F4':'4','\u06F5':'5','\u06F6':'6','\u06F7':'7','\u06F8':'8','\u06F9':'9'};
+  function latn(s) { return s.replace(/[\u0660-\u0669\u06F0-\u06F9]/g, function (c) { return DIGITS[c] || c; }); }
+  var SLOT = { en: 'Slot N is empty. Tap to choose a card', fr: 'La case N est vide. Touchez pour choisir une carte', de: 'Feld N ist leer. Zum Auswählen einer Karte tippen', es: 'El hueco N está vacío. Toca para elegir una tarjeta' };
+  function tr(bs, lang) {
+    var d = D[lang] || D.ar, work = bs, out;
+    if (lang !== 'ar' && /^[\u060C\u061B\u061F\s]+$/.test(bs)) return bs.replace(/\u060C/g, ',').replace(/\u061B/g, ';').replace(/\u061F/g, '?');
+    for (var ii = 0; ii < INF.length; ii++) work = work.split(INF[ii][0]).join(INF[ii][1]);
+    var key = TXT[work] || TXT[bs];
+    if (key) out = d[key] || work;
+    else {
+      var pk = null;
+      for (var pi = 0; pi < PREKEYS.length; pi++) { var c = PREKEYS[pi]; if (work.indexOf(c) === 0 && (pk === null || c.length > pk.length)) pk = c; }
+      out = pk ? (d[PREMAP[pk]] || '') + work.slice(pk.length) : work;
+    }
+    if (lang !== 'ar') {
+      out = latn(out);
+      var slot = out.match(/^الخانة\s*(\d+)\s*فارغة\.\s*اضغط لاختيار بطاقة$/);
+      if (slot) out = (SLOT[lang] || SLOT.en).replace('N', slot[1]);
+    }
+    return out;
+  }
   function sweep(lang) {
     var d = D[lang] || D.ar;
-    var INF = [[' من أصل ', ' of '], [' كتاباً', ' books'], ['الرف: ', 'Shelf: '], [' — تُجهَّز الكتب المحجوزة للاستلام في هذه الأيام', ' — reserved books are prepared for pickup on those days']];
     var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
     var n;
     while ((n = w.nextNode())) {
@@ -361,13 +382,7 @@
         var ofw = { en: ' of ', fr: ' sur ', de: ' von ', es: ' de ' }[lang] || ' of ';
         work = bnum[1] + ofw + bnum[2];
       } else {
-        var key = TXT[work] || TXT[bs];
-        if (key) { work = d[key] || work; }
-        else {
-          var pk = null;
-          for (var pi = 0; pi < PREKEYS.length; pi++) { var cand = PREKEYS[pi]; if (work.indexOf(cand) === 0 && (pk === null || cand.length > pk.length)) pk = cand; }
-          if (pk) work = (d[PREMAP[pk]] || '') + work.slice(pk.length);
-        }
+        work = tr(work, lang);
       }
       var wp = (base.match(/^\s+/) || [''])[0], ws = (base.match(/\s+$/) || [''])[0];
       var padded = wp + work + ws;
@@ -450,6 +465,25 @@
         if (t !== '\u060C' && t !== ',') continue;
         var nv = lang === 'ar' ? '\u060C ' : ', ';
         if (v !== nv) n.nodeValue = nv;
+      }
+    })();
+    (function () {
+      var ATTRS = ['data-label', 'aria-label', 'alt', 'placeholder', 'title'];
+      var AO = window.__molsAttrOrig || (window.__molsAttrOrig = new WeakMap());
+      var els = document.querySelectorAll('[data-label],[aria-label],[alt],[placeholder],[title]');
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i], store = AO.get(el) || {};
+        for (var a = 0; a < ATTRS.length; a++) {
+          var name = ATTRS[a];
+          if (!el.hasAttribute(name)) continue;
+          var cur = el.getAttribute(name) || '';
+          if (!(name in store)) { if (!/[\u0600-\u06FF]/.test(cur)) continue; store[name] = cur; }
+          var base = store[name];
+          if (lang === 'ar') { if (cur !== base) el.setAttribute(name, base); continue; }
+          var v = tr(base.trim(), lang);
+          if (v && v !== cur) el.setAttribute(name, v);
+        }
+        AO.set(el, store);
       }
     })();
     var miss = [];
@@ -1741,6 +1775,19 @@
     "dr_117": {ar:"تاريخ الاطلاع على المصادر: 5 ديسمبر 2026.",en:"Sources accessed on 5 December 2026.",fr:"Sources consultées le 5 décembre 2026.",de:"Quellen abgerufen am 5. Dezember 2026.",es:"Fuentes consultadas el 5 de diciembre de 2026."},
   };
   Object.keys(X13).forEach(function (k) { ['ar','en','fr','de','es'].forEach(function (l) { if (D[l] && X13[k][l]) D[l][k] = X13[k][l]; }); TXT[X13[k].ar] = k; });
+
+  var X14 = {
+    "ui_logo_alt": {ar:"شعار المدرسة",en:"School logo",fr:"Logo de l école",de:"Schullogo",es:"Logotipo de la escuela"},
+    "ui_main_menu": {ar:"القائمة الرئيسية",en:"Main menu",fr:"Menu principal",de:"Hauptmenü",es:"Menú principal"},
+    "ui_nav_inclusion": {ar:"أقسام الدمج",en:"Inclusion sections",fr:"Sections d inclusion",de:"Inklusionsbereiche",es:"Secciones de inclusión"},
+    "ui_display_tools": {ar:"أدوات العرض",en:"Display tools",fr:"Outils d affichage",de:"Anzeigewerkzeuge",es:"Herramientas de visualización"},
+    "ui_font_smaller": {ar:"تصغير الخط",en:"Smaller text",fr:"Réduire le texte",de:"Schrift kleiner",es:"Texto más pequeño"},
+    "ui_font_larger": {ar:"تكبير الخط",en:"Larger text",fr:"Agrandir le texte",de:"Schrift größer",es:"Texto más grande"},
+    "ui_card_cats": {ar:"فئات البطاقات",en:"Card categories",fr:"Catégories de cartes",de:"Kartenkategorien",es:"Categorías de tarjetas"},
+    "ui_to_top": {ar:"العودة للأعلى",en:"Back to top",fr:"Retour en haut",de:"Nach oben",es:"Volver arriba"},
+    "ab_strat_aria": {ar:"الاستراتيجية التي يقوم عليها الموقع",en:"The strategy behind the site",fr:"La stratégie du site",de:"Die Strategie hinter der Website",es:"La estrategia del sitio"}
+  };
+  Object.keys(X14).forEach(function (k) { ['ar','en','fr','de','es'].forEach(function (l) { if (D[l] && X14[k][l]) D[l][k] = X14[k][l]; }); TXT[X14[k].ar] = k; });
 
   function boot() { build(); apply(get());
     var t; try { new MutationObserver(function(){ clearTimeout(t); t = setTimeout(function(){ sweep(get()); }, 200); }).observe(document.body, { childList: true, subtree: true, characterData: true }); } catch (e) {}

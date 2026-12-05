@@ -1,6 +1,6 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>عالم الطفل</title><link rel="preload" href="../assets/fonts/tajawal-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/fonts/fonts.css?v=1">
-<link rel="stylesheet" href="css/kiji.css">
+<link rel="stylesheet" href="css/kiji.css?v=2">
 <link rel="stylesheet" href="../assets/header-final.css?v=10"><link rel="icon" href="../site/favicon.ico" sizes="any"></head><body>
 <header class="hdr-c" dir="rtl">
   <input type="checkbox" id="hdr-c-chk" class="hdr-c__chk">
@@ -35,7 +35,7 @@
   </nav>
 </header>
 <script>(function(){var t=document.querySelector(".hdr-c__date");if(t){var d=new Date(),p=function(n){return(n<10?"0":"")+n};t.setAttribute("datetime",d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate()));try{t.textContent=new Intl.DateTimeFormat("ar-EG-u-nu-latn",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(d)}catch(e){}}var h=document.getElementById("hdr-school"),c=window.SCHOOL_CONFIG;if(h&&c&&c.school&&c.school.name)h.textContent="مكتبة "+c.school.name;})();</script>
-<div class="top"><a class="btn dark" href="../" aria-label="رجوع للمكتبة">→</a><h1>عالم الطفل</h1></div><div class="wrap"><div class="sec">ألعاب</div><div class="grid" id="g"></div><div class="sec">أصحاب الهمم: أدوات مساعدة</div><div class="grid" id="t"></div>
+<div class="top"><a class="btn dark back" href="../" aria-label="رجوع للمكتبة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><h1>عالم الطفل</h1></div><div class="wrap"><div class="sec">ألعاب</div><div class="grid" id="g"></div><div class="sec">أصحاب الهمم: أدوات مساعدة</div><div class="grid" id="t"></div>
 <div class="note">الأصوات بتعتمد على صوت الجهاز العربي. بعض الأجهزة ممكن تعرض الكلمة بدل الصوت.</div><div class="note">المستويات: المتوسط والصعب بيتفتحوا بعد ٣ جلسات في المستوى اللي قبله، أو المعلم يفتحهم من زر «المعلم» جوه أي لعبة.</div><div class="note">الرسومات: Twemoji (حقوق Twitter/X وبرخصة CC-BY 4.0، twemoji.twitter.com). اللعب كله على جهازك، بدون إنترنت وبدون حسابات وبدون أسماء أطفال.</div></div>
 <script src="js/engine.js?v=3"></script><script src="js/twem.js"></script><script src="js/games.js?v=3"></script><script>
 Kiji.META.forEach(function(m){var a=document.createElement('a');a.className='card';a.href='game.html?g='+m[0];var best=Kiji.store.get('best.'+m[0],0);a.innerHTML='<div class="em">'+m[2]+'</div><b>'+m[1]+'</b><small>'+m[3]+(m[4]?' · '+m[4]:'')+(best?' · ★'+Kiji.num(best):'')+'</small>';document.getElementById(m[5]==='g'?'g':'t').appendChild(a)});

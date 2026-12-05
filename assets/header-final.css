@@ -78,3 +78,10 @@ html[lang]:not([lang="ar"]) body{overflow-wrap:break-word}
 /* button and tag labels centred in every language */
 .cv-open,.cv-actions .cv-btn,.cv-bar a,.ad-tag,.col-btn,.gm-card .col-btn{text-align:center;justify-content:center;display:inline-flex;align-items:center}
 .ad-tag{display:inline-block;text-align:center}
+
+/* small-screen text fit (i18n round) */
+#hh-q{font-size:12px}
+@media(max-width:430px){#hh-q{font-size:11.5px}}
+.cn-cta{white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;text-align:center;justify-content:center}
+html[lang]:not([lang="ar"]){overflow-x:hidden}
+.cv-open,.cv-btn,.ad-tag,.col-btn,.cn-cta{text-align:center}

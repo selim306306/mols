@@ -167,61 +167,146 @@
     requestAnimationFrame(step);
   }
 
-  /* ---------- showcase (auto ad cards) ---------- */
+  /* ---------- showcase: compact tabs + one card ---------- */
   function renderShowcase() {
     var wrap = $('#showcase'), section = $('#showcase-section');
+    if (!wrap || !section) return;
+    if (state.showcaseTimer) { clearInterval(state.showcaseTimer); state.showcaseTimer = null; }
     var books = state.books.slice();
     if (!books.length) { section.hidden = true; return; }
     section.hidden = false;
-    var withCover = books.filter(function (b) { return b.cover; });
-    var pool = withCover.length >= 3 ? withCover : books;
-    // deterministic-ish shuffle
-    pool = pool.slice().sort(function () { return Math.random() - .5; });
-    var pages = [];
-    for (var i = 0; i < pool.length; i += 3) pages.push(pool.slice(i, i + 3));
-    pages = pages.slice(0, 5);
 
-    function draw(idx) {
-      wrap.innerHTML = '';
-      pages[idx].forEach(function (b, j) {
-        var g = GRADIENTS[(idx * 3 + j) % GRADIENTS.length];
-        var card = el('div', 'ad-card');
-        card.style.background = g;
-        if (b.cover) {
-          card.style.backgroundImage = 'linear-gradient(200deg, rgba(10,20,35,.15) 20%, rgba(10,20,35,.82)), url("' + esc(b.cover) + '")';
-          card.style.backgroundSize = 'cover';
-          card.style.backgroundPosition = 'center';
-        }
-        card.style.animationDelay = (j * 90) + 'ms';
-        card.appendChild(el('span', 'ad-tag', esc(b.topic || 'من المكتبة')));
-        card.appendChild(el('div', 'ad-title', esc(b.title)));
-        if (b.author) card.appendChild(el('div', 'ad-author', 'تأليف: ' + esc(b.author)));
-        var cta = el('div', 'ad-cta');
-        var a = el('a', null, 'احجزه الآن');
-        a.href = '#reserve';
-        a.addEventListener('click', function () { prefillReserve(b.title); });
-        cta.appendChild(a);
-        card.appendChild(cta);
-        wrap.appendChild(card);
+    var withCover = books.filter(function (b) { return b.cover; });
+    var pool = withCover.length >= 6 ? withCover : books;
+
+    var tabs = [];
+    pool.forEach(function (b) {
+      var t = (b.topic || '').trim();
+      if (t && tabs.indexOf(t) < 0) tabs.push(t);
+    });
+    tabs = tabs.slice(0, 7);
+
+    var curTab = '', idx = 0, manual = false;
+
+    function items() {
+      if (!curTab) return pool;
+      return pool.filter(function (b) { return (b.topic || '').trim() === curTab; });
+    }
+
+    wrap.className = 'showcase-v2';
+    wrap.innerHTML = '';
+
+    var tabBar = el('div', 'sc-tabs');
+    tabBar.setAttribute('role', 'tablist');
+    var stage = el('div', 'sc-stage');
+    var chev = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">';
+    var prev = el('button', 'sc-nav sc-prev', chev + '<polyline points="15 18 9 12 15 6"/></svg>');
+    var next = el('button', 'sc-nav sc-next', chev + '<polyline points="9 18 15 12 9 6"/></svg>');
+    prev.type = 'button'; next.type = 'button';
+    prev.setAttribute('aria-label', 'السابق');
+    next.setAttribute('aria-label', 'التالي');
+    var card = el('div', 'sc-card');
+    var foot = el('div', 'sc-foot');
+    var dots = el('div', 'sc-dots');
+    var counter = el('span', 'sc-count');
+    foot.appendChild(dots);
+    foot.appendChild(counter);
+    stage.appendChild(prev);
+    stage.appendChild(card);
+    stage.appendChild(next);
+    wrap.appendChild(tabBar);
+    wrap.appendChild(stage);
+    wrap.appendChild(foot);
+
+    function drawTabs() {
+      tabBar.innerHTML = '';
+      var all = el('button', 'sc-tab' + (curTab ? '' : ' on'), 'الكل');
+      all.type = 'button';
+      all.addEventListener('click', function () { pick(''); });
+      tabBar.appendChild(all);
+      tabs.forEach(function (t) {
+        var b = el('button', 'sc-tab' + (curTab === t ? ' on' : ''), esc(t));
+        b.type = 'button';
+        b.addEventListener('click', function () { pick(t); });
+        tabBar.appendChild(b);
       });
-      var dots = el('div', 'showcase-dots');
-      pages.forEach(function (_, k) {
-        var b = el('button', k === idx ? 'on' : '');
-        b.setAttribute('aria-label', 'مجموعة ' + (k + 1));
-        b.addEventListener('click', function () { stopAuto(); draw(k); startAuto(k); });
-        dots.appendChild(b);
-      });
-      wrap.appendChild(dots);
+    }
+
+    function pick(t) {
+      if (t === curTab) return;
+      curTab = t; idx = 0; manual = true;
+      stopAuto();
+      drawTabs();
+      draw();
+    }
+
+    function draw() {
+      var list = items();
+      if (!list.length) { card.hidden = true; foot.hidden = true; return; }
+      card.hidden = false; foot.hidden = false;
+      if (idx >= list.length) idx = 0;
+      var b = list[idx];
+      card.innerHTML = '';
+      var cover = el('div', 'sc-cover');
+      if (b.cover) {
+        cover.style.backgroundImage = 'url("' + b.cover + '")';
+      } else {
+        cover.style.background = GRADIENTS[idx % GRADIENTS.length];
+        cover.appendChild(el('span', 'sc-cover-mark', '&#128214;'));
+      }
+      var body = el('div', 'sc-body');
+      if (b.topic) body.appendChild(el('span', 'sc-tag', esc(b.topic)));
+      body.appendChild(el('div', 'sc-title', esc(b.title)));
+      if (b.author) body.appendChild(el('div', 'sc-author', 'تأليف: ' + esc(b.author)));
+      var a = el('a', 'sc-cta', 'احجز الآن');
+      a.href = '#reserve';
+      a.addEventListener('click', function () { prefillReserve(b.title); });
+      body.appendChild(a);
+      card.appendChild(cover);
+      card.appendChild(body);
+
+      dots.innerHTML = '';
+      if (list.length <= 9) {
+        list.forEach(function (_, k) {
+          var d = el('button', k === idx ? 'on' : '');
+          d.type = 'button';
+          d.setAttribute('aria-label', 'كتاب ' + (k + 1));
+          d.addEventListener('click', function () { manual = true; idx = k; stopAuto(); draw(); });
+          dots.appendChild(d);
+        });
+      }
+      counter.textContent = (idx + 1) + ' / ' + list.length;
       state.showcaseIdx = idx;
     }
-    function startAuto(from) {
-      state.showcaseTimer = setInterval(function () { draw((state.showcaseIdx + 1) % pages.length); }, 6000);
+
+    function startAuto() {
+      stopAuto();
+      if (items().length < 2) return;
+      state.showcaseTimer = setInterval(function () {
+        var n = items().length;
+        if (n < 2) return;
+        idx = (idx + 1) % n;
+        draw();
+      }, 7000);
     }
-    function stopAuto() { clearInterval(state.showcaseTimer); }
-    draw(0);
-    if (pages.length > 1) startAuto(0);
+    function stopAuto() { clearInterval(state.showcaseTimer); state.showcaseTimer = null; }
+
+    function step(d) {
+      var n = items().length;
+      if (!n) return;
+      manual = true;
+      stopAuto();
+      idx = (idx + d + n) % n;
+      draw();
+    }
+    prev.addEventListener('click', function () { step(-1); });
+    next.addEventListener('click', function () { step(1); });
     wrap.addEventListener('mouseenter', stopAuto);
-    wrap.addEventListener('mouseleave', function () { startAuto(state.showcaseIdx); });
+    wrap.addEventListener('mouseleave', function () { if (!manual) startAuto(); });
+
+    drawTabs();
+    draw();
+    startAuto();
   }
 
   /* ---------- catalog ---------- */

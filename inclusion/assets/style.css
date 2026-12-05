@@ -141,3 +141,7 @@ table { max-width: 100%; }
 @media (min-width: 481px) { table.resp { table-layout: auto; } }
 /* v3b: في الطباعة لا يقع العنوان آخر صفحة بعيدًا عن قائمته */
 @media print { h2, h3 { break-after: avoid; } }
+
+/* long translated labels must shrink inside the flex row instead of widening the page */
+.tool>strong,.tool>span,.tool>p,.tool>b{min-width:0;overflow-wrap:break-word;hyphens:auto}
+.tool{flex-wrap:wrap}

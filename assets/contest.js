@@ -57,7 +57,7 @@
     var out = w;
     out += cur ? '<h3 class="cn-h">المتصدرون هذا الأسبوع</h3>' + cur : '<p class="cn-empty">لا توجد نتائج بعد هذا الأسبوع. كن أول المشاركين!</p>';
     if (last) out += '<h3 class="cn-h">أبطال الأسبوع الماضي</h3>' + last;
-    if (cur || last) out += '<p class="cn-note cn-board-line"><b>موافقة ولي الأمر مطلوبة قبل النشر.</b> لا يُعرض اسم الطالب وفصله إلا بعد موافقته، ويُحذفان بطلبه في أي وقت.</p>';
+    if (cur || last) out += '<p class="cn-note cn-board-line"><b>المشاركة اختيارية:</b> يُعرض اسم الطالب وفصله بعد المشاركة، ويُحذفان بطلب ولي الأمر في أي وقت.</p>';
     return out;
   }
 
@@ -95,7 +95,7 @@
       (T ? '<p class="cn-note">أسئلة عامة وتربوية وثقافية، تختلف من مشارك لآخر وتتجدد كل أسبوع. لا توجد كتب تكتبها.</p>' : '<div class="cn-books" id="cn-books">' + bookRow(0) + '</div>' +
       '<button type="button" class="btn btn-outline cn-add" id="cn-add">+ كتاب آخر</button>') +
       '<p class="cn-note" id="cn-data-line">' + (T ? 'المحفوظ: الاسم والمادة فقط، ويُحذفان بعد إعلان النتيجة بأسبوع على الأكثر.' : 'المحفوظ: اسم الطالب وفصله فقط، ويُحذفان بعد إعلان النتيجة بأسبوع على الأكثر.') + '</p>' +
-      (T ? '' : '<p class="cn-need"><b>موافقة ولي الأمر مطلوبة قبل النشر.</b> لن يظهر اسم الطالب أو فصله في لوحة الشرف حتى يضغط ولي الأمر على علامة الموافقة.</p><label class="cn-consent"><input type="checkbox" id="cn-consent" required> <span>أنا ولي أمر الطالب/الطالبة وأوافق على حفظ اسمه وفصله لغرض المسابقة فقط، وعلى إعلانهما إذا فاز، ويُحذفان بعد إعلان النتيجة بأسبوع على الأكثر.</span></label>') +
+      (T ? '' : '<p class="cn-note"><b>للعلم:</b> المشاركة اختيارية، وولي الأمر يقدر يطلب حذف الاسم في أي وقت.</p>') +
       '<p class="cn-err" id="cn-err" role="alert">' + esc(err || '') + '</p>' +
       '<button type="submit" class="btn btn-gold btn-block" id="cn-go">ابدأ الاختبار</button></form>';
     var n = 1;
@@ -107,11 +107,10 @@
     $('#cn-form').addEventListener('submit', function (ev) {
       ev.preventDefault();
       var books = [].slice.call(root.querySelectorAll('.cn-book')).map(function (r) { return { t: $('.cn-bt', r).value.trim(), a: $('.cn-ba', r).value.trim() }; }).filter(function (x) { return x.t; });
-      var data = { op: 'quiz', consent: !T && !!($('#cn-consent') && $('#cn-consent').checked), name: $('#cn-name').value.trim(), klass: T ? $('#cn-class').value.trim() : ($('#cn-grade').value && $('#cn-section').value ? $('#cn-grade').value + ' - ' + $('#cn-section').value : ''), books: books };
+      var data = { op: 'quiz', name: $('#cn-name').value.trim(), klass: T ? $('#cn-class').value.trim() : ($('#cn-grade').value && $('#cn-section').value ? $('#cn-grade').value + ' - ' + $('#cn-section').value : ''), books: books };
       var e = '';
       if (data.name.length < 3) e = 'اكتب اسمك كاملًا.';
       else if (!data.klass && !T) e = 'اختر الصف والفصل.';
-      else if (!T && !($('#cn-consent') && $('#cn-consent').checked)) e = 'لازم تؤكد موافقة ولي الأمر عشان تبدأ.';
       else if (!books.length && !T) e = 'اكتب اسم كتاب واحد على الأقل.';
       if (e) { $('#cn-err').textContent = e; return; }
       var btn = $('#cn-go'); btn.disabled = true; btn.textContent = 'جارٍ تجهيز الأسئلة… قد يستغرق دقيقة';

@@ -354,50 +354,79 @@
     q = q.toLowerCase();
     return [b.title, b.author, b.topic, b.summary].join(' ').toLowerCase().indexOf(q) !== -1;
   }
+  function catCard(b, i) {
+    var card = el('div', 'book-card');
+    var cover = el('div', 'book-cover');
+    cover.style.background = GRADIENTS[i % GRADIENTS.length];
+    if (b.cover) {
+      var img = el('img'); img.src = b.cover; img.alt = ''; img.loading = 'lazy';
+      img.onerror = function () { img.remove(); };
+      cover.appendChild(img);
+    }
+    cover.appendChild(el('span', null, esc((b.title || '؟').trim().charAt(0))));
+    card.appendChild(cover);
+    var body = el('div', 'book-body');
+    if (b.topic) body.appendChild(el('div', 'book-topic', esc(b.topic)));
+    body.appendChild(el('div', 'book-title', esc(b.title)));
+    if (b.author) body.appendChild(el('div', 'book-author', esc(b.author)));
+    var meta = [];
+    if (b.generalNo) meta.push('الرقم العام: ' + esc(b.generalNo));
+    if (b.shelf) meta.push('الرف: ' + esc(b.shelf));
+    if (meta.length) body.appendChild(el('div', 'book-meta', meta.join(' · ')));
+    var btn = el('button', 'btn btn-outline', 'احجز هذا الكتاب');
+    btn.addEventListener('click', function () {
+      prefillReserve(b.title);
+      openReserve();
+    });
+    body.appendChild(btn);
+    card.appendChild(body);
+    return card;
+  }
   function renderCatalog() {
     var grid = $('#books-grid');
     var secC = $('#catalog');
     if (secC) secC.hidden = !(state.query || state.books.length || state.forced);
     var list = state.books.filter(matches);
-    grid.innerHTML = '';
     var empty = $('#catalog-empty');
     var count = $('#catalog-count');
-    if (!state.books.length) { empty.hidden = false; empty.querySelector('p').textContent = 'الفهرس قيد التحديث — تابعنا قريباً.'; count.textContent = ''; return; }
-    if (!list.length) { empty.hidden = false; empty.querySelector('p').textContent = 'لا توجد نتائج مطابقة — جرّب كلمة أخرى.'; count.textContent = ''; return; }
+    if (!state.books.length) { empty.hidden = false; empty.querySelector('p').textContent = 'الفهرس قيد التحديث — تابعنا قريباً.'; count.textContent = ''; grid.innerHTML = ''; return; }
+    if (!list.length) { empty.hidden = false; empty.querySelector('p').textContent = 'لا توجد نتائج مطابقة — جرّب كلمة أخرى.'; count.textContent = ''; grid.innerHTML = ''; return; }
     empty.hidden = true;
     count.textContent = 'يعرض ' + list.length.toLocaleString('en-US') + ' من أصل ' + state.books.length.toLocaleString('en-US') + ' كتاباً';
-    var MAX = 60;
-    list.slice(0, MAX).forEach(function (b, i) {
-      var card = el('div', 'book-card');
-      var cover = el('div', 'book-cover');
-      cover.style.background = GRADIENTS[i % GRADIENTS.length];
-      if (b.cover) {
-        var img = el('img'); img.src = b.cover; img.alt = ''; img.loading = 'lazy';
-        img.onerror = function () { img.remove(); };
-        cover.appendChild(img);
-      }
-      cover.appendChild(el('span', null, esc((b.title || '؟').trim().charAt(0))));
-      card.appendChild(cover);
-      var body = el('div', 'book-body');
-      if (b.topic) body.appendChild(el('div', 'book-topic', esc(b.topic)));
-      body.appendChild(el('div', 'book-title', esc(b.title)));
-      if (b.author) body.appendChild(el('div', 'book-author', esc(b.author)));
-      var meta = [];
-      if (b.generalNo) meta.push('الرقم العام: ' + esc(b.generalNo));
-      if (b.shelf) meta.push('الرف: ' + esc(b.shelf));
-      if (meta.length) body.appendChild(el('div', 'book-meta', meta.join(' · ')));
-      var btn = el('button', 'btn btn-outline', 'احجز هذا الكتاب');
-      btn.addEventListener('click', function () {
-        prefillReserve(b.title);
-        openReserve();
+    if (typeof state.catIdx !== 'number' || state.catIdx > list.length - 1) state.catIdx = 0;
+    grid.className = 'cat-pager';
+    grid.innerHTML = '';
+    var stage = el('div', 'cat-stage');
+    var chev = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">';
+    var prev = el('button', 'cat-nav cat-prev', chev + '<polyline points="15 18 9 12 15 6"/></svg>');
+    var next = el('button', 'cat-nav cat-next', chev + '<polyline points="9 18 15 12 9 6"/></svg>');
+    prev.type = 'button'; next.type = 'button';
+    prev.setAttribute('aria-label', 'السابق');
+    next.setAttribute('aria-label', 'التالي');
+    var holder = el('div', 'cat-card');
+    stage.appendChild(prev); stage.appendChild(holder); stage.appendChild(next);
+    var foot = el('div', 'cat-foot');
+    var dots = el('div', 'cat-dots');
+    var pos = el('span', 'cat-pos');
+    foot.appendChild(dots); foot.appendChild(pos);
+    grid.appendChild(stage); grid.appendChild(foot);
+    function draw() {
+      holder.innerHTML = '';
+      holder.appendChild(catCard(list[state.catIdx], state.catIdx));
+      dots.innerHTML = '';
+      list.forEach(function (_, i) {
+        var d = el('button', 'cat-dot' + (i === state.catIdx ? ' on' : ''));
+        d.type = 'button';
+        d.setAttribute('aria-label', 'الكتاب ' + (i + 1));
+        d.addEventListener('click', function () { state.catIdx = i; draw(); });
+        dots.appendChild(d);
       });
-      body.appendChild(btn);
-      card.appendChild(body);
-      grid.appendChild(card);
-    });
-    if (list.length > MAX) {
-      count.textContent += ' — استخدم البحث لتضييق النتائج';
+      pos.textContent = (state.catIdx + 1) + ' / ' + list.length;
     }
+    function step(n) { state.catIdx = (state.catIdx + n + list.length) % list.length; draw(); }
+    prev.addEventListener('click', function () { step(-1); });
+    next.addEventListener('click', function () { step(1); });
+    draw();
   }
   var searchTimer;
   $('#catalog-search').addEventListener('input', function (e) {

@@ -321,3 +321,8 @@
 @media (min-width: 1100px){ #kg-games .gm-grid{ grid-template-columns: repeat(4, 1fr); } }
 
 [dir="auto"]{unicode-bidi:plaintext;text-align:start}
+
+/* language switcher (i18n) */
+.mols-langwrap{display:flex;align-items:center;gap:6px;margin-inline-start:auto}
+.mols-langwrap select{font-family:inherit;font-size:13px;font-weight:700;color:#12335f;background:#fff;border:1.5px solid #c9d6e8;border-radius:10px;padding:5px 8px;cursor:pointer;max-width:130px}
+.mols-langwrap select:focus-visible{outline:3px solid #d9a52c;outline-offset:2px}

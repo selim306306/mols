@@ -1,0 +1,7 @@
+/* Large white back-to-home button, used on inner pages that had no way back home. */
+.bhrow{display:flex;align-items:center;gap:12px;padding:10px 0 2px}
+.bhrow .brand{padding:0}
+.bh{flex:none;width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:#0E2F70;border:1.5px solid #D9A52C;box-shadow:0 3px 10px rgba(6,22,61,.28);text-decoration:none;-webkit-tap-highlight-color:transparent}
+.bh svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;display:block}
+[dir="rtl"] .bh svg{transform:scaleX(-1)}
+.bh:focus-visible{outline:3px solid #F3D77F;outline-offset:2px}

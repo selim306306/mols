@@ -55,10 +55,135 @@
       search_ph: 'Busca un libro, un autor o un tema ...', lang: 'Idioma'
     }
   };
+  var EXTRA = {
+  "card_play_t": {
+    "ar": "العب ولوّن الآن",
+    "en": "Play and colour now",
+    "fr": "Jouez et coloriez",
+    "de": "Spielen und malen",
+    "es": "Juega y colorea"
+  },
+  "card_play_s": {
+    "ar": "١٦ لعبة و٢٨ صفحة تلوين تعمل في الصفحة نفسها — بدون تسجيل وبدون تطبيق",
+    "en": "16 games and 28 colouring pages, all inside the page — no sign-up, no app",
+    "fr": "16 jeux et 28 pages à colorier, directement dans la page — sans inscription ni application",
+    "de": "16 Spiele und 28 Ausmalseiten direkt auf der Seite — ohne Anmeldung, ohne App",
+    "es": "16 juegos y 28 láminas para colorear en la misma página — sin registro y sin app"
+  },
+  "card_kids_s": {
+    "ar": "تلوين وألعاب تفاعلية وأوراق عمل لمرحلة KG والمراحل الأولى",
+    "en": "Colouring, interactive games and worksheets for KG and the first grades",
+    "fr": "Coloriage, jeux interactifs et fiches pour la maternelle et les premières classes",
+    "de": "Ausmalen, interaktive Spiele und Arbeitsblätter für KG und die ersten Klassen",
+    "es": "Colorear, juegos interactivos y fichas para KG y los primeros grados"
+  },
+  "card_src_t": {
+    "ar": "مصادر التعلم",
+    "en": "Learning resources",
+    "fr": "Ressources d'apprentissage",
+    "de": "Lernmaterialien",
+    "es": "Recursos de aprendizaje"
+  },
+  "card_src_s": {
+    "ar": "الدمج وأصحاب الهمم",
+    "en": "Inclusion and special needs",
+    "fr": "Inclusion et besoins spécifiques",
+    "de": "Inklusion und besondere Bedürfnisse",
+    "es": "Inclusión y necesidades especiales"
+  },
+  "card_cur_s": {
+    "ar": "المناهج كاملة من KG إلى الثالث الثانوي: أهداف ودروس وشرح وامتحانات",
+    "en": "Full curricula from KG to grade 12: objectives, lessons, explanations and exams",
+    "fr": "Programmes complets de la maternelle au lycée : objectifs, leçons, explications et examens",
+    "de": "Vollständige Lehrpläne von KG bis Klasse 12: Ziele, Lektionen, Erklärungen und Prüfungen",
+    "es": "Planes completos de KG a 12.º grado: objetivos, lecciones, explicaciones y exámenes"
+  },
+  "card_cat_t": {
+    "ar": "الفهرس الإلكتروني",
+    "en": "Online catalog",
+    "fr": "Catalogue en ligne",
+    "de": "Online-Katalog",
+    "es": "Catálogo en línea"
+  },
+  "card_cat_s": {
+    "ar": "ابحث في مكتبتنا",
+    "en": "Search our library",
+    "fr": "Cherchez dans notre bibliothèque",
+    "de": "In unserer Bibliothek suchen",
+    "es": "Busca en nuestra biblioteca"
+  },
+  "card_res_s": {
+    "ar": "احجز كتابك الآن",
+    "en": "Reserve your book now",
+    "fr": "Réservez votre livre",
+    "de": "Reservieren Sie Ihr Buch",
+    "es": "Reserva tu libro ahora"
+  },
+  "card_ai_s": {
+    "ar": "اسأل .. واحصل على إجابة",
+    "en": "Ask .. get an answer",
+    "fr": "Demandez .. obtenez une réponse",
+    "de": "Fragen .. Antwort erhalten",
+    "es": "Pregunta .. obtén una respuesta"
+  },
+  "sec_hours_p1": {
+    "ar": "أمين المكتبة موجود لاستقبال الحجوزات وتسليم الكتب.",
+    "en": "The librarian is here to take reservations and hand over books.",
+    "fr": "Le bibliothécaire est là pour les réservations et la remise des livres.",
+    "de": "Der Bibliothekar nimmt Reservierungen an und übergibt Bücher.",
+    "es": "El bibliotecario recibe reservas y entrega los libros."
+  },
+  "sec_hours_p2": {
+    "ar": "تُجهَّز الكتب المحجوزة للاستلام في هذا اليوم أيضًا.",
+    "en": "Reserved books are also prepared for pickup on this day.",
+    "fr": "Les livres réservés sont aussi préparés pour le retrait ce jour-là.",
+    "de": "Reservierte Bücher werden an diesem Tag auch zur Abholung vorbereitet.",
+    "es": "Ese día también se preparan los libros reservados para recogerlos."
+  },
+  "cta_whatsapp": {
+    "ar": "تواصل مع أمين المكتبة عبر واتساب",
+    "en": "Contact the librarian on WhatsApp",
+    "fr": "Contactez le bibliothécaire sur WhatsApp",
+    "de": "Kontaktieren Sie den Bibliothekar über WhatsApp",
+    "es": "Contacta con el bibliotecario por WhatsApp"
+  },
+  "book_details": {
+    "ar": "تفاصيل الكتاب",
+    "en": "Book details",
+    "fr": "Détails du livre",
+    "de": "Buchdetails",
+    "es": "Detalles del libro"
+  },
+  "card_basis_t": {
+    "ar": "الأسس العلمية للموقع",
+    "en": "The research behind this site",
+    "fr": "Les fondements scientifiques du site",
+    "de": "Die wissenschaftliche Grundlage der Website",
+    "es": "Los fundamentos científicos del sitio"
+  }
+};
+  Object.keys(EXTRA).forEach(function (k) { Object.keys(EXTRA[k]).forEach(function (l) { if (D[l]) D[l][k] = EXTRA[k][l]; }); });
   var TXT = {
     'شارك في مسابقة القراءة': 'cta_contest', 'مواعيد وخدمات المكتبة': 'sec_hours',
     'أحدث الكتب': 'sec_new', 'مختارات من مكتبتنا': 'sec_picks', 'عرض الكل': 'more_all',
-    'احجز الآن': 'more_reserve', 'ركن الأطفال والألعاب': 'card_kids'
+    'احجز الآن': 'more_reserve', 'ركن الأطفال والألعاب': 'card_kids',
+    'العب ولوّن الآن': 'card_play_t',
+    '١٦ لعبة و٢٨ صفحة تلوين تعمل في الصفحة نفسها — بدون تسجيل وبدون تطبيق': 'card_play_s',
+    'تلوين وألعاب تفاعلية وأوراق عمل لمرحلة KG والمراحل الأولى': 'card_kids_s',
+    'مصادر التعلم': 'card_src_t',
+    'المناهج كاملة من KG إلى الثالث الثانوي: أهداف ودروس وشرح وامتحانات': 'card_cur_s',
+    'الفهرس الإلكتروني': 'card_cat_t',
+    'ابحث في مكتبتنا': 'card_cat_s',
+    'احجز كتابك الآن': 'card_res_s',
+    'اسأل .. واحصل على إجابة': 'card_ai_s',
+    'أمين المكتبة موجود لاستقبال الحجوزات وتسليم الكتب.': 'sec_hours_p1',
+    'تُجهَّز الكتب المحجوزة للاستلام في هذا اليوم أيضًا.': 'sec_hours_p2',
+    'تواصل مع أمين المكتبة عبر واتساب': 'cta_whatsapp',
+    'تفاصيل الكتاب': 'book_details',
+    'الأسس العلمية للموقع': 'card_basis_t',
+    'المساعد الذكي': 'nav_ai',
+    'منهج المكتبة': 'nav_curriculum',
+    'الدمج وأصحاب الهمم': 'nav_inclusion',
   };
   var orig = new WeakMap();
   function sweep(lang) {

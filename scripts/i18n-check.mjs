@@ -5,6 +5,8 @@ const src = fs.readFileSync(new URL('../assets/i18n.js', import.meta.url), 'utf8
 const m = src.match(/var D = (\{[\s\S]*?\n  \});/);
 if (!m) { console.error('could not find the D dictionary in assets/i18n.js'); process.exit(2); }
 const D = new Function('return ' + m[1])();
+const me = src.match(/var EXTRA = (\{[\s\S]*?\n  \});/);
+if (me) { const X = new Function('return ' + me[1])(); for (const k of Object.keys(X)) for (const l of Object.keys(X[k])) if (D[l]) D[l][k] = X[k][l]; }
 const base = Object.keys(D.ar);
 let bad = 0;
 for (const lang of Object.keys(D)) {

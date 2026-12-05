@@ -62,4 +62,4 @@ body{font-family:KufiLocal,"Noto Kufi Arabic","Noto Sans Arabic",Tahoma,sans-ser
 /* back button in the page bar: big white arrow, 48px tap target, direction-aware (RTL -> right, LTR -> left) */
 .top .btn.back{flex:none;display:grid;place-items:center;padding:0;color:#fff}
 .top .btn.back svg{width:28px;height:28px;display:block;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-html[dir="rtl"] .top .btn.back svg{transform:scaleX(-1)}
+.top[dir="rtl"] .btn.back svg{transform:scaleX(-1)}

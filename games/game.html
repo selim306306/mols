@@ -35,7 +35,7 @@
   </nav>
 </header>
 <script>(function(){var t=document.querySelector(".hdr-c__date");if(t){var d=new Date(),p=function(n){return(n<10?"0":"")+n};t.setAttribute("datetime",d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate()));try{t.textContent=new Intl.DateTimeFormat("ar-EG-u-nu-latn",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(d)}catch(e){}}var h=document.getElementById("hdr-school"),c=window.SCHOOL_CONFIG;if(h&&c&&c.school&&c.school.name)h.textContent="مكتبة "+c.school.name;})();</script>
-<div class="top"><a class="btn dark back" href="index.html" aria-label="رجوع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><h1 id="ti"></h1></div><div class="wrap"><div id="app"></div></div>
+<div class="top" dir="rtl"><a class="btn dark back" href="index.html" aria-label="رجوع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><h1 id="ti"></h1></div><div class="wrap"><div id="app"></div></div>
 <script src="js/engine.js?v=3"></script><script src="js/twem.js"></script><script src="js/games.js?v=3"></script><script>
 var id=(location.search.match(/g=(\w+)/)||[])[1],def=Kiji.G[id];
 if(!def){document.getElementById('app').textContent='اللعبة مش موجودة'}else{Kiji.META.forEach(function(m){if(m[0]===id)document.getElementById('ti').textContent=m[1]});Kiji.start(def)}

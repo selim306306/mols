@@ -87,3 +87,7 @@
 #contest select { width: 100%; min-height: 44px; }
 
 #contest .cn-need { margin: 10px 0 0; padding: 10px 12px; border: 1px solid #e4b43a; border-radius: 10px; background: #fff8e1; color: #0b2a5b; font-size: .92rem; line-height: 1.7; }
+
+/* v11: شكل خانة اختيار المادة زي باقي الحقول */
+#contest select { width: 100%; min-height: 44px; padding: 11px 12px; border: 1.5px solid #7b8699; border-radius: 10px; font: inherit; font-weight: 700; background: #fff; color: var(--ink); }
+#contest select:focus-visible { outline: 0; border-color: var(--navy); box-shadow: 0 0 0 3px rgba(201,162,39,.5); }

@@ -21,6 +21,7 @@ window.SCHOOL_CONFIG = {
   features: { contest: true, certs: true },   // contest: the weekly reading contest (section, sticker, notes) is per-school
   holdWorkingDays: 3,                 // default auto-cancel of a reservation, in working days (owner changes it in the admin page)
   classes: ['KG1', 'KG2', 'الأول الابتدائي', 'الثاني الابتدائي', 'الثالث الابتدائي', 'الرابع الابتدائي', 'الخامس الابتدائي', 'السادس الابتدائي', 'الأول الإعدادي', 'الثاني الإعدادي', 'الثالث الإعدادي', 'الأول الثانوي', 'الثاني الثانوي', 'الثالث الثانوي'],   // grades offered in the reservation form (edit here only)
+  contestClasses: ['KG1', 'KG2', 'الدمج', 'الأول الابتدائي', 'الثاني الابتدائي', 'الثالث الابتدائي'],   // grades offered in the weekly contest: KG + inclusion up to grade 3 (edit here only)
   sections: ['1', '2'],               // section names inside every grade (change to أ/ب here if wanted)
   firebase: { apiKey: 'AIzaSyB8W0IGVLHL0DYbqwgbMgp-oIBOxaZ8lyU', authDomain: 'mols-makkah.firebaseapp.com', projectId: 'mols-makkah', appId: '1:394691850299:web:e254dfc8f942b68d6d6c1e' },   // public web config (not secret; security = Firestore rules)
   support: { phone: '201558104222' },

@@ -29,7 +29,7 @@
   }
   function headText() {
     return track === 'teachers'
-      ? { t: 'المسابقة الأسبوعية للمعلمين', d: 'أسئلة تربوية وثقافية عامة لمعلمينا الأفاضل، تتجدد كل أسبوع' }
+      ? { t: 'المسابقة الأسبوعية للمعلمين', d: 'اختر مادتك (Math / Science / German / French أو العربية)، ويأتيك اختبار من بنك أسئلتك يتجدد كل أسبوع' }
       : { t: 'المسابقة الأسبوعية لأحسن قارئ', d: 'اقرأ أي عدد من الكتب (كتاب واحد على الأقل) وجاوب أسئلة قصيرة عنها، وتختلف الأسئلة من طالب لآخر' };
   }
   function head() { var x = headText(); return '<div class="section-head"><h2>' + x.t + '</h2><p>' + esc(x.d) + '</p></div>'; }
@@ -83,7 +83,11 @@
       '<label>المؤلف <small>(اختياري)</small><input type="text" class="cn-ba" maxlength="50"></label></div>';
   }
   function cfgSC() { return (window.SITE && window.SITE.config) || window.SCHOOL_CONFIG || {}; }
-  function gradeOpts() { return '<option value="">اختر الصف</option>' + (cfgSC().classes || []).map(function (c) { return '<option>' + esc(c) + '</option>'; }).join(''); }
+  function gradeOpts() { return '<option value="">اختر الصف</option>' + ((cfgSC().contestClasses || cfgSC().classes) || []).map(function (c) { return '<option>' + esc(c) + '</option>'; }).join(''); }
+  function subjectOpts() {
+    var list = [['math', 'Math'], ['science', 'Science'], ['german', 'German'], ['french', 'French'], ['arabic', 'العربية']];
+    return '<option value="">اختر المادة</option>' + list.map(function (s) { return '<option value="' + s[0] + '">' + s[1] + (s[0] === 'arabic' ? ' (اختياري)' : '') + '</option>'; }).join('');
+  }
   function secOpts() { var a = cfgSC().sections && cfgSC().sections.length ? cfgSC().sections : ['1', '2']; return '<option value="">اختر الفصل</option>' + a.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join(''); }
   function showForm(err) {
     quizMode(false);
@@ -91,8 +95,8 @@
     m.innerHTML = '<h3 class="cn-h">المشاركة في المسابقة</h3>' +
       '<form id="cn-form" novalidate>' +
       '<label>الاسم كما سيظهر في لوحة الشرف <b class="cn-req" aria-hidden="true">*</b><input type="text" id="cn-name" maxlength="40" autocomplete="name" required></label>' +
-      (T ? '<label>المادة الدراسية <small>(اختياري)</small><input type="text" id="cn-class" maxlength="30" placeholder="مثال: لغة عربية"></label>' : '<label>الصف <b class="cn-req" aria-hidden="true">*</b><select id="cn-grade" required>' + gradeOpts() + '</select></label><label>الفصل <b class="cn-req" aria-hidden="true">*</b><select id="cn-section" required>' + secOpts() + '</select></label>') +
-      (T ? '<p class="cn-note">أسئلة عامة وتربوية وثقافية، تختلف من مشارك لآخر وتتجدد كل أسبوع. لا توجد كتب تكتبها.</p>' : '<div class="cn-books" id="cn-books">' + bookRow(0) + '</div>' +
+      (T ? '<label>المادة <b class="cn-req" aria-hidden="true">*</b><select id="cn-subject" required>' + subjectOpts() + '</select></label>' : '<label>الصف <b class="cn-req" aria-hidden="true">*</b><select id="cn-grade" required>' + gradeOpts() + '</select></label><label>الفصل <b class="cn-req" aria-hidden="true">*</b><select id="cn-section" required>' + secOpts() + '</select></label>') +
+      (T ? '<p class="cn-note">الأسئلة في المادة التي تختارها، تختلف من مشارك لآخر وتتجدد كل أسبوع. لا توجد كتب تكتبها.</p>' : '<div class="cn-books" id="cn-books">' + bookRow(0) + '</div>' +
       '<button type="button" class="btn btn-outline cn-add" id="cn-add">+ كتاب آخر</button>') +
       '<p class="cn-note" id="cn-data-line">' + (T ? 'المحفوظ: الاسم والمادة فقط، ويُحذفان بعد إعلان النتيجة بأسبوع على الأكثر.' : 'المحفوظ: اسم الطالب وفصله فقط، ويُحذفان بعد إعلان النتيجة بأسبوع على الأكثر.') + '</p>' +
       (T ? '' : '<p class="cn-note"><b>للعلم:</b> المشاركة اختيارية، وولي الأمر يقدر يطلب حذف الاسم في أي وقت.</p>') +
@@ -107,9 +111,12 @@
     $('#cn-form').addEventListener('submit', function (ev) {
       ev.preventDefault();
       var books = [].slice.call(root.querySelectorAll('.cn-book')).map(function (r) { return { t: $('.cn-bt', r).value.trim(), a: $('.cn-ba', r).value.trim() }; }).filter(function (x) { return x.t; });
-      var data = { op: 'quiz', name: $('#cn-name').value.trim(), klass: T ? $('#cn-class').value.trim() : ($('#cn-grade').value && $('#cn-section').value ? $('#cn-grade').value + ' - ' + $('#cn-section').value : ''), books: books };
+      var subjSel = T ? $('#cn-subject') : null;
+      var subjLabel = subjSel && subjSel.value ? subjSel.options[subjSel.selectedIndex].text.replace(' (اختياري)', '') : '';
+      var data = { op: 'quiz', name: $('#cn-name').value.trim(), subject: subjSel ? subjSel.value : '', klass: T ? subjLabel : ($('#cn-grade').value && $('#cn-section').value ? $('#cn-grade').value + ' - ' + $('#cn-section').value : ''), books: books };
       var e = '';
       if (data.name.length < 3) e = 'اكتب اسمك كاملًا.';
+      else if (T && !data.subject) e = 'اختر المادة.';
       else if (!data.klass && !T) e = 'اختر الصف والفصل.';
       else if (!books.length && !T) e = 'اكتب اسم كتاب واحد على الأقل.';
       if (e) { $('#cn-err').textContent = e; return; }
@@ -140,7 +147,8 @@
       $('#cn-back').addEventListener('click', function () { showForm(); });
       return;
     }
-    var html = '<h3 class="cn-h">الاختبار</h3><div class="cn-prog" aria-live="polite"><div class="cn-prog-bar"><i id="cn-pbar"></i></div><span id="cn-ptxt"></span></div><p class="cn-note">اختر إجابة واحدة لكل سؤال. محاولة واحدة أسبوعيًا لكل مشارك، ولا يمكن إعادة الاختبار قبل السبت القادم.</p><form id="cn-quiz">';
+    var subjTxt = (r && r.subject) ? ' — مادة ' + r.subject : '';
+    var html = '<h3 class="cn-h">الاختبار' + esc(subjTxt) + '</h3><div class="cn-prog" aria-live="polite"><div class="cn-prog-bar"><i id="cn-pbar"></i></div><span id="cn-ptxt"></span></div><p class="cn-note">اختر إجابة واحدة لكل سؤال. محاولة واحدة أسبوعيًا لكل مشارك، ولا يمكن إعادة الاختبار قبل السبت القادم.</p><form id="cn-quiz">';
     var qn = 0;
     quizzes.forEach(function (it) {
       html += '<fieldset class="cn-fs"><legend>' + esc(it.title) + '</legend>' + (it.src ? '<p class="cn-src">المصدر: مقالة ويكيبيديا («' + esc(it.src) + '»)</p>' : '');

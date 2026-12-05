@@ -33,6 +33,13 @@ if [ -n "$nm" ]; then
     sed -i "s|<h1 class=\"hdr-c__name\" id=\"hdr-school\">[^<]*</h1>|<h1 class=\"hdr-c__name\" id=\"hdr-school\">مكتبة ${nm}</h1>|" "$f"
   done
 fi
+# Open Graph / Twitter: كل موقع بعنوانه ورابطه وصورته (القالب مكتوب بقيم mols، يُستبدل هنا)
+if [ -n "$nm" ]; then
+  for f in "$out"/index.html "$out"/kids.html "$out"/about.html; do
+    [ -f "$f" ] || continue
+    sed -i -e "/property=\"og:\|name=\"twitter:/ s|مدرسة مكة المكرمة الرسمية للغات|${nm}|g" -e "/property=\"og:\|name=\"twitter:/ s|github.io/mols/|github.io/${id}/|g" "$f"
+  done
+fi
 rm -rf "$out/site"; mkdir -p "$out/site"; cp -r "$src/sites/$id/site/." "$out/site/"
 if [ ! -d "$out/data" ] && [ -d "$src/sites/$id/data" ]; then cp -r "$src/sites/$id/data" "$out/data"; fi
 echo "built $id -> $out"

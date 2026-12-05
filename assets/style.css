@@ -245,3 +245,6 @@
 .gm-card--print .col-print{ min-height:44px; background:#fff; color:#2a3f5f; border:2px solid #cfd9e6; font-weight:800; }
 @media (max-width:480px){ .kg-cta{ flex-direction:column; } .kg-btn{ width:100%; min-height:48px; font-size:16.5px; } }
 .feat-play{ grid-column:1/-1; background:radial-gradient(240px 160px at 85% 0%,rgba(243,215,127,.5),transparent 70%),linear-gradient(150deg,#0f7a63,#08463a); }
+
+/* deep-link landing: keep target sections clear of the sticky chips bar */
+#kg-games, #kg-coloring, #kg-worksheets, #coloring, #inc { scroll-margin-top: 140px; }

@@ -238,7 +238,9 @@
 .kg-card .kg-note{ font-size:15.5px; font-weight:600; color:var(--slate); }
 .gm-card--play{ border-color:#0f7a63; }
 .gm-card--play .col-btn{ background:#0f7a63; border-bottom:3px solid #f0b13c; }
-.gm-card--print{ border-color:#dbe3ee; border-style:dashed; background:#f8fafc; box-shadow:none; }
+.gm-card--print{ border-color:#dfe7f1; background:#f8fafc; box-shadow:none; }
+.gm-card--print .col-print{ display:inline-flex; align-items:center; justify-content:center; gap:8px; }
+.pr-ic{ flex:0 0 auto; }
 .gm-card--print b{ color:#2a3f5f; }
 .gm-card--print .col-print{ min-height:44px; background:#fff; color:#2a3f5f; border:2px solid #cfd9e6; font-weight:800; }
 @media (max-width:480px){ .kg-cta{ flex-direction:column; } .kg-btn{ width:100%; min-height:48px; font-size:16.5px; } }

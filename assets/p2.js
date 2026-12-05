@@ -57,7 +57,7 @@
   var chips = $$('.col-chip'); if (chips.length && 'IntersectionObserver' in window) {
     var map = {}; chips.forEach(function (c) { var id = (c.getAttribute('href') || '').slice(1); if (id) map[id] = c; });
     var io = new IntersectionObserver(function (es) {
-      es.forEach(function (en) { if (en.isIntersecting && map[en.target.id]) { chips.forEach(function (c) { c.classList.remove('is-active'); c.removeAttribute('aria-current'); }); map[en.target.id].classList.add('is-active'); map[en.target.id].setAttribute('aria-current', 'true'); map[en.target.id].scrollIntoView({ block: 'nearest', inline: 'center' }); } });
+      es.forEach(function (en) { if (en.isIntersecting && map[en.target.id]) { chips.forEach(function (c) { c.classList.remove('is-active'); c.removeAttribute('aria-current'); }); map[en.target.id].classList.add('is-active'); map[en.target.id].setAttribute('aria-current', 'true'); (function(c){var box=c.parentNode;if(box&&box.scrollWidth>box.clientWidth+4){var l=c.offsetLeft-box.clientWidth/2+c.offsetWidth/2;box.scrollTo({left:l,behavior:'smooth'});}})(map[en.target.id]); } });
     }, { rootMargin: '-20% 0px -65% 0px' });
     Object.keys(map).forEach(function (id) { var t = document.getElementById(id); if (t) io.observe(t); });
   }

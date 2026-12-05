@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0">
+<div id="out">pending</div>
+<script>
+var games=['lettermatch','lettergrab','samesound','listen','missing','count','nummatch','shadow','odd','memory','order','maze','schedule','iwant','ready','feelings'];
+var letters=['alef','baa','taa','thaa','jim','haa','khaa','dal','dhal','raa','zay','seen','sheen','sad','dad','tah','zah','ayn','ghayn','fa','qaf','kaf','lam','mim','nun','ha','waw','ya'];
+var urls=games.map(function(g){return 'games/game.html?g='+g;});
+urls=urls.concat(letters.map(function(l){return 'coloring/color-'+l+'.html';}));
+urls=urls.concat(['inclusion/games/count.html','inclusion/games/match.html','inclusion/games/odd.html','inclusion/games/seq.html','inclusion/games/sort.html','inclusion/games/words.html','inclusion/board.html','games/index.html','coloring/stages.html','inclusion/inclusion.html','inclusion/games.html','kids.html','index.html']);
+var res=[],i=0;
+function next(){
+  if(i>=urls.length){document.getElementById('out').textContent=JSON.stringify(res);return;}
+  var u=urls[i++],f=document.createElement('iframe');
+  f.style.cssText='width:390px;height:800px;border:0';f.src=u;
+  f.onload=function(){setTimeout(function(){
+    try{
+      var d=f.contentDocument;
+      var app=d.getElementById('app');
+      res.push({u:u,btn:d.querySelectorAll('button').length,cv:d.querySelectorAll('canvas').length,
+        reg:d.querySelectorAll('svg.coloring-art .region').length,
+        soon:(d.body.innerText.match(/قريبًا/g)||[]).length,
+        notfound:d.body.innerText.indexOf('اللعبة مش موجودة')>=0});
+    }catch(e){res.push({u:u,err:String(e)});}
+    f.remove();next();},800);};
+  document.body.appendChild(f);
+}
+next();
+</script>

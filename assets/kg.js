@@ -198,7 +198,9 @@
         prompt: 'عُدّ الصور واختار الرقم',
         stage: function (st, n) {
           var e = NUM_EMOJI[n % NUM_EMOJI.length];
-          st.innerHTML = '<div class="kga-emojis">' + new Array(n + 1).join(e) + '</div>';
+          var cells = [];
+          for (var q = 0; q < n; q++) cells.push('<span>' + e + '</span>');
+          st.innerHTML = '<div class="kga-emojis">' + cells.join('') + '</div>';
         },
         choices: function (n) {
           var out = [{ label: num(n), ok: true }];

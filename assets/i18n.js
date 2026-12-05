@@ -250,6 +250,23 @@
   }
 };
   Object.keys(EXTRA2).forEach(function (k) { Object.keys(EXTRA2[k]).forEach(function (l) { if (D[l]) D[l][k] = EXTRA2[k][l]; }); });
+  var EXTRA3 = {
+  "sec_start": {
+    "ar": "ابدأ من هنا",
+    "en": "Start here",
+    "fr": "Commencez ici",
+    "de": "Hier starten",
+    "es": "Empieza aquí"
+  },
+  "sec_results": {
+    "ar": "نتائج الفهرس",
+    "en": "Catalog results",
+    "fr": "Résultats du catalogue",
+    "de": "Katalogergebnisse",
+    "es": "Resultados del catálogo"
+  }
+};
+  Object.keys(EXTRA3).forEach(function (k) { Object.keys(EXTRA3[k]).forEach(function (l) { if (D[l]) D[l][k] = EXTRA3[k][l]; }); });
   var TXT = {
     'شارك في مسابقة القراءة': 'cta_contest', 'مواعيد وخدمات المكتبة': 'sec_hours',
     'أحدث الكتب': 'sec_new', 'مختارات من مكتبتنا': 'sec_picks', 'عرض الكل': 'more_all',
@@ -280,6 +297,12 @@
     'احجزه الآن': 'reserve_it',
     'يظهر هنا أحدث ما يُضاف إلى فهرس المكتبة.': 'empty_latest',
     'بطاقات تتجدد تلقائياً من فهرس المكتبة الحقيقي': 'note_cards',
+    'ابدأ من هنا': 'sec_start',
+    'نتائج الفهرس': 'sec_results',
+    'لوحة الشرف': 'nav_honor',
+    'عن المدرسة': 'nav_about_school',
+    'الشهادات': 'nav_certs',
+    'حجز كتاب': 'nav_reserve',
     'المساعد الذكي': 'nav_ai',
     'منهج المكتبة': 'nav_curriculum',
     'الدمج وأصحاب الهمم': 'nav_inclusion',

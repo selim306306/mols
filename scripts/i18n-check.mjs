@@ -7,6 +7,8 @@ if (!m) { console.error('could not find the D dictionary in assets/i18n.js'); pr
 const D = new Function('return ' + m[1])();
 const m2 = src.match(/var EXTRA2 = (\{[\s\S]*?\n  \});/);
 if (m2) { const X2 = new Function('return ' + m2[1])(); for (const k of Object.keys(X2)) for (const l of Object.keys(X2[k])) if (D[l]) D[l][k] = X2[k][l]; }
+const m3 = src.match(/var EXTRA3 = (\{[\s\S]*?\n  \});/);
+if (m3) { const X3 = new Function('return ' + m3[1])(); for (const k of Object.keys(X3)) for (const l of Object.keys(X3[k])) if (D[l]) D[l][k] = X3[k][l]; }
 const me = src.match(/var EXTRA = (\{[\s\S]*?\n  \});/);
 if (me) { const X = new Function('return ' + me[1])(); for (const k of Object.keys(X)) for (const l of Object.keys(X[k])) if (D[l]) D[l][k] = X[k][l]; }
 const base = Object.keys(D.ar);

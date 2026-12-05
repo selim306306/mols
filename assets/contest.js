@@ -88,7 +88,7 @@
   function cfgSC() { return (window.SITE && window.SITE.config) || window.SCHOOL_CONFIG || {}; }
   function gradeOpts() { return '<option value="">اختر الصف</option>' + ((cfgSC().contestClasses || cfgSC().classes) || []).map(function (c) { return '<option>' + esc(c) + '</option>'; }).join(''); }
   function subjectOpts() {
-    var list = [['math', 'Math'], ['science', 'Science'], ['german', 'German'], ['french', 'French'], ['arabic', 'العربية']];
+    var list = [['math', 'Math'], ['science', 'Science'], ['german', 'German'], ['french', 'French'], ['english', 'English'], ['arabic', 'العربية']];
     return '<option value="">اختر المادة</option>' + list.map(function (s) { return '<option value="' + s[0] + '">' + s[1] + (s[0] === 'arabic' ? ' (اختياري)' : '') + '</option>'; }).join('');
   }
   function secOpts() { var a = cfgSC().sections && cfgSC().sections.length ? cfgSC().sections : ['1', '2']; return '<option value="">اختر الفصل</option>' + a.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join(''); }

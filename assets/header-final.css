@@ -61,3 +61,8 @@
 /* عنصر «عن الموقع» أضاف عنصرًا عاشرًا: نضغط المسافات الجانبية فقط (الخط والارتفاع كما هما) */
 @media (min-width:1024px){.hdr-c__nav a{white-space:nowrap}}
 @media (min-width:1024px) and (max-width:1279px){.hdr-c__nav a{padding-left:9px;padding-right:9px}}
+
+/* language switcher (compact) */
+.mols-langwrap{display:flex;align-items:center;gap:4px;margin-inline-start:auto;flex:0 0 auto}
+.mols-langwrap select{font-family:inherit;font-size:11px;font-weight:700;color:#12335f;background:#fff;border:1px solid #c9d6e8;border-radius:8px;padding:2px 4px;cursor:pointer;max-width:92px;height:26px;line-height:1}
+.mols-langwrap select:focus-visible{outline:3px solid #d9a52c;outline-offset:2px}

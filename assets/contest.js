@@ -53,7 +53,10 @@
     }
     var cur = rows(b && b.current);
     var last = b && b.lastWeek ? rows(b.lastWeek.top) : '';
-    var w = b && b.week ? '<p class="cn-week">أسبوع ' + dmy(b.week.start) + ' إلى ' + dmy(b.week.end) + ' (السبت – الجمعة)</p>' : '';
+    var WK = { ar:['أسبوع ',' إلى ',' (السبت – الجمعة)'], en:['Week ',' to ',' (Sat – Fri)'], fr:['Semaine ',' au ',' (sam. – ven.)'], de:['Woche ',' bis ',' (Sa. – Fr.)'], es:['Semana ',' al ',' (sáb. – vie.)'] };
+    var lg = 'ar'; try { lg = sessionStorage.getItem('mols.lang') || 'ar'; } catch (e) {}
+    var wv = WK[lg] || WK.ar;
+    var w = b && b.week ? '<p class="cn-week">' + wv[0] + dmy(b.week.start) + wv[1] + dmy(b.week.end) + wv[2] + '</p>' : '';
     var out = w;
     out += cur ? '<h3 class="cn-h">المتصدرون هذا الأسبوع</h3>' + cur : '<p class="cn-empty">لا توجد نتائج بعد هذا الأسبوع. كن أول المشاركين!</p>';
     if (last) out += '<h3 class="cn-h">أبطال الأسبوع الماضي</h3>' + last;

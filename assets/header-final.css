@@ -85,3 +85,7 @@ html[lang]:not([lang="ar"]) body{overflow-wrap:break-word}
 .cn-cta{white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;text-align:center;justify-content:center}
 html[lang]:not([lang="ar"]){overflow-x:hidden}
 .cv-open,.cv-btn,.ad-tag,.col-btn,.cn-cta{text-align:center}
+
+/* long compound words in translations must break instead of widening the page */
+html[lang]:not([lang="ar"]) strong,html[lang]:not([lang="ar"]) b,html[lang]:not([lang="ar"]) h1,html[lang]:not([lang="ar"]) h2,html[lang]:not([lang="ar"]) h3,html[lang]:not([lang="ar"]) p,html[lang]:not([lang="ar"]) a,html[lang]:not([lang="ar"]) span{overflow-wrap:break-word;hyphens:auto}
+html[lang]:not([lang="ar"]) .in-card,html[lang]:not([lang="ar"]) .card,html[lang]:not([lang="ar"]) li{min-width:0}

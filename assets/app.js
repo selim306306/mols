@@ -370,8 +370,8 @@
     body.appendChild(el('div', 'book-title', esc(b.title)));
     if (b.author) body.appendChild(el('div', 'book-author', esc(b.author)));
     var meta = [];
-    if (b.generalNo) meta.push('الرقم العام: ' + esc(b.generalNo));
-    if (b.shelf) meta.push('الرف: ' + esc(b.shelf));
+    if (b.generalNo) meta.push('<span class="bm"><span class="bm-k">' + esc(cnT('cn_no_prefix', 'الرقم العام: ')) + '</span> <bdi>' + esc(b.generalNo) + '</bdi></span>');
+    if (b.shelf) meta.push('<span class="bm"><span class="bm-k">' + esc(cnT('cn_shelf_prefix', 'الرف: ')) + '</span> <bdi>' + esc(b.shelf) + '</bdi></span>');
     if (meta.length) body.appendChild(el('div', 'book-meta', meta.join(' · ')));
     var btn = el('button', 'btn btn-outline', 'احجز هذا الكتاب');
     btn.addEventListener('click', function () {
@@ -428,6 +428,10 @@
     next.addEventListener('click', function () { step(1); });
     draw();
   }
+  // re-render the catalog card when the site language changes, so its labels follow the new language
+  document.addEventListener('change', function (e) {
+    if (e.target && e.target.id === 'mols-lang') setTimeout(function () { renderCatalog(); }, 80);
+  }, true);
   var searchTimer;
   $('#catalog-search').addEventListener('input', function (e) {
     clearTimeout(searchTimer);

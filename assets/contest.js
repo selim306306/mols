@@ -33,7 +33,19 @@
       : { t: 'المسابقة الأسبوعية لأحسن قارئ', d: 'اقرأ أي عدد من الكتب (كتاب واحد على الأقل) وجاوب أسئلة قصيرة عنها، وتختلف الأسئلة من طالب لآخر' };
   }
   function head() { var x = headText(); return '<div class="section-head"><h2>' + x.t + '</h2><p>' + esc(x.d) + '</p></div>'; }
-  function quizMode(on) { var mn = document.querySelector('main'); if (mn) mn.classList.toggle('cn-quiz', !!on); var tt = document.getElementById('to-top'); if (tt) tt.classList.toggle('cn-off', !!on); }
+  var ttQuiz = false, ttContest = false;
+  function updateToTop() { var tt = document.getElementById('to-top'); if (tt) tt.classList.toggle('cn-off', ttQuiz || ttContest); }
+  function quizMode(on) { var mn = document.querySelector('main'); if (mn) mn.classList.toggle('cn-quiz', !!on); ttQuiz = !!on; updateToTop(); }
+  function guardToTop() {
+    try {
+      var cs = document.getElementById('contest');
+      if (!cs || !('IntersectionObserver' in window)) return;
+      new IntersectionObserver(function (es) {
+        ttContest = es.some(function (e) { return e.isIntersecting; });
+        updateToTop();
+      }, { threshold: 0.01 }).observe(cs);
+    } catch (e) {}
+  }
   function dmy(iso) { var p = iso.split('-'); return p[2] + '/' + p[1]; }
 
   function renderSoon() {
@@ -194,6 +206,7 @@
   }
 
   function init() {
+    guardToTop();
     Promise.all([
       fetch('data/contest.json?_=' + Date.now()).then(function (r) { return r.json(); }).catch(function () { return {}; }),
       fetch('data/portal-data.json').then(function (r) { return r.json(); }).catch(function () { return {}; })

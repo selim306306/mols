@@ -416,3 +416,5 @@ html:not([lang="ar"]) .cat-nav svg,html:not([lang="ar"]) .sc-nav svg{transform:n
 
 /* keep the floating to-top button off the answer options while a quiz is running */
 #to-top.cn-off{ display:none !important; }
+/* keep the floating to-top button clear of the contest cards */
+#contest{padding-bottom:72px}

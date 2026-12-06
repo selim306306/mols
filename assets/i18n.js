@@ -1881,5 +1881,25 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
   // Sections rendered after boot (contest CTA, library cards) need the same pass.
   window.addEventListener('load', function () { setTimeout(function () { try { apply(get()); } catch (e) {} }, 500); });
+
+  /* X16: chrome strings that live outside the shared header (skip link, back links,
+     curriculum print buttons, inclusion a11y toggles, worksheets index link).
+     sweep() matches these by their Arabic text, so every page that loads this file picks them up. */
+  var X16 = {
+    "x16_skip":{ar:"تخطَّ إلى المحتوى",en:"Skip to content",fr:"Aller au contenu",de:"Zum Inhalt springen",es:"Ir al contenido"},
+    "x16_back_home":{ar:"رجوع للصفحة الرئيسية",en:"Back to the home page",fr:"Retour à la page d'accueil",de:"Zurück zur Startseite",es:"Volver a la página principal"},
+    "x16_print_students":{ar:"طباعة للتلاميذ (بدون مفاتيح)",en:"Print for students (no answer keys)",fr:"Imprimer pour les élèves (sans corrigés)",de:"Für Schüler drucken (ohne Lösungen)",es:"Imprimir para alumnos (sin claves)"},
+    "x16_print_teacher":{ar:"طباعة للمعلم (بالمفاتيح)",en:"Print for the teacher (with answer keys)",fr:"Imprimer pour l'enseignant (avec corrigés)",de:"Für die Lehrkraft drucken (mit Lösungen)",es:"Imprimir para el docente (con claves)"},
+    "x16_open_all":{ar:"فتح كل الشروح",en:"Open all explanations",fr:"Ouvrir toutes les explications",de:"Alle Erklärungen öffnen",es:"Abrir todas las explicaciones"},
+    "x16_close_all":{ar:"إغلاق كل الشروح",en:"Close all explanations",fr:"Fermer toutes les explications",de:"Alle Erklärungen schließen",es:"Cerrar todas las explicaciones"},
+    "x16_exam_students":{ar:"طباعة الامتحان للتلاميذ",en:"Print the test for students",fr:"Imprimer l'examen pour les élèves",de:"Test für Schüler drucken",es:"Imprimir el examen para alumnos"},
+    "x16_exam_teacher":{ar:"طباعة الامتحان للمعلم",en:"Print the test for the teacher",fr:"Imprimer l'examen pour l'enseignant",de:"Test für die Lehrkraft drucken",es:"Imprimir el examen para el docente"},
+    "x16_all_classes":{ar:"كل الصفوف",en:"All classes",fr:"Toutes les classes",de:"Alle Klassen",es:"Todas las clases"},
+    "x16_contrast":{ar:"تباين عالٍ",en:"High contrast",fr:"Contraste élevé",de:"Hoher Kontrast",es:"Alto contraste"},
+    "x16_onekey":{ar:"تنقّل بمفتاح واحد",en:"Single-key navigation",fr:"Navigation à une touche",de:"Navigation mit einer Taste",es:"Navegación con una tecla"},
+    "x16_all_ws":{ar:"كل أوراق العمل",en:"All worksheets",fr:"Toutes les fiches",de:"Alle Arbeitsblätter",es:"Todas las hojas"},
+    "x16_lang":{ar:"اللغة",en:"Language",fr:"Langue",de:"Sprache",es:"Idioma"}
+  };
+  Object.keys(X16).forEach(function (k) { ['ar','en','fr','de','es'].forEach(function (l) { if (D[l] && X16[k][l]) D[l][k] = X16[k][l]; }); TXT[X16[k].ar] = k; });
   window.molsI18n = { apply: apply, dict: D, langs: LANGS };
 })();

@@ -41,7 +41,9 @@
     '.mols-fab:active{transform:scale(.97)}',
     '.mols-fab.is-lifted{bottom:82px}',
     '.mols-fab[hidden]{display:none}',
-    '@media (prefers-reduced-motion:no-preference){.mols-fab{transition:bottom .18s ease,transform .12s ease}}'
+    '@keyframes mols-fab-in{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:scale(1)}}',
+    '@keyframes mols-fab-pulse{0%{box-shadow:0 10px 24px rgba(10,26,60,.35),0 0 0 0 rgba(30,102,245,.42)}70%{box-shadow:0 10px 24px rgba(10,26,60,.35),0 0 0 14px rgba(30,102,245,0)}100%{box-shadow:0 10px 24px rgba(10,26,60,.35),0 0 0 0 rgba(30,102,245,0)}}',
+    '@media (prefers-reduced-motion:no-preference){.mols-fab{transition:bottom .18s ease,transform .12s ease;animation:mols-fab-in .26s ease-out both}.mols-fab.is-pulse{animation:mols-fab-in .26s ease-out both,mols-fab-pulse 1.4s ease-out .3s 1}}'
   ].join('');
   (document.head || document.documentElement).appendChild(css);
 
@@ -120,6 +122,7 @@
     document.body.appendChild(a);
     paint();
     buildChips();
+    try { if (!sessionStorage.getItem('mols.fabPulse')) { a.classList.add('is-pulse'); sessionStorage.setItem('mols.fabPulse', '1'); } } catch (e) {}
 
     /* follow the site language and its direction */
     var html = document.documentElement;

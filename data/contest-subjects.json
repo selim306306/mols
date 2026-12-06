@@ -3949,6 +3949,374 @@
           }
         ]
       }
+    ],
+    "s3": [
+      {
+        "id": "s3-german",
+        "name": "اللغة الألمانية",
+        "src": "كتاب اللغة الألمانية (Schritte international, Kursbuch) — الصف الثالث الثانوي، الفصل الدراسي الأول 2026/2027، وزارة التربية والتعليم (Lektion 10: Gesundheit، صفحات 8-11) — https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Deutsch_language_Sec3.pdf — قرئت في 6 ديسمبر 2026",
+        "qs": [
+          {
+            "id": "s3de1",
+            "q": "ما معنى «der Kopf»؟",
+            "o": [
+              "الرأس",
+              "الأذن",
+              "الذراع",
+              "القدم"
+            ],
+            "a": 0
+          },
+          {
+            "id": "s3de2",
+            "q": "ما معنى «die Hand»؟",
+            "o": [
+              "اليد",
+              "الرجل",
+              "العين",
+              "الشعر"
+            ],
+            "a": 0
+          },
+          {
+            "id": "s3de3",
+            "q": "ما معنى «der Fuß»؟",
+            "o": [
+              "القدم",
+              "الفم",
+              "الظهر",
+              "الإصبع"
+            ],
+            "a": 0
+          },
+          {
+            "id": "s3de4",
+            "q": "ما معنى «das Ohr»؟",
+            "o": [
+              "الأذن",
+              "الأنف",
+              "البطن",
+              "الرقبة"
+            ],
+            "a": 0
+          },
+          {
+            "id": "s3de5",
+            "q": "ما معنى «der Rücken»؟",
+            "o": [
+              "الظهر",
+              "البطن",
+              "الرأس",
+              "اليد"
+            ],
+            "a": 0
+          },
+          {
+            "id": "s3de6",
+            "q": "ما معنى «der Bauch»؟",
+            "o": [
+              "البطن",
+              "الصدر",
+              "الذراع",
+              "الساق"
+            ],
+            "a": 0
+          },
+          {
+            "id": "s3de7",
+            "q": "أكمل: «Mein Kopf ___ weh.»",
+            "o": [
+              "tut",
+              "tun",
+              "ist",
+              "hat"
+            ],
+            "a": 0
+          },
+          {
+            "id": "s3de8",
+            "q": "أكمل: «Meine Augen ___ weh.»",
+            "o": [
+              "tun",
+              "tut",
+              "sind",
+              "haben"
+            ],
+            "a": 0
+          },
+          {
+            "id": "s3de9",
+            "q": "أكمل: «Timo ist krank. ___ Ohren tun sehr weh.»",
+            "o": [
+              "Seine",
+              "Ihre",
+              "Meine",
+              "Deine"
+            ],
+            "a": 0
+          },
+          {
+            "id": "s3de10",
+            "q": "أكمل: «Corinna arbeitet zu viel! ___ Augen sind ganz rot.»",
+            "o": [
+              "Ihre",
+              "Seine",
+              "Eure",
+              "Unsere"
+            ],
+            "a": 0
+          },
+          {
+            "id": "s3de11",
+            "q": "أكمل: «___ Arzt ist sehr freundlich.» (wir)",
+            "o": [
+              "Unser",
+              "Unsere",
+              "Euer",
+              "Ihr"
+            ],
+            "a": 0
+          },
+          {
+            "id": "s3de12",
+            "q": "أكمل: «___ Haus ist groß.» (ihr = جمع المخاطب)",
+            "o": [
+              "Euer",
+              "Eure",
+              "Ihr",
+              "Unser"
+            ],
+            "a": 0
+          },
+          {
+            "id": "s3de13",
+            "q": "نصيحة الطبيب: «Sie ___ eine Woche zu Hause bleiben.»",
+            "o": [
+              "sollten",
+              "sollt",
+              "soll",
+              "sollen"
+            ],
+            "a": 0
+          },
+          {
+            "id": "s3de14",
+            "q": "ما معنى «Ich möchte den Termin bitte verschieben»؟",
+            "o": [
+              "أريد تأجيل الموعد من فضلك",
+              "أريد إلغاء الموعد نهائيًا",
+              "أريد تأكيد الموعد",
+              "أريد دفع ثمن الموعد"
+            ],
+            "a": 0
+          },
+          {
+            "id": "s3de15",
+            "q": "ما معنى السؤال «Haben Sie am Dienstag noch einen Termin frei?»؟",
+            "o": [
+              "هل عندكم موعد متاح يوم الثلاثاء؟",
+              "هل الثلاثاء يوم عطلة عندكم؟",
+              "هل انتهى موعد الثلاثاء؟",
+              "هل الموعد يوم الأربعاء؟"
+            ],
+            "a": 0
+          },
+          {
+            "id": "s3de16",
+            "q": "ما معنى «Ich habe starke Schmerzen»؟",
+            "o": [
+              "عندي آلام شديدة",
+              "أنا متعب قليلًا",
+              "أنا بخير",
+              "عندي حرارة خفيفة"
+            ],
+            "a": 0
+          }
+        ]
+      },
+      {
+        "id": "s3-french",
+        "name": "اللغة الفرنسية",
+        "src": "كتاب اللغة الفرنسية (Première langue française) — الصف الثالث الثانوي، الفصل الدراسي الأول 2026/2027، وزارة التربية والتعليم (Leçon 2: Apprendre une langue étrangère + parler au passé، صفحات 7-10) — https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Premiere_langue_francaise_SB_Sec3.pdf — قرئت في 6 ديسمبر 2026",
+        "qs": [
+          {
+            "id": "s3fr1",
+            "q": "يتكوّن Le passé composé من:",
+            "o": [
+              "الفعل المساعد avoir أو être + اسم المفعول (participe passé)",
+              "الفعل في المصدر + النهاية -ant",
+              "الفعل المساعد فقط",
+              "اسم المفعول وحده"
+            ],
+            "a": 0
+          },
+          {
+            "id": "s3fr2",
+            "q": "حوّل «je / travailler» إلى passé composé:",
+            "o": [
+              "j'ai travaillé",
+              "je suis travaillé",
+              "je travaillais",
+              "j'avais travailler"
+            ],
+            "a": 0
+          },
+          {
+            "id": "s3fr3",
+            "q": "حوّل «je / partir» إلى passé composé:",
+            "o": [
+              "je suis parti(e)",
+              "j'ai parti",
+              "je partais",
+              "je suis partir"
+            ],
+            "a": 0
+          },
+          {
+            "id": "s3fr4",
+            "q": "أي الأفعال يأخذ الفعل المساعد être في passé composé؟",
+            "o": [
+              "aller, venir, arriver, partir",
+              "parler, manger, finir",
+              "avoir, être, faire",
+              "étudier, habiter, rester"
+            ],
+            "a": 0
+          },
+          {
+            "id": "s3fr5",
+            "q": "صيغة l'imparfait مع nous من الفعل habiter هي:",
+            "o": [
+              "nous habitions",
+              "nous avons habité",
+              "nous habiterons",
+              "nous habitons"
+            ],
+            "a": 0
+          },
+          {
+            "id": "s3fr6",
+            "q": "صيغة l'imparfait مع je من الفعل habiter هي:",
+            "o": [
+              "j'habitais",
+              "j'ai habité",
+              "j'habite",
+              "j'habiterai"
+            ],
+            "a": 0
+          },
+          {
+            "id": "s3fr7",
+            "q": "يعبّر l'imparfait عن:",
+            "o": [
+              "أفعال غير محدودة الزمن وعادات في الماضي",
+              "أفعال مكتملة ومحدودة",
+              "أفعال في المستقبل",
+              "أوامر"
+            ],
+            "a": 0
+          },
+          {
+            "id": "s3fr8",
+            "q": "يعبّر le passé composé عن:",
+            "o": [
+              "أفعال مكتملة ومحدودة في الزمن",
+              "عادات متكررة في الماضي",
+              "وصف الحالة في الماضي",
+              "المستقبل القريب"
+            ],
+            "a": 0
+          },
+          {
+            "id": "s3fr9",
+            "q": "ما معنى «un jeu de rôles»؟",
+            "o": [
+              "لعب الأدوار",
+              "مقال صحفي",
+              "محاضرة",
+              "مناظرة"
+            ],
+            "a": 0
+          },
+          {
+            "id": "s3fr10",
+            "q": "ما معنى «un débat»؟",
+            "o": [
+              "مناقشة حول موضوع محدد",
+              "قاموس ثنائي اللغة",
+              "مترجم شفهي",
+              "عرض قصير"
+            ],
+            "a": 0
+          },
+          {
+            "id": "s3fr11",
+            "q": "ما معنى «un exposé»؟",
+            "o": [
+              "عرض أو محاضرة قصيرة عن موضوع",
+              "حوار في الشارع",
+              "مقال في جريدة",
+              "اختبار شفهي"
+            ],
+            "a": 0
+          },
+          {
+            "id": "s3fr12",
+            "q": "ما معنى «un maire»؟",
+            "o": [
+              "رئيس البلدية (العمدة)",
+              "مترجم",
+              "صحفي",
+              "أستاذ"
+            ],
+            "a": 0
+          },
+          {
+            "id": "s3fr13",
+            "q": "ما معنى «un interprète»؟",
+            "o": [
+              "شخص مهنته الترجمة الشفهية",
+              "شخص يترجم كتابًا",
+              "شخص يلقي محاضرة",
+              "شخص يكتب مقالًا"
+            ],
+            "a": 0
+          },
+          {
+            "id": "s3fr14",
+            "q": "ما معنى «se taire»؟",
+            "o": [
+              "يصمت أو يتوقف عن الكلام",
+              "يتحدث بصوت عالٍ",
+              "يغادر القاعة",
+              "يسأل سؤالًا"
+            ],
+            "a": 0
+          },
+          {
+            "id": "s3fr15",
+            "q": "في الكلام غير المباشر: «Je suis très heureux» تصبح:",
+            "o": [
+              "Il dit qu'il est très heureux.",
+              "Il dit que je suis très heureux.",
+              "Il demande si nous sommes heureux.",
+              "Il dit de venir."
+            ],
+            "a": 0
+          },
+          {
+            "id": "s3fr16",
+            "q": "في الكلام غير المباشر: «Est-ce que vous êtes heureux ?» تصبح:",
+            "o": [
+              "Il nous demande si nous sommes heureux.",
+              "Il dit qu'il est heureux.",
+              "Il nous demande de venir.",
+              "Il dit que nous venons."
+            ],
+            "a": 0
+          }
+        ]
+      }
     ]
   }
 }

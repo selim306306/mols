@@ -24,7 +24,10 @@ a{color:var(--cn)}
 .cv-head .sub{margin:0;color:var(--cink2);font-weight:700;font-size:15px}
 .cv-meta{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
 .cv-meta li{background:var(--cmist);border:1px solid var(--cline);border-radius:999px;padding:5px 12px;font-size:13.5px;font-weight:700;color:var(--cn)}
-.cv-src{margin:10px 0 0;font-size:13px;color:var(--cink2)}
+.cv-src{margin:10px 0 0;font-size:13px;color:var(--cink2);overflow-wrap:anywhere;word-break:break-word}
+.cv-src-tag{display:inline-block;margin-inline-end:6px;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:800;border:1px solid;vertical-align:middle;line-height:1.6}
+.cv-src-tag.plan{background:#FFF6E0;border-color:#E9C46A;color:#7A5A00}
+.cv-src-tag.book{background:#EAF1FB;border-color:#9FBCE6;color:#123E7A}
 
 /* ===== أزرار ===== */
 .cv-actions{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}

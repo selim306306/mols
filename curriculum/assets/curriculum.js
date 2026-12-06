@@ -48,7 +48,15 @@ function arN(n, few, many, one, two) {
     metaItems.push(countLessons(g) ? ('عدد الدروس: ' + countLessons(g)) : 'التوزيع الشهري المعتمد فقط');
     metaItems.forEach(function (t) { meta.appendChild(el('li', null, esc(t))); });
     head.appendChild(meta);
-    if (g.source) head.appendChild(el('p', 'cv-src', esc('المصدر: ' + g.source)));
+    if (g.source) {
+      var raw = String(g.source).trim();
+      var isPlan = raw.indexOf('توزيع') === 0;
+      var rest = isPlan ? raw.replace(/^توزيع\s+منهج\s*/, '') : raw;
+      var sp = el('p', 'cv-src');
+      sp.appendChild(el('span', 'cv-src-tag ' + (isPlan ? 'plan' : 'book'), isPlan ? 'توزيع منهج' : 'كتاب الوزارة'));
+      sp.appendChild(document.createTextNode(' المصدر: ' + rest));
+      head.appendChild(sp);
+    }
     root.appendChild(head);
 
     var actions = el('div', 'cv-actions');

@@ -132,7 +132,7 @@
           if (go) go.disabled = picked && !on;
           if (nt) {
             nt.hidden = !picked;
-            nt.textContent = on ? 'الأسئلة من منهج «' + bank.name + '» في التربية المكتبية، مفيش كتب تكتبها.'
+            nt.textContent = on ? ((bank.subjects && bank.subjects.length > 1) ? 'الأسئلة من منهج «' + bank.name + '»، وتختار المادة بعد كده. مفيش كتب تكتبها.' : 'الأسئلة من منهج «' + bank.name + '» في ' + (bank.subjects && bank.subjects[0] ? bank.subjects[0].name : 'التربية المكتبية') + '، مفيش كتب تكتبها.')
               : (picked ? 'أسئلة «' + gsel.value + '» لسه بتتجهز وهتنزل قريبًا. اختار صفًا تاني أو استنى شوية.' : '');
           }
         }).catch(function () {});
@@ -169,7 +169,7 @@
       }).catch(function () { showForm('لا يوجد اتصال بالإنترنت. جرّب مرة أخرى.'); });
       }
       if (T) { workerQuiz(); return; }
-      if (cbk) { startCurQuiz(data, cbk); return; }
+      if (cbk) { if (cbk.subjects && cbk.subjects.length > 1) { chooseSubject(data, cbk); return; } startCurQuiz(data, (cbk.subjects && cbk.subjects[0]) || cbk); return; }
       loadBands().then(function (bands) {
         var lvB = levelOf(data.klass), bad = null;
         for (var i = 0; i < books.length; i++) {
@@ -264,6 +264,19 @@
       items.push({ title: found.t, src: rung.src || '', questions: pickN(rung.qs, Math.min(5, rung.qs.length), seed + i) });
     }
     return { ok: true, static: true, lv: lv, week: bk.week, token: '', items: items };
+  }
+
+  function chooseSubject(data, grade) {
+    var subs = grade.subjects || [], m = $('#cn-main');
+    m.innerHTML = '<h3 class="cn-h">اختر المادة</h3><p class="cn-note">مسابقة ' + esc(grade.name) + ' — كل مادة أسئلتها من كتابها الرسمي.</p>' +
+      subs.map(function (s, i) { return '<button type="button" class="btn btn-outline btn-block cn-subj" data-i="' + i + '" style="margin-bottom:10px">' + esc(s.name) + '</button>'; }).join('') +
+      '<button type="button" class="btn btn-outline cn-add" id="cn-back2">رجوع</button>';
+    quizMode(false);
+    m.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    [].forEach.call(m.querySelectorAll('.cn-subj'), function (bt) {
+      bt.addEventListener('click', function () { startCurQuiz(data, subs[+bt.getAttribute('data-i')]); });
+    });
+    var bk = $('#cn-back2'); if (bk) bk.addEventListener('click', function () { showForm(); });
   }
 
   function startCurQuiz(data, bank) {

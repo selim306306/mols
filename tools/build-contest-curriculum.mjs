@@ -42,6 +42,9 @@ const shuffle = (arr, seed) => {
   return a;
 };
 
+// بنوك مواد إضافية مبنية من كتب الوزارة الرسمية (كل سؤال مؤكد من صفحة الكتاب نفسه)
+const EXTRA = (() => { try { return JSON.parse(fs.readFileSync('data/contest-subjects.json', 'utf8')).grades || {}; } catch (e) { return {}; } })();
+
 const out = { builtAt: new Date().toISOString().slice(0, 10), source: 'أسئلة مناهج وزارة التربية والتعليم المصرية كما هي في ملفات المنهج بالموقع', grades: {} };
 for (const g of GRADES) {
   const p = `curriculum/assets/data/${g}.js`;
@@ -87,7 +90,11 @@ for (const g of GRADES) {
     ord.splice(p, 0, q.opts[q.ans]);
     return { id: q.id, q: q.q, o: ord, a: p };
   });
-  if (placed.length >= 4) out.grades[g] = { name: G.name || g, cls: G.cls || '', src: String(G.source || '').trim(), n: placed.length, qs: placed };
+  if (placed.length >= 4) {
+    const lib = { id: 'lib', name: 'المكتبات ومهارات البحث', src: String(G.source || '').trim(), qs: placed };
+    const extra = EXTRA[g] || [];
+    out.grades[g] = { name: G.name || g, cls: G.cls || '', src: lib.src, n: placed.length, qs: placed, subjects: [lib].concat(extra) };
+  }
 }
 // المنشور للطلاب: الموجة الأولى المراجعة فقط. الباقي يُحفظ كمسودة تُراجع قبل النشر.
 const PUBLISH = ['kg1','kg2','p1','p2','p3','p4','p5','p6','e1','e2','s1'];

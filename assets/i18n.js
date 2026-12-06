@@ -742,7 +742,7 @@
     "close": {"ar":"إغلاق","en":"Close","fr":"Fermer","de":"Schließen","es":"Cerrar"},
     "ai_welcome": {"ar":"أهلاً بك في مكتبة المدرسة! 📚 أخبرني: ما الذي تحبه؟ قصص مغامرات؟ علوم؟ تاريخ؟ وسأرشح لك كتاباً من فهرسنا.","en":"Welcome to the school library! 📚 Tell me what you like: adventure stories? science? history? I will suggest a book from our catalog.","fr":"Bienvenue à la bibliothèque de l école ! 📚 Dites-moi ce que vous aimez : histoires d aventure ? sciences ? histoire ? Je vous proposerai un livre de notre catalogue.","de":"Willkommen in der Schulbibliothek! 📚 Sag mir, was du magst: Abenteuergeschichten? Wissenschaft? Geschichte? Ich schlage dir ein Buch aus unserem Katalog vor.","es":"¡Bienvenido a la biblioteca escolar! 📚 Dime qué te gusta: ¿historias de aventuras? ¿ciencia? ¿historia? Te recomendaré un libro de nuestro catálogo."},
     "ai_ask": {"ar":"اسأل","en":"Ask","fr":"Demander","de":"Fragen","es":"Preguntar"},
-    "ai_title": {"ar":"المساعد الذكي","en":"AI assistant","fr":"Assistant intelligent","de":"KI-Assistent","es":"Asistente inteligente"},
+    "ai_title": {"ar":"المساعد الذكي","en":"AI Assistant","fr":"Assistant IA","de":"KI-Assistent","es":"Asistente IA"},
     "rv_tile_t": {"ar":"حجز الكتب","en":"Book reservations","fr":"Réservations de livres","de":"Buchreservierungen","es":"Reservas de libros"},
     "rv_now": {"ar":"احجز الآن","en":"Reserve now","fr":"Réserver","de":"Jetzt reservieren","es":"Reservar ahora"},
     "rv_again": {"ar":"حجز كتاب آخر","en":"Reserve another book","fr":"Réserver un autre livre","de":"Weiteres Buch reservieren","es":"Reservar otro libro"},

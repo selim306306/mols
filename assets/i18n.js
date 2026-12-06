@@ -346,6 +346,18 @@
         return n1+' '+pick(UNIT[lang]||UNIT.en,n1)+' · '+n2+' '+pick(LESS[lang]||LESS.en,n2)+' · '+n3+' '+pick(EXAM[lang]||EXAM.en,n3);
       }
     }
+    if (lang !== 'ar') {
+      var m1 = bs.match(/^عدد الدروس:\s*([\u0660-\u0669\d]+)$/);
+      if (m1) return ({en:'Lessons: ',fr:'Leçons : ',de:'Lektionen: ',es:'Lecciones: '}[lang]||'Lessons: ') + latn(m1[1]);
+      var m2 = bs.match(/^الصورة\s*([\u0660-\u0669\d]+)$/);
+      if (m2) return ({en:'Picture ',fr:'Image ',de:'Bild ',es:'Imagen '}[lang]||'Picture ') + latn(m2[1]);
+      var m4 = bs.match(/^([\u0660-\u0669\d]+)\s*من\s*([\u0660-\u0669\d]+)$/);
+      if (m4) return ({en:latn(m4[1]) + ' of ' + latn(m4[2]),fr:latn(m4[1]) + ' sur ' + latn(m4[2]),de:latn(m4[1]) + ' von ' + latn(m4[2]),es:latn(m4[1]) + ' de ' + latn(m4[2])}[lang]||(latn(m4[1]) + ' of ' + latn(m4[2])));
+      var m5 = bs.match(/^المصدر:\s*(.+)$/);
+      if (m5) return ({en:'Source: ',fr:'Source : ',de:'Quelle: ',es:'Fuente: '}[lang]||'Source: ') + m5[1];
+      var m3 = bs.match(/^الجولة\s*([\u0660-\u0669\d]+)\s*من\s*([\u0660-\u0669\d]+)$/);
+      if (m3) return ({en:'Round ' + latn(m3[1]) + ' of ' + latn(m3[2]),fr:'Manche ' + latn(m3[1]) + ' sur ' + latn(m3[2]),de:'Runde ' + latn(m3[1]) + ' von ' + latn(m3[2]),es:'Ronda ' + latn(m3[1]) + ' de ' + latn(m3[2])}[lang]||('Round ' + latn(m3[1]) + ' of ' + latn(m3[2])));
+    }
     if (lang !== 'ar' && /^[\u060C\u061B\u061F\s]+$/.test(bs)) return bs.replace(/\u060C/g, ',').replace(/\u061B/g, ';').replace(/\u061F/g, '?');
     for (var ii = 0; ii < INF.length; ii++) work = work.split(INF[ii][0]).join(INF[ii][1]);
     var key = TXT[work] || TXT[bs];
@@ -434,6 +446,16 @@
     if (nm && d.school_name) txt(nm, d.school_name);
     var q = document.getElementById('hh-q');
     if (q && d.search_ph) q.setAttribute('placeholder', d.search_ph);
+    document.querySelectorAll('[aria-label],[placeholder],[title]').forEach(function (el) {
+      ['aria-label', 'placeholder', 'title'].forEach(function (at) {
+        var v = el.getAttribute(at);
+        if (!v || !/[\u0600-\u06FF]/.test(v)) return;
+        if (!el.hasAttribute('data-ar-' + at)) el.setAttribute('data-ar-' + at, v);
+        var base = el.getAttribute('data-ar-' + at);
+        var out2 = lang === 'ar' ? base : tr(base, lang);
+        if (out2 && out2 !== v) el.setAttribute(at, out2);
+      });
+    });
     var top = document.querySelector('.hdr-c__top');
     if (top) top.setAttribute('dir', 'rtl');
     var band = document.querySelector('.hdr-c__band');
@@ -1898,6 +1920,14 @@
     "x16_contrast":{ar:"تباين عالٍ",en:"High contrast",fr:"Contraste élevé",de:"Hoher Kontrast",es:"Alto contraste"},
     "x16_onekey":{ar:"تنقّل بمفتاح واحد",en:"Single-key navigation",fr:"Navigation à une touche",de:"Navigation mit einer Taste",es:"Navegación con una tecla"},
     "x16_all_ws":{ar:"كل أوراق العمل",en:"All worksheets",fr:"Toutes les fiches",de:"Alle Arbeitsblätter",es:"Todas las hojas"},
+    "x16_print_story2":{ar:"اطبع القصة",en:"Print the story",fr:"Imprimer l'histoire",de:"Geschichte drucken",es:"Imprimir la historia"},
+    "x16_all_stories2":{ar:"كل القصص",en:"All stories",fr:"Toutes les histoires",de:"Alle Geschichten",es:"Todas las historias"},
+    "x16_next_story2":{ar:"القصة التالية",en:"Next story",fr:"Histoire suivante",de:"Nächste Geschichte",es:"Historia siguiente"},
+    "x16_prev_story2":{ar:"القصة السابقة",en:"Previous story",fr:"Histoire précédente",de:"Vorherige Geschichte",es:"Historia anterior"},
+    "x16_all_games2":{ar:"كل الألعاب",en:"All games",fr:"Tous les jeux",de:"Alle Spiele",es:"Todos los juegos"},
+    "x16_next2":{ar:"التالي",en:"Next",fr:"Suivant",de:"Weiter",es:"Siguiente"},
+    "x16_level2":{ar:"المستوى",en:"Level",fr:"Niveau",de:"Stufe",es:"Nivel"},
+    "x16_play_area":{ar:"منطقة اللعب",en:"Play area",fr:"Zone de jeu",de:"Spielfläche",es:"Zona de juego"},
     "x16_inc_sec":{ar:"قسم الدمج",en:"Inclusion section",fr:"Section inclusion",de:"Bereich Inklusion",es:"Sección de inclusión"},
     "x16_all_ws2":{ar:"كل أوراق العمل",en:"All worksheets",fr:"Toutes les fiches",de:"Alle Arbeitsblätter",es:"Todas las hojas"},
     "x16_back_lib":{ar:"العودة إلى موقع المكتبة",en:"Back to the library site",fr:"Retour au site de la bibliothèque",de:"Zurück zur Bibliotheksseite",es:"Volver al sitio de la biblioteca"},

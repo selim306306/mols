@@ -700,6 +700,8 @@
     "ab_equity": {"ar":"الوصول العادل","en":"Fair access","fr":"Un accès équitable","de":"Fairer Zugang","es":"Acceso equitativo"},
     "ab_kg": {"ar":"نبدأ من المتعة قبل القراءة، وهذه حصة الكيجي.","en":"We start with pleasure before reading, and this is the KG lesson.","fr":"Nous commençons par le plaisir avant la lecture, et c est la séance de maternelle.","de":"Wir beginnen mit Freude vor dem Lesen, und das ist die KG-Stunde.","es":"Empezamos por el placer antes que la lectura, y esta es la clase de KG."},
     "cn_data_teachers": {"ar":"المحفوظ: الاسم والمادة فقط، ويُحذفان بعد إعلان النتيجة بأسبوع على الأكثر.","en":"Stored: name and subject only, deleted at most a week after the result is announced.","fr":"Conservé : le nom et la matière uniquement, supprimés au plus tard une semaine après l annonce du résultat.","de":"Gespeichert: nur Name und Fach, gelöscht spätestens eine Woche nach Bekanntgabe des Ergebnisses.","es":"Guardado: solo el nombre y la materia, y se borran como máximo una semana después de anunciar el resultado."},
+    "cn_note_teachers": {"ar":"الأسئلة في المادة التي تختارها، تختلف من مشارك لآخر وتتجدد كل أسبوع. لا توجد كتب تكتبها.","en":"The questions are in the subject you choose, they differ from one participant to another and are renewed every week. There are no books to type.","fr":"Les questions portent sur la matière que vous choisissez, elles diffèrent d un participant à l autre et changent chaque semaine. Aucun livre à saisir.","de":"Die Fragen betreffen das gewählte Fach, sie unterscheiden sich von Teilnehmer zu Teilnehmer und werden jede Woche erneuert. Es sind keine Bücher einzugeben.","es":"Las preguntas son de la materia que elijas, cambian de un participante a otro y se renuevan cada semana. No hay libros que escribir."},
+    "cn_src_prefix": {"ar":"المصدر: مقالة ويكيبيديا («","en":"Source: Wikipedia article (","fr":"Source : article Wikipédia (","de":"Quelle: Wikipedia-Artikel (","es":"Fuente: artículo de Wikipedia ("},
     "cn_data_students": {"ar":"المحفوظ: اسم الطالب وفصله فقط، ويُحذفان بعد إعلان النتيجة بأسبوع على الأكثر.","en":"Stored: the student name and class only, deleted at most a week after the result is announced.","fr":"Conservé : le nom de l élève et sa classe uniquement, supprimés au plus tard une semaine après l annonce du résultat.","de":"Gespeichert: nur Name und Klasse der Schülerin oder des Schülers, gelöscht spätestens eine Woche nach Bekanntgabe des Ergebnisses.","es":"Guardado: solo el nombre del estudiante y su clase, y se borran como máximo una semana después de anunciar el resultado."},
     "cn_err_name": {"ar":"اكتب اسمك كاملًا.","en":"Write your full name.","fr":"Écrivez votre nom complet.","de":"Schreibe deinen vollständigen Namen.","es":"Escribe tu nombre completo."},
     "cn_err_subject": {"ar":"اختر المادة.","en":"Choose the subject.","fr":"Choisissez la matière.","de":"Wähle das Fach.","es":"Elige la materia."},
@@ -1063,6 +1065,7 @@
     "على استراتيجية «الميل إلى الكتاب» (Print Motivation)، أول مهارات الاستعداد القرائي الست في برنامج Every Child Ready to Read.": "kd_strategy_s",
     "افتح قسم الدمج": "kd_open_inclusion",
     "المحفوظ: الاسم والمادة فقط، ويُحذفان بعد إعلان النتيجة بأسبوع على الأكثر.": "cn_data_teachers",
+    "الأسئلة في المادة التي تختارها، تختلف من مشارك لآخر وتتجدد كل أسبوع. لا توجد كتب تكتبها.": "cn_note_teachers",
     "المحفوظ: اسم الطالب وفصله فقط، ويُحذفان بعد إعلان النتيجة بأسبوع على الأكثر.": "cn_data_students",
     "اكتب اسمك كاملًا.": "cn_err_name",
     "اختر المادة.": "cn_err_subject",
@@ -1295,6 +1298,7 @@
   };
   var PRE4 = {
     "الرقم العام: ": "cn_no_prefix",
+    "المصدر: مقالة ويكيبيديا («": "cn_src_prefix",
     "الرف: ": "cn_shelf_prefix",
     "تأليف: ": "cn_by_prefix",
     "يعرض ": "cn_showing_prefix",

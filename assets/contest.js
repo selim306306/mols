@@ -89,7 +89,8 @@
   function gradeOpts() { return '<option value="">اختر الصف</option>' + ((cfgSC().contestClasses || cfgSC().classes) || []).map(function (c) { return '<option>' + esc(c) + '</option>'; }).join(''); }
   function subjectOpts() {
     var list = [['math', 'Math'], ['science', 'Science'], ['german', 'German'], ['french', 'French'], ['english', 'English'], ['arabic', 'العربية'], ['social', 'الدراسات الاجتماعية'], ['religion', 'التربية الدينية'], ['ict', 'الحاسب الآلي'], ['art', 'التربية الفنية'], ['sport', 'التربية الرياضية']];
-    return '<option value="">اختر المادة</option>' + list.map(function (s) { return '<option value="' + s[0] + '">' + s[1] + (s[0] === 'arabic' ? ' (اختياري)' : '') + '</option>'; }).join('');
+    var opt = { ar: 'اختياري', en: 'optional', fr: 'facultatif', de: 'optional', es: 'opcional' }[(document.documentElement.lang || 'ar')] || 'اختياري';
+    return '<option value="">اختر المادة</option>' + list.map(function (s) { return '<option value="' + s[0] + '">' + s[1] + (s[0] === 'arabic' ? ' (' + opt + ')' : '') + '</option>'; }).join('');
   }
   function secOpts() { var a = cfgSC().sections && cfgSC().sections.length ? cfgSC().sections : ['1', '2']; return '<option value="">اختر الفصل</option>' + a.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join(''); }
   function showForm(err) {

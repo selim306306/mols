@@ -51,6 +51,7 @@
           if (nd.nodeType === 3 && nd.nodeValue.trim()) { if (nd.nodeValue.trim() !== v) nd.nodeValue = ' ' + v; break; }
         }
       } else if (el.textContent !== v) el.textContent = v;
+      el.setAttribute('dir', l === 'ar' ? 'rtl' : 'ltr');
     }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);

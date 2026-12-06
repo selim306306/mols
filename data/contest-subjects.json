@@ -2672,6 +2672,189 @@
             "a": 0
           }
         ]
+      },
+      {
+        "id": "s1-german",
+        "name": "اللغة الألمانية",
+        "src": "كتاب اللغة الألمانية (Schritte international, Kursbuch) — الصف الأول الثانوي، الفصل الدراسي الأول 2026/2027، وزارة التربية والتعليم (Lektion 1: Guten Tag. Mein Name ist …، صفحات 8-15) — https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/Deutschl_anguage_Sec1_Tr1.pdf — قرئت في 6 ديسمبر 2026",
+        "qs": [
+          {
+            "id": "s1de1",
+            "q": "كيف تحيّي شخصًا في الصباح بالألمانية؟",
+            "o": [
+              "Guten Morgen",
+              "Guten Abend",
+              "Gute Nacht",
+              "Auf Wiederhören"
+            ],
+            "a": 0
+          },
+          {
+            "id": "s1de2",
+            "q": "كيف تحيّي شخصًا في المساء بالألمانية؟",
+            "o": [
+              "Guten Abend",
+              "Guten Morgen",
+              "Guten Tag",
+              "Tschüs"
+            ],
+            "a": 0
+          },
+          {
+            "id": "s1de3",
+            "q": "ما التعبير الذي يقال عند إنهاء مكالمة هاتفية بالألمانية؟",
+            "o": [
+              "Auf Wiederhören",
+              "Auf Wiedersehen",
+              "Gute Nacht",
+              "Herzlich willkommen"
+            ],
+            "a": 0
+          },
+          {
+            "id": "s1de4",
+            "q": "ما التعبير الذي يقال عند الوداع وجهًا لوجه؟",
+            "o": [
+              "Auf Wiedersehen",
+              "Auf Wiederhören",
+              "Guten Tag",
+              "Freut mich"
+            ],
+            "a": 0
+          },
+          {
+            "id": "s1de5",
+            "q": "كيف تقول «أنا اسمي تيمو» بالألمانية؟",
+            "o": [
+              "Ich heiße Timo.",
+              "Ich bin Timo.",
+              "Ich komme Timo.",
+              "Ich spreche Timo."
+            ],
+            "a": 0
+          },
+          {
+            "id": "s1de6",
+            "q": "ما السؤال المؤدب عن اسم شخص بالألمانية؟",
+            "o": [
+              "Wie heißen Sie?",
+              "Woher kommen Sie?",
+              "Was sprechen Sie?",
+              "Wer ist das?"
+            ],
+            "a": 0
+          },
+          {
+            "id": "s1de7",
+            "q": "أكمل التصريف: ich ______ (sein)",
+            "o": [
+              "bin",
+              "bist",
+              "sind",
+              "seid"
+            ],
+            "a": 0
+          },
+          {
+            "id": "s1de8",
+            "q": "أكمل التصريف: du ______ (sein)",
+            "o": [
+              "bist",
+              "bin",
+              "sind",
+              "sein"
+            ],
+            "a": 0
+          },
+          {
+            "id": "s1de9",
+            "q": "أكمل التصريف: du ______ (kommen)",
+            "o": [
+              "kommst",
+              "komme",
+              "kommen",
+              "kommt"
+            ],
+            "a": 0
+          },
+          {
+            "id": "s1de10",
+            "q": "أكمل التصريف: du ______ (sprechen)",
+            "o": [
+              "sprichst",
+              "sprechst",
+              "sprechen",
+              "spricht"
+            ],
+            "a": 0
+          },
+          {
+            "id": "s1de11",
+            "q": "أكمل التصريف: Sie ______ (sein)",
+            "o": [
+              "sind",
+              "seid",
+              "bist",
+              "bin"
+            ],
+            "a": 0
+          },
+          {
+            "id": "s1de12",
+            "q": "ما السؤال عن بلد الأصل بالألمانية؟",
+            "o": [
+              "Woher kommen Sie?",
+              "Wie heißen Sie?",
+              "Wer sind Sie?",
+              "Was machen Sie?"
+            ],
+            "a": 0
+          },
+          {
+            "id": "s1de13",
+            "q": "كيف تقول «أنا من فنلندا» بالألمانية؟",
+            "o": [
+              "Ich komme aus Finnland.",
+              "Ich bin aus Finnland kommen.",
+              "Ich heiße Finnland.",
+              "Ich wohne Finnland."
+            ],
+            "a": 0
+          },
+          {
+            "id": "s1de14",
+            "q": "ما الحروف الخاصة في الأبجدية الألمانية؟",
+            "o": [
+              "ä ö ü ß",
+              "é è ê ç",
+              "å æ ø",
+              "ñ á í"
+            ],
+            "a": 0
+          },
+          {
+            "id": "s1de15",
+            "q": "أين يقع الفعل في الجملة الخبرية الألمانية؟",
+            "o": [
+              "في الموضع الثاني",
+              "في الموضع الأول",
+              "في آخر الجملة",
+              "لا قاعدة لذلك"
+            ],
+            "a": 0
+          },
+          {
+            "id": "s1de16",
+            "q": "على بطاقات التعريف الألمانية يعني الاختصار CH دولة:",
+            "o": [
+              "Schweiz",
+              "China",
+              "Chile",
+              "Tschechien"
+            ],
+            "a": 0
+          }
+        ]
       }
     ],
     "p2": [

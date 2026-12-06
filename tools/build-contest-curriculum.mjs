@@ -1,0 +1,87 @@
+// بناء بنوك المسابقة من أسئلة المنهج الجاهزة داخل curriculum/assets/data/*.js
+// كل سؤال يأتي من درس في منهج الصف نفسه، ومعه مصدره الرسمي المسجل في ملف المنهج.
+import fs from 'fs';
+import crypto from 'crypto';
+
+const GRADES = ['kg1','kg2','p1','p2','p3','p4','p5','p6','e1','e2','s1','s2','s3'];
+const WAVE1 = ['kg1','kg2','p1','p2','p3'];
+const ADAPT = /مسلسل|فيلم|أفلام|مسرح|مسرحية|تمثيل|ممثل|ممثلة|إذاع|سينما|تلفزيون|دراما|شاشة/;
+const BIO = /(اسم|من هو|من هي) (ال)?(كاتب|مؤلف)|سنة (النشر|الميلاد|الوفاة)|عدد (الأجزاء|الطبعات|الصفحات)|طبعة|جائزة|ولد|توفي/;
+const NUM = /[0-9\u0660-\u0669]|سنة|عام|تاريخ|قرن|كم /;
+
+// أسئلة مستبعدة بعد المراجعة الثانية: تكرار، أو سؤال غير مأخوذ من نص الدرس، أو سؤال فيه عدد في صف صغير
+const DROP = new Set([
+  'من يعمل في المكتبة ويساعدنا؟',
+  'أي مكان له نفس الآداب؟',
+  'نرمي القصة بعد القراءة.',
+  'كم جزءًا نثني الورقة عادة لعمل مطوية؟',
+]);
+// تصحيحات بعد المراجعة: خيارات سخيفة تُستبدل، وخطأ إملائي
+const FIX = {
+  'ماذا نفعل لو أردنا قصة؟': { o: ['نسأل أخصائي المكتبة', 'نأخذها ونجري', 'نتركها على الأرض', 'ننتظر بلا كلام'], a: 0 },
+  'من يختار القصة؟': { o: ['أنا بنفسي', 'لا أحد', 'الحارس', 'التلاميذ الكبار'], a: 0 },
+  'كيف نمثل الحكاية؟': { o: ['نقسم الأدوار بيننا', 'نقرأها بصمت', 'نقرأها بصوت واحد', 'نخرج من المكتبة'], a: 0 },
+  'ما فائدة ترقيم الصفحات؟': { o: ['للعودة إلى المكان نفسه', 'لتغيير القصة', 'للتزيين', 'لا فائدة'], a: 0 },
+  'بل الأصابع عند تقليب الصفحات:': { q: 'بلّ الأصابع بالريق عند تقليب الصفحات:', o: ['يتلف الكتاب', 'يحافظ عليه', 'لا يؤثر أبدًا', 'يزيد جماله'], a: 0 },
+};
+
+const seedOf = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+const mulberry = (seed) => { let t = seed >>> 0; return () => { t = (t + 0x6D2B79F5) >>> 0; let x = Math.imul(t ^ (t >>> 15), 1 | t); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; }; };
+const shuffle = (arr, seed) => {
+  const a = arr.slice(); const rnd = mulberry(seed || 1);
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+};
+
+const out = { builtAt: new Date().toISOString().slice(0, 10), source: 'أسئلة مناهج وزارة التربية والتعليم المصرية كما هي في ملفات المنهج بالموقع', grades: {} };
+for (const g of GRADES) {
+  const p = `curriculum/assets/data/${g}.js`;
+  if (!fs.existsSync(p)) continue;
+  const w = { CV_GRADES: [] };
+  try { new Function('window', fs.readFileSync(p, 'utf8'))(w); } catch (e) { continue; }
+  const G = w.CV_GRADES[0]; if (!G) continue;
+  const young = /^(kg|p1|p2|p3)$/.test(g);
+  const seen = new Set(); const qs = [];
+  (G.units || []).forEach((u) => (u.lessons || []).forEach((l) => (l.quiz || []).forEach((q) => {
+    let text = String(q.q || '').trim(); if (!text) return;
+    if (DROP.has(text)) return;
+    const fx = FIX[text];
+    let opts, ans;
+    if (fx) { text = fx.q || text; opts = fx.o.slice(); ans = fx.a; }
+    else if (q.type === 'tf' || q.answer === 'صح' || q.answer === 'خطأ' || typeof q.answer === 'boolean') {
+      opts = ['صح', 'خطأ']; ans = (q.answer === true || q.answer === 'صح') ? 0 : 1;
+    } else {
+      opts = (q.options || []).map((x) => String(x).trim()).filter(Boolean);
+      if (opts.length < 3) return;
+      ans = opts.indexOf(String(q.answer).trim());
+      if (ans < 0) return;
+    }
+    if (ADAPT.test(text)) return;
+    if (BIO.test(text)) return;
+    if (young && NUM.test(text)) return;
+    const key = text.replace(/\s+/g, ' ');
+    if (seen.has(key)) return; seen.add(key);
+    const id = crypto.createHash('sha1').update(key).digest('hex').slice(0, 10);
+    qs.push({ id, q: text, opts, ans });
+  })));
+  // توزيع مكان الإجابة الصحيحة بالتساوي على الخيارات حتى لا تكون دائمًا في الأول أو الأخير
+  const used = { 0: 0, 1: 0, 2: 0, 3: 0 };
+  const placed = qs.map((q, i) => {
+    const k = q.opts.length;
+    const rnd = mulberry(seedOf(q.id) + i * 7919);
+    let cands = [], min = Infinity;
+    for (let p = 0; p < k; p++) { if (used[p] < min) { min = used[p]; cands = [p]; } else if (used[p] === min) cands.push(p); }
+    const p = cands[Math.floor(rnd() * cands.length)];
+    used[p]++;
+    const rest = q.opts.filter((_, j) => j !== q.ans);
+    const ord = shuffle(rest, seedOf(q.id));
+    ord.splice(p, 0, q.opts[q.ans]);
+    return { id: q.id, q: q.q, o: ord, a: p };
+  });
+  if (placed.length >= 4) out.grades[g] = { name: G.name || g, cls: G.cls || '', src: String(G.source || '').trim(), n: placed.length, qs: placed };
+}
+fs.writeFileSync('data/contest-curriculum.json', JSON.stringify(out));
+const line = Object.keys(out.grades).map((k) => `${k}:${out.grades[k].n}`).join(' ');
+console.log('wave1', WAVE1.map((k) => `${k}:${out.grades[k] ? out.grades[k].n : 0}`).join(' '));
+console.log('all', line);
+console.log('bytes', fs.statSync('data/contest-curriculum.json').size);

@@ -112,13 +112,27 @@
       '<form id="cn-form" novalidate>' +
       '<label>الاسم كما سيظهر في لوحة الشرف <b class="cn-req" aria-hidden="true">*</b><input type="text" id="cn-name" maxlength="40" autocomplete="name" required></label>' +
       (T ? '<label>المادة <b class="cn-req" aria-hidden="true">*</b><select id="cn-subject" required>' + subjectOpts() + '</select></label>' : '<label>الصف <b class="cn-req" aria-hidden="true">*</b><select id="cn-grade" required>' + gradeOpts() + '</select></label><label>الفصل <b class="cn-req" aria-hidden="true">*</b><select id="cn-section" required>' + secOpts() + '</select></label>') +
-      (T ? '<p class="cn-note">الأسئلة في المادة التي تختارها، تختلف من مشارك لآخر وتتجدد كل أسبوع. لا توجد كتب تكتبها.</p>' : '<div class="cn-books" id="cn-books">' + bookRow(0) + '</div>' +
+      (T ? '<p class="cn-note">الأسئلة في المادة التي تختارها، تختلف من مشارك لآخر وتتجدد كل أسبوع. لا توجد كتب تكتبها.</p>' : '<p class="cn-note" id="cn-cur-note" hidden></p><div class="cn-books" id="cn-books">' + bookRow(0) + '</div>' +
       '<button type="button" class="btn btn-outline cn-add" id="cn-add">+ كتاب آخر</button>') +
       '<p class="cn-note" id="cn-data-line">' + (T ? 'المحفوظ: الاسم والمادة فقط، ويُحذفان بعد إعلان النتيجة بأسبوع على الأكثر.' : 'المحفوظ: اسم الطالب وفصله فقط، ويُحذفان بعد إعلان النتيجة بأسبوع على الأكثر.') + '</p>' +
       (T ? '' : '<p class="cn-note"><b>للعلم:</b> المشاركة اختيارية، وولي الأمر يقدر يطلب حذف الاسم في أي وقت.</p>') +
       '<p class="cn-err" id="cn-err" role="alert">' + esc(err || '') + '</p>' +
       '<button type="submit" class="btn btn-gold btn-block" id="cn-go">ابدأ الاختبار</button></form>';
     var n = 1;
+    if (!T) {
+      var gsel = $('#cn-grade');
+      var toggleCur = function () {
+        loadCur().then(function (cb) {
+          var cid = curIdOf(gsel.value), bank = (cid && cb[cid]) ? cb[cid] : null;
+          var on = !!(bank && bank.qs && bank.qs.length >= 4);
+          var bx = $('#cn-books'), ad = $('#cn-add'), nt = $('#cn-cur-note');
+          if (bx) bx.hidden = on;
+          if (ad) ad.hidden = on || n >= 5;
+          if (nt) { nt.hidden = !on; nt.textContent = on ? 'الأسئلة من منهج «' + bank.name + '» في التربية المكتبية، مفيش كتب تكتبها.' : ''; }
+        }).catch(function () {});
+      };
+      gsel.addEventListener('change', toggleCur); toggleCur();
+    }
     if (!T) $('#cn-add').addEventListener('click', function () {
       if (n >= 5) { this.hidden = true; return; }
       $('#cn-books').insertAdjacentHTML('beforeend', bookRow(n)); n++;
@@ -130,11 +144,13 @@
       var subjSel = T ? $('#cn-subject') : null;
       var subjLabel = subjSel && subjSel.value ? subjSel.options[subjSel.selectedIndex].text.replace(' (اختياري)', '') : '';
       var data = { op: 'quiz', name: $('#cn-name').value.trim(), subject: subjSel ? subjSel.value : '', klass: T ? subjLabel : ($('#cn-grade').value && $('#cn-section').value ? $('#cn-grade').value + ' - ' + $('#cn-section').value : ''), books: books };
+      var cid = T ? '' : curIdOf($('#cn-grade').value);
+      var cbk = (CUR && cid && CUR[cid]) ? CUR[cid] : null;
       var e = '';
       if (data.name.length < 3) e = 'اكتب اسمك كاملًا.';
       else if (T && !data.subject) e = 'اختر المادة.';
       else if (!data.klass && !T) e = 'اختر الصف والفصل.';
-      else if (!books.length && !T) e = 'اكتب اسم كتاب واحد على الأقل.';
+      else if (!cbk && !books.length && !T) e = 'اكتب اسم كتاب واحد على الأقل.';
       if (e) { $('#cn-err').textContent = e; return; }
       var btn = $('#cn-go'); btn.disabled = true; btn.textContent = 'جارٍ تجهيز الأسئلة… قد يستغرق دقيقة';
       if (T) data.books = [];
@@ -147,6 +163,7 @@
       }).catch(function () { showForm('لا يوجد اتصال بالإنترنت. جرّب مرة أخرى.'); });
       }
       if (T) { workerQuiz(); return; }
+      if (cbk) { startCurQuiz(data, cbk); return; }
       loadBands().then(function (bands) {
         var lvB = levelOf(data.klass), bad = null;
         for (var i = 0; i < books.length; i++) {
@@ -164,6 +181,26 @@
     });
   }
 
+  var CUR = null;
+  function loadCur() {
+    if (CUR) return Promise.resolve(CUR);
+    return fetch('data/contest-curriculum.json?_=' + Math.floor(Date.now() / 300000))
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { CUR = (j && j.grades) ? j.grades : {}; return CUR; })
+      .catch(function () { return {}; });
+  }
+  var CUR_ORD = { 'الأول': 1, 'الاول': 1, 'الثاني': 2, 'الثالث': 3, 'الرابع': 4, 'الخامس': 5, 'السادس': 6 };
+  function curIdOf(klass) {
+    var s = String(klass || '').trim();
+    if (/^kg\s*1/i.test(s)) return 'kg1';
+    if (/^kg\s*2/i.test(s)) return 'kg2';
+    var m = s.match(/^(الأول|الاول|الثاني|الثالث|الرابع|الخامس|السادس)\s+(الابتدائي|الإعدادي|الاعدادي|الثانوي)/);
+    if (!m) return '';
+    var n = CUR_ORD[m[1]], st = m[2];
+    if (/الابتدائي/.test(st)) return 'p' + n;
+    if (/عداد/.test(st)) return 'e' + n;
+    return 's' + n;
+  }
   var BANK = null;
   function loadBanks() {
     if (BANK) return Promise.resolve(BANK);
@@ -221,6 +258,46 @@
       items.push({ title: found.t, src: rung.src || '', questions: pickN(rung.qs, Math.min(5, rung.qs.length), seed + i) });
     }
     return { ok: true, static: true, lv: lv, week: bk.week, token: '', items: items };
+  }
+
+  function startCurQuiz(data, bank) {
+    var seed = seedOf(data.name + '|' + data.klass + '|' + bank.name);
+    var qs = pickN(bank.qs, Math.min(5, bank.qs.length), seed);
+    var m = $('#cn-main');
+    var html = '<h3 class="cn-h">مسابقة ' + esc(bank.name) + '</h3>' +
+      '<div class="cn-prog" aria-live="polite"><div class="cn-prog-bar"><i id="cn-pbar"></i></div><span id="cn-ptxt"></span></div>' +
+      '<p class="cn-note">الأسئلة من منهج صفك في التربية المكتبية. محاولة واحدة أسبوعيًا لكل مشارك.</p><form id="cn-quiz">';
+    qs.forEach(function (q, qn) {
+      html += '<div class="cn-q"><p dir="auto">' + (qn + 1) + '. ' + esc(q.q) + '</p>';
+      q.o.forEach(function (o, k) { html += '<label class="cn-opt"><input type="radio" name="q' + qn + '" value="' + k + '"><span dir="auto">' + esc(o) + '</span></label>'; });
+      html += '</div>';
+    });
+    html += '<p class="cn-err" id="cn-err" role="alert"></p><button type="submit" class="btn btn-gold btn-block" id="cn-fin">تسليم الإجابات</button></form>';
+    m.innerHTML = html; quizMode(true); m.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    function prog() { var d = 0; for (var i = 0; i < qs.length; i++) if (root.querySelector('input[name="q' + i + '"]:checked')) d++; $('#cn-pbar').style.width = (d * 100 / qs.length) + '%'; $('#cn-ptxt').textContent = 'سؤال ' + Math.min(d + 1, qs.length) + ' من ' + qs.length; }
+    $('#cn-quiz').addEventListener('change', prog); prog();
+    $('#cn-quiz').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var ans = [];
+      for (var i = 0; i < qs.length; i++) { var c = root.querySelector('input[name="q' + i + '"]:checked'); if (!c) { $('#cn-err').textContent = 'جاوب كل الأسئلة قبل التسليم (ناقص سؤال ' + (i + 1) + ').'; return; } ans.push(+c.value); }
+      var score = 0; qs.forEach(function (q, i) { if (ans[i] === q.a) score++; });
+      var b = $('#cn-fin'); b.disabled = true; b.textContent = 'جارٍ التسليم…';
+      api({ op: 'boardsub', name: data.name, klass: data.klass, score: score, total: qs.length }).then(function (g) {
+        showCurResult(data, bank, score, qs.length, g);
+        api({ op: 'board' }).then(function (bb) { if (bb && bb.week) $('#cn-board').innerHTML = renderBoard(bb); }).catch(function () {});
+      }).catch(function () { showCurResult(data, bank, score, qs.length, null); });
+    });
+  }
+
+  function showCurResult(data, bank, score, total, g) {
+    quizMode(false);
+    var line = 'نتيجتي في المسابقة الأسبوعية - ' + school() + '\nالاسم: ' + data.name + '\nالصف: ' + data.klass + '\nالمسابقة: منهج ' + bank.name + '\nالنتيجة: ' + score + ' من ' + total;
+    var rank = (g && g.ok && g.rank) ? '<p class="cn-cheer">أحسنت يا ' + esc(data.name.split(' ')[0]) + '! ترتيبك الآن ' + g.rank + ' من ' + g.entries + '.</p>'
+      : '<p class="cn-note">' + (g && g.why === 'already' ? 'سجّلنا مشاركتك هذا الأسبوع بالفعل.' : 'درجتك محفوظة، وهتظهر في لوحة الشرف بعد قليل.') + '</p>';
+    $('#cn-main').innerHTML = '<div class="cn-result"><div class="cn-big">' + score + '<small>من ' + total + '</small></div>' + rank +
+      '<p class="cn-note">المصدر: ' + esc(bank.src) + '</p>' +
+      '<a class="btn btn-gold btn-block" target="_blank" rel="noopener" href="' + waLink(line) + '">أرسل نتيجتي للأمين</a></div>';
+    $('#cn-main').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   function waLink(text) { return 'https://wa.me/' + libWa + '?text=' + encodeURIComponent(text); }

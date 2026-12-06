@@ -26,7 +26,7 @@ var SCHOOLICON='<svg class="ic" viewBox="0 0 100 100" width="58mm" height="58mm"
 function task(n,t,inner){return '<div class="task"><div class="tt"><span class="tn">'+n+'</span>'+esc(t)+'</div>'+inner+'</div>';}
 function sheet(sub,body,num,tot){
   return '<section class="sheet" dir="rtl"><header class="sh"><div class="shl"><span class="shbrand" data-bind="library"></span></div><div class="sht"><b>اسم مدرستنا</b> <em>'+sub+'</em></div></header>'+
-  '<div class="who"><span>الاسم: <i></i></span><span>الصف: <i class="s"></i></span><span>التاريخ: <i class="s"></i></span></div>'+
+  '<div class="who"><span data-ui="ws_name">الاسم: <i></i></span><span data-ui="ws_class">الصف: <i class="s"></i></span><span data-ui="ws_date">التاريخ: <i class="s"></i></span></div>'+
   '<div class="body">'+body+'</div><footer class="sf"><span data-bind="admin"></span><span class="pn">'+num+' / '+tot+'</span></footer></section>';
 }
 function buildSchool(){

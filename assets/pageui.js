@@ -34,6 +34,10 @@
     col_n4: { ar: 'لون 4', en: 'Colour 4', fr: 'Couleur 4', de: 'Farbe 4', es: 'Color 4' },
     col_n5: { ar: 'لون 5', en: 'Colour 5', fr: 'Couleur 5', de: 'Farbe 5', es: 'Color 5' },
     col_n6: { ar: 'لون 6', en: 'Colour 6', fr: 'Couleur 6', de: 'Farbe 6', es: 'Color 6' },
+    ws_name: { ar: 'الاسم:', en: 'Name:', fr: 'Nom :', de: 'Name:', es: 'Nombre:' },
+    ws_class: { ar: 'الصف:', en: 'Class:', fr: 'Classe :', de: 'Klasse:', es: 'Clase:' },
+    ws_date: { ar: 'التاريخ:', en: 'Date:', fr: 'Date :', de: 'Datum:', es: 'Fecha:' },
+    ws_foot: { ar: 'اطبع الورقة على A4 • ورقة عمل مجانية للأطفال', en: 'Print on A4 • a free worksheet for children', fr: 'À imprimer en A4 • une fiche gratuite pour enfants', de: 'Auf A4 drucken • ein kostenloses Arbeitsblatt für Kinder', es: 'Imprimir en A4 • una ficha gratuita para niños' },
     col_star_rule: { ar: 'نجمة عند تلوين ثلث الأجزاء، نجمتان عند ثلثيها، وثلاث نجوم عند تلوينها كلها.', en: 'One star when a third is coloured, two stars at two thirds, three stars when it is fully coloured.', fr: 'Une étoile au tiers colorié, deux étoiles aux deux tiers, trois étoiles une fois tout colorié.', de: 'Ein Stern bei einem Drittel ausgemalt, zwei Sterne bei zwei Dritteln, drei Sterne, wenn alles ausgemalt ist.', es: 'Una estrella al colorear un tercio, dos estrellas a los dos tercios y tres estrellas al colorearlo entero.' },
     col_back: { ar: 'رجوع إلى المراحل', en: 'Back to stages', fr: 'Retour aux étapes', de: 'Zurück zu den Stufen', es: 'Volver a las etapas' }
   };
@@ -56,5 +60,7 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
   else run();
+  window.addEventListener('load', run);
+  setTimeout(run, 500);
   window.molsPageUi = { run: run, dict: L };
 })();

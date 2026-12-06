@@ -96,8 +96,15 @@ for (const g of GRADES) {
     out.grades[g] = { name: G.name || g, cls: G.cls || '', src: lib.src, n: placed.length, qs: placed, subjects: [lib].concat(extra) };
   }
 }
+// صفوف لها بنوك مواد رسمية بس مفيش لها بنك مكتبات (زي الثالث الإعدادي) — تتنشر ببنوك موادها
+const NAMES = { e3: 'الصف الثالث الإعدادي', s2: 'الصف الثاني الثانوي', s3: 'الصف الثالث الثانوي' };
+for (const k of Object.keys(EXTRA)) {
+  if (out.grades[k]) continue;
+  const ex = EXTRA[k] || []; if (!ex.length) continue;
+  out.grades[k] = { name: NAMES[k] || k, cls: '', src: ex[0].src || '', n: 0, qs: [], subjects: ex.slice() };
+}
 // المنشور للطلاب: الموجة الأولى المراجعة فقط. الباقي يُحفظ كمسودة تُراجع قبل النشر.
-const PUBLISH = ['kg1','kg2','p1','p2','p3','p4','p5','p6','e1','e2','s1'];
+const PUBLISH = ['kg1','kg2','p1','p2','p3','p4','p5','p6','e1','e2','e3','s1','s2','s3'];
 const pub = { ...out, grades: {} };
 for (const k of PUBLISH) if (out.grades[k]) pub.grades[k] = out.grades[k];
 fs.writeFileSync('data/contest-curriculum.json', JSON.stringify(pub));

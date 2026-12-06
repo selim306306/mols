@@ -127,8 +127,8 @@
           var on = !!(bank && bank.qs && bank.qs.length >= 4);
           var bx = $('#cn-books'), ad = $('#cn-add'), nt = $('#cn-cur-note'), go = $('#cn-go');
           var picked = !!gsel.value;
-          if (bx) bx.hidden = on || picked;
-          if (ad) ad.hidden = on || picked || n >= 5;
+          if (bx) { bx.hidden = on || picked; bx.style.display = (on || picked) ? 'none' : ''; }
+          if (ad) { ad.hidden = on || picked || n >= 5; ad.style.display = (on || picked) ? 'none' : ''; }
           if (go) go.disabled = picked && !on;
           if (nt) {
             nt.hidden = !picked;
@@ -299,7 +299,7 @@
     quizMode(false);
     var line = 'نتيجتي في المسابقة الأسبوعية - ' + school() + '\nالاسم: ' + data.name + '\nالصف: ' + data.klass + '\nالمسابقة: منهج ' + bank.name + '\nالنتيجة: ' + score + ' من ' + total;
     var rank = (g && g.ok && g.rank) ? '<p class="cn-cheer">أحسنت يا ' + esc(data.name.split(' ')[0]) + '! ترتيبك الآن ' + g.rank + ' من ' + g.entries + '.</p>'
-      : '<p class="cn-note">' + (g && g.why === 'already' ? 'سجّلنا مشاركتك هذا الأسبوع بالفعل.' : 'درجتك محفوظة، وهتظهر في لوحة الشرف بعد قليل.') + '</p>';
+      : '<p class="cn-note">' + (g && g.why === 'already' ? 'سجّلنا مشاركتك هذا الأسبوع بالفعل.' : 'درجتك ظاهرة هنا، ولوحة الشرف راجعة قريب.') + '</p>';
     $('#cn-main').innerHTML = '<div class="cn-result"><div class="cn-big">' + score + '<small>من ' + total + '</small></div>' + rank +
       '<p class="cn-note">المصدر: ' + esc(bank.src) + '</p>' +
       '<a class="btn btn-gold btn-block" target="_blank" rel="noopener" href="' + waLink(line) + '">أرسل نتيجتي للأمين</a></div>';

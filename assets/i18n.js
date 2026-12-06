@@ -1945,6 +1945,11 @@
     "x16_lang":{ar:"اللغة",en:"Language",fr:"Langue",de:"Sprache",es:"Idioma"}
   };
   Object.keys(X16).forEach(function (k) { ['ar','en','fr','de','es'].forEach(function (l) { if (D[l] && X16[k][l]) D[l][k] = X16[k][l]; }); TXT[X16[k].ar] = k; });
+  var X17 = {
+    "ai_err":{ar:"معلش، المساعد مش قادر يرد دلوقتي. جرّب تاني بعد لحظة.",en:"Sorry, the assistant can't answer right now. Try again in a moment.",fr:"Désolé, l'assistant ne peut pas répondre maintenant. Réessayez dans un instant.",de:"Entschuldigung, der Assistent kann gerade nicht antworten. Versuchen Sie es gleich noch einmal.",es:"Lo siento, el asistente no puede responder ahora. Inténtalo de nuevo en un momento."},
+    "ai_err_ws":{ar:"أوراق العمل",en:"Worksheets",fr:"Fiches",de:"Arbeitsblätter",es:"Fichas"}
+  };
+  Object.keys(X17).forEach(function (k) { ['ar','en','fr','de','es'].forEach(function (l) { if (D[l] && X17[k][l]) D[l][k] = X17[k][l]; }); TXT[X17[k].ar] = k; });
   window.molsI18n = { apply: apply, dict: D, langs: LANGS };
 })();
 

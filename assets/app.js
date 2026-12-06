@@ -596,7 +596,7 @@
       if (err && err.limit) {
         addMsg('وصل المساعد الذكي لحدّه اليومي من الأسئلة، ارجع إليه غداً بإذن الله. وفي الأثناء تصفّح الفهرس واحجز كتابك مباشرة.', 'bot');
       } else {
-        addMsg('المساعد الذكي مشغول الآن، حاول بعد قليل. وفي الأثناء تصفّح الفهرس واحجز كتابك مباشرة.', 'bot');
+        addAiFallback();
       }
     });
   });
@@ -609,6 +609,20 @@
   function scrollAi() {
     var box = $('#ai-messages');
     box.scrollTop = box.scrollHeight;
+  }
+  function addAiFallback() {
+    var box = el('div', 'ai-msg ai-msg-bot');
+    box.appendChild(el('span', null, esc('معلش، المساعد مش قادر يرد دلوقتي. جرّب تاني بعد لحظة.')));
+    var row = el('div', 'ai-fallback-links');
+    var a1 = el('a', null, esc('أوراق العمل'));
+    a1.href = 'worksheets.html';
+    var a2 = el('a', null, esc('ركن الأطفال'));
+    a2.href = 'kids.html';
+    row.appendChild(a1);
+    row.appendChild(a2);
+    box.appendChild(row);
+    $('#ai-messages').appendChild(box);
+    scrollAi();
   }
   function askAI(userText) {
     var list = state.books.slice(0, 80);

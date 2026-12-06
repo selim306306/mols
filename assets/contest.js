@@ -227,6 +227,14 @@
     while (a.length && out.length < n) { st = (st * 1103515245 + 12345) & 0x7fffffff; out.push(a.splice(st % a.length, 1)[0]); }
     return out;
   }
+  function shuffleQs(qs, seed) {
+    return qs.map(function (q, qi) {
+      var idx = q.o.map(function (_, k) { return k; }), st = (seedOf(String(q.id || qi) + '|' + seed) || 1);
+      for (var i = idx.length - 1; i > 0; i--) { st = (st * 1103515245 + 12345) & 0x7fffffff; var j = st % (i + 1), t = idx[i]; idx[i] = idx[j]; idx[j] = t; }
+      var o = idx.map(function (k) { return q.o[k]; });
+      return { id: q.id, q: q.q, o: o, a: idx.indexOf(q.a) };
+    });
+  }
   var BANDS = null;
   function loadBands() {
     if (BANDS) return Promise.resolve(BANDS);
@@ -272,7 +280,7 @@
 
   function startCurQuiz(data, bank) {
     var seed = seedOf(data.name + '|' + data.klass + '|' + bank.name);
-    var qs = pickN(bank.qs, Math.min(5, bank.qs.length), seed);
+    var qs = shuffleQs(pickN(bank.qs, Math.min(5, bank.qs.length), seed), seed);
     var m = $('#cn-main');
     var html = '<h3 class="cn-h">مسابقة ' + nm(bank.name) + '</h3>' +
       '<div class="cn-prog" aria-live="polite"><div class="cn-prog-bar"><i id="cn-pbar"></i></div><span id="cn-ptxt"></span></div>' +

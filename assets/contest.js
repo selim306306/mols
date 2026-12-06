@@ -30,7 +30,7 @@
   function headText() {
     return track === 'teachers'
       ? { t: 'المسابقة الأسبوعية للمعلمين', d: 'اختر مادتك من القائمة، ويأتيك اختبار من بنك أسئلتك يتجدد كل أسبوع' }
-      : { t: 'المسابقة الأسبوعية لأحسن قارئ', d: 'جاوب أسئلة قصيرة من منهج صفك في التربية المكتبية، وتختلف الأسئلة من طالب لآخر' };
+      : { t: 'المسابقة الأسبوعية لأحسن قارئ', d: 'جاوب أسئلة قصيرة من منهج صفك — المكتبات ومهارات البحث، أو الرياضيات، أو العلوم حسب صفك' };
   }
   function head() { var x = headText(); return '<div class="section-head"><h2>' + x.t + '</h2><p>' + esc(x.d) + '</p></div>'; }
   var ttQuiz = false, ttContest = false;
@@ -93,10 +93,6 @@
     return '<div class="cn-tabs" role="tablist"><button type="button" role="tab" data-t="students" aria-selected="' + (track === 'students') + '">الطلاب</button><button type="button" role="tab" data-t="teachers" aria-selected="' + (track === 'teachers') + '">المعلمون</button></div>';
   }
 
-  function bookRow(i) {
-    return '<div class="cn-book"><label>اسم الكتاب ' + (i + 1) + (i === 0 ? ' <b class="cn-req" aria-hidden="true">*</b>' : '') + '<input type="text" class="cn-bt" maxlength="80"' + (i === 0 ? ' required' : '') + '></label>' +
-      '<label>المؤلف <small>(اختياري)</small><input type="text" class="cn-ba" maxlength="50"></label></div>';
-  }
   function cfgSC() { return (window.SITE && window.SITE.config) || window.SCHOOL_CONFIG || {}; }
   function gradeOpts() { return '<option value="">اختر الصف</option>' + ((cfgSC().contestClasses || cfgSC().classes) || []).map(function (c) { return '<option>' + esc(c) + '</option>'; }).join(''); }
   function subjectOpts() {
@@ -112,8 +108,7 @@
       '<form id="cn-form" novalidate>' +
       '<label>الاسم كما سيظهر في لوحة الشرف <b class="cn-req" aria-hidden="true">*</b><input type="text" id="cn-name" maxlength="40" autocomplete="name" required></label>' +
       (T ? '<label>المادة <b class="cn-req" aria-hidden="true">*</b><select id="cn-subject" required>' + subjectOpts() + '</select></label>' : '<label>الصف <b class="cn-req" aria-hidden="true">*</b><select id="cn-grade" required>' + gradeOpts() + '</select></label><label>الفصل <b class="cn-req" aria-hidden="true">*</b><select id="cn-section" required>' + secOpts() + '</select></label>') +
-      (T ? '<p class="cn-note">الأسئلة في المادة التي تختارها، تختلف من مشارك لآخر وتتجدد كل أسبوع. لا توجد كتب تكتبها.</p>' : '<p class="cn-note" id="cn-cur-note" hidden></p><div class="cn-books" id="cn-books">' + bookRow(0) + '</div>' +
-      '<button type="button" class="btn btn-outline cn-add" id="cn-add">+ كتاب آخر</button>') +
+      (T ? '<p class="cn-note">الأسئلة في المادة التي تختارها، تختلف من مشارك لآخر وتتجدد كل أسبوع. لا توجد كتب تكتبها.</p>' : '<p class="cn-note" id="cn-cur-note" hidden></p>') +
       '<p class="cn-note" id="cn-data-line">' + (T ? 'المحفوظ: الاسم والمادة فقط، ويُحذفان بعد إعلان النتيجة بأسبوع على الأكثر.' : 'المحفوظ: اسم الطالب وفصله فقط، ويُحذفان بعد إعلان النتيجة بأسبوع على الأكثر.') + '</p>' +
       (T ? '' : '<p class="cn-note"><b>للعلم:</b> المشاركة اختيارية، وولي الأمر يقدر يطلب حذف الاسم في أي وقت.</p>') +
       '<p class="cn-err" id="cn-err" role="alert">' + esc(err || '') + '</p>' +
@@ -132,18 +127,13 @@
           if (go) go.disabled = picked && !on;
           if (nt) {
             nt.hidden = !picked;
-            nt.textContent = on ? ((bank.subjects && bank.subjects.length > 1) ? 'الأسئلة من منهج «' + bank.name + '»، وتختار المادة بعد كده. مفيش كتب تكتبها.' : 'الأسئلة من منهج «' + bank.name + '» في ' + (bank.subjects && bank.subjects[0] ? bank.subjects[0].name : 'التربية المكتبية') + '، مفيش كتب تكتبها.')
+            nt.textContent = on ? ((bank.subjects && bank.subjects.length > 1) ? 'الأسئلة من منهج «' + bank.name + '»، وتختار المادة بعد كده.' : 'الأسئلة من منهج «' + bank.name + '» في ' + (bank.subjects && bank.subjects[0] ? bank.subjects[0].name : 'التربية المكتبية') + '.')
               : (picked ? 'أسئلة «' + gsel.value + '» لسه بتتجهز وهتنزل قريبًا. اختار صفًا تاني أو استنى شوية.' : '');
           }
         }).catch(function () {});
       };
       gsel.addEventListener('change', toggleCur); toggleCur();
     }
-    if (!T) $('#cn-add').addEventListener('click', function () {
-      if (n >= 5) { this.hidden = true; return; }
-      $('#cn-books').insertAdjacentHTML('beforeend', bookRow(n)); n++;
-      if (n >= 5) this.hidden = true;
-    });
     $('#cn-form').addEventListener('submit', function (ev) {
       ev.preventDefault();
       var books = [].slice.call(root.querySelectorAll('.cn-book')).map(function (r) { return { t: $('.cn-bt', r).value.trim(), a: $('.cn-ba', r).value.trim() }; }).filter(function (x) { return x.t; });
@@ -285,7 +275,7 @@
     var m = $('#cn-main');
     var html = '<h3 class="cn-h">مسابقة ' + esc(bank.name) + '</h3>' +
       '<div class="cn-prog" aria-live="polite"><div class="cn-prog-bar"><i id="cn-pbar"></i></div><span id="cn-ptxt"></span></div>' +
-      '<p class="cn-note">الأسئلة من منهج صفك في التربية المكتبية. محاولة واحدة أسبوعيًا لكل مشارك.</p><form id="cn-quiz">';
+      '<p class="cn-note">الأسئلة من منهج «' + esc(bank.name) + '». محاولة واحدة أسبوعيًا لكل مشارك.</p><form id="cn-quiz">';
     qs.forEach(function (q, qn) {
       html += '<div class="cn-q"><p dir="auto">' + (qn + 1) + '. ' + esc(q.q) + '</p>';
       q.o.forEach(function (o, k) { html += '<label class="cn-opt"><input type="radio" name="q' + qn + '" value="' + k + '"><span dir="auto">' + esc(o) + '</span></label>'; });

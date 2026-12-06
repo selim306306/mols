@@ -150,7 +150,7 @@
      },
      {
       "id": "p1m13",
-      "q": "When you count you say One, Two, Three, Four, then ______ .",
+      "q": "When you count you say One, Two, Three, Four, then ______.",
       "o": [
        "Five",
        "Six",
@@ -212,7 +212,7 @@
     "qs": [
      {
       "id": "s4a",
-      "q": "Animals and plants are both ______ .",
+      "q": "Animals and plants are both ______.",
       "o": [
        "living organisms",
        "non-living things",
@@ -234,7 +234,7 @@
      },
      {
       "id": "s4c",
-      "q": "Living organisms such as humans, animals and plants ______ .",
+      "q": "Living organisms such as humans, animals and plants ______.",
       "o": [
        "eat, breathe and grow",
        "never change",
@@ -267,7 +267,7 @@
      },
      {
       "id": "s4f",
-      "q": "Living organisms that live under stones or in the shade of rocks need ______ .",
+      "q": "Living organisms that live under stones or in the shade of rocks need ______.",
       "o": [
        "dampness (water) and cool places",
        "hot sun and dry sand",
@@ -289,7 +289,7 @@
      },
      {
       "id": "s4h",
-      "q": "A scarab in the desert knows its direction by ______ .",
+      "q": "A scarab in the desert knows its direction by ______.",
       "o": [
        "the light of the stars and the Milky Way",
        "the color of the sand",
@@ -311,7 +311,7 @@
      },
      {
       "id": "s4j",
-      "q": "Many insects begin their lives from ______ .",
+      "q": "Many insects begin their lives from ______.",
       "o": [
        "eggs",
        "rocks",
@@ -333,7 +333,7 @@
      },
      {
       "id": "s4l",
-      "q": "A larva is ______ .",
+      "q": "A larva is ______.",
       "o": [
        "the baby insect that just came out of the egg",
        "the adult insect",
@@ -344,7 +344,7 @@
      },
      {
       "id": "s4m",
-      "q": "A newborn larva ______ .",
+      "q": "A newborn larva ______.",
       "o": [
        "eats a lot of food and grows quickly",
        "does not eat at all",
@@ -355,7 +355,7 @@
      },
      {
       "id": "s4n",
-      "q": "When a larva grows bigger it takes off its skin. This is called ______ .",
+      "q": "When a larva grows bigger it takes off its skin. This is called ______.",
       "o": [
        "molting (shedding skin)",
        "hatching",
@@ -481,7 +481,7 @@
      },
      {
       "id": "p4m16",
-      "q": "1000 thousands equals ______ .",
+      "q": "1000 thousands equals ______.",
       "o": [
        "one million",
        "one milliard",
@@ -492,7 +492,7 @@
      },
      {
       "id": "p4m17",
-      "q": "1000 millions equals ______ .",
+      "q": "1000 millions equals ______.",
       "o": [
        "one milliard",
        "one million",
@@ -514,7 +514,7 @@
      },
      {
       "id": "p4m19",
-      "q": "When you compare two big numbers you start from ______ .",
+      "q": "When you compare two big numbers you start from ______.",
       "o": [
        "the place with the greatest value",
        "the ones place",
@@ -558,7 +558,7 @@
      },
      {
       "id": "p4m23",
-      "q": "The order of the periods in the place value chart from the right is ______ .",
+      "q": "The order of the periods in the place value chart from the right is ______.",
       "o": [
        "ones, then thousands, then millions, then milliards",
        "milliards, then millions, then thousands, then ones",
@@ -834,7 +834,7 @@
      },
      {
       "id": "p6s13",
-      "q": "In a place where the air is not replaced, burning ______ .",
+      "q": "In a place where the air is not replaced, burning ______.",
       "o": [
        "stops after a period of time",
        "continues forever",
@@ -845,7 +845,7 @@
      },
      {
       "id": "p6s14",
-      "q": "When a gas is collected in a jar turned upside down in water, the jar is filled with the gas to about ______ .",
+      "q": "When a gas is collected in a jar turned upside down in water, the jar is filled with the gas to about ______.",
       "o": [
        "70%",
        "100%",
@@ -1209,7 +1209,7 @@
      },
      {
       "id": "m5l",
-      "q": "If we move a digit two places to the left in a number, its value is multiplied by ______ .",
+      "q": "If we move a digit two places to the left in a number, its value is multiplied by ______.",
       "o": [
        "100",
        "10",
@@ -1348,7 +1348,7 @@
      },
      {
       "id": "e1s7",
-      "q": "The mass of the electron compared with the mass of the proton is ______ .",
+      "q": "The mass of the electron compared with the mass of the proton is ______.",
       "o": [
        "much smaller",
        "exactly equal",
@@ -1361,7 +1361,7 @@
       "id": "e1s8",
       "q": "How many main energy levels are there in the heavier atoms?",
       "o": [
-       "Seven levels, written K, L, M, N ...",
+       "Seven levels, written K, L, M, N...",
        "Three levels only",
        "Five levels only",
        "An unlimited number of levels"
@@ -1381,7 +1381,7 @@
      },
      {
       "id": "e1s10",
-      "q": "The outermost energy level of any atom does not contain more than ______ .",
+      "q": "The outermost energy level of any atom does not contain more than ______.",
       "o": [
        "8 electrons",
        "2 electrons",
@@ -1496,7 +1496,7 @@
      },
      {
       "id": "e1m3",
-      "q": "According to the cross multiplication property, if a/b = c/d then ______ .",
+      "q": "According to the cross multiplication property, if a/b = c/d then ______.",
       "o": [
        "a × d = b × c",
        "a × b = c × d",
@@ -1551,7 +1551,7 @@
      },
      {
       "id": "e1m8",
-      "q": "Solve the proportion a : 36 = 25 : 20. What is the value of a?",
+      "q": "Solve the proportion a: 36 = 25: 20. What is the value of a?",
       "o": [
        "45",
        "30",
@@ -1628,12 +1628,12 @@
      },
      {
       "id": "e1m15",
-      "q": "If 15% of x equals 20% of y, then x : y equals ______ .",
+      "q": "If 15% of x equals 20% of y, then x: y equals ______.",
       "o": [
-       "4 : 3",
-       "3 : 4",
-       "5 : 4",
-       "3 : 2"
+       "4: 3",
+       "3: 4",
+       "5: 4",
+       "3: 2"
       ],
       "a": 0
      },
@@ -1679,7 +1679,7 @@
      },
      {
       "id": "e2s2",
-      "q": "Liquids such as water and oil ______ .",
+      "q": "Liquids such as water and oil ______.",
       "o": [
        "can be poured and take the shape of the container, while their volume stays the same",
        "have a fixed shape",
@@ -1712,7 +1712,7 @@
      },
      {
       "id": "e2s5",
-      "q": "The particles of matter diffuse from ______ .",
+      "q": "The particles of matter diffuse from ______.",
       "o": [
        "a region of high concentration to a region of low concentration",
        "a cold region to a hot region",
@@ -1734,7 +1734,7 @@
      },
      {
       "id": "e2s7",
-      "q": "The speed of diffusion depends on ______ .",
+      "q": "The speed of diffusion depends on ______.",
       "o": [
        "the temperature of the diffusion medium",
        "the colour of the substance",
@@ -1756,7 +1756,7 @@
      },
      {
       "id": "e2s9",
-      "q": "According to the particle theory of matter, all matter is made up of ______ .",
+      "q": "According to the particle theory of matter, all matter is made up of ______.",
       "o": [
        "particles too tiny to be seen with the naked eye",
        "large pieces that can be seen",
@@ -1767,7 +1767,7 @@
      },
      {
       "id": "e2s10",
-      "q": "In the solid state, the forces of attraction between the particles are ______ .",
+      "q": "In the solid state, the forces of attraction between the particles are ______.",
       "o": [
        "very strong",
        "very weak",
@@ -1789,7 +1789,7 @@
      },
      {
       "id": "e2s12",
-      "q": "In gases the forces of attraction between the particles are very weak, so the particles ______ .",
+      "q": "In gases the forces of attraction between the particles are very weak, so the particles ______.",
       "o": [
        "move randomly and completely freely",
        "vibrate in fixed positions",
@@ -1800,7 +1800,7 @@
      },
      {
       "id": "e2s13",
-      "q": "The random movement of relatively large particles, such as dust in air or pollen grains in water, is known as ______ .",
+      "q": "The random movement of relatively large particles, such as dust in air or pollen grains in water, is known as ______.",
       "o": [
        "Brownian motion",
        "compressibility",
@@ -1811,7 +1811,7 @@
      },
      {
       "id": "e2s14",
-      "q": "When gases are ionized, they are converted into ______ .",
+      "q": "When gases are ionized, they are converted into ______.",
       "o": [
        "positively charged ions and negatively charged free electrons",
        "neutral atoms only",
@@ -1860,7 +1860,7 @@
     "qs": [
      {
       "id": "e2m1",
-      "q": "The set of real numbers R is ______ .",
+      "q": "The set of real numbers R is ______.",
       "o": [
        "the union of the set of rational numbers and the set of irrational numbers",
        "the set of integers only",
@@ -1915,7 +1915,7 @@
      },
      {
       "id": "e2m6",
-      "q": "The number 0.333... (0.3 recurring) is ______ .",
+      "q": "The number 0.333... (0.3 recurring) is ______.",
       "o": [
        "a rational number",
        "an irrational number",
@@ -1970,7 +1970,7 @@
      },
      {
       "id": "e2m11",
-      "q": "Which sign makes the statement correct: √96 ... 14",
+      "q": "Which sign makes the statement correct: √96... 14",
       "o": [
        "<",
        ">",
@@ -2014,7 +2014,7 @@
      },
      {
       "id": "e2m15",
-      "q": "A square has an area of 29 cm². The length of its side belongs to ______ .",
+      "q": "A square has an area of 29 cm². The length of its side belongs to ______.",
       "o": [
        "the irrational numbers (and so to the real numbers)",
        "the natural numbers",
@@ -2025,7 +2025,7 @@
      },
      {
       "id": "e2m16",
-      "q": "Between any two real numbers there are ______ .",
+      "q": "Between any two real numbers there are ______.",
       "o": [
        "an infinite number of real numbers",
        "one number only",
@@ -2087,7 +2087,7 @@
      },
      {
       "id": "e3s4",
-      "q": "A reaction in which two or more substances combine to form a new compound is called ______ .",
+      "q": "A reaction in which two or more substances combine to form a new compound is called ______.",
       "o": [
        "a direct combination reaction",
        "a decomposition reaction",
@@ -2098,7 +2098,7 @@
      },
      {
       "id": "e3s5",
-      "q": "A reaction in which a compound decomposes into simpler components using a form of energy such as heat or light is called ______ .",
+      "q": "A reaction in which a compound decomposes into simpler components using a form of energy such as heat or light is called ______.",
       "o": [
        "a decomposition reaction",
        "a direct combination reaction",
@@ -2109,7 +2109,7 @@
      },
      {
       "id": "e3s6",
-      "q": "In a single replacement reaction, ______ .",
+      "q": "In a single replacement reaction, ______.",
       "o": [
        "one element replaces another element in one of its compounds",
        "two compounds exchange their ions",
@@ -2120,7 +2120,7 @@
      },
      {
       "id": "e3s7",
-      "q": "When a magnesium ribbon is heated in air, it ______ .",
+      "q": "When a magnesium ribbon is heated in air, it ______.",
       "o": [
        "burns with a bright white flame and produces white magnesium oxide",
        "does not burn at all",
@@ -2131,7 +2131,7 @@
      },
      {
       "id": "e3s8",
-      "q": "When a copper wire is heated in a flame, ______ .",
+      "q": "When a copper wire is heated in a flame, ______.",
       "o": [
        "a black layer of copper oxide forms on its surface",
        "it burns with a bright white flame",
@@ -2153,7 +2153,7 @@
      },
      {
       "id": "e3s10",
-      "q": "Red mercury oxide decomposes on heating into ______ .",
+      "q": "Red mercury oxide decomposes on heating into ______.",
       "o": [
        "mercury and oxygen gas",
        "mercury and hydrogen",
@@ -2164,7 +2164,7 @@
      },
      {
       "id": "e3s11",
-      "q": "Calcium carbonate decomposes on heating into ______ .",
+      "q": "Calcium carbonate decomposes on heating into ______.",
       "o": [
        "calcium oxide and carbon dioxide",
        "calcium and oxygen",
@@ -2175,7 +2175,7 @@
      },
      {
       "id": "e3s12",
-      "q": "When a reactive metal such as magnesium reacts with dilute hydrochloric acid, ______ .",
+      "q": "When a reactive metal such as magnesium reacts with dilute hydrochloric acid, ______.",
       "o": [
        "a metal chloride forms and hydrogen gas evolves",
        "oxygen gas evolves",
@@ -2197,7 +2197,7 @@
      },
      {
       "id": "e3s14",
-      "q": "The chemical reactivity series is ______ .",
+      "q": "The chemical reactivity series is ______.",
       "o": [
        "the arrangement of metal elements in a descending order according to their chemical reactivity",
        "the arrangement of metals according to their density",
@@ -2208,7 +2208,7 @@
      },
      {
       "id": "e3s15",
-      "q": "Metals that come after hydrogen in the chemical reactivity series ______ .",
+      "q": "Metals that come after hydrogen in the chemical reactivity series ______.",
       "o": [
        "do not react with dilute acids or water because they cannot replace hydrogen",
        "react violently with cold water",
@@ -2219,7 +2219,7 @@
      },
      {
       "id": "e3s16",
-      "q": "When a zinc rod is put in blue copper sulphate solution, ______ .",
+      "q": "When a zinc rod is put in blue copper sulphate solution, ______.",
       "o": [
        "the blue colour gradually fades and red copper deposits on the rod",
        "the solution turns a deeper blue",
@@ -2334,7 +2334,7 @@
      },
      {
       "id": "e3m9",
-      "q": "In the exponential equation aˣ = b it is required that ______ .",
+      "q": "In the exponential equation aˣ = b it is required that ______.",
       "o": [
        "a > 0 and a ≠ 1",
        "a < 0",
@@ -2345,7 +2345,7 @@
      },
      {
       "id": "e3m10",
-      "q": "If aˣ = aʸ where a > 0 and a ≠ 1, then ______ .",
+      "q": "If aˣ = aʸ where a > 0 and a ≠ 1, then ______.",
       "o": [
        "x = y",
        "x = 0",
@@ -2400,7 +2400,7 @@
      },
      {
       "id": "e3m15",
-      "q": "If aˣ = 1 where a > 0 and a ≠ 1, then ______ .",
+      "q": "If aˣ = 1 where a > 0 and a ≠ 1, then ______.",
       "o": [
        "x = 0",
        "x = 1",
@@ -2440,7 +2440,7 @@
     "qs": [
      {
       "id": "s1s1",
-      "q": "The word environment is derived from the French word Environ, which means ______ .",
+      "q": "The word environment is derived from the French word Environ, which means ______.",
       "o": [
        "what surrounds us",
        "what we eat",
@@ -2451,7 +2451,7 @@
      },
      {
       "id": "s1s2",
-      "q": "The biotic factors in the environment include ______ .",
+      "q": "The biotic factors in the environment include ______.",
       "o": [
        "humans, plants, animals and microorganisms",
        "light, air and water",
@@ -2462,7 +2462,7 @@
      },
      {
       "id": "s1s3",
-      "q": "The abiotic factors include ______ .",
+      "q": "The abiotic factors include ______.",
       "o": [
        "light, air, water and soil",
        "humans and animals",
@@ -2473,7 +2473,7 @@
      },
      {
       "id": "s1s4",
-      "q": "The hydrosphere means ______ .",
+      "q": "The hydrosphere means ______.",
       "o": [
        "the water found on the surface of the Earth",
        "the atmosphere around the Earth",
@@ -2495,7 +2495,7 @@
      },
      {
       "id": "s1s6",
-      "q": "The percentage of salty water in the seas, oceans and salt lakes of the Earth's water is ______ .",
+      "q": "The percentage of salty water in the seas, oceans and salt lakes of the Earth's water is ______.",
       "o": [
        "97%",
        "70%",
@@ -2506,7 +2506,7 @@
      },
      {
       "id": "s1s7",
-      "q": "The percentage of fresh water available for human consumption is about ______ .",
+      "q": "The percentage of fresh water available for human consumption is about ______.",
       "o": [
        "1%",
        "2%",
@@ -2528,7 +2528,7 @@
      },
      {
       "id": "s1s9",
-      "q": "The continuous movement of water from one place to another in a nearly closed system is called ______ .",
+      "q": "The continuous movement of water from one place to another in a nearly closed system is called ______.",
       "o": [
        "the water cycle (the hydrological cycle)",
        "the nitrogen cycle",
@@ -2539,7 +2539,7 @@
      },
      {
       "id": "s1s10",
-      "q": "The process in which water vapour turns into clouds is called ______ .",
+      "q": "The process in which water vapour turns into clouds is called ______.",
       "o": [
        "condensation",
        "evaporation",
@@ -2550,7 +2550,7 @@
      },
      {
       "id": "s1s11",
-      "q": "Transpiration is ______ .",
+      "q": "Transpiration is ______.",
       "o": [
        "the loss of excess water as vapour from the surfaces of the plant that are exposed to the air",
        "the change of water into ice",
@@ -2561,7 +2561,7 @@
      },
      {
       "id": "s1s12",
-      "q": "Most of the transpiration in a plant happens through ______ .",
+      "q": "Most of the transpiration in a plant happens through ______.",
       "o": [
        "the stomata on the surfaces of the leaves and the green stems",
        "the roots",
@@ -2572,7 +2572,7 @@
      },
      {
       "id": "s1s13",
-      "q": "Transpiration helps the plant to ______ .",
+      "q": "Transpiration helps the plant to ______.",
       "o": [
        "lower its temperature and create a pulling force that draws water and minerals from the roots through the xylem",
        "increase its mass only",
@@ -2583,7 +2583,7 @@
      },
      {
       "id": "s1s14",
-      "q": "The seepage of water through the pores of the soil and the sedimentary rocks to form groundwater is called ______ .",
+      "q": "The seepage of water through the pores of the soil and the sedimentary rocks to form groundwater is called ______.",
       "o": [
        "infiltration",
        "condensation",
@@ -2594,7 +2594,7 @@
      },
      {
       "id": "s1s15",
-      "q": "The water molecule consists of the combination of ______ .",
+      "q": "The water molecule consists of the combination of ______.",
       "o": [
        "one oxygen atom with two hydrogen atoms",
        "two oxygen atoms with one hydrogen atom",
@@ -2605,7 +2605,7 @@
      },
      {
       "id": "s1s16",
-      "q": "The angle between the two bonds of hydrogen and oxygen in the water molecule is about ______ .",
+      "q": "The angle between the two bonds of hydrogen and oxygen in the water molecule is about ______.",
       "o": [
        "104.5°",
        "90°",
@@ -2687,7 +2687,7 @@
      },
      {
       "id": "s1m6",
-      "q": "For the complex number z = a + bi, where a and b are real numbers, the number a is called ______ .",
+      "q": "For the complex number z = a + bi, where a and b are real numbers, the number a is called ______.",
       "o": [
        "the real part",
        "the imaginary part",
@@ -2698,7 +2698,7 @@
      },
      {
       "id": "s1m7",
-      "q": "If b = 0 in the complex number z = a + bi, then z is ______ .",
+      "q": "If b = 0 in the complex number z = a + bi, then z is ______.",
       "o": [
        "a purely real number",
        "a purely imaginary number",
@@ -2709,7 +2709,7 @@
      },
      {
       "id": "s1m8",
-      "q": "If a = 0 and b ≠ 0 in the complex number z = a + bi, then z is ______ .",
+      "q": "If a = 0 and b ≠ 0 in the complex number z = a + bi, then z is ______.",
       "o": [
        "a purely imaginary number",
        "a purely real number",
@@ -2742,7 +2742,7 @@
      },
      {
       "id": "s1m11",
-      "q": "If a + bi = c + di, then ______ .",
+      "q": "If a + bi = c + di, then ______.",
       "o": [
        "a = c and b = d",
        "a = b and c = d",
@@ -2786,7 +2786,7 @@
      },
      {
       "id": "s1m15",
-      "q": "The two numbers a + bi and a − bi are called ______ .",
+      "q": "The two numbers a + bi and a − bi are called ______.",
       "o": [
        "conjugate numbers",
        "equal numbers",
@@ -3016,7 +3016,7 @@
     "qs": [
      {
       "id": "s1fr1",
-      "q": "Que signifie « Une croisière » ?",
+      "q": "Que signifie « Une croisière»?",
       "o": [
        "Un voyage en bateau",
        "Un voyage en train",
@@ -3027,7 +3027,7 @@
      },
      {
       "id": "s1fr2",
-      "q": "Que signifie « Un circuit » ?",
+      "q": "Que signifie « Un circuit»?",
       "o": [
        "Une excursion organisée",
        "Un voyage d'affaires",
@@ -3038,7 +3038,7 @@
      },
      {
       "id": "s1fr3",
-      "q": "Que signifie « Se perdre » ?",
+      "q": "Que signifie « Se perdre»?",
       "o": [
        "Ne pas trouver son chemin",
        "Trouver son chemin",
@@ -3049,7 +3049,7 @@
      },
      {
       "id": "s1fr4",
-      "q": "Que signifie « Une trentaine d'années » ?",
+      "q": "Que signifie « Une trentaine d'années»?",
       "o": [
        "Environ trente ans",
        "Environ trois mois",
@@ -3060,7 +3060,7 @@
      },
      {
       "id": "s1fr5",
-      "q": "Dans la description du teint, l'adjectif « mat » signifie ______ .",
+      "q": "Dans la description du teint, l'adjectif « mat» signifie ______.",
       "o": [
        "foncé",
        "clair",
@@ -3071,7 +3071,7 @@
      },
      {
       "id": "s1fr6",
-      "q": "Que signifie « Loger » ?",
+      "q": "Que signifie « Loger»?",
       "o": [
        "Habiter, être logé",
        "Voyager",
@@ -3082,18 +3082,18 @@
      },
      {
       "id": "s1fr7",
-      "q": "L'imparfait se forme en ajoutant les terminaisons (ais, ais, ait, ions, iez, aient) à ______ .",
+      "q": "L'imparfait se forme en ajoutant les terminaisons (ais, ais, ait, ions, iez, aient) à ______.",
       "o": [
-       "la base de la forme « nous » au présent",
+       "la base de la forme « nous» au présent",
        "l'infinitif du verbe",
        "le participe passé",
-       "la base de la forme « je » au présent"
+       "la base de la forme « je» au présent"
       ],
       "a": 0
      },
      {
       "id": "s1fr8",
-      "q": "Le passé composé se forme avec ______ .",
+      "q": "Le passé composé se forme avec ______.",
       "o": [
        "l'auxiliaire avoir ou être + le participe passé",
        "l'auxiliaire avoir seulement",
@@ -3104,7 +3104,7 @@
      },
      {
       "id": "s1fr9",
-      "q": "Quels verbes prennent l'auxiliaire être au passé composé ?",
+      "q": "Quels verbes prennent l'auxiliaire être au passé composé?",
       "o": [
        "aller, partir, venir",
        "manger, parler",
@@ -3115,7 +3115,7 @@
      },
      {
       "id": "s1fr10",
-      "q": "L'imparfait exprime ______ .",
+      "q": "L'imparfait exprime ______.",
       "o": [
        "une action en cours ou une habitude",
        "une action achevée et précise dans le temps",
@@ -3126,7 +3126,7 @@
      },
      {
       "id": "s1fr11",
-      "q": "Le passé composé exprime ______ .",
+      "q": "Le passé composé exprime ______.",
       "o": [
        "une action achevée et limitée dans le temps",
        "une action en cours",
@@ -3137,29 +3137,29 @@
      },
      {
       "id": "s1fr12",
-      "q": "Quelle expression exprime la surprise ?",
+      "q": "Quelle expression exprime la surprise?",
       "o": [
-       "Je n'en reviens pas !",
-       "Ouf !",
-       "Je me sens mieux !",
-       "Heureusement !"
+       "Je n'en reviens pas!",
+       "Ouf!",
+       "Je me sens mieux!",
+       "Heureusement!"
       ],
       "a": 0
      },
      {
       "id": "s1fr13",
-      "q": "Quelle expression exprime le soulagement ?",
+      "q": "Quelle expression exprime le soulagement?",
       "o": [
-       "Ouf !",
-       "Quelle surprise !",
-       "Ça alors !",
-       "Tiens !"
+       "Ouf!",
+       "Quelle surprise!",
+       "Ça alors!",
+       "Tiens!"
       ],
       "a": 0
      },
      {
       "id": "s1fr14",
-      "q": "Que signifie « Heureusement » ?",
+      "q": "Que signifie « Heureusement»?",
       "o": [
        "Par bonheur",
        "Malheureusement",
@@ -3170,7 +3170,7 @@
      },
      {
       "id": "s1fr15",
-      "q": "« Des cheveux frisés » signifie des cheveux ______ .",
+      "q": "« Des cheveux frisés» signifie des cheveux ______.",
       "o": [
        "bouclés",
        "lisses",
@@ -3181,12 +3181,12 @@
      },
      {
       "id": "s1fr16",
-      "q": "« Quelle surprise ! » signifie ______ .",
+      "q": "« Quelle surprise!» signifie ______.",
       "o": [
-       "Quelle bonne surprise !",
-       "Quel dommage !",
-       "Comme c'est beau !",
-       "Certainement !"
+       "Quelle bonne surprise!",
+       "Quel dommage!",
+       "Comme c'est beau!",
+       "Certainement!"
       ],
       "a": 0
      }
@@ -3210,7 +3210,7 @@
     "qs": [
      {
       "id": "p2m1",
-      "q": "When counted numbers are shown in a graph, you can see ______ .",
+      "q": "When counted numbers are shown in a graph, you can see ______.",
       "o": [
        "which item has more and which has less just by looking",
        "only the exact number of each item",
@@ -3221,7 +3221,7 @@
      },
      {
       "id": "p2m2",
-      "q": "When the numbers are shown in a chart, ______ .",
+      "q": "When the numbers are shown in a chart, ______.",
       "o": [
        "the exact number of each item becomes clear",
        "we do not know the numbers",
@@ -3232,7 +3232,7 @@
      },
      {
       "id": "p2m3",
-      "q": "In the graph we put for every picture of the item ______ .",
+      "q": "In the graph we put for every picture of the item ______.",
       "o": [
        "one circle",
        "one line",
@@ -3243,7 +3243,7 @@
      },
      {
       "id": "p2m4",
-      "q": "When we count on the graph we start from ______ .",
+      "q": "When we count on the graph we start from ______.",
       "o": [
        "the bottom of the column to the top",
        "the top of the column to the bottom",
@@ -3331,7 +3331,7 @@
      },
      {
       "id": "p2m12",
-      "q": "You know the item with the smallest number in the graph from ______ .",
+      "q": "You know the item with the smallest number in the graph from ______.",
       "o": [
        "the shortest column of circles",
        "the longest column of circles",
@@ -3342,7 +3342,7 @@
      },
      {
       "id": "p2m13",
-      "q": "When you change a graph into a chart, the first step is to ______ .",
+      "q": "When you change a graph into a chart, the first step is to ______.",
       "o": [
        "count the circles in each column",
        "draw the circles again",
@@ -3426,7 +3426,7 @@
      },
      {
       "id": "p3m3",
-      "q": "5 × 3 is smaller than 5 × 4 by ______ .",
+      "q": "5 × 3 is smaller than 5 × 4 by ______.",
       "o": [
        "5",
        "3",
@@ -3503,7 +3503,7 @@
      },
      {
       "id": "p3m10",
-      "q": "Any number multiplied by zero gives ______ .",
+      "q": "Any number multiplied by zero gives ______.",
       "o": [
        "zero",
        "the same number",
@@ -3598,7 +3598,7 @@
     "qs": [
      {
       "id": "s2m1",
-      "q": "A real function is a function whose domain and codomain are both ______ .",
+      "q": "A real function is a function whose domain and codomain are both ______.",
       "o": [
        "the set of real numbers or a subset of it",
        "the set of natural numbers only",
@@ -3609,7 +3609,7 @@
      },
      {
       "id": "s2m2",
-      "q": "The vertical line test states that a relation is a function if the vertical line passing through each element of the domain ______ .",
+      "q": "The vertical line test states that a relation is a function if the vertical line passing through each element of the domain ______.",
       "o": [
        "intersects the graph at exactly one point",
        "intersects the graph at two points",
@@ -3620,7 +3620,7 @@
      },
      {
       "id": "s2m3",
-      "q": "If a vertical line cuts the graph of a relation at more than one point, then the relation ______ .",
+      "q": "If a vertical line cuts the graph of a relation at more than one point, then the relation ______.",
       "o": [
        "is not a function",
        "is an increasing function",
@@ -3631,7 +3631,7 @@
      },
      {
       "id": "s2m4",
-      "q": "A piecewise function is a real function in which each subset of its domain has ______ .",
+      "q": "A piecewise function is a real function in which each subset of its domain has ______.",
       "o": [
        "a different defining rule",
        "the same rule",
@@ -3642,7 +3642,7 @@
      },
      {
       "id": "s2m5",
-      "q": "The domain of the function (f + g) equals ______ .",
+      "q": "The domain of the function (f + g) equals ______.",
       "o": [
        "the intersection of the domain of f and the domain of g",
        "the union of the domain of f and the domain of g",
@@ -3653,7 +3653,7 @@
      },
      {
       "id": "s2m6",
-      "q": "The domain of the function (f · g) equals ______ .",
+      "q": "The domain of the function (f · g) equals ______.",
       "o": [
        "the intersection of the domain of f and the domain of g",
        "the domain of f multiplied by the domain of g",
@@ -3664,7 +3664,7 @@
      },
      {
       "id": "s2m7",
-      "q": "The domain of the function (f / g) is the intersection of the two domains except ______ .",
+      "q": "The domain of the function (f / g) is the intersection of the two domains except ______.",
       "o": [
        "the zeros of the function g",
        "the zeros of the function f",
@@ -3675,7 +3675,7 @@
      },
      {
       "id": "s2m8",
-      "q": "If the domain of f is ℝ and the domain of g is [-2, ∞[, then the domain of (f + g) is ______ .",
+      "q": "If the domain of f is ℝ and the domain of g is [-2, ∞[, then the domain of (f + g) is ______.",
       "o": [
        "[-2, ∞[",
        "ℝ",
@@ -3686,7 +3686,7 @@
      },
      {
       "id": "s2m9",
-      "q": "If the domain of g is [-2, ∞[ and the domain of z is ]-∞, 4], then the domain of (g - z) is ______ .",
+      "q": "If the domain of g is [-2, ∞[ and the domain of z is ]-∞, 4], then the domain of (g - z) is ______.",
       "o": [
        "[-2, 4]",
        "]-∞, ∞[",
@@ -3697,7 +3697,7 @@
      },
      {
       "id": "s2m10",
-      "q": "The composition z = g ∘ f means that we apply ______ .",
+      "q": "The composition z = g ∘ f means that we apply ______.",
       "o": [
        "the function f first, then the function g",
        "the function g first, then the function f",
@@ -3708,7 +3708,7 @@
      },
      {
       "id": "s2m11",
-      "q": "The rule of the composite function z = g ∘ f is ______ .",
+      "q": "The rule of the composite function z = g ∘ f is ______.",
       "o": [
        "z(x) = g(f(x))",
        "z(x) = f(g(x))",
@@ -3730,7 +3730,7 @@
      },
      {
       "id": "s2m13",
-      "q": "In the example of the factory: f(x) = ¼x and g(f) = f + 1500. If the production in the first year is 20000 units, then the exported amount in the second year equals ______ .",
+      "q": "In the example of the factory: f(x) = ¼x and g(f) = f + 1500. If the production in the first year is 20000 units, then the exported amount in the second year equals ______.",
       "o": [
        "6500 units",
        "5000 units",
@@ -3741,7 +3741,7 @@
      },
      {
       "id": "s2m14",
-      "q": "If f(x) = x - 1 when 2 < x ≤ 4, and f(x) = -1 when -2 ≤ x ≤ 2, then f(3) equals ______ .",
+      "q": "If f(x) = x - 1 when 2 < x ≤ 4, and f(x) = -1 when -2 ≤ x ≤ 2, then f(3) equals ______.",
       "o": [
        "2",
        "-1",
@@ -3752,7 +3752,7 @@
      },
      {
       "id": "s2m15",
-      "q": "If f(x) = 2x + 3 when -2 ≤ x < 0, and f(x) = 1 - x when 0 ≤ x ≤ 4, then f(0) equals ______ .",
+      "q": "If f(x) = 2x + 3 when -2 ≤ x < 0, and f(x) = 1 - x when 0 ≤ x ≤ 4, then f(0) equals ______.",
       "o": [
        "1",
        "3",
@@ -3763,7 +3763,7 @@
      },
      {
       "id": "s2m16",
-      "q": "If f(x) = x² - 4x and z(x) = √(4 - x), then the value of (f · z)(5) is ______ .",
+      "q": "If f(x) = x² - 4x and z(x) = √(4 - x), then the value of (f · z)(5) is ______.",
       "o": [
        "undefined, because 5 does not belong to the domain of z",
        "5",
@@ -3867,7 +3867,7 @@
      },
      {
       "id": "s2de8",
-      "q": "In dem Satz «Du musst in die Allianz Arena gehen» steht das Verb «gehen» ______ .",
+      "q": "In dem Satz «Du musst in die Allianz Arena gehen» steht das Verb «gehen» ______.",
       "o": [
        "am Satzende",
        "an erster Stelle",
@@ -3974,7 +3974,7 @@
      "book_la": "Première langue française",
      "grade": "الصف الثاني الثانوي",
      "term": "الفصل الدراسي الأول 2026/2027",
-     "lesson": "Unité 1: Femmes au foyer ?",
+     "lesson": "Unité 1: Femmes au foyer?",
      "pages": "8-9",
      "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/Premiere_langue_francaise_SB_Sec2_Tr1-125.pdf",
      "date": "6 ديسمبر 2026"
@@ -3982,7 +3982,7 @@
     "qs": [
      {
       "id": "s2fr1",
-      "q": "Dans le dialogue de l'unité, qui cherche un travail pour sa femme ?",
+      "q": "Dans le dialogue de l'unité, qui cherche un travail pour sa femme?",
       "o": [
        "Nicolas Vasseur",
        "M. Dubois",
@@ -3993,7 +3993,7 @@
      },
      {
       "id": "s2fr2",
-      "q": "Que fait M. Petit à la maison ?",
+      "q": "Que fait M. Petit à la maison?",
       "o": [
        "Les courses et le repassage",
        "La cuisine seulement",
@@ -4004,7 +4004,7 @@
      },
      {
       "id": "s2fr3",
-      "q": "Que fait Mme Petit à la maison ?",
+      "q": "Que fait Mme Petit à la maison?",
       "o": [
        "Le ménage et la cuisine",
        "Les courses et le repassage",
@@ -4015,7 +4015,7 @@
      },
      {
       "id": "s2fr4",
-      "q": "Quel poste Mme Leroy annonce-t-elle ?",
+      "q": "Quel poste Mme Leroy annonce-t-elle?",
       "o": [
        "Caissière",
        "Cuisinière",
@@ -4026,7 +4026,7 @@
      },
      {
       "id": "s2fr5",
-      "q": "Que signifie « être au courant » ?",
+      "q": "Que signifie « être au courant»?",
       "o": [
        "Être informé de la situation",
        "Être fatigué",
@@ -4037,7 +4037,7 @@
      },
      {
       "id": "s2fr6",
-      "q": "Que signifie « être exténué » ?",
+      "q": "Que signifie « être exténué»?",
       "o": [
        "Être très fatigué",
        "Être très content",
@@ -4048,7 +4048,7 @@
      },
      {
       "id": "s2fr7",
-      "q": "Que signifie « faire le ménage » ?",
+      "q": "Que signifie « faire le ménage»?",
       "o": [
        "Nettoyer la maison",
        "Faire les courses",
@@ -4059,7 +4059,7 @@
      },
      {
       "id": "s2fr8",
-      "q": "Que signifie « une entreprise » ?",
+      "q": "Que signifie « une entreprise»?",
       "o": [
        "Un lieu de travail, une société",
        "Un magasin de vêtements",
@@ -4070,7 +4070,7 @@
      },
      {
       "id": "s2fr9",
-      "q": "Que signifie « se consacrer à sa famille » ?",
+      "q": "Que signifie « se consacrer à sa famille»?",
       "o": [
        "S'occuper de ses enfants et de la maison",
        "Voyager loin de sa famille",
@@ -4081,7 +4081,7 @@
      },
      {
       "id": "s2fr10",
-      "q": "Que signifie « être détendu » ?",
+      "q": "Que signifie « être détendu»?",
       "o": [
        "Être calme et tranquille",
        "Être stressé",
@@ -4092,7 +4092,7 @@
      },
      {
       "id": "s2fr11",
-      "q": "Quel est le contraire de « être détendu » ?",
+      "q": "Quel est le contraire de « être détendu»?",
       "o": [
        "Être nerveux",
        "Être calme",
@@ -4103,7 +4103,7 @@
      },
      {
       "id": "s2fr12",
-      "q": "Que signifie « prévenir » ?",
+      "q": "Que signifie « prévenir»?",
       "o": [
        "Informer, avertir",
        "Demander",
@@ -4114,7 +4114,7 @@
      },
      {
       "id": "s2fr13",
-      "q": "Que signifie « Ça marche » ?",
+      "q": "Que signifie « Ça marche»?",
       "o": [
        "D'accord, ça convient",
        "Ça ne va pas",
@@ -4125,7 +4125,7 @@
      },
      {
       "id": "s2fr14",
-      "q": "L'expression « profiter de … pour + infinitif » signifie ______ .",
+      "q": "L'expression « profiter de … pour + infinitif» signifie ______.",
       "o": [
        "saisir l'occasion pour faire quelque chose",
        "refuser de faire quelque chose",
@@ -4136,7 +4136,7 @@
      },
      {
       "id": "s2fr15",
-      "q": "Que signifie « une caissière » ?",
+      "q": "Que signifie « une caissière»?",
       "o": [
        "La personne qui encaisse l'argent des clients dans un magasin",
        "La personne qui prépare les repas",
@@ -4357,7 +4357,7 @@
     "qs": [
      {
       "id": "s3fr1",
-      "q": "Le passé composé se forme avec ______ .",
+      "q": "Le passé composé se forme avec ______.",
       "o": [
        "l'auxiliaire avoir ou être + le participe passé",
        "l'infinitif + la terminaison -ant",
@@ -4368,7 +4368,7 @@
      },
      {
       "id": "s3fr2",
-      "q": "Mettez « je / travailler » au passé composé.",
+      "q": "Mettez « je / travailler» au passé composé.",
       "o": [
        "j'ai travaillé",
        "je suis travaillé",
@@ -4379,7 +4379,7 @@
      },
      {
       "id": "s3fr3",
-      "q": "Mettez « je / partir » au passé composé.",
+      "q": "Mettez « je / partir» au passé composé.",
       "o": [
        "je suis parti(e)",
        "j'ai parti",
@@ -4390,7 +4390,7 @@
      },
      {
       "id": "s3fr4",
-      "q": "Quels verbes prennent l'auxiliaire être au passé composé ?",
+      "q": "Quels verbes prennent l'auxiliaire être au passé composé?",
       "o": [
        "aller, venir, arriver, partir",
        "parler, manger, finir",
@@ -4401,7 +4401,7 @@
      },
      {
       "id": "s3fr5",
-      "q": "L'imparfait de « nous / habiter » est ______ .",
+      "q": "L'imparfait de « nous / habiter» est ______.",
       "o": [
        "nous habitions",
        "nous avons habité",
@@ -4412,7 +4412,7 @@
      },
      {
       "id": "s3fr6",
-      "q": "L'imparfait de « je / habiter » est ______ .",
+      "q": "L'imparfait de « je / habiter» est ______.",
       "o": [
        "j'habitais",
        "j'ai habité",
@@ -4423,7 +4423,7 @@
      },
      {
       "id": "s3fr7",
-      "q": "L'imparfait exprime ______ .",
+      "q": "L'imparfait exprime ______.",
       "o": [
        "des actions non limitées dans le temps et des habitudes dans le passé",
        "des actions achevées et limitées",
@@ -4434,7 +4434,7 @@
      },
      {
       "id": "s3fr8",
-      "q": "Le passé composé exprime ______ .",
+      "q": "Le passé composé exprime ______.",
       "o": [
        "des actions achevées et limitées dans le temps",
        "des habitudes répétées dans le passé",
@@ -4445,7 +4445,7 @@
      },
      {
       "id": "s3fr9",
-      "q": "Que signifie « un jeu de rôles » ?",
+      "q": "Que signifie « un jeu de rôles»?",
       "o": [
        "Une activité où l'on joue des rôles",
        "Un article de journal",
@@ -4456,7 +4456,7 @@
      },
      {
       "id": "s3fr10",
-      "q": "Que signifie « un débat » ?",
+      "q": "Que signifie « un débat»?",
       "o": [
        "Une discussion sur un sujet précis",
        "Un dictionnaire bilingue",
@@ -4467,7 +4467,7 @@
      },
      {
       "id": "s3fr11",
-      "q": "Que signifie « un exposé » ?",
+      "q": "Que signifie « un exposé»?",
       "o": [
        "Une présentation orale courte sur un sujet",
        "Un dialogue dans la rue",
@@ -4478,7 +4478,7 @@
      },
      {
       "id": "s3fr12",
-      "q": "Que signifie « un maire » ?",
+      "q": "Que signifie « un maire»?",
       "o": [
        "Le responsable d'une ville",
        "Un traducteur",
@@ -4489,7 +4489,7 @@
      },
      {
       "id": "s3fr13",
-      "q": "Que signifie « un interprète » ?",
+      "q": "Que signifie « un interprète»?",
       "o": [
        "La personne dont le métier est la traduction orale",
        "La personne qui traduit un livre",
@@ -4500,7 +4500,7 @@
      },
      {
       "id": "s3fr14",
-      "q": "Que signifie « se taire » ?",
+      "q": "Que signifie « se taire»?",
       "o": [
        "Arrêter de parler",
        "Parler très fort",
@@ -4511,7 +4511,7 @@
      },
      {
       "id": "s3fr15",
-      "q": "Au discours indirect, « Je suis très heureux » devient ______ .",
+      "q": "Au discours indirect, « Je suis très heureux» devient ______.",
       "o": [
        "Il dit qu'il est très heureux.",
        "Il dit que je suis très heureux.",
@@ -4522,7 +4522,7 @@
      },
      {
       "id": "s3fr16",
-      "q": "Au discours indirect, « Est-ce que vous êtes heureux ? » devient ______ .",
+      "q": "Au discours indirect, « Est-ce que vous êtes heureux?» devient ______.",
       "o": [
        "Il nous demande si nous sommes heureux.",
        "Il dit qu'il est heureux.",

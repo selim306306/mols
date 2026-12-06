@@ -103,14 +103,16 @@ for (const k of Object.keys(EXTRA)) {
   const ex = EXTRA[k] || []; if (!ex.length) continue;
   out.grades[k] = { name: NAMES[k] || k, cls: '', src: ex[0].src || '', n: 0, qs: [], subjects: ex.slice() };
 }
+// لا مسافة قبل علامة ترقيم: كانت تظهر «______ .» في أسئلة إنجليزي
+const norm = (o) => Array.isArray(o) ? o.map(norm) : (o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, norm(v)])) : (typeof o === 'string' ? o.replace(/\s+([.?!؟:،»])/g, '$1') : o));
 // المنشور للطلاب: الموجة الأولى المراجعة فقط. الباقي يُحفظ كمسودة تُراجع قبل النشر.
 const PUBLISH = ['kg1','kg2','p1','p2','p3','p4','p5','p6','e1','e2','e3','s1','s2','s3'];
 const pub = { ...out, grades: {} };
 for (const k of PUBLISH) if (out.grades[k]) pub.grades[k] = out.grades[k];
-fs.writeFileSync('data/contest-curriculum.json', JSON.stringify(pub));
+fs.writeFileSync('data/contest-curriculum.json', JSON.stringify(norm(pub)));
 const draft = { ...out, grades: {} };
 for (const k of Object.keys(out.grades)) if (PUBLISH.indexOf(k) < 0) draft.grades[k] = out.grades[k];
-fs.writeFileSync('data/contest-curriculum-draft.json', JSON.stringify(draft));
+fs.writeFileSync('data/contest-curriculum-draft.json', JSON.stringify(norm(draft)));
 const line = Object.keys(out.grades).map((k) => `${k}:${out.grades[k].n}`).join(' ');
 console.log('wave1', WAVE1.map((k) => `${k}:${out.grades[k] ? out.grades[k].n : 0}`).join(' '));
 console.log('all', line);

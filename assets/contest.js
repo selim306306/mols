@@ -127,7 +127,10 @@
   }
 
   function cfgSC() { return (window.SITE && window.SITE.config) || window.SCHOOL_CONFIG || {}; }
-  function gradeOpts() { return '<option value="">' + tr('cn_pick_grade', 'اختر الصف') + '</option>' + ((cfgSC().contestClasses || cfgSC().classes) || []).map(function (c) { return '<option>' + esc(c) + '</option>'; }).join(''); }
+  var GK = { 'الأول الابتدائي': 'cn_grade_1', 'الثاني الابتدائي': 'cn_grade_2', 'الثالث الابتدائي': 'cn_grade_3', 'الرابع الابتدائي': 'cn_grade_4', 'الخامس الابتدائي': 'cn_grade_5', 'السادس الابتدائي': 'cn_grade_6',
+    'الأول الإعدادي': 'cn_grade_7', 'الثاني الإعدادي': 'cn_grade_8', 'الثالث الإعدادي': 'cn_grade_9', 'الأول الثانوي': 'cn_grade_10', 'الثاني الثانوي': 'cn_grade_11', 'الثالث الثانوي': 'cn_grade_12', 'الدمج': 'cn_grade_inc' };
+  /* the option value stays the Arabic class name (that is what the board stores), only the label is localized */
+  function gradeOpts() { return '<option value="">' + tr('cn_pick_grade', 'اختر الصف') + '</option>' + ((cfgSC().contestClasses || cfgSC().classes) || []).map(function (c) { return '<option value="' + esc(c) + '">' + (GK[c] ? tr(GK[c], c) : esc(c)) + '</option>'; }).join(''); }
   function subjectOpts() {
     var list = [['math', 'Math'], ['science', 'Science'], ['german', 'German'], ['french', 'French'], ['english', 'English'], ['arabic', tr('cn_subj_arabic', 'العربية')], ['social', tr('cn_subj_social', 'الدراسات الاجتماعية')], ['religion', tr('cn_subj_religion', 'التربية الدينية')], ['ict', tr('cn_subj_ict', 'الحاسب الآلي')], ['art', tr('cn_subj_art', 'التربية الفنية')], ['sport', tr('cn_subj_sport', 'التربية الرياضية')]];
     var opt = tr('cn_optional', 'اختياري');
@@ -160,8 +163,9 @@
           if (go) go.disabled = picked && !on;
           if (nt) {
             nt.hidden = !picked;
+            var gtxt = gsel.options && gsel.options[gsel.selectedIndex] ? gsel.options[gsel.selectedIndex].text : gsel.value;
             nt.textContent = on ? ((bank.subjects && bank.subjects.length > 1) ? tf('cn_cur_note_multi', 'الأسئلة من منهج «{b}»، وتختار المادة بعد كده.', { b: bank.name }) : tf('cn_cur_note_one', 'الأسئلة من منهج «{b}» في {s}.', { b: bank.name, s: (bank.subjects && bank.subjects[0] ? bank.subjects[0].name : tr('cn_lib_subject', 'التربية المكتبية')) }))
-              : (picked ? tf('cn_cur_pending', 'أسئلة «{g}» لسه بتتجهز وهتنزل قريبًا. اختار صفًا تاني أو استنى شوية.', { g: gsel.value }) : '');
+              : (picked ? tf('cn_cur_pending', 'أسئلة «{g}» لسه بتتجهز وهتنزل قريبًا. اختار صفًا تاني أو استنى شوية.', { g: gtxt }) : '');
           }
         }).catch(function () {});
       };

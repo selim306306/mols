@@ -1987,6 +1987,24 @@
     "cn_lib_subject": {"ar": "التربية المكتبية", "en": "Library skills", "fr": "Éducation documentaire", "de": "Bibliothekskunde", "es": "Educación documental"}
   };
   Object.keys(X18).forEach(function (k) { ['ar','en','fr','de','es'].forEach(function (l) { if (!D[l]) D[l] = {}; if (X18[k][l]) D[l][k] = X18[k][l]; }); TXT[X18[k].ar] = k; });
+  /* X19: the school's class names, shown in the student form in the reader's language;
+     the option value stays the Arabic name because that is what the board stores. */
+  var X19 = {
+    "cn_grade_1": {"ar": "الأول الابتدائي", "en": "Primary 1", "fr": "Primaire 1", "de": "Grundschule 1", "es": "Primaria 1"},
+    "cn_grade_2": {"ar": "الثاني الابتدائي", "en": "Primary 2", "fr": "Primaire 2", "de": "Grundschule 2", "es": "Primaria 2"},
+    "cn_grade_3": {"ar": "الثالث الابتدائي", "en": "Primary 3", "fr": "Primaire 3", "de": "Grundschule 3", "es": "Primaria 3"},
+    "cn_grade_4": {"ar": "الرابع الابتدائي", "en": "Primary 4", "fr": "Primaire 4", "de": "Grundschule 4", "es": "Primaria 4"},
+    "cn_grade_5": {"ar": "الخامس الابتدائي", "en": "Primary 5", "fr": "Primaire 5", "de": "Grundschule 5", "es": "Primaria 5"},
+    "cn_grade_6": {"ar": "السادس الابتدائي", "en": "Primary 6", "fr": "Primaire 6", "de": "Grundschule 6", "es": "Primaria 6"},
+    "cn_grade_7": {"ar": "الأول الإعدادي", "en": "Preparatory 1", "fr": "Préparatoire 1", "de": "Mittelstufe 1", "es": "Preparatoria 1"},
+    "cn_grade_8": {"ar": "الثاني الإعدادي", "en": "Preparatory 2", "fr": "Préparatoire 2", "de": "Mittelstufe 2", "es": "Preparatoria 2"},
+    "cn_grade_9": {"ar": "الثالث الإعدادي", "en": "Preparatory 3", "fr": "Préparatoire 3", "de": "Mittelstufe 3", "es": "Preparatoria 3"},
+    "cn_grade_10": {"ar": "الأول الثانوي", "en": "Secondary 1", "fr": "Secondaire 1", "de": "Oberstufe 1", "es": "Secundaria 1"},
+    "cn_grade_11": {"ar": "الثاني الثانوي", "en": "Secondary 2", "fr": "Secondaire 2", "de": "Oberstufe 2", "es": "Secundaria 2"},
+    "cn_grade_12": {"ar": "الثالث الثانوي", "en": "Secondary 3", "fr": "Secondaire 3", "de": "Oberstufe 3", "es": "Secundaria 3"},
+    "cn_grade_inc": {"ar": "الدمج", "en": "Inclusion", "fr": "Inclusion", "de": "Inklusion", "es": "Inclusión"}
+  };
+  Object.keys(X19).forEach(function (k) { ['ar','en','fr','de','es'].forEach(function (l) { if (!D[l]) D[l] = {}; if (X19[k][l]) D[l][k] = X19[k][l]; }); TXT[X19[k].ar] = k; });
   window.molsI18n = { apply: apply, dict: D, langs: LANGS };
 })();
 

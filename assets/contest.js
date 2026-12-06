@@ -305,7 +305,7 @@
     var rank = (g && g.ok && g.rank) ? '<p class="cn-cheer">أحسنت يا ' + esc(data.name.split(' ')[0]) + '! ترتيبك الآن ' + g.rank + ' من ' + g.entries + '.</p>'
       : '<p class="cn-note">' + (g && g.why === 'already' ? 'سجّلنا مشاركتك هذا الأسبوع بالفعل.' : 'درجتك محفوظة على جهازك وظاهرة هنا، ولوحة الشرف هتتحدث أول ما الاتصال يرجع.') + '</p>';
     $('#cn-main').innerHTML = '<div class="cn-result"><div class="cn-big">' + score + '<small>من ' + total + '</small></div>' + rank +
-      '<p class="cn-note">المصدر: ' + esc(bank.src) + '</p>' +
+      '<p class="cn-note cn-src" dir="auto">المصدر: ' + esc(bank.src).replace(/(https?:\/\/[^\s]+)/g, '<bdi dir="ltr">$1</bdi>') + '</p>' +
       '<a class="btn btn-gold btn-block" target="_blank" rel="noopener" href="' + waLink(line) + '">أرسل نتيجتي للأمين</a></div>';
     $('#cn-main').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }

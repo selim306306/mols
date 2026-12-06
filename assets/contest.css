@@ -94,3 +94,6 @@
 
 /* bidi: Latin question/option text inside an RTL page */
 .cn-q p[dir="auto"],.cn-opt span[dir="auto"],.cn-fs legend[dir="auto"],.cn-res p[dir="auto"]{unicode-bidi:plaintext;text-align:start}
+
+.cn-src{unicode-bidi:plaintext;text-align:start;overflow-wrap:anywhere}
+.cn-src bdi{unicode-bidi:isolate}

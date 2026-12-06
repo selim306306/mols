@@ -31,7 +31,7 @@
 
   var css = document.createElement('style');
   css.textContent = [
-    '.mols-fab{position:fixed;bottom:22px;right:16px;z-index:95;',
+    '.mols-fab{position:fixed;bottom:22px;left:16px;z-index:95;',
     'display:inline-flex;align-items:center;gap:8px;min-height:48px;box-sizing:border-box;',
     'padding:12px 18px 12px 14px;border-radius:999px;background:#1E66F5;color:#fff;',
     'box-shadow:0 10px 24px rgba(10,26,60,.35);text-decoration:none;',
@@ -53,9 +53,8 @@
   function paint() {
     var lg = lang();
     var d = L[lg] || L.ar;
-    /* side follows the language, not the page direction: right in Arabic, left in the other four */
-    if (lg === 'ar') { a.style.right = '16px'; a.style.left = 'auto'; }
-    else { a.style.left = '16px'; a.style.right = 'auto'; }
+    /* always the physical bottom-left, in every language and on every page */
+    a.style.left = '16px'; a.style.right = 'auto';
     a.setAttribute('aria-label', d.aria);
     var sp = a.querySelector('.mols-fab__t');
     if (sp && sp.textContent !== d.t) sp.textContent = d.t;

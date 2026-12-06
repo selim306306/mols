@@ -4,7 +4,7 @@
     "p1": [
       {
         "id": "math",
-        "name": "الرياضيات",
+        "name": "Math",
         "src": "كتاب الرياضيات — الصف الأول الابتدائي (Math, First Primary)، الفصل الدراسي الأول 2026/2027، وزارة التربية والتعليم (الفصل الأول: Numbers up to 10، الدرسان 1-2 Numbers from 1 to 5 و1-3 Let’s Count، صفحات 8-11) — https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary1/Term1/StudentBook/Math_EN_P1_T1.pdf — قرئت في 6 ديسمبر 2026",
         "qs": [
           {
@@ -189,7 +189,7 @@
     "p4": [
       {
         "id": "science",
-        "name": "العلوم",
+        "name": "Science",
         "src": "كتاب العلوم — الصف الرابع الابتدائي، الفصل الدراسي الأول 2026/2027، وزارة التربية والتعليم (صفحات 6-10 و26-30، الفصل الأول Nature in Our Surroundings والفصل الثاني How Insects Grow) — https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/StudentBook/Science_EN_PRIM4_Tr1.pdf — قرئت في 6 ديسمبر 2026",
         "qs": [
           {
@@ -372,7 +372,7 @@
       },
       {
         "id": "math2",
-        "name": "الرياضيات",
+        "name": "Math",
         "src": "كتاب الرياضيات — الصف الرابع الابتدائي (Math, Fourth Primary)، الفصل الدراسي الأول 2026/2027، وزارة التربية والتعليم (الوحدة الأولى: Place Value، الدرس 1: Big Numbers، صفحات 3-4) — https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/StudentBook/Math_EN_P4_T1.pdf — قرئت في 6 ديسمبر 2026",
         "qs": [
           {
@@ -557,7 +557,7 @@
     "p6": [
       {
         "id": "math",
-        "name": "الرياضيات",
+        "name": "Math",
         "src": "كتاب الرياضيات — الصف السادس الابتدائي، الفصل الدراسي الأول 2026/2027، وزارة التربية والتعليم (صفحات 1-4، الوحدة الأولى Divisibility, Factors, and Multiples) — https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary6/Term1/StudentBook/Math_EN_P6_T1.pdf — قرئت في 6 ديسمبر 2026",
         "qs": [
           {
@@ -652,7 +652,7 @@
       },
       {
         "id": "science",
-        "name": "العلوم",
+        "name": "Science",
         "src": "كتاب العلوم — الصف السادس الابتدائي (Science, Sixth Primary)، الفصل الدراسي الأول 2026/2027، وزارة التربية والتعليم (الفصل الأول: Conditions for Burning، الدرس 1-2: The Role of Oxygen، صفحات 8-11) — https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary6/Term1/StudentBook/Science_EN_prim6_TR1.pdf — قرئت في 6 ديسمبر 2026",
         "qs": [
           {
@@ -837,7 +837,7 @@
     "p5": [
       {
         "id": "science",
-        "name": "العلوم",
+        "name": "Science",
         "src": "كتاب العلوم — الصف الخامس الابتدائي (Science, Primary 5)، الفصل الدراسي الأول 2026/2027، وزارة التربية والتعليم (الفصل الأول: Bones and Muscles، صفحات 6-15) — https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary5/Term1/StudentBook/Science_EN_Prim5_TR1.pdf — قرئت في 6 ديسمبر 2026",
         "qs": [
           {
@@ -1020,7 +1020,7 @@
       },
       {
         "id": "math",
-        "name": "الرياضيات",
+        "name": "Math",
         "src": "كتاب الرياضيات — الصف الخامس الابتدائي (Math, Primary 5)، الفصل الدراسي الأول 2026/2027، وزارة التربية والتعليم (الوحدة الأولى: Decimal Place Value and Computation، صفحات 3-10) — https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary5/Term1/StudentBook/Math_EN_prim5_t1.pdf — قرئت في 6 ديسمبر 2026",
         "qs": [
           {
@@ -1205,7 +1205,7 @@
     "e1": [
       {
         "id": "science",
-        "name": "العلوم",
+        "name": "Science",
         "src": "كتاب العلوم — الصف الأول الإعدادي (Science, First Preparatory)، الفصل الدراسي الأول 2026/2027، وزارة التربية والتعليم (الوحدة الأولى: The Matter، الدرس الأول: Structure of the Atom، صفحات 3-9) — https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Science_EN_Prp1_TR1..pdf — قرئت في 6 ديسمبر 2026",
         "qs": [
           {
@@ -1388,7 +1388,7 @@
       },
       {
         "id": "math",
-        "name": "الرياضيات",
+        "name": "Math",
         "src": "كتاب الرياضيات — الصف الأول الإعدادي (Math, First Preparatory)، الفصل الدراسي الأول 2026/2027، وزارة التربية والتعليم (الوحدة الأولى: Numbers and Their Operations، الدرس 1-1: Proportion، صفحات 2-6) — https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory1/Term1/StudentBook/Math_EN_Prp1_T1.pdf — قرئت في 6 ديسمبر 2026",
         "qs": [
           {
@@ -1573,7 +1573,7 @@
     "e2": [
       {
         "id": "science",
-        "name": "العلوم",
+        "name": "Science",
         "src": "كتاب العلوم — الصف الثاني الإعدادي (Science, Second Preparatory)، الفصل الدراسي الأول 2026/2027، وزارة التربية والتعليم (الوحدة الأولى: Matter and Energy، الدرس الأول: States of Matter، صفحات 3-7) — https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Science_EN_Pep2_T1.pdf — قرئت في 6 ديسمبر 2026",
         "qs": [
           {
@@ -1756,7 +1756,7 @@
       },
       {
         "id": "math",
-        "name": "الرياضيات",
+        "name": "Math",
         "src": "كتاب الرياضيات — الصف الثاني الإعدادي (Math, Second Preparatory)، الفصل الدراسي الأول 2026/2027، وزارة التربية والتعليم (الوحدة الأولى: Numbers and Their Operations، الدرس 1-1: Real Numbers، صفحات 3-7) — https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Math_EN_Prp2_T1.pdf — قرئت في 6 ديسمبر 2026",
         "qs": [
           {
@@ -1941,7 +1941,7 @@
     "e3": [
       {
         "id": "science",
-        "name": "العلوم",
+        "name": "Science",
         "src": "كتاب العلوم — الصف الثالث الإعدادي (Science, Third Preparatory)، الفصل الدراسي الأول 2026/2027، وزارة التربية والتعليم (الوحدة الأولى: Chemical Reactions and Their Environmental Impacts، الدرس الأول: Types of Chemical Reactions، صفحات 3-6) — https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/StudentBook/Science_EN_Prp3_TR1.pdf — قرئت في 6 ديسمبر 2026",
         "qs": [
           {
@@ -2124,7 +2124,7 @@
       },
       {
         "id": "math",
-        "name": "الرياضيات",
+        "name": "Math",
         "src": "كتاب الرياضيات — الصف الثالث الإعدادي (Math, Third Preparatory)، الفصل الدراسي الأول 2026/2027، وزارة التربية والتعليم (الوحدة الأولى: Numbers and Operations on Them، الدرس الأول: Powers of Powers، والدرس 1-2: Exponential Equations، صفحات 3-9) — https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Prepratory/Prepratory3/Term1/StudentBook/Math_EN_prep3_t1.pdf — قرئت في 6 ديسمبر 2026",
         "qs": [
           {
@@ -2309,7 +2309,7 @@
     "s1": [
       {
         "id": "science",
-        "name": "العلوم المتكاملة",
+        "name": "Integrated Science",
         "src": "كتاب العلوم المتكاملة — الصف الأول الثانوي (Integrated Sciences, First Secondary)، الفصل الدراسي الأول 2026/2027، وزارة التربية والتعليم (الوحدة الأولى: Aquatic Ecosystems، الدرس 1-1: Hydrosphere on Earth، والدرس 1-2: Chemical Properties of Water، صفحات 4-8) — https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/integratedscience_EN_1_Secondary_TR1.pdf — قرئت في 6 ديسمبر 2026",
         "qs": [
           {
@@ -2492,7 +2492,7 @@
       },
       {
         "id": "math",
-        "name": "الرياضيات",
+        "name": "Math",
         "src": "كتاب الرياضيات — الصف الأول الثانوي (Mathematics, First Secondary)، الفصل الدراسي الأول 2026/2027، وزارة التربية والتعليم (الوحدة الأولى: An Introduction in Complex Numbers، صفحات 5-9) — https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/Mathematics_EN_Tr1_Secondary.pdf — قرئت في 6 ديسمبر 2026",
         "qs": [
           {
@@ -2675,7 +2675,7 @@
       },
       {
         "id": "s1-german",
-        "name": "اللغة الألمانية",
+        "name": "German",
         "src": "كتاب اللغة الألمانية (Schritte international, Kursbuch) — الصف الأول الثانوي، الفصل الدراسي الأول 2026/2027، وزارة التربية والتعليم (Lektion 1: Guten Tag. Mein Name ist …، صفحات 8-15) — https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/Deutschl_anguage_Sec1_Tr1.pdf — قرئت في 6 ديسمبر 2026",
         "qs": [
           {
@@ -2858,7 +2858,7 @@
       },
       {
         "id": "s1-french",
-        "name": "اللغة الفرنسية",
+        "name": "French",
         "src": "كتاب اللغة الفرنسية الأولى (Première langue française) — الصف الأول الثانوي، الفصل الدراسي الأول 2026/2027، وزارة التربية والتعليم (Unité 1: Vacances en Égypte، صفحات 8-12) — https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/Premiere_langue_francaise_Sec1_Tr1.pdf — قرئت في 6 ديسمبر 2026",
         "qs": [
           {
@@ -3043,7 +3043,7 @@
     "p2": [
       {
         "id": "math",
-        "name": "الرياضيات",
+        "name": "Math",
         "src": "كتاب الرياضيات — الصف الثاني الابتدائي (Math, Second Primary)، الفصل الدراسي الأول 2026/2027، وزارة التربية والتعليم (الفصل الأول: Graphs and Charts، الدرسان 1-1 و1-2، صفحات 5-8) — https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary2/Term1/StudentBook/Math_EN_P2_T1.pdf — قرئت في 6 ديسمبر 2026",
         "qs": [
           {
@@ -3228,7 +3228,7 @@
     "p3": [
       {
         "id": "math",
-        "name": "الرياضيات",
+        "name": "Math",
         "src": "كتاب الرياضيات — الصف الثالث الابتدائي (Math, Third Primary)، الفصل الدراسي الأول 2026/2027، وزارة التربية والتعليم (الفصل الأول: Rules of Multiplication، الدروس 1-1 و1-2 و1-3، صفحات 9-12) — https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary3/Term1/StudentBook/Math_EN_P3_T1.pdf — قرئت في 6 ديسمبر 2026",
         "qs": [
           {
@@ -3413,7 +3413,7 @@
     "s2": [
       {
         "id": "s2-math",
-        "name": "الرياضيات",
+        "name": "Math",
         "src": "كتاب الرياضيات البحتة (Pure Mathematics) — الصف الثاني الثانوي (علمي)، الفصل الدراسي الأول 2026/2027، وزارة التربية والتعليم (الوحدة الأولى: Functions of a real variable and drawing curves، صفحات 2-11) — https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/pure_Mathematics_ENGLISH_Sec2_Tr1.pdf — قرئت في 6 ديسمبر 2026",
         "qs": [
           {
@@ -3596,7 +3596,7 @@
       },
       {
         "id": "s2-german",
-        "name": "اللغة الألمانية",
+        "name": "German",
         "src": "كتاب اللغة الألمانية (Schritte international, Kursbuch) — الصف الثاني الثانوي، الفصل الدراسي الأول 2026/2027، وزارة التربية والتعليم (Lektion 9: In einer fremden Stadt، صفحات 48-55) — https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/Deutsch_language_Sec2_Tr1.pdf — قرئت في 6 ديسمبر 2026",
         "qs": [
           {
@@ -3779,7 +3779,7 @@
       },
       {
         "id": "s2-french",
-        "name": "اللغة الفرنسية",
+        "name": "French",
         "src": "كتاب اللغة الفرنسية الأولى (Première langue française) — الصف الثاني الثانوي، الفصل الدراسي الأول 2026/2027، وزارة التربية والتعليم (Unité 1: Femmes au foyer ?، صفحات 8-9) — https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/Premiere_langue_francaise_SB_Sec2_Tr1-125.pdf — قرئت في 6 ديسمبر 2026",
         "qs": [
           {
@@ -3953,7 +3953,7 @@
     "s3": [
       {
         "id": "s3-german",
-        "name": "اللغة الألمانية",
+        "name": "German",
         "src": "كتاب اللغة الألمانية (Schritte international, Kursbuch) — الصف الثالث الثانوي، الفصل الدراسي الأول 2026/2027، وزارة التربية والتعليم (Lektion 10: Gesundheit، صفحات 8-11) — https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Deutsch_language_Sec3.pdf — قرئت في 6 ديسمبر 2026",
         "qs": [
           {
@@ -4136,7 +4136,7 @@
       },
       {
         "id": "s3-french",
-        "name": "اللغة الفرنسية",
+        "name": "French",
         "src": "كتاب اللغة الفرنسية (Première langue française) — الصف الثالث الثانوي، الفصل الدراسي الأول 2026/2027، وزارة التربية والتعليم (Leçon 2: Apprendre une langue étrangère + parler au passé، صفحات 7-10) — https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Premiere_langue_francaise_SB_Sec3.pdf — قرئت في 6 ديسمبر 2026",
         "qs": [
           {

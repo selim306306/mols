@@ -20,6 +20,7 @@
   var state = { week: null };
   var track = 'students';
 
+  function nm(s) { s = String(s == null ? '' : s); return /[A-Za-z]/.test(s) && !/[؀-ۿ]/.test(s) ? '<bdi dir="ltr">' + esc(s) + '</bdi>' : esc(s); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function $(sel, el) { return (el || root).querySelector(sel); }
   function school() { var h = document.getElementById('brand-school'); return h ? h.textContent.trim() : ''; }
@@ -259,7 +260,7 @@
   function chooseSubject(data, grade) {
     var subs = grade.subjects || [], m = $('#cn-main');
     m.innerHTML = '<h3 class="cn-h">اختر المادة</h3><p class="cn-note">مسابقة ' + esc(grade.name) + ' — كل مادة أسئلتها من كتابها الرسمي.</p>' +
-      subs.map(function (s, i) { return '<button type="button" class="btn btn-outline btn-block cn-subj" data-i="' + i + '" style="margin-bottom:10px">' + esc(s.name) + '</button>'; }).join('') +
+      subs.map(function (s, i) { return '<button type="button" class="btn btn-outline btn-block cn-subj" data-i="' + i + '" style="margin-bottom:10px">' + nm(s.name) + '</button>'; }).join('') +
       '<button type="button" class="btn btn-outline cn-add" id="cn-back2">رجوع</button>';
     quizMode(false);
     m.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -273,9 +274,9 @@
     var seed = seedOf(data.name + '|' + data.klass + '|' + bank.name);
     var qs = pickN(bank.qs, Math.min(5, bank.qs.length), seed);
     var m = $('#cn-main');
-    var html = '<h3 class="cn-h">مسابقة ' + esc(bank.name) + '</h3>' +
+    var html = '<h3 class="cn-h">مسابقة ' + nm(bank.name) + '</h3>' +
       '<div class="cn-prog" aria-live="polite"><div class="cn-prog-bar"><i id="cn-pbar"></i></div><span id="cn-ptxt"></span></div>' +
-      '<p class="cn-note">الأسئلة من منهج «' + esc(bank.name) + '». محاولة واحدة أسبوعيًا لكل مشارك.</p><form id="cn-quiz">';
+      '<p class="cn-note">الأسئلة من منهج «' + nm(bank.name) + '». محاولة واحدة أسبوعيًا لكل مشارك.</p><form id="cn-quiz">';
     qs.forEach(function (q, qn) {
       html += '<div class="cn-q"><p dir="auto">' + (qn + 1) + '. ' + esc(q.q) + '</p>';
       q.o.forEach(function (o, k) { html += '<label class="cn-opt"><input type="radio" name="q' + qn + '" value="' + k + '"><span dir="auto">' + esc(o) + '</span></label>'; });
@@ -326,7 +327,7 @@
       $('#cn-back').addEventListener('click', function () { showForm(); });
       return;
     }
-    var subjTxt = (r && r.subject) ? ' — مادة ' + r.subject : '';
+    var subjTxt = (r && r.subject) ? ' — مادة ' + nm(r.subject) : '';
     var html = '<h3 class="cn-h">الاختبار' + esc(subjTxt) + '</h3><div class="cn-prog" aria-live="polite"><div class="cn-prog-bar"><i id="cn-pbar"></i></div><span id="cn-ptxt"></span></div><p class="cn-note">اختر إجابة واحدة لكل سؤال. محاولة واحدة أسبوعيًا لكل مشارك، ولا يمكن إعادة الاختبار قبل السبت القادم.</p><form id="cn-quiz">';
     var qn = 0;
     quizzes.forEach(function (it) {

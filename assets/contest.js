@@ -114,6 +114,14 @@
       '<div class="cn-grid"><div class="cn-card" id="cn-main"></div>' +
       '<div class="cn-card" id="cn-board">' + renderBoard(b) + '</div></div></div>';
     showForm();
+    var lgSel = document.getElementById('mols-lang');
+    if (lgSel && !lgSel.__cnHook) {
+      lgSel.__cnHook = 1;
+      lgSel.addEventListener('change', function () {
+        if (root.querySelector('#cn-quiz') || root.querySelector('.cn-result')) return;
+        try { api({ op: 'board' }).then(function (bb) { renderOpen(bb && bb.week ? bb : null); }).catch(function () { renderOpen(null); }); } catch (e) {}
+      });
+    }
     [].forEach.call(root.querySelectorAll('.cn-tabs button'), function (bt) {
       bt.addEventListener('click', function () {
         var n = bt.getAttribute('data-t'); if (n === track) return; track = n;

@@ -76,14 +76,55 @@
     if (history.replaceState) history.replaceState(null, '', '#ai');
   });
 
+
+  var CHIPS = {
+    ar: ['دوّر على كتاب عن الفضاء', 'إزاي أشارك في المسابقة؟', 'عايز ورقة عمل للصف الأول', 'إيه الجديد في المكتبة؟'],
+    en: ['Find a book about space', 'How do I join the contest?', 'A worksheet for grade 1', "What's new in the library?"],
+    fr: ['Un livre sur l\'espace', 'Comment participer au concours ?', 'Une fiche pour la 1re classe', 'Quoi de neuf à la bibliothèque ?'],
+    de: ['Ein Buch über den Weltraum', 'Wie mache ich beim Wettbewerb mit?', 'Ein Arbeitsblatt für Klasse 1', 'Was ist neu in der Bibliothek?'],
+    es: ['Un libro sobre el espacio', '¿Cómo participo en el concurso?', 'Una ficha para primer curso', '¿Qué hay de nuevo en la biblioteca?']
+  };
+
+  function buildChips() {
+    var form = document.getElementById('ai-form');
+    if (!form || document.getElementById('mols-ai-chips')) return;
+    var box = document.createElement('div');
+    box.id = 'mols-ai-chips';
+    box.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;justify-content:center';
+    form.parentNode.insertBefore(box, form);
+    paintChips(box);
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-q]');
+      if (!b) return;
+      var input = document.getElementById('ai-input');
+      if (!input) return;
+      input.value = b.getAttribute('data-q');
+      if (form.requestSubmit) form.requestSubmit(); else form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+    });
+  }
+
+  function paintChips(box) {
+    var list = CHIPS[lang()] || CHIPS.ar;
+    box.innerHTML = '';
+    list.forEach(function (q) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('data-q', q);
+      b.textContent = q;
+      b.style.cssText = 'border:1.5px solid #1E66F5;background:#fff;color:#12224a;border-radius:999px;padding:8px 14px;font:600 13px/1.2 Tajawal,system-ui,sans-serif;cursor:pointer';
+      box.appendChild(b);
+    });
+  }
+
   function ready() {
     document.body.appendChild(a);
     paint();
+    buildChips();
 
     /* follow the site language and its direction */
     var html = document.documentElement;
     if (window.MutationObserver) {
-      new MutationObserver(paint).observe(html, { attributes: true, attributeFilter: ['lang', 'dir'] });
+      new MutationObserver(function () { paint(); var bx = document.getElementById('mols-ai-chips'); if (bx) paintChips(bx); }).observe(html, { attributes: true, attributeFilter: ['lang', 'dir'] });
     }
     document.addEventListener('mols:lang', paint);
 

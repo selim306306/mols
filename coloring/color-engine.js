@@ -1,3 +1,15 @@
+
+/* small translator for the strings this engine builds (progress text, swatch labels) */
+var CN_LANG = (function () { try { return sessionStorage.getItem('mols.lang') || 'ar'; } catch (e) { return 'ar'; } })();
+var CN_T = {
+  of:     { ar: ' من ', en: ' of ', fr: ' sur ', de: ' von ', es: ' de ' },
+  parts:  { ar: 'أجزاء', en: 'parts', fr: 'parties', de: 'Teile', es: 'partes' },
+  stars:  { ar: 'نجوم', en: 'stars', fr: 'étoiles', de: 'Sterne', es: 'estrellas' },
+  color:  { ar: 'لون ', en: 'Colour ', fr: 'Couleur ', de: 'Farbe ', es: 'Color ' },
+  eraser: { ar: 'ممحاة', en: 'Eraser', fr: 'Gomme', de: 'Radierer', es: 'Borrador' }
+};
+function cnT(k) { return (CN_T[k] && CN_T[k][CN_LANG]) || CN_T[k].ar; }
+
 /* Touch-first coloring engine. No libraries. */
 (function () {
   'use strict';
@@ -62,10 +74,10 @@
     function colored() { return majors.filter(function (r) { return r.style.fill; }).length; }
     function updateProgress() {
       var n = colored();
-      progN.textContent = n + ' من ' + TOTAL;
+      progN.textContent = n + cnT('of') + TOTAL;
       var earned = n >= TOTAL ? 3 : n * 3 >= TOTAL * 2 ? 2 : n * 3 >= TOTAL ? 1 : 0;
       progStars.innerHTML = [0, 1, 2].map(function (i) { return '<i class="pstar' + (i < earned ? ' on' : '') + '"></i>'; }).join('');
-      root.querySelector('.progress').setAttribute('aria-label', n + ' من ' + TOTAL + ' أجزاء، ' + earned + ' من 3 نجوم');
+      root.querySelector('.progress').setAttribute('aria-label', CN_LANG === 'ar' ? (n + ' من ' + TOTAL + ' أجزاء، ' + earned + ' من 3 نجوم') : (n + cnT('of') + TOTAL + ' ' + cnT('parts') + ', ' + earned + cnT('of') + '3 ' + cnT('stars')));
       if (n === TOTAL && !bravoShown) { bravoShown = true; markDone(); showBravo(); }
     }
     function markDone() { try { var k = 'colorDone', d = JSON.parse(localStorage.getItem(k) || '{}'); if (opts.key) { d[opts.key] = 1; localStorage.setItem(k, JSON.stringify(d)); } } catch (x) {} }
@@ -114,7 +126,7 @@
     PALETTE.forEach(function (c, i) {
       var b = document.createElement('button');
       b.className = 'swatch'; b.type = 'button'; b.style.background = c;
-      b.setAttribute('aria-label', c.toUpperCase() === '#FFFFFF' ? 'ممحاة' : 'لون ' + (i + 1));
+      b.setAttribute('aria-label', c.toUpperCase() === '#FFFFFF' ? cnT('eraser') : cnT('color') + (i + 1));
       if (c.toUpperCase() === '#FFFFFF') b.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="#6B7280" stroke-width="2.6" stroke-linecap="round"/></svg>'; b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
       b.addEventListener('click', function () {
         state.color = c;

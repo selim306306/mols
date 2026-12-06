@@ -28,20 +28,20 @@
       <div class="bravo" hidden>
         <div class="bravo__card" role="dialog" aria-label="برافو">
           <div class="bravo__stars"></div>
-          <h2>برافو! خلّصت التلوين</h2>
+          <h2 data-ui="col_bravo_title">برافو! خلّصت التلوين</h2>
           <p>لوّنت كل الأجزاء. قارن شغلك بالأصل أو احفظه.</p>
           <div class="row">
             <button class="act-btn" type="button" data-act="compare">قارن</button>
-            <button class="act-btn act-btn--save" type="button" data-act="save">حفظ الصورة</button>
+            <button class="act-btn act-btn--save" type="button" data-act="save" data-ui="col_save">حفظ الصورة</button>
           </div>
-          <button class="act-btn bravo__close" type="button" data-act="bravo-close">كمّل تلوين</button>
+          <button class="act-btn bravo__close" type="button" data-act="bravo-close" data-ui="col_continue">كمّل تلوين</button>
         </div>
       </div>
     </div>
   </div>
 
   <div class="tools">
-    <div class="swatches" role="group" aria-label="الألوان"></div>
+    <div class="swatches" role="group" aria-label="الألوان" data-ui="col_colors" data-ui-aria></div>
     <div class="row row--modes">
       <button class="mode-btn" type="button" data-mode="region" aria-pressed="true">منطقة</button>
       <button class="mode-btn" type="button" data-mode="brush" aria-pressed="false">فرشاة</button>
@@ -55,7 +55,7 @@
   </div>
   <div class="toast" role="status" aria-live="polite" hidden></div>
 </main>
-<script src="color-engine.js"></script>
+<script src="color-engine.js?v=2"></script>
 <script>
   var CFG = {"reference": "ref/ar-letter-waw-original.png", "palette": ["#E53935", "#FB8C00", "#FFD600", "#43A047", "#29B6F6", "#1E66F5", "#8E44AD", "#F06292", "#8D5A2B", "#E1B27A", "#F6E5C4", "#9E9E9E", "#212121", "#FFFFFF"], "key": "waw", "nm": "\u0627\u0644\u0648\u0627\u0648", "stageNo": 3};
   var app = ColorApp.init(document.getElementById('app'), CFG);

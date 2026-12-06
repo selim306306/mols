@@ -15,6 +15,16 @@
     ws_back_kids: { ar: 'ركن الأطفال', en: 'Kids corner', fr: 'Espace enfants', de: 'Kinderbereich', es: 'Rincón de los niños' },
     col_orig: { ar: 'الأصل', en: 'Original', fr: 'Original', de: 'Original', es: 'Original' },
     col_cmp: { ar: 'قارن', en: 'Compare', fr: 'Comparer', de: 'Vergleichen', es: 'Comparar' },
+    col_bravo_title: { ar: 'برافو! خلّصت التلوين', en: 'Bravo! You finished colouring', fr: 'Bravo ! Tu as fini de colorier', de: 'Bravo! Du hast fertig ausgemalt', es: '¡Bravo! Has terminado de colorear' },
+    col_save: { ar: 'حفظ الصورة', en: 'Save the picture', fr: "Enregistrer l'image", de: 'Bild speichern', es: 'Guardar la imagen' },
+    col_continue: { ar: 'كمّل تلوين', en: 'Keep colouring', fr: 'Continuer à colorier', de: 'Weiter ausmalen', es: 'Seguir coloreando' },
+    col_colors: { ar: 'الألوان', en: 'Colours', fr: 'Couleurs', de: 'Farben', es: 'Colores' },
+    col_n1: { ar: 'لون 1', en: 'Colour 1', fr: 'Couleur 1', de: 'Farbe 1', es: 'Color 1' },
+    col_n2: { ar: 'لون 2', en: 'Colour 2', fr: 'Couleur 2', de: 'Farbe 2', es: 'Color 2' },
+    col_n3: { ar: 'لون 3', en: 'Colour 3', fr: 'Couleur 3', de: 'Farbe 3', es: 'Color 3' },
+    col_n4: { ar: 'لون 4', en: 'Colour 4', fr: 'Couleur 4', de: 'Farbe 4', es: 'Color 4' },
+    col_n5: { ar: 'لون 5', en: 'Colour 5', fr: 'Couleur 5', de: 'Farbe 5', es: 'Color 5' },
+    col_n6: { ar: 'لون 6', en: 'Colour 6', fr: 'Couleur 6', de: 'Farbe 6', es: 'Color 6' },
     col_back: { ar: 'رجوع إلى المراحل', en: 'Back to stages', fr: 'Retour aux étapes', de: 'Zurück zu den Stufen', es: 'Volver a las etapas' }
   };
   function lang() { try { return sessionStorage.getItem('mols.lang') || 'ar'; } catch (e) { return 'ar'; } }

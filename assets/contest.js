@@ -147,6 +147,19 @@
       }).catch(function () { showForm('لا يوجد اتصال بالإنترنت. جرّب مرة أخرى.'); });
       }
       if (T) { workerQuiz(); return; }
+      loadBands().then(function (bands) {
+        var lvB = levelOf(data.klass), bad = null;
+        for (var i = 0; i < books.length; i++) {
+          var bnd = bandOf(books[i].t, bands);
+          if (bnd !== null && bnd > lvB) { bad = books[i].t; break; }
+        }
+        if (bad) { btn.disabled = false; btn.textContent = 'ابدأ الاختبار'; $('#cn-err').textContent = 'كتاب «' + bad + '» لمستوى أعلى من صفك. اختار كتابًا مناسبًا لمستواك، ولو مش عارف أي كتاب يناسبك اسأل أمين المكتبة.'; return; }
+        loadBanks().then(function (bk) {
+          var st = staticQuiz(bk, data, books);
+          if (st) { startQuiz(data, st); return; }
+          workerQuiz();
+        }).catch(function () { workerQuiz(); });
+      }).catch(function () { workerQuiz(); });
       loadBanks().then(function (bk) { var st = staticQuiz(bk, data, books); if (st) { startQuiz(data, st); return; } workerQuiz(); }).catch(function () { workerQuiz(); });
     });
   }
@@ -179,6 +192,21 @@
     var a = list.slice(), out = [], st = seed || 1;
     while (a.length && out.length < n) { st = (st * 1103515245 + 12345) & 0x7fffffff; out.push(a.splice(st % a.length, 1)[0]); }
     return out;
+  }
+  var BANDS = null;
+  function loadBands() {
+    if (BANDS) return Promise.resolve(BANDS);
+    return fetch('data/book-bands.json?_=' + Math.floor(Date.now() / 600000))
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { BANDS = j && j.bands ? j.bands : {}; return BANDS; })
+      .catch(function () { return {}; });
+  }
+  function bandOf(title, bands) {
+    var want = normTitle(title);
+    if (!want || !bands) return null;
+    var keys = Object.keys(bands);
+    for (var i = 0; i < keys.length; i++) { if (normTitle(keys[i]) === want) return +bands[keys[i]]; }
+    return null;
   }
   function staticQuiz(bk, data, books) {
     if (!bk || !bk.books || !bk.books.length || !books.length) return null;

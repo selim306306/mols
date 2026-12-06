@@ -44,6 +44,8 @@
     '.mols-fab.is-away{opacity:0;pointer-events:none;transform:scale(.9);animation:none!important}',
     '@media (prefers-reduced-motion:no-preference){.mols-fab{transition:bottom .18s ease,transform .12s ease,opacity .15s ease}}',
     'body{padding-bottom:132px}',
+    '.ai-msg,.ai-rec-books,.mols-ai-chips button{unicode-bidi:plaintext;text-align:start}',
+    '#ai-input{padding-inline-end:12px;text-align:start}',
     '.site-footer{padding-bottom:calc(36px + 96px)}',
     '@keyframes mols-fab-in{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:scale(1)}}',
     '@keyframes mols-fab-pulse{0%{box-shadow:0 10px 24px rgba(10,26,60,.35),0 0 0 0 rgba(30,102,245,.42)}70%{box-shadow:0 10px 24px rgba(10,26,60,.35),0 0 0 14px rgba(30,102,245,0)}100%{box-shadow:0 10px 24px rgba(10,26,60,.35),0 0 0 0 rgba(30,102,245,0)}}',
@@ -123,16 +125,72 @@
     });
   }
 
+
+
+  var AI_SUB = {
+    ar: 'لا تعرف ماذا تقرأ؟ صف اهتماماتك وسيرشّح لك كتباً من مكتبتنا.',
+    en: 'Not sure what to read? Describe your interests and it will suggest books from our library.',
+    fr: 'Vous ne savez pas quoi lire ? Décrivez vos goûts et il proposera des livres de notre bibliothèque.',
+    de: 'Sie wissen nicht, was Sie lesen sollen? Beschreiben Sie Ihre Interessen und es schlägt Bücher aus unserer Bibliothek vor.',
+    es: '¿No sabes qué leer? Describe tus intereses y te sugerirá libros de nuestra biblioteca.'
+  };
+
+  var PLACEHOLDER = {
+    ar: 'مثال: قصص عن الفضاء',
+    en: 'e.g. stories about space',
+    fr: 'ex. histoires d\'espace',
+    de: 'z. B. Bücher über Tiere',
+    es: 'p. ej. cuentos de espacio'
+  };
+
+  function dirFor(l) { return l === 'ar' ? 'rtl' : 'ltr'; }
+
+  function applyAssistantUi() {
+    var l = lang(), d = dirFor(l);
+    var box = document.getElementById('ai-messages');
+    if (box) {
+      box.setAttribute('dir', d);
+      Array.prototype.forEach.call(box.children, function (m) { m.setAttribute('dir', d); });
+    }
+    var input = document.getElementById('ai-input');
+    if (input) {
+      input.setAttribute('dir', d);
+      var ph = PLACEHOLDER[l] || PLACEHOLDER.ar;
+      if (input.getAttribute('placeholder') !== ph) input.setAttribute('placeholder', ph);
+    }
+    var chips = document.getElementById('mols-ai-chips');
+    if (chips) {
+      chips.setAttribute('dir', d);
+      Array.prototype.forEach.call(chips.children, function (c) { c.setAttribute('dir', d); });
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('.ai-rec-books, .ai-msg'), function (m) { m.setAttribute('dir', d); });
+    var sub = document.querySelector('#ai .section-head p');
+    if (sub) {
+      var st = AI_SUB[l] || AI_SUB.ar;
+      if (sub.textContent.trim() !== st) sub.textContent = st;
+      sub.setAttribute('dir', d);
+    }
+  }
+
+  function watchAssistant() {
+    applyAssistantUi();
+    var box = document.getElementById('ai-messages');
+    if (box && window.MutationObserver) {
+      new MutationObserver(applyAssistantUi).observe(box, { childList: true });
+    }
+  }
+
   function ready() {
     document.body.appendChild(a);
     paint();
     buildChips();
+    watchAssistant();
     try { if (!sessionStorage.getItem('mols.fabPulse')) { a.classList.add('is-pulse'); sessionStorage.setItem('mols.fabPulse', '1'); } } catch (e) {}
 
     /* follow the site language and its direction */
     var html = document.documentElement;
     if (window.MutationObserver) {
-      new MutationObserver(function () { paint(); var bx = document.getElementById('mols-ai-chips'); if (bx) paintChips(bx); }).observe(html, { attributes: true, attributeFilter: ['lang', 'dir'] });
+      new MutationObserver(function () { paint(); var bx = document.getElementById('mols-ai-chips'); if (bx) paintChips(bx); applyAssistantUi(); }).observe(html, { attributes: true, attributeFilter: ['lang', 'dir'] });
     }
     document.addEventListener('mols:lang', paint);
 

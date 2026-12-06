@@ -16,7 +16,7 @@
   var data = null, failed = false;
   function lang() { try { return sessionStorage.getItem('mols.lang') || 'ar'; } catch (e) { return 'ar'; } }
   function t(k, fb) { var d = window.molsI18n && window.molsI18n.dict; var l = lang(); return (d && d[l] && d[l][k]) || (d && d.ar && d.ar[k]) || fb; }
-  function num(n) { try { return new Intl.NumberFormat(lang() === 'ar' ? 'ar-EG' : lang()).format(n); } catch (e) { return String(n); } }
+  function num(n) { try { return new Intl.NumberFormat('en-US').format(n); } catch (e) { return String(n); } }
   function pct(n) { return num(Math.round(n * 10) / 10) + '%'; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function gName(g) { return GKEY[g] ? t(GKEY[g], g) : g; }

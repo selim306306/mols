@@ -19,6 +19,8 @@ const DROP = new Set([
   'أي المواد يُقرأ من أوله إلى آخره؟',
   'كتب الطهي توجد ضمن قسم الفنون.',
   'صفحة العنوان تحمل بيانات المؤلف والناشر وتاريخ النشر.',
+  'عدد أقسام ديوي الرئيسة:',
+  'من ابتكر نظام التصنيف العشري؟',
 ]);
 // تصحيحات بعد المراجعة: خيارات سخيفة تُستبدل، وخطأ إملائي
 const FIX = {
@@ -85,7 +87,7 @@ for (const g of GRADES) {
   if (placed.length >= 4) out.grades[g] = { name: G.name || g, cls: G.cls || '', src: String(G.source || '').trim(), n: placed.length, qs: placed };
 }
 // المنشور للطلاب: الموجة الأولى المراجعة فقط. الباقي يُحفظ كمسودة تُراجع قبل النشر.
-const PUBLISH = ['kg1','kg2','p1','p2','p3','p4','p5','p6'];
+const PUBLISH = ['kg1','kg2','p1','p2','p3','p4','p5','p6','e1'];
 const pub = { ...out, grades: {} };
 for (const k of PUBLISH) if (out.grades[k]) pub.grades[k] = out.grades[k];
 fs.writeFileSync('data/contest-curriculum.json', JSON.stringify(pub));

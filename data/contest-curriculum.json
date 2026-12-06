@@ -13165,7 +13165,7 @@
      "qs": [
       {
        "id": "s1fr1",
-       "q": "Que signifie « Une croisière»?",
+       "q": "Que signifie « Une croisière » ?",
        "o": [
         "Un voyage en bateau",
         "Un voyage en train",
@@ -13176,7 +13176,7 @@
       },
       {
        "id": "s1fr2",
-       "q": "Que signifie « Un circuit»?",
+       "q": "Que signifie « Un circuit » ?",
        "o": [
         "Une excursion organisée",
         "Un voyage d'affaires",
@@ -13187,7 +13187,7 @@
       },
       {
        "id": "s1fr3",
-       "q": "Que signifie « Se perdre»?",
+       "q": "Que signifie « Se perdre » ?",
        "o": [
         "Ne pas trouver son chemin",
         "Trouver son chemin",
@@ -13198,7 +13198,7 @@
       },
       {
        "id": "s1fr4",
-       "q": "Que signifie « Une trentaine d'années»?",
+       "q": "Que signifie « Une trentaine d'années » ?",
        "o": [
         "Environ trente ans",
         "Environ trois mois",
@@ -13209,7 +13209,7 @@
       },
       {
        "id": "s1fr5",
-       "q": "Dans la description du teint, l'adjectif « mat» signifie ______.",
+       "q": "Dans la description du teint, l'adjectif « mat » signifie ______.",
        "o": [
         "foncé",
         "clair",
@@ -13220,7 +13220,7 @@
       },
       {
        "id": "s1fr6",
-       "q": "Que signifie « Loger»?",
+       "q": "Que signifie « Loger » ?",
        "o": [
         "Habiter, être logé",
         "Voyager",
@@ -13233,10 +13233,10 @@
        "id": "s1fr7",
        "q": "L'imparfait se forme en ajoutant les terminaisons (ais, ais, ait, ions, iez, aient) à ______.",
        "o": [
-        "la base de la forme « nous» au présent",
+        "la base de la forme « nous » au présent",
         "l'infinitif du verbe",
         "le participe passé",
-        "la base de la forme « je» au présent"
+        "la base de la forme « je » au présent"
        ],
        "a": 0
       },
@@ -13253,7 +13253,7 @@
       },
       {
        "id": "s1fr9",
-       "q": "Quels verbes prennent l'auxiliaire être au passé composé?",
+       "q": "Quels verbes prennent l'auxiliaire être au passé composé ?",
        "o": [
         "aller, partir, venir",
         "manger, parler",
@@ -13286,29 +13286,29 @@
       },
       {
        "id": "s1fr12",
-       "q": "Quelle expression exprime la surprise?",
+       "q": "Quelle expression exprime la surprise ?",
        "o": [
-        "Je n'en reviens pas!",
-        "Ouf!",
-        "Je me sens mieux!",
-        "Heureusement!"
+        "Je n'en reviens pas !",
+        "Ouf !",
+        "Je me sens mieux !",
+        "Heureusement !"
        ],
        "a": 0
       },
       {
        "id": "s1fr13",
-       "q": "Quelle expression exprime le soulagement?",
+       "q": "Quelle expression exprime le soulagement ?",
        "o": [
-        "Ouf!",
-        "Quelle surprise!",
-        "Ça alors!",
-        "Tiens!"
+        "Ouf !",
+        "Quelle surprise !",
+        "Ça alors !",
+        "Tiens !"
        ],
        "a": 0
       },
       {
        "id": "s1fr14",
-       "q": "Que signifie « Heureusement»?",
+       "q": "Que signifie « Heureusement » ?",
        "o": [
         "Par bonheur",
         "Malheureusement",
@@ -13319,7 +13319,7 @@
       },
       {
        "id": "s1fr15",
-       "q": "« Des cheveux frisés» signifie des cheveux ______.",
+       "q": "« Des cheveux frisés » signifie des cheveux ______.",
        "o": [
         "bouclés",
         "lisses",
@@ -13330,12 +13330,12 @@
       },
       {
        "id": "s1fr16",
-       "q": "« Quelle surprise!» signifie ______.",
+       "q": "« Quelle surprise ! » signifie ______.",
        "o": [
-        "Quelle bonne surprise!",
-        "Quel dommage!",
-        "Comme c'est beau!",
-        "Certainement!"
+        "Quelle bonne surprise !",
+        "Quel dommage !",
+        "Comme c'est beau !",
+        "Certainement !"
        ],
        "a": 0
       }
@@ -13759,7 +13759,7 @@
      "qs": [
       {
        "id": "s2fr1",
-       "q": "Dans le dialogue de l'unité, qui cherche un travail pour sa femme?",
+       "q": "Dans le dialogue de l'unité, qui cherche un travail pour sa femme ?",
        "o": [
         "Nicolas Vasseur",
         "M. Dubois",
@@ -13770,7 +13770,7 @@
       },
       {
        "id": "s2fr2",
-       "q": "Que fait M. Petit à la maison?",
+       "q": "Que fait M. Petit à la maison ?",
        "o": [
         "Les courses et le repassage",
         "La cuisine seulement",
@@ -13781,7 +13781,7 @@
       },
       {
        "id": "s2fr3",
-       "q": "Que fait Mme Petit à la maison?",
+       "q": "Que fait Mme Petit à la maison ?",
        "o": [
         "Le ménage et la cuisine",
         "Les courses et le repassage",
@@ -13792,7 +13792,7 @@
       },
       {
        "id": "s2fr4",
-       "q": "Quel poste Mme Leroy annonce-t-elle?",
+       "q": "Quel poste Mme Leroy annonce-t-elle ?",
        "o": [
         "Caissière",
         "Cuisinière",
@@ -13803,7 +13803,7 @@
       },
       {
        "id": "s2fr5",
-       "q": "Que signifie « être au courant»?",
+       "q": "Que signifie « être au courant » ?",
        "o": [
         "Être informé de la situation",
         "Être fatigué",
@@ -13814,7 +13814,7 @@
       },
       {
        "id": "s2fr6",
-       "q": "Que signifie « être exténué»?",
+       "q": "Que signifie « être exténué » ?",
        "o": [
         "Être très fatigué",
         "Être très content",
@@ -13825,7 +13825,7 @@
       },
       {
        "id": "s2fr7",
-       "q": "Que signifie « faire le ménage»?",
+       "q": "Que signifie « faire le ménage » ?",
        "o": [
         "Nettoyer la maison",
         "Faire les courses",
@@ -13836,7 +13836,7 @@
       },
       {
        "id": "s2fr8",
-       "q": "Que signifie « une entreprise»?",
+       "q": "Que signifie « une entreprise » ?",
        "o": [
         "Un lieu de travail, une société",
         "Un magasin de vêtements",
@@ -13847,7 +13847,7 @@
       },
       {
        "id": "s2fr9",
-       "q": "Que signifie « se consacrer à sa famille»?",
+       "q": "Que signifie « se consacrer à sa famille » ?",
        "o": [
         "S'occuper de ses enfants et de la maison",
         "Voyager loin de sa famille",
@@ -13858,7 +13858,7 @@
       },
       {
        "id": "s2fr10",
-       "q": "Que signifie « être détendu»?",
+       "q": "Que signifie « être détendu » ?",
        "o": [
         "Être calme et tranquille",
         "Être stressé",
@@ -13869,7 +13869,7 @@
       },
       {
        "id": "s2fr11",
-       "q": "Quel est le contraire de « être détendu»?",
+       "q": "Quel est le contraire de « être détendu » ?",
        "o": [
         "Être nerveux",
         "Être calme",
@@ -13880,7 +13880,7 @@
       },
       {
        "id": "s2fr12",
-       "q": "Que signifie « prévenir»?",
+       "q": "Que signifie « prévenir » ?",
        "o": [
         "Informer, avertir",
         "Demander",
@@ -13891,7 +13891,7 @@
       },
       {
        "id": "s2fr13",
-       "q": "Que signifie « Ça marche»?",
+       "q": "Que signifie « Ça marche » ?",
        "o": [
         "D'accord, ça convient",
         "Ça ne va pas",
@@ -13902,7 +13902,7 @@
       },
       {
        "id": "s2fr14",
-       "q": "L'expression « profiter de … pour + infinitif» signifie ______.",
+       "q": "L'expression « profiter de … pour + infinitif » signifie ______.",
        "o": [
         "saisir l'occasion pour faire quelque chose",
         "refuser de faire quelque chose",
@@ -13913,7 +13913,7 @@
       },
       {
        "id": "s2fr15",
-       "q": "Que signifie « une caissière»?",
+       "q": "Que signifie « une caissière » ?",
        "o": [
         "La personne qui encaisse l'argent des clients dans un magasin",
         "La personne qui prépare les repas",
@@ -14161,7 +14161,7 @@
       },
       {
        "id": "s3fr2",
-       "q": "Mettez « je / travailler» au passé composé.",
+       "q": "Mettez « je / travailler » au passé composé.",
        "o": [
         "j'ai travaillé",
         "je suis travaillé",
@@ -14172,7 +14172,7 @@
       },
       {
        "id": "s3fr3",
-       "q": "Mettez « je / partir» au passé composé.",
+       "q": "Mettez « je / partir » au passé composé.",
        "o": [
         "je suis parti(e)",
         "j'ai parti",
@@ -14183,7 +14183,7 @@
       },
       {
        "id": "s3fr4",
-       "q": "Quels verbes prennent l'auxiliaire être au passé composé?",
+       "q": "Quels verbes prennent l'auxiliaire être au passé composé ?",
        "o": [
         "aller, venir, arriver, partir",
         "parler, manger, finir",
@@ -14194,7 +14194,7 @@
       },
       {
        "id": "s3fr5",
-       "q": "L'imparfait de « nous / habiter» est ______.",
+       "q": "L'imparfait de « nous / habiter » est ______.",
        "o": [
         "nous habitions",
         "nous avons habité",
@@ -14205,7 +14205,7 @@
       },
       {
        "id": "s3fr6",
-       "q": "L'imparfait de « je / habiter» est ______.",
+       "q": "L'imparfait de « je / habiter » est ______.",
        "o": [
         "j'habitais",
         "j'ai habité",
@@ -14238,7 +14238,7 @@
       },
       {
        "id": "s3fr9",
-       "q": "Que signifie « un jeu de rôles»?",
+       "q": "Que signifie « un jeu de rôles » ?",
        "o": [
         "Une activité où l'on joue des rôles",
         "Un article de journal",
@@ -14249,7 +14249,7 @@
       },
       {
        "id": "s3fr10",
-       "q": "Que signifie « un débat»?",
+       "q": "Que signifie « un débat » ?",
        "o": [
         "Une discussion sur un sujet précis",
         "Un dictionnaire bilingue",
@@ -14260,7 +14260,7 @@
       },
       {
        "id": "s3fr11",
-       "q": "Que signifie « un exposé»?",
+       "q": "Que signifie « un exposé » ?",
        "o": [
         "Une présentation orale courte sur un sujet",
         "Un dialogue dans la rue",
@@ -14271,7 +14271,7 @@
       },
       {
        "id": "s3fr12",
-       "q": "Que signifie « un maire»?",
+       "q": "Que signifie « un maire » ?",
        "o": [
         "Le responsable d'une ville",
         "Un traducteur",
@@ -14282,7 +14282,7 @@
       },
       {
        "id": "s3fr13",
-       "q": "Que signifie « un interprète»?",
+       "q": "Que signifie « un interprète » ?",
        "o": [
         "La personne dont le métier est la traduction orale",
         "La personne qui traduit un livre",
@@ -14293,7 +14293,7 @@
       },
       {
        "id": "s3fr14",
-       "q": "Que signifie « se taire»?",
+       "q": "Que signifie « se taire » ?",
        "o": [
         "Arrêter de parler",
         "Parler très fort",
@@ -14304,7 +14304,7 @@
       },
       {
        "id": "s3fr15",
-       "q": "Au discours indirect, « Je suis très heureux» devient ______.",
+       "q": "Au discours indirect, « Je suis très heureux » devient ______.",
        "o": [
         "Il dit qu'il est très heureux.",
         "Il dit que je suis très heureux.",
@@ -14315,7 +14315,7 @@
       },
       {
        "id": "s3fr16",
-       "q": "Au discours indirect, « Est-ce que vous êtes heureux?» devient ______.",
+       "q": "Au discours indirect, « Est-ce que vous êtes heureux ? » devient ______.",
        "o": [
         "Il nous demande si nous sommes heureux.",
         "Il dit qu'il est heureux.",

@@ -105,14 +105,26 @@ for (const k of Object.keys(EXTRA)) {
 }
 // لا مسافة قبل علامة ترقيم: كانت تظهر «______ .» في أسئلة إنجليزي
 const norm = (o) => Array.isArray(o) ? o.map(norm) : (o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, norm(v)])) : (typeof o === 'string' ? o.replace(/\s+([.?!؟:،»])/g, '$1') : o));
+// الفرنسية وحدها: مسافة داخل « » وقبل ? ! : ; — بتتطبق بعد norm لأنه بيشيل المسافة قبل علامات الترقيم.
+// البنوك الإنجليزية/العربية/الرياضية مالهاش علاقة، عشان كده الفحص على اسم البنك أو معرّفه.
+const frPunct = (t) => String(t).replace(/\s+/g, ' ').replace(/«\s*/g, '« ').replace(/\s*»/g, ' »')
+  .replace(/([^\s])\s*([?!])/g, '$1 $2').replace(/([^\s\d])\s*:/g, '$1 :').replace(/([^\s\d])\s*;/g, '$1 ;').trim();
+const isFrBank = (b) => /french|fran[cç]/i.test(String((b && b.name) || '') + ' ' + String((b && b.id) || ''));
+const frPunctBanks = (o) => {
+  for (const g of Object.keys(o.grades || {})) for (const b of (o.grades[g].subjects || [])) {
+    if (!isFrBank(b)) continue;
+    (b.qs || []).forEach((q) => { if (q.q) q.q = frPunct(q.q); if (Array.isArray(q.o)) q.o = q.o.map(frPunct); });
+  }
+  return o;
+};
 // المنشور للطلاب: الموجة الأولى المراجعة فقط. الباقي يُحفظ كمسودة تُراجع قبل النشر.
 const PUBLISH = ['kg1','kg2','p1','p2','p3','p4','p5','p6','e1','e2','e3','s1','s2','s3'];
 const pub = { ...out, grades: {} };
 for (const k of PUBLISH) if (out.grades[k]) pub.grades[k] = out.grades[k];
-fs.writeFileSync('data/contest-curriculum.json', JSON.stringify(norm(pub)));
+fs.writeFileSync('data/contest-curriculum.json', JSON.stringify(frPunctBanks(norm(pub))));
 const draft = { ...out, grades: {} };
 for (const k of Object.keys(out.grades)) if (PUBLISH.indexOf(k) < 0) draft.grades[k] = out.grades[k];
-fs.writeFileSync('data/contest-curriculum-draft.json', JSON.stringify(norm(draft)));
+fs.writeFileSync('data/contest-curriculum-draft.json', JSON.stringify(frPunctBanks(norm(draft))));
 const line = Object.keys(out.grades).map((k) => `${k}:${out.grades[k].n}`).join(' ');
 console.log('wave1', WAVE1.map((k) => `${k}:${out.grades[k] ? out.grades[k].n : 0}`).join(' '));
 console.log('all', line);

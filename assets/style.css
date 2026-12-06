@@ -413,3 +413,6 @@ html:not([lang="ar"]) #catalog,html:not([lang="ar"]) #latest-books{direction:ltr
 .bm{white-space:nowrap}
 .bm-k{unicode-bidi:isolate}
 html:not([lang="ar"]) .cat-nav svg,html:not([lang="ar"]) .sc-nav svg{transform:none}
+
+/* keep the floating to-top button off the answer options while a quiz is running */
+#to-top.cn-off{ display:none !important; }

@@ -33,7 +33,7 @@
       : { t: 'المسابقة الأسبوعية لأحسن قارئ', d: 'اقرأ أي عدد من الكتب (كتاب واحد على الأقل) وجاوب أسئلة قصيرة عنها، وتختلف الأسئلة من طالب لآخر' };
   }
   function head() { var x = headText(); return '<div class="section-head"><h2>' + x.t + '</h2><p>' + esc(x.d) + '</p></div>'; }
-  function quizMode(on) { var mn = document.querySelector('main'); if (mn) mn.classList.toggle('cn-quiz', !!on); }
+  function quizMode(on) { var mn = document.querySelector('main'); if (mn) mn.classList.toggle('cn-quiz', !!on); var tt = document.getElementById('to-top'); if (tt) tt.classList.toggle('cn-off', !!on); }
   function dmy(iso) { var p = iso.split('-'); return p[2] + '/' + p[1]; }
 
   function renderSoon() {

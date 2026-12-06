@@ -11,11 +11,11 @@
 <body>
 <main class="color-app" id="app">
   <header class="color-head">
-    <a class="back-btn" href="stages.html" aria-label="رجوع إلى المراحل"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="back-btn" href="stages.html" aria-label="رجوع إلى المراحل" data-ui="col_back" data-ui-aria><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <h1 class="color-title"><span class="color-title__main">لوّن حرف الذال (ذ)</span><span class="page-label"></span></h1>
     <div class="head-btns">
-      <button class="head-btn" type="button" data-act="original">الأصل</button>
-      <button class="head-btn" type="button" data-act="compare">قارن</button>
+      <button class="head-btn" type="button" data-act="original" data-ui="col_orig">الأصل</button>
+      <button class="head-btn" type="button" data-act="compare" data-ui="col_cmp">قارن</button>
     </div>
   </header>
 
@@ -61,5 +61,6 @@
   var app = ColorApp.init(document.getElementById('app'), CFG);
   if (location.search.indexOf('selftest') >= 0) { ColorApp.selftest(app, location.search); }
 </script>
+<script src="../assets/pageui.js?v=1"></script>
 </body>
 </html>

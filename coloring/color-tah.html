@@ -26,12 +26,12 @@
       <div class="progress" aria-live="polite"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><polygon points="12,2 15,9 22.5,9.6 17,14.5 18.6,22 12,18 5.4,22 7,14.5 1.5,9.6 9,9" fill="#FDE047" stroke="#B45309" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="progress__n">0 / 0</span><span class="progress__stars" aria-hidden="true"></span></div>
       <div class="rule-pop" hidden>نجمة عند تلوين ثلث الأجزاء، نجمتان عند ثلثيها، وثلاث نجوم عند تلوينها كلها.</div>
       <div class="bravo" hidden>
-        <div class="bravo__card" role="dialog" aria-label="برافو">
+        <div class="bravo__card" role="dialog" aria-label="برافو" data-ui="col_bravo_aria" data-ui-aria>
           <div class="bravo__stars"></div>
           <h2 data-ui="col_bravo_title">برافو! خلّصت التلوين</h2>
-          <p>لوّنت كل الأجزاء. قارن شغلك بالأصل أو احفظه.</p>
+          <p data-ui="col_bravo_p">لوّنت كل الأجزاء. قارن شغلك بالأصل أو احفظه.</p>
           <div class="row">
-            <button class="act-btn" type="button" data-act="compare">قارن</button>
+            <button class="act-btn" type="button" data-act="compare" data-ui="col_cmp">قارن</button>
             <button class="act-btn act-btn--save" type="button" data-act="save" data-ui="col_save">حفظ الصورة</button>
           </div>
           <button class="act-btn bravo__close" type="button" data-act="bravo-close" data-ui="col_continue">كمّل تلوين</button>
@@ -43,14 +43,14 @@
   <div class="tools">
     <div class="swatches" role="group" aria-label="الألوان" data-ui="col_colors" data-ui-aria></div>
     <div class="row row--modes">
-      <button class="mode-btn" type="button" data-mode="region" aria-pressed="true">منطقة</button>
-      <button class="mode-btn" type="button" data-mode="brush" aria-pressed="false">فرشاة</button>
-      <div class="sizes" role="group" aria-label="حجم الفرشاة"></div>
+      <button class="mode-btn" type="button" data-mode="region" aria-pressed="true" data-ui="col_region">منطقة</button>
+      <button class="mode-btn" type="button" data-mode="brush" aria-pressed="false" data-ui="col_brush">فرشاة</button>
+      <div class="sizes" role="group" aria-label="حجم الفرشاة" data-ui="col_sizes" data-ui-aria></div>
     </div>
     <div class="row">
-      <button class="act-btn" type="button" data-act="undo">تراجع</button>
-      <button class="act-btn" type="button" data-act="clear">مسح</button>
-      <button class="act-btn act-btn--save" type="button" data-act="save">حفظ</button>
+      <button class="act-btn" type="button" data-act="undo" data-ui="col_undo">تراجع</button>
+      <button class="act-btn" type="button" data-act="clear" data-ui="col_clear">مسح</button>
+      <button class="act-btn act-btn--save" type="button" data-act="save" data-ui="col_save_btn">حفظ</button>
     </div>
   </div>
   <div class="toast" role="status" aria-live="polite" hidden></div>

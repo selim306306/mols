@@ -6,7 +6,8 @@ var CN_T = {
   parts:  { ar: 'أجزاء', en: 'parts', fr: 'parties', de: 'Teile', es: 'partes' },
   stars:  { ar: 'نجوم', en: 'stars', fr: 'étoiles', de: 'Sterne', es: 'estrellas' },
   color:  { ar: 'لون ', en: 'Colour ', fr: 'Couleur ', de: 'Farbe ', es: 'Color ' },
-  eraser: { ar: 'ممحاة', en: 'Eraser', fr: 'Gomme', de: 'Radierer', es: 'Borrador' }
+  eraser: { ar: 'ممحاة', en: 'Eraser', fr: 'Gomme', de: 'Radierer', es: 'Borrador' },
+  sizes:  { ar: 'حجم الفرشاة', en: 'Brush size', fr: 'Taille du pinceau', de: 'Pinselgröße', es: 'Tamaño del pincel' }
 };
 function cnT(k) { return (CN_T[k] && CN_T[k][CN_LANG]) || CN_T[k].ar; }
 
@@ -143,7 +144,7 @@ function cnT(k) { return (CN_T[k] && CN_T[k][CN_LANG]) || CN_T[k].ar; }
     var sizeWrap = root.querySelector('.sizes');
     SIZES.forEach(function (s, i) {
       var b = document.createElement('button');
-      b.className = 'size-btn'; b.type = 'button'; b.setAttribute('aria-label', 'حجم الفرشاة ' + (i + 1));
+      b.className = 'size-btn'; b.type = 'button'; b.setAttribute('aria-label', (CN_T.sizes && CN_T.sizes[CN_LANG] ? CN_T.sizes[CN_LANG] : 'حجم الفرشاة') + ' ' + (i + 1));
       b.setAttribute('aria-pressed', i === 1 ? 'true' : 'false');
       var dot = document.createElement('span'); dot.className = 'size-dot'; dot.style.width = dot.style.height = (9 + i * 8) + 'px';
       b.appendChild(dot);

@@ -1898,6 +1898,16 @@
     "x16_contrast":{ar:"تباين عالٍ",en:"High contrast",fr:"Contraste élevé",de:"Hoher Kontrast",es:"Alto contraste"},
     "x16_onekey":{ar:"تنقّل بمفتاح واحد",en:"Single-key navigation",fr:"Navigation à une touche",de:"Navigation mit einer Taste",es:"Navegación con una tecla"},
     "x16_all_ws":{ar:"كل أوراق العمل",en:"All worksheets",fr:"Toutes les fiches",de:"Alle Arbeitsblätter",es:"Todas las hojas"},
+    "x16_inc_sec":{ar:"قسم الدمج",en:"Inclusion section",fr:"Section inclusion",de:"Bereich Inklusion",es:"Sección de inclusión"},
+    "x16_all_ws2":{ar:"كل أوراق العمل",en:"All worksheets",fr:"Toutes les fiches",de:"Alle Arbeitsblätter",es:"Todas las hojas"},
+    "x16_back_lib":{ar:"العودة إلى موقع المكتبة",en:"Back to the library site",fr:"Retour au site de la bibliothèque",de:"Zurück zur Bibliotheksseite",es:"Volver al sitio de la biblioteca"},
+    "x16_all_stories":{ar:"كل القصص",en:"All stories",fr:"Toutes les histoires",de:"Alle Geschichten",es:"Todas las historias"},
+    "x16_print_story":{ar:"اطبع القصة",en:"Print the story",fr:"Imprimer l'histoire",de:"Geschichte drucken",es:"Imprimir la historia"},
+    "x16_next_story":{ar:"القصة التالية",en:"Next story",fr:"Histoire suivante",de:"Nächste Geschichte",es:"Historia siguiente"},
+    "x16_prev_story":{ar:"القصة السابقة",en:"Previous story",fr:"Histoire précédente",de:"Vorherige Geschichte",es:"Historia anterior"},
+    "x16_all_games":{ar:"كل الألعاب",en:"All games",fr:"Tous les jeux",de:"Alle Spiele",es:"Todos los juegos"},
+    "x16_next":{ar:"التالي",en:"Next",fr:"Suivant",de:"Weiter",es:"Siguiente"},
+    "x16_level":{ar:"المستوى",en:"Level",fr:"Niveau",de:"Stufe",es:"Nivel"},
     "x16_lang":{ar:"اللغة",en:"Language",fr:"Langue",de:"Sprache",es:"Idioma"}
   };
   Object.keys(X16).forEach(function (k) { ['ar','en','fr','de','es'].forEach(function (l) { if (D[l] && X16[k][l]) D[l][k] = X16[k][l]; }); TXT[X16[k].ar] = k; });

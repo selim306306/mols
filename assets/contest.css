@@ -107,3 +107,5 @@
 #contest .cn-srcurl{margin-top:3px;font-size:10.5px;line-height:1.45;color:#1f6fb2;word-break:break-all;text-decoration:none}
 #contest .cn-srcdate{margin-top:2px;font-size:11px;opacity:.85}
 @media (max-width:400px){#contest .cn-srcbox{padding:7px 8px}#contest .cn-srcbody{font-size:11px}#contest .cn-srcurl{font-size:10px}}
+#contest .cn-srcbox span{text-align:left}
+#contest .cn-srcbox .cn-srclabel{text-align:right}

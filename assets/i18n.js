@@ -1945,6 +1945,21 @@
     "x16_lang":{ar:"اللغة",en:"Language",fr:"Langue",de:"Sprache",es:"Idioma"}
   };
   Object.keys(X16).forEach(function (k) { ['ar','en','fr','de','es'].forEach(function (l) { if (D[l] && X16[k][l]) D[l][k] = X16[k][l]; }); TXT[X16[k].ar] = k; });
+  var X18 = {
+    "wa_aria":{ar:"تواصل عبر واتساب",en:"Contact on WhatsApp",fr:"Contacter sur WhatsApp",de:"Über WhatsApp kontaktieren",es:"Contactar por WhatsApp"},
+    "wa_hi":{ar:"السلام عليكم أستاذ محمد، عندي سؤال عن مكتبة مكة",en:"Hello Mr Mohamed, I have a question about the Makkah library.",fr:"Bonjour M. Mohamed, j'ai une question sur la bibliothèque de Makkah.",de:"Guten Tag Herr Mohamed, ich habe eine Frage zur Makkah-Bibliothek.",es:"Hola Sr. Mohamed, tengo una pregunta sobre la biblioteca de Makkah."}
+  };
+  Object.keys(X18).forEach(function (k) { ['ar','en','fr','de','es'].forEach(function (l) { if (D[l] && X18[k][l]) D[l][k] = X18[k][l]; }); TXT[X18[k].ar] = k; });
+  function syncWa() {
+    var L = 'ar'; try { L = sessionStorage.getItem('mols.lang') || localStorage.getItem('mols.lang') || 'ar'; } catch (e) {}
+    var d = D[L] || D.ar;
+    var links = document.querySelectorAll('a[data-wa]');
+    for (var i = 0; i < links.length; i++) {
+      links[i].setAttribute('href', 'https://wa.me/201558104222?text=' + encodeURIComponent(d.wa_hi || D.ar.wa_hi));
+      links[i].setAttribute('aria-label', d.wa_aria || D.ar.wa_aria);
+    }
+  }
+  try { syncWa(); document.addEventListener('DOMContentLoaded', syncWa); setInterval(syncWa, 1200); } catch (e) {}
   var X17 = {
     "ai_err":{ar:"معلش، المساعد مش قادر يرد دلوقتي. جرّب تاني بعد لحظة.",en:"Sorry, the assistant can't answer right now. Try again in a moment.",fr:"Désolé, l'assistant ne peut pas répondre maintenant. Réessayez dans un instant.",de:"Entschuldigung, der Assistent kann gerade nicht antworten. Versuchen Sie es gleich noch einmal.",es:"Lo siento, el asistente no puede responder ahora. Inténtalo de nuevo en un momento."},
     "ai_err_ws":{ar:"أوراق العمل",en:"Worksheets",fr:"Fiches",de:"Arbeitsblätter",es:"Fichas"}

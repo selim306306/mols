@@ -102,3 +102,9 @@ html[lang]:not([lang="ar"]) .in-card,html[lang]:not([lang="ar"]) .card,html[lang
 
 /* phones, non-Arabic: the credit line gets the full row width (was capped at 44% and pushed the page 4-20px wider in fr/de/es) */
 @media (max-width:430px){html:not([lang="ar"]) .hdr-c__top .hdr-c__by{max-width:100%}}
+
+/* WhatsApp contact in the top banner */
+.hdr-c__wa{ display:inline-flex; align-items:center; gap:6px; min-height:44px; min-width:44px; padding:0 10px; margin-inline-start:auto; border-radius:999px; background:#25D366; color:#fff; text-decoration:none; font-size:12.5px; font-weight:700; line-height:1; box-shadow:0 1px 3px rgba(0,0,0,.18); }
+.hdr-c__wa:hover, .hdr-c__wa:focus-visible{ background:#1EBE5A; color:#fff; }
+.hdr-c__wa svg{ display:block; }
+@media (max-width:400px){ .hdr-c__wa-t{ display:none; } .hdr-c__wa{ padding:0; justify-content:center; } }

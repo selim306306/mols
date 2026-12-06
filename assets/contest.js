@@ -166,7 +166,7 @@
   function levelOf(klass) {
     var s = String(klass || '');
     var r0 = s.replace(/[\u0660-\u0669]/g, function (c) { return String(c.charCodeAt(0) - 1632); });
-    if (/(^|[^a-z])(kg|k\.g|preschool|pre[- ]?school)([^a-z]|$)/i.test(r0) || /\u0643\u064a\s*\u062c\u064a|\u062a\u0645\u0647\u064a\u062f\u064a|\u062d\u0636\u0627\u0646|\u0631\u0648\u0636/.test(r0)) return 0;
+    if (/(^|[^a-z])(kg|k\.g|kindergarten|preschool|pre[- ]?school)([^a-z]|$)/i.test(r0) || /\u0643\u064a\s*\u062c\u064a|\u062a\u0645\u0647\u064a\u062f\u064a|\u062d\u0636\u0627\u0646|\u0631\u0648\u0636|\u0631\u064a\u0627\u0636\s*(\u0627\u0644)?\s*\u0627\u0637\u0641\u0627\u0644/.test(r0)) return 0;
     var g = 0, m = r0.match(/[1-6]/); if (m) g = +m[0];
     if (/\u0627\u0628\u062a\u062f\u0627\u0626/.test(r0)) return g >= 4 ? 2 : 1;
     if (/\u0627\u0639\u062f\u0627\u062f|\u0625\u0639\u062f\u0627\u062f/.test(r0)) return 3;

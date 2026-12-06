@@ -29,6 +29,7 @@ function text(html) {
     .replace(/<svg[\s\S]*?<\/svg>/gi, ' ')
     .replace(/<[^>]+>/g, ' ')
     .replace(/&[a-z#0-9]+;/gi, m => ENT[m.toLowerCase()] || ' ')
+    .replace(/\u062a\u062e\u0637\u0651\u064e \u0625\u0644\u0649 \u0627\u0644\u0645\u062d\u062a\u0648\u0649|\u062a\u0628\u0627\u064a\u0646 \u0639\u0627\u0644\u064d|\u062a\u0646\u0642\u0651\u0644 \u0628\u0645\u0641\u062a\u0627\u062d \u0648\u0627\u062d\u062f|\u0623\s*\u2212\s*\u0623\s*\+/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 }

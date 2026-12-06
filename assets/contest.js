@@ -138,13 +138,61 @@
       if (e) { $('#cn-err').textContent = e; return; }
       var btn = $('#cn-go'); btn.disabled = true; btn.textContent = 'جارٍ تجهيز الأسئلة… قد يستغرق دقيقة';
       if (T) data.books = [];
+      function workerQuiz() {
       api(data).then(function (r) {
         if (r.ok) return startQuiz(data, r);
         var msg = r.why === 'already' ? 'سجّلنا مشاركتك هذا الأسبوع بالفعل. تعود فرصتك السبت القادم.' :
           (r.why === 'ip' || r.why === 'cap') ? 'عدد المحاولات اليوم كبير. جرّب غدًا من فضلك.' : (r.why === 'busy' ? 'تجهيز الأسئلة مزدحم الآن. جرّب بعد دقائق، وإن استمر فجرّب غدًا. لم تُحتسب محاولتك.' : 'تعذّر تجهيز الأسئلة الآن. جرّب بعد قليل.');
         showForm(msg);
       }).catch(function () { showForm('لا يوجد اتصال بالإنترنت. جرّب مرة أخرى.'); });
+      }
+      if (T) { workerQuiz(); return; }
+      loadBanks().then(function (bk) { var st = staticQuiz(bk, data, books); if (st) { startQuiz(data, st); return; } workerQuiz(); }).catch(function () { workerQuiz(); });
     });
+  }
+
+  var BANK = null;
+  function loadBanks() {
+    if (BANK) return Promise.resolve(BANK);
+    return fetch('data/contest-banks.json?_=' + Math.floor(Date.now() / 300000))
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { BANK = j; return j; })
+      .catch(function () { return null; });
+  }
+  function normTitle(s) {
+    return String(s || '').replace(/[\u064B-\u065F\u0640]/g, '').replace(/[\u0623\u0625\u0622]/g, '\u0627')
+      .replace(/\u0649/g, '\u064A').replace(/\u0629/g, '\u0647').replace(/^\u0627\u0644/, '').replace(/\s+/g, ' ').trim();
+  }
+  function levelOf(klass) {
+    var s = String(klass || '');
+    var r0 = s.replace(/[\u0660-\u0669]/g, function (c) { return String(c.charCodeAt(0) - 1632); });
+    if (/(^|[^a-z])(kg|k\.g|preschool|pre[- ]?school)([^a-z]|$)/i.test(r0) || /\u0643\u064a\s*\u062c\u064a|\u062a\u0645\u0647\u064a\u062f\u064a|\u062d\u0636\u0627\u0646|\u0631\u0648\u0636/.test(r0)) return 0;
+    var g = 0, m = r0.match(/[1-6]/); if (m) g = +m[0];
+    if (/\u0627\u0628\u062a\u062f\u0627\u0626/.test(r0)) return g >= 4 ? 2 : 1;
+    if (/\u0627\u0639\u062f\u0627\u062f|\u0625\u0639\u062f\u0627\u062f/.test(r0)) return 3;
+    if (/\u062b\u0627\u0646\u0648\u064a/.test(r0)) return 4;
+    if (g >= 1) return 2;
+    return 0;
+  }
+  function seedOf(str) { var h = 2166136261; for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function pickN(list, n, seed) {
+    var a = list.slice(), out = [], st = seed || 1;
+    while (a.length && out.length < n) { st = (st * 1103515245 + 12345) & 0x7fffffff; out.push(a.splice(st % a.length, 1)[0]); }
+    return out;
+  }
+  function staticQuiz(bk, data, books) {
+    if (!bk || !bk.books || !bk.books.length || !books.length) return null;
+    var lv = levelOf(data.klass), seed = seedOf(data.name + '|' + data.klass + '|' + (bk.week || ''));
+    var items = [];
+    for (var i = 0; i < books.length; i++) {
+      var want = normTitle(books[i].t), found = null;
+      for (var k = 0; k < bk.books.length; k++) { if (normTitle(bk.books[k].t) === want) { found = bk.books[k]; break; } }
+      if (!found) return null;
+      var rung = found.rungs && (found.rungs[lv] || found.rungs[String(lv)]);
+      if (!rung || !rung.qs || rung.qs.length < 4) return null;
+      items.push({ title: found.t, src: rung.src || '', questions: pickN(rung.qs, Math.min(5, rung.qs.length), seed + i) });
+    }
+    return { ok: true, static: true, lv: lv, week: bk.week, token: '', items: items };
   }
 
   function waLink(text) { return 'https://wa.me/' + libWa + '?text=' + encodeURIComponent(text); }
@@ -186,7 +234,14 @@
       var ans = [];
       for (var i = 0; i < qn; i++) { var c = root.querySelector('input[name="q' + i + '"]:checked'); if (!c) { $('#cn-err').textContent = 'جاوب كل الأسئلة قبل التسليم (ناقص سؤال ' + (i + 1) + ').'; return; } ans.push(+c.value); }
       var b = $('#cn-fin'); b.disabled = true; b.textContent = 'جارٍ التصحيح…';
-      api({ op: 'grade', token: r.token, answers: ans }).then(function (g) {
+      var payload = r.static
+        ? { op: 'gradesub', name: data.name, klass: data.klass, phone: '', lv: r.lv, week: r.week,
+            items: r.items.map(function (it, bi) {
+              var base = 0; for (var z = 0; z < bi; z++) base += r.items[z].questions.length;
+              return { t: it.title, qs: it.questions.map(function (q, qi) { return { id: q.id, a: ans[base + qi] }; }) };
+            }) }
+        : { op: 'grade', token: r.token, answers: ans };
+      api(payload).then(function (g) {
         if (!g.ok) { $('#cn-err').textContent = g.why === 'expired' ? 'انتهت مهلة الاختبار (ساعة واحدة)، وسُجّلت مشاركتك لهذا الأسبوع فلا يمكن إعادة الاختبار قبل السبت القادم. تواصل مع أمين المكتبة إن احتجت مساعدة.' : 'تعذّر التصحيح. حاول مرة أخرى.'; b.disabled = false; b.textContent = 'تسليم الإجابات'; return; }
         showResult(data, r, g, ans, reviews);
         api({ op: 'board' }).then(function (bb) { if (bb && bb.week) $('#cn-board').innerHTML = renderBoard(bb); }).catch(function () {});

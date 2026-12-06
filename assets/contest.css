@@ -118,3 +118,5 @@
 #contest .cn-srcbox .cn-ar{text-align:right}
 #contest .cn-srcbox .cn-la{text-align:left}
 #contest .cn-srcbox .cn-srcurl{text-align:left;margin-top:4px;font-size:11px;color:#1f6fb2;text-decoration:none;border-bottom:1px dotted rgba(31,111,178,.55);width:fit-content}
+/* translated copy inside the contest panel must resolve its own base direction (no flipped sentence punctuation) */
+#contest .cn-note,#contest .cn-h,#contest .cn-err,#contest .cn-cheer,#contest .cn-empty,#contest .cn-hint{unicode-bidi:plaintext;text-align:start}

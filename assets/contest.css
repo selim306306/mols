@@ -109,3 +109,6 @@
 @media (max-width:400px){#contest .cn-srcbox{padding:7px 8px}#contest .cn-srcbody{font-size:11px}#contest .cn-srcurl{font-size:10px}}
 #contest .cn-srcbox span{text-align:left}
 #contest .cn-srcbox .cn-srclabel{text-align:right}
+
+#contest .cn-srcbox .cn-srcbook,#contest .cn-srcbox .cn-srcunit,#contest .cn-srcbox .cn-srcdate{text-align:right}
+#contest .cn-srcbox .cn-srcurl{text-align:left}

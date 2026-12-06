@@ -34,10 +34,10 @@
     var mm = before.match(/^([\s\S]*?وزارة التربية والتعليم)([\s\S]*)$/);
     if (mm) { book = mm[1]; unit = mm[2].trim(); }
     var h = '<div class="cn-srcbox"><span class="cn-srclabel">المصدر:</span><div class="cn-srcbody" dir="ltr">';
-    h += '<span class="cn-srcbook" dir="auto">' + esc(book) + '</span>';
-    if (unit) h += '<span class="cn-srcunit" dir="auto">' + esc(unit) + '</span>';
+    h += '<span class="cn-srcbook" dir="rtl">' + esc(book) + '</span>';
+    if (unit) h += '<span class="cn-srcunit" dir="rtl">' + esc(unit) + '</span>';
     if (url) h += '<a class="cn-srcurl" dir="ltr" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(url) + '</a>';
-    if (date) h += '<span class="cn-srcdate" dir="auto">' + esc(date) + '</span>';
+    if (date) h += '<span class="cn-srcdate" dir="rtl">' + esc(date) + '</span>';
     h += '</div></div>';
     return h;
   }

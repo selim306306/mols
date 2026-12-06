@@ -16,6 +16,7 @@
     col_orig: { ar: 'الأصل', en: 'Original', fr: 'Original', de: 'Original', es: 'Original' },
     col_cmp: { ar: 'قارن', en: 'Compare', fr: 'Comparer', de: 'Vergleichen', es: 'Comparar' },
     col_bravo_p: { ar: 'لوّنت كل الأجزاء. قارن شغلك بالأصل أو احفظه.', en: 'You coloured every part. Compare your work with the original or save it.', fr: "Tu as colorié toutes les parties. Compare ton travail avec l'original ou enregistre-le.", de: 'Du hast alle Teile ausgemalt. Vergleiche deine Arbeit mit dem Original oder speichere sie.', es: 'Has coloreado todas las partes. Compara tu trabajo con el original o guárdalo.' },
+    ws_all: { ar: 'كل أوراق العمل', en: 'All worksheets', fr: 'Toutes les fiches', de: 'Alle Arbeitsblätter', es: 'Todas las hojas' },
     col_region: { ar: 'منطقة', en: 'Region', fr: 'Zone', de: 'Bereich', es: 'Zona' },
     col_brush: { ar: 'فرشاة', en: 'Brush', fr: 'Pinceau', de: 'Pinsel', es: 'Pincel' },
     col_sizes: { ar: 'حجم الفرشاة', en: 'Brush size', fr: 'Taille du pinceau', de: 'Pinselgröße', es: 'Tamaño del pincel' },
@@ -43,7 +44,12 @@
       var el = nodes[i], k = el.getAttribute('data-ui'), v = L[k] && L[k][l];
       if (!v) continue;
       if (el.hasAttribute('data-ui-aria')) el.setAttribute('aria-label', v);
-      else if (el.textContent !== v) el.textContent = v;
+      else if (el.children.length) {
+        for (var c = 0; c < el.childNodes.length; c++) {
+          var nd = el.childNodes[c];
+          if (nd.nodeType === 3 && nd.nodeValue.trim()) { if (nd.nodeValue.trim() !== v) nd.nodeValue = ' ' + v; break; }
+        }
+      } else if (el.textContent !== v) el.textContent = v;
     }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);

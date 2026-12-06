@@ -70,7 +70,16 @@ function cnT(k) { return (CN_T[k] && CN_T[k][CN_LANG]) || CN_T[k].ar; }
     /* progress */
     var progN = root.querySelector('.progress__n'), progStars = root.querySelector('.progress__stars'), TOTAL = majors.length;
     var labelEl = root.querySelector('.page-label');
-    if (labelEl && opts.stageNo) labelEl.textContent = 'مرحلة ' + opts.stageNo + ' · حرف ' + opts.nm + ' · ' + TOTAL + ' منطقة';
+    if (labelEl && opts.stageNo) {
+      var ST = { en: ['Stage ', ' · letter ', ' areas'], fr: ['Étape ', ' · lettre ', ' zones'], de: ['Stufe ', ' · Buchstabe ', ' Bereiche'], es: ['Etapa ', ' · letra ', ' zonas'] }[CN_LANG];
+      labelEl.textContent = ST
+        ? (ST[0] + opts.stageNo + ST[1] + opts.nm + ' · ' + TOTAL + ST[2])
+        : ('مرحلة ' + opts.stageNo + ' · حرف ' + opts.nm + ' · ' + TOTAL + ' منطقة');
+    }
+    if (CN_LANG !== 'ar') {
+      var pr = root.querySelector('.progress'); if (pr) pr.setAttribute('dir', 'ltr');
+      if (labelEl) labelEl.setAttribute('dir', 'ltr');
+    }
     root.querySelector('.progress').addEventListener('pointerdown', function () { var p = root.querySelector('.rule-pop'); p.hidden = !p.hidden; clearTimeout(p._t); p._t = setTimeout(function () { p.hidden = true; }, 4000); });
     function colored() { return majors.filter(function (r) { return r.style.fill; }).length; }
     function updateProgress() {

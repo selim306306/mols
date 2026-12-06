@@ -22,6 +22,25 @@
 
   function nm(s) { s = String(s == null ? '' : s); return /[A-Za-z]/.test(s) && !/[؀-ۿ]/.test(s) ? '<bdi dir="ltr">' + esc(s) + '</bdi>' : esc(s); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function srcHtml(src) {
+    var s = String(src == null ? '' : src).trim();
+    if (!s) return '';
+    var m = s.match(/https?:\/\/[^\s]+/), url = m ? m[0] : '';
+    var before = url ? s.slice(0, s.indexOf(url)) : s;
+    var after = url ? s.slice(s.indexOf(url) + url.length) : '';
+    before = before.replace(/[\s\u2014\u2013-]+$/, '');
+    var date = after.replace(/^[\s\u2014\u2013-]+/, '').trim();
+    var book = before, unit = '';
+    var mm = before.match(/^([\s\S]*?وزارة التربية والتعليم)([\s\S]*)$/);
+    if (mm) { book = mm[1]; unit = mm[2].trim(); }
+    var h = '<div class="cn-srcbox"><span class="cn-srclabel">المصدر:</span><div class="cn-srcbody" dir="ltr">';
+    h += '<span class="cn-srcbook" dir="auto">' + esc(book) + '</span>';
+    if (unit) h += '<span class="cn-srcunit" dir="auto">' + esc(unit) + '</span>';
+    if (url) h += '<a class="cn-srcurl" dir="ltr" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(url) + '</a>';
+    if (date) h += '<span class="cn-srcdate" dir="auto">' + esc(date) + '</span>';
+    h += '</div></div>';
+    return h;
+  }
   function $(sel, el) { return (el || root).querySelector(sel); }
   function school() { var h = document.getElementById('brand-school'); return h ? h.textContent.trim() : ''; }
   function api(payload) {
@@ -290,6 +309,7 @@
       q.o.forEach(function (o, k) { html += '<label class="cn-opt"><input type="radio" name="q' + qn + '" value="' + k + '"><span dir="auto">' + esc(o) + '</span></label>'; });
       html += '</div>';
     });
+    html += srcHtml(bank.src);
     html += '<p class="cn-err" id="cn-err" role="alert"></p><button type="submit" class="btn btn-gold btn-block" id="cn-fin">تسليم الإجابات</button></form>';
     m.innerHTML = html; quizMode(true); m.scrollIntoView({ behavior: 'smooth', block: 'start' });
     function prog() { var d = 0; for (var i = 0; i < qs.length; i++) if (root.querySelector('input[name="q' + i + '"]:checked')) d++; $('#cn-pbar').style.width = (d * 100 / qs.length) + '%'; $('#cn-ptxt').textContent = 'سؤال ' + Math.min(d + 1, qs.length) + ' من ' + qs.length; }
@@ -314,7 +334,7 @@
     var rank = (g && g.ok && g.rank) ? '<p class="cn-cheer">أحسنت يا ' + esc(data.name.split(' ')[0]) + '! ترتيبك الآن ' + g.rank + ' من ' + g.entries + '.</p>'
       : '<p class="cn-note">' + (g && g.why === 'already' ? 'سجّلنا مشاركتك هذا الأسبوع بالفعل.' : 'درجتك محفوظة على جهازك وظاهرة هنا، ولوحة الشرف هتتحدث أول ما الاتصال يرجع.') + '</p>';
     $('#cn-main').innerHTML = '<div class="cn-result"><div class="cn-big">' + score + '<small>من ' + total + '</small></div>' + rank +
-      '<p class="cn-note cn-src" dir="auto">المصدر: ' + esc(bank.src).replace(/(https?:\/\/[^\s]+)/g, '<bdi dir="ltr">$1</bdi>') + '</p>' +
+      srcHtml(bank.src) +
       '<a class="btn btn-gold btn-block" target="_blank" rel="noopener" href="' + waLink(line) + '">أرسل نتيجتي للأمين</a></div>';
     $('#cn-main').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }

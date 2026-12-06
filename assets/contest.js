@@ -22,6 +22,14 @@
 
   function nm(s) { s = String(s == null ? '' : s); return /[A-Za-z]/.test(s) && !/[؀-ۿ]/.test(s) ? '<bdi dir="ltr">' + esc(s) + '</bdi>' : esc(s); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  /* every visible string in this file goes through tr()/tf() so the contest follows the
+     chosen language instead of staying Arabic; the Arabic text is the fallback. */
+  function clang() { try { return sessionStorage.getItem('mols.lang') || 'ar'; } catch (e) { return 'ar'; } }
+  function tr(k, fb) {
+    try { var d = window.molsI18n && window.molsI18n.dict && window.molsI18n.dict[clang()]; if (d && d[k]) return d[k]; } catch (e) {}
+    return fb;
+  }
+  function tf(k, fb, v) { return String(tr(k, fb)).replace(/\{(\w+)\}/g, function (m, g) { return v[g] == null ? m : v[g]; }); }
   function ranges(t) {
     return esc(t).replace(/(\d+)\s*-\s*(\d+)/g, '<bdi dir="ltr">$1-$2</bdi>');
   }
@@ -31,7 +39,7 @@
   }
   function srcHtml(src) {
     if (!src) return '';
-    var h = '<div class="cn-srcbox"><span class="cn-srclabel">المصدر:</span><div class="cn-srcbody">';
+    var h = '<div class="cn-srcbox"><span class="cn-srclabel">' + tr('cn_src_label', 'المصدر:') + '</span><div class="cn-srcbody">';
     if (typeof src === 'string') {
       h += '<span class="cn-line cn-ar" dir="rtl">' + esc(src) + '</span>';
     } else {
@@ -40,9 +48,9 @@
       if (src.grade) h += '<span class="cn-line cn-ar" dir="rtl">' + esc(src.grade) + '</span>';
       if (src.term) h += '<span class="cn-line cn-ar" dir="rtl">' + esc(src.term).replace(/(\d{4}\/\d{4})/g, '<bdi dir="ltr">$1</bdi>') + '</span>';
       if (src.lesson) h += '<span class="cn-line cn-la" dir="ltr">' + esc(src.lesson) + '</span>';
-      if (src.pages) h += '<span class="cn-line cn-ar" dir="rtl">الصفحات: ' + ranges(src.pages) + '</span>';
+      if (src.pages) h += '<span class="cn-line cn-ar" dir="auto">' + tr('cn_src_pages', 'الصفحات: ') + ranges(src.pages) + '</span>';
       if (src.url) h += '<a class="cn-line cn-srcurl" dir="ltr" href="' + esc(src.url) + '" target="_blank" rel="noopener">' + esc(fileName(src.url)) + '</a>';
-      if (src.date) h += '<span class="cn-line cn-ar" dir="rtl">قرئت في ' + esc(src.date) + '</span>';
+      if (src.date) h += '<span class="cn-line cn-ar" dir="auto">' + tr('cn_src_read', 'قرئت في ') + esc(src.date) + '</span>';
     }
     return h + '</div></div>';
   }
@@ -54,8 +62,8 @@
   }
   function headText() {
     return track === 'teachers'
-      ? { t: 'المسابقة الأسبوعية للمعلمين', d: 'اختر مادتك من القائمة، ويأتيك اختبار من بنك أسئلتك يتجدد كل أسبوع' }
-      : { t: 'المسابقة الأسبوعية لأحسن قارئ', d: 'جاوب أسئلة قصيرة من منهج صفك — المكتبات ومهارات البحث، أو الرياضيات، أو العلوم حسب صفك' };
+      ? { t: tr('cn_teachers_t', 'المسابقة الأسبوعية للمعلمين'), d: tr('cn_teachers_s', 'اختر مادتك من القائمة، ويأتيك اختبار من بنك أسئلتك يتجدد كل أسبوع') }
+      : { t: tr('cn_students_t', 'المسابقة الأسبوعية لأحسن قارئ'), d: tr('cn_students_d', 'جاوب أسئلة قصيرة من منهج صفك — المكتبات ومهارات البحث، أو الرياضيات، أو العلوم حسب صفك') };
   }
   function head() { var x = headText(); return '<div class="section-head"><h2>' + x.t + '</h2><p>' + esc(x.d) + '</p></div>'; }
   var ttQuiz = false, ttContest = false;
@@ -75,8 +83,8 @@
 
   function renderSoon() {
     root.innerHTML = '<div class="container">' + head() +
-      '<div class="cn-card cn-soon"><span class="cn-badge">قريبًا</span>' +
-      '<p>اقرأ وجاوب أسئلة قصيرة، وأعلى درجة تدخل لوحة الشرف.</p></div></div>';
+      '<div class="cn-card cn-soon"><span class="cn-badge">' + tr('cn_soon', 'قريبًا') + '</span>' +
+      '<p>' + tr('cn_students_s2', 'اقرأ وجاوب أسئلة قصيرة، وأعلى درجة تدخل لوحة الشرف.') + '</p></div></div>';
   }
 
   function renderBoard(b) {
@@ -85,7 +93,7 @@
       list = (list || []).filter(function (e) { return hide.indexOf(e.id) < 0; });
       if (!list.length) return '';
       return '<ol class="cn-list">' + list.slice(0, 5).map(function (e, i) {
-        return '<li><span class="cn-rk">' + (i + 1) + '</span><span class="cn-nm">' + esc(e.n) + '<small>' + esc(e.c) + '</small></span><span class="cn-sc">' + e.s + '<small>من ' + e.t + '</small></span></li>';
+        return '<li><span class="cn-rk">' + (i + 1) + '</span><span class="cn-nm">' + esc(e.n) + '<small>' + esc(e.c) + '</small></span><span class="cn-sc">' + e.s + '<small>' + tf('cn_out_of', 'من {n}', { n: e.t }) + '</small></span></li>';
       }).join('') + '</ol>';
     }
     var cur = rows(b && b.current);
@@ -95,9 +103,9 @@
     var wv = WK[lg] || WK.ar;
     var w = b && b.week ? '<p class="cn-week">' + wv[0] + dmy(b.week.start) + wv[1] + dmy(b.week.end) + wv[2] + '</p>' : '';
     var out = w;
-    out += cur ? '<h3 class="cn-h">المتصدرون هذا الأسبوع</h3>' + cur : '<p class="cn-empty">لا توجد نتائج بعد هذا الأسبوع. كن أول المشاركين!</p>';
-    if (last) out += '<h3 class="cn-h">أبطال الأسبوع الماضي</h3>' + last;
-    if (cur || last) out += '<p class="cn-note cn-board-line"><b>المشاركة اختيارية:</b> يُعرض اسم الطالب وفصله بعد المشاركة، ويُحذفان بطلب ولي الأمر في أي وقت.</p>';
+    out += cur ? '<h3 class="cn-h">' + tr('cn_top_week', 'المتصدرون هذا الأسبوع') + '</h3>' + cur : '<p class="cn-empty">' + tr('cn_empty', 'لا توجد نتائج بعد هذا الأسبوع. كن أول المشاركين!') + '</p>';
+    if (last) out += '<h3 class="cn-h">' + tr('cn_last_week', 'أبطال الأسبوع الماضي') + '</h3>' + last;
+    if (cur || last) out += '<p class="cn-note cn-board-line"><b>' + tr('cn_opt_head', 'المشاركة اختيارية:') + '</b> ' + tr('cn_opt_body', 'يُعرض اسم الطالب وفصله بعد المشاركة، ويُحذفان بطلب ولي الأمر في أي وقت.') + '</p>';
     return out;
   }
 
@@ -115,29 +123,29 @@
   }
   function tabsHtml() {
     if (!cfg.teachers) return '';
-    return '<div class="cn-tabs" role="tablist"><button type="button" role="tab" data-t="students" aria-selected="' + (track === 'students') + '">الطلاب</button><button type="button" role="tab" data-t="teachers" aria-selected="' + (track === 'teachers') + '">المعلمون</button></div>';
+    return '<div class="cn-tabs" role="tablist"><button type="button" role="tab" data-t="students" aria-selected="' + (track === 'students') + '">' + tr('cn_tab_students', 'الطلاب') + '</button><button type="button" role="tab" data-t="teachers" aria-selected="' + (track === 'teachers') + '">' + tr('cn_tab_teachers', 'المعلمون') + '</button></div>';
   }
 
   function cfgSC() { return (window.SITE && window.SITE.config) || window.SCHOOL_CONFIG || {}; }
-  function gradeOpts() { return '<option value="">اختر الصف</option>' + ((cfgSC().contestClasses || cfgSC().classes) || []).map(function (c) { return '<option>' + esc(c) + '</option>'; }).join(''); }
+  function gradeOpts() { return '<option value="">' + tr('cn_pick_grade', 'اختر الصف') + '</option>' + ((cfgSC().contestClasses || cfgSC().classes) || []).map(function (c) { return '<option>' + esc(c) + '</option>'; }).join(''); }
   function subjectOpts() {
-    var list = [['math', 'Math'], ['science', 'Science'], ['german', 'German'], ['french', 'French'], ['english', 'English'], ['arabic', 'العربية'], ['social', 'الدراسات الاجتماعية'], ['religion', 'التربية الدينية'], ['ict', 'الحاسب الآلي'], ['art', 'التربية الفنية'], ['sport', 'التربية الرياضية']];
-    var opt = { ar: 'اختياري', en: 'optional', fr: 'facultatif', de: 'optional', es: 'opcional' }[(document.documentElement.lang || 'ar')] || 'اختياري';
-    return '<option value="">اختر المادة</option>' + list.map(function (s) { return '<option value="' + s[0] + '">' + s[1] + (s[0] === 'arabic' ? ' (' + opt + ')' : '') + '</option>'; }).join('');
+    var list = [['math', 'Math'], ['science', 'Science'], ['german', 'German'], ['french', 'French'], ['english', 'English'], ['arabic', tr('cn_subj_arabic', 'العربية')], ['social', tr('cn_subj_social', 'الدراسات الاجتماعية')], ['religion', tr('cn_subj_religion', 'التربية الدينية')], ['ict', tr('cn_subj_ict', 'الحاسب الآلي')], ['art', tr('cn_subj_art', 'التربية الفنية')], ['sport', tr('cn_subj_sport', 'التربية الرياضية')]];
+    var opt = tr('cn_optional', 'اختياري');
+    return '<option value="">' + tr('cn_pick_subject', 'اختر المادة') + '</option>' + list.map(function (s) { return '<option value="' + s[0] + '">' + s[1] + (s[0] === 'arabic' ? ' (' + opt + ')' : '') + '</option>'; }).join('');
   }
-  function secOpts() { var a = cfgSC().sections && cfgSC().sections.length ? cfgSC().sections : ['1', '2']; return '<option value="">اختر الفصل</option>' + a.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join(''); }
+  function secOpts() { var a = cfgSC().sections && cfgSC().sections.length ? cfgSC().sections : ['1', '2']; return '<option value="">' + tr('cn_pick_section', 'اختر الفصل') + '</option>' + a.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join(''); }
   function showForm(err) {
     quizMode(false);
     var m = $('#cn-main'); var T = track === 'teachers';
-    m.innerHTML = '<h3 class="cn-h">المشاركة في المسابقة</h3>' +
+    m.innerHTML = '<h3 class="cn-h">' + tr('cn_join', 'المشاركة في المسابقة') + '</h3>' +
       '<form id="cn-form" novalidate>' +
-      '<label>الاسم كما سيظهر في لوحة الشرف <b class="cn-req" aria-hidden="true">*</b><input type="text" id="cn-name" maxlength="40" autocomplete="name" required></label>' +
-      (T ? '<label>المادة <b class="cn-req" aria-hidden="true">*</b><select id="cn-subject" required>' + subjectOpts() + '</select></label>' : '<label>الصف <b class="cn-req" aria-hidden="true">*</b><select id="cn-grade" required>' + gradeOpts() + '</select></label><label>الفصل <b class="cn-req" aria-hidden="true">*</b><select id="cn-section" required>' + secOpts() + '</select></label>') +
-      (T ? '<p class="cn-note">الأسئلة في المادة التي تختارها، تختلف من مشارك لآخر وتتجدد كل أسبوع.</p>' : '<p class="cn-note" id="cn-cur-note" hidden></p>') +
-      '<p class="cn-note" id="cn-data-line">' + (T ? 'المحفوظ: الاسم والمادة فقط، ويُحذفان بعد إعلان النتيجة بأسبوع على الأكثر.' : 'المحفوظ: اسم الطالب وفصله فقط، ويُحذفان بعد إعلان النتيجة بأسبوع على الأكثر.') + '</p>' +
-      (T ? '' : '<p class="cn-note"><b>للعلم:</b> المشاركة اختيارية، وولي الأمر يقدر يطلب حذف الاسم في أي وقت.</p>') +
+      '<label>' + tr('cn_name_lbl', 'الاسم كما سيظهر في لوحة الشرف') + ' <b class="cn-req" aria-hidden="true">*</b><input type="text" id="cn-name" maxlength="40" autocomplete="name" required></label>' +
+      (T ? '<label>' + tr('cn_subject_lbl', 'المادة') + ' <b class="cn-req" aria-hidden="true">*</b><select id="cn-subject" required>' + subjectOpts() + '</select></label>' : '<label>' + tr('cn_grade_lbl', 'الصف') + ' <b class="cn-req" aria-hidden="true">*</b><select id="cn-grade" required>' + gradeOpts() + '</select></label><label>' + tr('cn_section_lbl', 'الفصل') + ' <b class="cn-req" aria-hidden="true">*</b><select id="cn-section" required>' + secOpts() + '</select></label>') +
+      (T ? '<p class="cn-note">' + tr('cn_note_teachers_short', 'الأسئلة في المادة التي تختارها، تختلف من مشارك لآخر وتتجدد كل أسبوع.') + '</p>' : '<p class="cn-note" id="cn-cur-note" hidden></p>') +
+      '<p class="cn-note" id="cn-data-line">' + (T ? tr('cn_data_teachers', 'المحفوظ: الاسم والمادة فقط، ويُحذفان بعد إعلان النتيجة بأسبوع على الأكثر.') : tr('cn_data_students', 'المحفوظ: اسم الطالب وفصله فقط، ويُحذفان بعد إعلان النتيجة بأسبوع على الأكثر.')) + '</p>' +
+      (T ? '' : '<p class="cn-note"><b>' + tr('cn_fyi', 'للعلم:') + '</b> ' + tr('cn_fyi_body', 'المشاركة اختيارية، وولي الأمر يقدر يطلب حذف الاسم في أي وقت.') + '</p>') +
       '<p class="cn-err" id="cn-err" role="alert">' + esc(err || '') + '</p>' +
-      '<button type="submit" class="btn btn-gold btn-block" id="cn-go">ابدأ الاختبار</button></form>';
+      '<button type="submit" class="btn btn-gold btn-block" id="cn-go">' + tr('cn_start_quiz', 'ابدأ الاختبار') + '</button></form>';
     var n = 1;
     if (!T) {
       var gsel = $('#cn-grade');
@@ -152,8 +160,8 @@
           if (go) go.disabled = picked && !on;
           if (nt) {
             nt.hidden = !picked;
-            nt.textContent = on ? ((bank.subjects && bank.subjects.length > 1) ? 'الأسئلة من منهج «' + bank.name + '»، وتختار المادة بعد كده.' : 'الأسئلة من منهج «' + bank.name + '» في ' + (bank.subjects && bank.subjects[0] ? bank.subjects[0].name : 'التربية المكتبية') + '.')
-              : (picked ? 'أسئلة «' + gsel.value + '» لسه بتتجهز وهتنزل قريبًا. اختار صفًا تاني أو استنى شوية.' : '');
+            nt.textContent = on ? ((bank.subjects && bank.subjects.length > 1) ? tf('cn_cur_note_multi', 'الأسئلة من منهج «{b}»، وتختار المادة بعد كده.', { b: bank.name }) : tf('cn_cur_note_one', 'الأسئلة من منهج «{b}» في {s}.', { b: bank.name, s: (bank.subjects && bank.subjects[0] ? bank.subjects[0].name : tr('cn_lib_subject', 'التربية المكتبية')) }))
+              : (picked ? tf('cn_cur_pending', 'أسئلة «{g}» لسه بتتجهز وهتنزل قريبًا. اختار صفًا تاني أو استنى شوية.', { g: gsel.value }) : '');
           }
         }).catch(function () {});
       };
@@ -163,25 +171,25 @@
       ev.preventDefault();
       var books = [].slice.call(root.querySelectorAll('.cn-book')).map(function (r) { return { t: $('.cn-bt', r).value.trim(), a: $('.cn-ba', r).value.trim() }; }).filter(function (x) { return x.t; });
       var subjSel = T ? $('#cn-subject') : null;
-      var subjLabel = subjSel && subjSel.value ? subjSel.options[subjSel.selectedIndex].text.replace(' (اختياري)', '') : '';
+      var subjLabel = subjSel && subjSel.value ? subjSel.options[subjSel.selectedIndex].text.replace(' (' + tr('cn_optional', 'اختياري') + ')', '') : '';
       var data = { op: 'quiz', name: $('#cn-name').value.trim(), subject: subjSel ? subjSel.value : '', klass: T ? subjLabel : ($('#cn-grade').value && $('#cn-section').value ? $('#cn-grade').value + ' - ' + $('#cn-section').value : ''), books: books };
       var cid = T ? '' : curIdOf($('#cn-grade').value);
       var cbk = (CUR && cid && CUR[cid]) ? CUR[cid] : null;
       var e = '';
-      if (data.name.length < 3) e = 'اكتب اسمك كاملًا.';
-      else if (T && !data.subject) e = 'اختر المادة.';
-      else if (!data.klass && !T) e = 'اختر الصف والفصل.';
-      else if (!cbk && !T) e = 'أسئلة صفك لسه بتتجهز وهتنزل قريبًا. اختار صفًا تاني أو استنى شوية.';
+      if (data.name.length < 3) e = tr('cn_err_name', 'اكتب اسمك كاملًا.');
+      else if (T && !data.subject) e = tr('cn_err_subject', 'اختر المادة.');
+      else if (!data.klass && !T) e = tr('cn_err_class', 'اختر الصف والفصل.');
+      else if (!cbk && !T) e = tr('cn_err_grade_pending', 'أسئلة صفك لسه بتتجهز وهتنزل قريبًا. اختار صفًا تاني أو استنى شوية.');
       if (e) { $('#cn-err').textContent = e; return; }
-      var btn = $('#cn-go'); btn.disabled = true; btn.textContent = 'جارٍ تجهيز الأسئلة… قد يستغرق دقيقة';
+      var btn = $('#cn-go'); btn.disabled = true; btn.textContent = tr('cn_working', 'جارٍ تجهيز الأسئلة… قد يستغرق دقيقة');
       if (T) data.books = [];
       function workerQuiz() {
       api(data).then(function (r) {
         if (r.ok) return startQuiz(data, r);
-        var msg = r.why === 'band' ? 'الكتب اللي كتبتها لمستوى أعلى من صفك. اختار كتابًا مناسبًا لمستواك، ولو مش عارف اسأل أمين المكتبة.' : r.why === 'already' ? 'سجّلنا مشاركتك هذا الأسبوع بالفعل. تعود فرصتك السبت القادم.' :
-          (r.why === 'ip' || r.why === 'cap') ? 'عدد المحاولات اليوم كبير. جرّب غدًا من فضلك.' : (r.why === 'busy' ? 'تجهيز الأسئلة مزدحم الآن. جرّب بعد دقائق، وإن استمر فجرّب غدًا. لم تُحتسب محاولتك.' : 'تعذّر تجهيز الأسئلة الآن. جرّب بعد قليل.');
+        var msg = r.why === 'band' ? tr('cn_err_band', 'الكتب اللي كتبتها لمستوى أعلى من صفك. اختار كتابًا مناسبًا لمستواك، ولو مش عارف اسأل أمين المكتبة.') : r.why === 'already' ? tr('cn_already', 'سجّلنا مشاركتك هذا الأسبوع بالفعل. تعود فرصتك السبت القادم.') :
+          (r.why === 'ip' || r.why === 'cap') ? tr('cn_daily', 'عدد المحاولات اليوم كبير. جرّب غدًا من فضلك.') : (r.why === 'busy' ? tr('cn_busy', 'تجهيز الأسئلة مزدحم الآن. جرّب بعد دقائق، وإن استمر فجرّب غدًا. لم تُحتسب محاولتك.') : tr('cn_fail', 'تعذّر تجهيز الأسئلة الآن. جرّب بعد قليل.'));
         showForm(msg);
-      }).catch(function () { showForm('لا يوجد اتصال بالإنترنت. جرّب مرة أخرى.'); });
+      }).catch(function () { showForm(tr('cn_offline', 'لا يوجد اتصال بالإنترنت. جرّب مرة أخرى.')); });
       }
       if (T) { workerQuiz(); return; }
       if (cbk) { if (cbk.subjects && cbk.subjects.length > 1) { chooseSubject(data, cbk); return; } startCurQuiz(data, (cbk.subjects && cbk.subjects[0]) || cbk); return; }
@@ -191,7 +199,7 @@
           var bnd = bandOf(books[i].t, bands);
           if (bnd !== null && bnd > lvB) { bad = books[i].t; break; }
         }
-        if (bad) { btn.disabled = false; btn.textContent = 'ابدأ الاختبار'; $('#cn-err').textContent = 'كتاب «' + bad + '» لمستوى أعلى من صفك. اختار كتابًا مناسبًا لمستواك، ولو مش عارف أي كتاب يناسبك اسأل أمين المكتبة.'; return; }
+        if (bad) { btn.disabled = false; btn.textContent = tr('cn_start_quiz', 'ابدأ الاختبار'); $('#cn-err').textContent = tf('cn_err_band_book', 'كتاب «{b}» لمستوى أعلى من صفك. اختار كتابًا مناسبًا لمستواك، ولو مش عارف أي كتاب يناسبك اسأل أمين المكتبة.', { b: bad }); return; }
         loadBanks().then(function (bk) {
           var st = staticQuiz(bk, data, books);
           if (st) { startQuiz(data, st); return; }
@@ -291,9 +299,9 @@
 
   function chooseSubject(data, grade) {
     var subs = grade.subjects || [], m = $('#cn-main');
-    m.innerHTML = '<h3 class="cn-h">اختر المادة</h3><p class="cn-note">مسابقة ' + esc(grade.name) + ' — كل مادة أسئلتها من كتابها الرسمي.</p>' +
+    m.innerHTML = '<h3 class="cn-h">' + tr('cn_pick_subject', 'اختر المادة') + '</h3><p class="cn-note">' + tf('cn_cur_head', 'مسابقة {g} — كل مادة أسئلتها من كتابها الرسمي.', { g: esc(grade.name) }) + '</p>' +
       subs.map(function (s, i) { return '<button type="button" class="btn btn-outline btn-block cn-subj" data-i="' + i + '" style="margin-bottom:10px">' + nm(s.name) + '</button>'; }).join('') +
-      '<button type="button" class="btn btn-outline cn-add" id="cn-back2">رجوع</button>';
+      '<button type="button" class="btn btn-outline cn-add" id="cn-back2">' + tr('cn_back', 'رجوع') + '</button>';
     quizMode(false);
     m.scrollIntoView({ behavior: 'smooth', block: 'start' });
     [].forEach.call(m.querySelectorAll('.cn-subj'), function (bt) {
@@ -306,25 +314,25 @@
     var seed = seedOf(data.name + '|' + data.klass + '|' + bank.name);
     var qs = shuffleQs(pickN(bank.qs, Math.min(5, bank.qs.length), seed), seed);
     var m = $('#cn-main');
-    var html = '<h3 class="cn-h">مسابقة ' + nm(bank.name) + '</h3>' +
+    var html = '<h3 class="cn-h">' + tf('cn_cur_quiz_t', 'مسابقة {b}', { b: nm(bank.name) }) + '</h3>' +
       '<div class="cn-prog" aria-live="polite"><div class="cn-prog-bar"><i id="cn-pbar"></i></div><span id="cn-ptxt"></span></div>' +
-      '<p class="cn-note">الأسئلة من منهج «' + nm(bank.name) + '». محاولة واحدة أسبوعيًا لكل مشارك.</p><form id="cn-quiz">';
+      '<p class="cn-note">' + tf('cn_cur_quiz_note', 'الأسئلة من منهج «{b}». محاولة واحدة أسبوعيًا لكل مشارك.', { b: nm(bank.name) }) + '</p><form id="cn-quiz">';
     qs.forEach(function (q, qn) {
       html += '<div class="cn-q"><p dir="auto">' + (qn + 1) + '. ' + esc(q.q) + '</p>';
       q.o.forEach(function (o, k) { html += '<label class="cn-opt"><input type="radio" name="q' + qn + '" value="' + k + '"><span dir="auto">' + esc(o) + '</span></label>'; });
       html += '</div>';
     });
     html += srcHtml(bank.src);
-    html += '<p class="cn-err" id="cn-err" role="alert"></p><button type="submit" class="btn btn-gold btn-block" id="cn-fin">تسليم الإجابات</button></form>';
+    html += '<p class="cn-err" id="cn-err" role="alert"></p><button type="submit" class="btn btn-gold btn-block" id="cn-fin">' + tr('cn_submit', 'تسليم الإجابات') + '</button></form>';
     m.innerHTML = html; quizMode(true); m.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    function prog() { var d = 0; for (var i = 0; i < qs.length; i++) if (root.querySelector('input[name="q' + i + '"]:checked')) d++; $('#cn-pbar').style.width = (d * 100 / qs.length) + '%'; $('#cn-ptxt').textContent = 'سؤال ' + Math.min(d + 1, qs.length) + ' من ' + qs.length; }
+    function prog() { var d = 0; for (var i = 0; i < qs.length; i++) if (root.querySelector('input[name="q' + i + '"]:checked')) d++; $('#cn-pbar').style.width = (d * 100 / qs.length) + '%'; $('#cn-ptxt').textContent = tf('cn_prog', 'سؤال {a} من {b}', { a: Math.min(d + 1, qs.length), b: qs.length }); }
     $('#cn-quiz').addEventListener('change', prog); prog();
     $('#cn-quiz').addEventListener('submit', function (ev) {
       ev.preventDefault();
       var ans = [];
-      for (var i = 0; i < qs.length; i++) { var c = root.querySelector('input[name="q' + i + '"]:checked'); if (!c) { $('#cn-err').textContent = 'جاوب كل الأسئلة قبل التسليم (ناقص سؤال ' + (i + 1) + ').'; return; } ans.push(+c.value); }
+      for (var i = 0; i < qs.length; i++) { var c = root.querySelector('input[name="q' + i + '"]:checked'); if (!c) { $('#cn-err').textContent = tf('cn_err_missing', 'جاوب كل الأسئلة قبل التسليم (ناقص سؤال {n}).', { n: i + 1 }); return; } ans.push(+c.value); }
       var score = 0; qs.forEach(function (q, i) { if (ans[i] === q.a) score++; });
-      var b = $('#cn-fin'); b.disabled = true; b.textContent = 'جارٍ التسليم…';
+      var b = $('#cn-fin'); b.disabled = true; b.textContent = tr('cn_submitting', 'جارٍ التسليم…');
       try { localStorage.setItem('mols:last', JSON.stringify({ n: data.name, k: data.klass, s: bank.name, sc: score, t: qs.length, ts: Date.now() })); } catch (e) {}
       api({ op: 'boardsub', name: data.name, klass: data.klass, subject: bank.name, score: score, total: qs.length }).then(function (g) {
         showCurResult(data, bank, score, qs.length, g);
@@ -336,11 +344,11 @@
   function showCurResult(data, bank, score, total, g) {
     quizMode(false);
     var line = 'نتيجتي في المسابقة الأسبوعية - ' + school() + '\nالاسم: ' + data.name + '\nالصف: ' + data.klass + '\nالمسابقة: منهج ' + bank.name + '\nالنتيجة: ' + score + ' من ' + total;
-    var rank = (g && g.ok && g.rank) ? '<p class="cn-cheer">أحسنت يا ' + esc(data.name.split(' ')[0]) + '! ترتيبك الآن ' + g.rank + ' من ' + g.entries + '.</p>'
-      : '<p class="cn-note">' + (g && g.why === 'already' ? 'سجّلنا مشاركتك هذا الأسبوع بالفعل.' : 'درجتك محفوظة على جهازك وظاهرة هنا، ولوحة الشرف هتتحدث أول ما الاتصال يرجع.') + '</p>';
-    $('#cn-main').innerHTML = '<div class="cn-result"><div class="cn-big">' + score + '<small>من ' + total + '</small></div>' + rank +
+    var rank = (g && g.ok && g.rank) ? '<p class="cn-cheer">' + tf('cn_cheer', 'أحسنت يا {n}! ترتيبك الآن {r} من {e}.', { n: esc(data.name.split(' ')[0]), r: g.rank, e: g.entries }) + '</p>'
+      : '<p class="cn-note">' + (g && g.why === 'already' ? tr('cn_already_short', 'سجّلنا مشاركتك هذا الأسبوع بالفعل.') : tr('cn_offline_grade', 'درجتك محفوظة على جهازك وظاهرة هنا، ولوحة الشرف هتتحدث أول ما الاتصال يرجع.')) + '</p>';
+    $('#cn-main').innerHTML = '<div class="cn-result"><div class="cn-big">' + score + '<small>' + tf('cn_out_of', 'من {n}', { n: total }) + '</small></div>' + rank +
       srcHtml(bank.src) +
-      '<a class="btn btn-gold btn-block" target="_blank" rel="noopener" href="' + waLink(line) + '">أرسل نتيجتي للأمين</a></div>';
+      '<a class="btn btn-gold btn-block" target="_blank" rel="noopener" href="' + waLink(line) + '">' + tr('cn_send_wa', 'أرسل نتيجتي للأمين') + '</a></div>';
     $('#cn-main').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
@@ -352,11 +360,11 @@
     var quizzes = r.items.filter(function (x) { return x.status === 'quiz'; });
     function revBlock() {
       if (!reviews.length) return '';
-      return '<div class="cn-review"><b>كتب لم نحتسبها:</b><ul>' + reviews.map(function (x) { return '<li>' + esc(x.title) + '</li>'; }).join('') +
-        '</ul><p>لم نجد لهذه الكتب مصدرًا موثوقًا نبني عليه أسئلة صحيحة، ولن نضع أسئلة بالتخمين، فتم تجاوزها تلقائيًا ولا تدخل في درجتك. جرّب كتابة العنوان كما هو معروف (مثال: «الأيام» وليس «كتاب الأيام»).</p></div>';
+      return '<div class="cn-review"><b>' + tr('cn_review_head', 'كتب لم نحتسبها:') + '</b><ul>' + reviews.map(function (x) { return '<li>' + esc(x.title) + '</li>'; }).join('') +
+        '</ul><p>' + tr('cn_review_body', 'لم نجد لهذه الكتب مصدرًا موثوقًا نبني عليه أسئلة صحيحة، ولن نضع أسئلة بالتخمين، فتم تجاوزها تلقائيًا ولا تدخل في درجتك. جرّب كتابة العنوان كما هو معروف (مثال: «الأيام» وليس «كتاب الأيام»).') + '</p></div>';
     }
     if (!quizzes.length) {
-      m.innerHTML = '<h3 class="cn-h">لم نجد أسئلة لكتبك</h3>' + revBlock() + '<button type="button" class="btn btn-outline cn-add" id="cn-back">رجوع</button>';
+      m.innerHTML = '<h3 class="cn-h">' + tr('cn_notfound', 'لم نجد أسئلة لكتبك') + '</h3>' + revBlock() + '<button type="button" class="btn btn-outline cn-add" id="cn-back">' + tr('cn_back', 'رجوع') + '</button>';
       $('#cn-back').addEventListener('click', function () { showForm(); });
       return;
     }
@@ -364,10 +372,10 @@
     var QH = { ar:['الاختبار','مادة'], en:['The quiz','Subject'], fr:['Le test','Matière'], de:['Das Quiz','Fach'], es:['El test','Materia'] };
     var qh = QH[QLG] || QH.ar;
     var subjTxt = (r && r.subject) ? ' — ' + qh[1] + ' ' + nm(r.subject) : '';
-    var html = '<h3 class="cn-h">' + qh[0] + subjTxt + '</h3><div class="cn-prog" aria-live="polite"><div class="cn-prog-bar"><i id="cn-pbar"></i></div><span id="cn-ptxt"></span></div><p class="cn-note">اختر إجابة واحدة لكل سؤال. محاولة واحدة أسبوعيًا لكل مشارك، ولا يمكن إعادة الاختبار قبل السبت القادم.</p><form id="cn-quiz">';
+    var html = '<h3 class="cn-h">' + qh[0] + subjTxt + '</h3><div class="cn-prog" aria-live="polite"><div class="cn-prog-bar"><i id="cn-pbar"></i></div><span id="cn-ptxt"></span></div><p class="cn-note">' + tr('cn_quiz_note', 'اختر إجابة واحدة لكل سؤال. محاولة واحدة أسبوعيًا لكل مشارك، ولا يمكن إعادة الاختبار قبل السبت القادم.') + '</p><form id="cn-quiz">';
     var qn = 0;
     quizzes.forEach(function (it) {
-      html += '<fieldset class="cn-fs"><legend dir="auto">' + esc(it.title) + '</legend>' + (it.src ? '<p class="cn-src">المصدر: مقالة ويكيبيديا («' + esc(it.src) + '»)</p>' : '');
+      html += '<fieldset class="cn-fs"><legend dir="auto">' + esc(it.title) + '</legend>' + (it.src ? '<p class="cn-src">' + tf('cn_wiki_src', 'المصدر: مقالة ويكيبيديا («{s}»)', { s: esc(it.src) }) + '</p>' : '');
       it.questions.forEach(function (q) {
         html += '<div class="cn-q"><p dir="auto">' + (qn + 1) + '. ' + esc(q.q) + '</p>';
         q.o.forEach(function (o, k) { html += '<label class="cn-opt"><input type="radio" name="q' + qn + '" value="' + k + '"><span dir="auto">' + esc(o) + '</span></label>'; });
@@ -375,17 +383,17 @@
       });
       html += '</fieldset>';
     });
-    html += revBlock() + '<p class="cn-err" id="cn-err" role="alert"></p><button type="submit" class="btn btn-gold btn-block" id="cn-fin">تسليم الإجابات</button></form>';
+    html += revBlock() + '<p class="cn-err" id="cn-err" role="alert"></p><button type="submit" class="btn btn-gold btn-block" id="cn-fin">' + tr('cn_submit', 'تسليم الإجابات') + '</button></form>';
     m.innerHTML = html;
     quizMode(true);
     m.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    function prog() { var d = 0; for (var i = 0; i < qn; i++) if (root.querySelector('input[name="q' + i + '"]:checked')) d++; $('#cn-pbar').style.width = (qn ? d * 100 / qn : 0) + '%'; $('#cn-ptxt').textContent = 'سؤال ' + Math.min(d + 1, qn) + ' من ' + qn; }
+    function prog() { var d = 0; for (var i = 0; i < qn; i++) if (root.querySelector('input[name="q' + i + '"]:checked')) d++; $('#cn-pbar').style.width = (qn ? d * 100 / qn : 0) + '%'; $('#cn-ptxt').textContent = tf('cn_prog', 'سؤال {a} من {b}', { a: Math.min(d + 1, qn), b: qn }); }
     $('#cn-quiz').addEventListener('change', prog); prog();
     $('#cn-quiz').addEventListener('submit', function (ev) {
       ev.preventDefault();
       var ans = [];
-      for (var i = 0; i < qn; i++) { var c = root.querySelector('input[name="q' + i + '"]:checked'); if (!c) { $('#cn-err').textContent = 'جاوب كل الأسئلة قبل التسليم (ناقص سؤال ' + (i + 1) + ').'; return; } ans.push(+c.value); }
-      var b = $('#cn-fin'); b.disabled = true; b.textContent = 'جارٍ التصحيح…';
+      for (var i = 0; i < qn; i++) { var c = root.querySelector('input[name="q' + i + '"]:checked'); if (!c) { $('#cn-err').textContent = tf('cn_err_missing', 'جاوب كل الأسئلة قبل التسليم (ناقص سؤال {n}).', { n: i + 1 }); return; } ans.push(+c.value); }
+      var b = $('#cn-fin'); b.disabled = true; b.textContent = tr('cn_marking', 'جارٍ التصحيح…');
       var payload = r.static
         ? { op: 'gradesub', name: data.name, klass: data.klass, phone: '', lv: r.lv, week: r.week,
             items: r.items.map(function (it, bi) {
@@ -394,10 +402,10 @@
             }) }
         : { op: 'grade', token: r.token, answers: ans };
       api(payload).then(function (g) {
-        if (!g.ok) { $('#cn-err').textContent = g.why === 'expired' ? 'انتهت مهلة الاختبار (ساعة واحدة)، وسُجّلت مشاركتك لهذا الأسبوع فلا يمكن إعادة الاختبار قبل السبت القادم. تواصل مع أمين المكتبة إن احتجت مساعدة.' : 'تعذّر التصحيح. حاول مرة أخرى.'; b.disabled = false; b.textContent = 'تسليم الإجابات'; return; }
+        if (!g.ok) { $('#cn-err').textContent = g.why === 'expired' ? tr('cn_expired', 'انتهت مهلة الاختبار (ساعة واحدة)، وسُجّلت مشاركتك لهذا الأسبوع فلا يمكن إعادة الاختبار قبل السبت القادم. تواصل مع أمين المكتبة إن احتجت مساعدة.') : tr('cn_gradefail', 'تعذّر التصحيح. حاول مرة أخرى.'); b.disabled = false; b.textContent = tr('cn_submit', 'تسليم الإجابات'); return; }
         showResult(data, r, g, ans, reviews);
         api({ op: 'board' }).then(function (bb) { if (bb && bb.week) $('#cn-board').innerHTML = renderBoard(bb); }).catch(function () {});
-      }).catch(function () { $('#cn-err').textContent = 'لا يوجد اتصال. حاول مرة أخرى.'; b.disabled = false; b.textContent = 'تسليم الإجابات'; });
+      }).catch(function () { $('#cn-err').textContent = tr('cn_offline2', 'لا يوجد اتصال. حاول مرة أخرى.'); b.disabled = false; b.textContent = tr('cn_submit', 'تسليم الإجابات'); });
     });
   }
 
@@ -405,10 +413,10 @@
     quizMode(false);
     var books = r.items.map(function (x) { return x.title; }); var TT = track === 'teachers';
     var t = (TT ? 'نتيجتي في مسابقة المعلمين - ' : 'نتيجتي في المسابقة الأسبوعية - ') + school() + '\nالاسم: ' + data.name + '\n' + (TT ? 'المادة: ' + (data.klass || '-') : 'الصف: ' + data.klass) + '\n' + '\n' + (TT ? 'المحاور: ' : 'الكتب: ') + books.join('، ') + '\nالنتيجة: ' + g.score + ' من ' + g.total;
-    $('#cn-main').innerHTML = '<div class="cn-result"><div class="cn-big">' + g.score + '<small>من ' + g.total + '</small></div>' +
-      '<p class="cn-cheer">أحسنت يا ' + esc(data.name.split(' ')[0]) + '! ترتيبك الآن ' + g.rank + ' من ' + g.entries + '.</p>' +
-      '<p class="cn-note">لتأكيد مشاركتك أرسل نتيجتك للأمين عبر واتساب ليتواصل معك إن فزت.</p>' +
-      '<a class="btn btn-gold btn-block" target="_blank" rel="noopener" href="' + waLink(t) + '">أرسل نتيجتي للأمين</a></div>';
+    $('#cn-main').innerHTML = '<div class="cn-result"><div class="cn-big">' + g.score + '<small>' + tf('cn_out_of', 'من {n}', { n: g.total }) + '</small></div>' +
+      '<p class="cn-cheer">' + tf('cn_cheer', 'أحسنت يا {n}! ترتيبك الآن {r} من {e}.', { n: esc(data.name.split(' ')[0]), r: g.rank, e: g.entries }) + '</p>' +
+      '<p class="cn-note">' + tr('cn_result_note', 'لتأكيد مشاركتك أرسل نتيجتك للأمين عبر واتساب ليتواصل معك إن فزت.') + '</p>' +
+      '<a class="btn btn-gold btn-block" target="_blank" rel="noopener" href="' + waLink(t) + '">' + tr('cn_send_wa', 'أرسل نتيجتي للأمين') + '</a></div>';
     $('#cn-main').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
@@ -430,7 +438,7 @@
     var a = document.querySelector('.cn-cta');
     if (!a) { a = document.createElement('a'); a.className = 'cn-cta'; a.href = '#contest'; host.appendChild(a); }
     a.classList.toggle('cn-cta-soon', !open);
-    a.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M10 17h4"/></svg><span>' + (open ? 'شارك في مسابقة القراءة' : 'مسابقة القراءة تبدأ قريبًا') + '</span>';
+    a.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M10 17h4"/></svg><span>' + (open ? tr('cta_contest', 'شارك في مسابقة القراءة') : tr('cn_cta_soon', 'مسابقة القراءة تبدأ قريبًا')) + '</span>';
   }
   init();
 })();

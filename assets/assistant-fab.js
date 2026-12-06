@@ -41,8 +41,10 @@
     '.mols-fab:active{transform:scale(.97)}',
     '.mols-fab.is-lifted{bottom:82px}',
     '.mols-fab[hidden]{display:none}',
-    'body{padding-bottom:96px}',
-    '.site-footer{padding-bottom:calc(36px + 72px)}',
+    '.mols-fab.is-away{opacity:0;pointer-events:none;transform:scale(.9)}',
+    '@media (prefers-reduced-motion:no-preference){.mols-fab{transition:bottom .18s ease,transform .12s ease,opacity .15s ease}}',
+    'body{padding-bottom:132px}',
+    '.site-footer{padding-bottom:calc(36px + 96px)}',
     '@keyframes mols-fab-in{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:scale(1)}}',
     '@keyframes mols-fab-pulse{0%{box-shadow:0 10px 24px rgba(10,26,60,.35),0 0 0 0 rgba(30,102,245,.42)}70%{box-shadow:0 10px 24px rgba(10,26,60,.35),0 0 0 14px rgba(30,102,245,0)}100%{box-shadow:0 10px 24px rgba(10,26,60,.35),0 0 0 0 rgba(30,102,245,0)}}',
     '@media (prefers-reduced-motion:no-preference){.mols-fab{transition:bottom .18s ease,transform .12s ease;animation:mols-fab-in .26s ease-out both}.mols-fab.is-pulse{animation:mols-fab-in .26s ease-out both,mols-fab-pulse 1.4s ease-out .3s 1}}'
@@ -140,6 +142,16 @@
       lift();
       if (window.MutationObserver) new MutationObserver(lift).observe(top, { attributes: true, attributeFilter: ['hidden'] });
     }
+
+    /* it is redundant while the assistant itself is on screen */
+    ['ai', 'ai-panel'].forEach(function (id) {
+      var sec = document.getElementById(id);
+      if (sec && window.IntersectionObserver) {
+        new IntersectionObserver(function (rows) {
+          rows.forEach(function (r) { a.classList.toggle('is-away', r.isIntersecting); });
+        }, { threshold: 0.12 }).observe(sec);
+      }
+    });
 
     /* stay out of the contest panel */
     var contest = document.getElementById('contest');

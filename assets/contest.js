@@ -30,7 +30,7 @@
   function headText() {
     return track === 'teachers'
       ? { t: 'المسابقة الأسبوعية للمعلمين', d: 'اختر مادتك من القائمة، ويأتيك اختبار من بنك أسئلتك يتجدد كل أسبوع' }
-      : { t: 'المسابقة الأسبوعية لأحسن قارئ', d: 'اقرأ أي عدد من الكتب (كتاب واحد على الأقل) وجاوب أسئلة قصيرة عنها، وتختلف الأسئلة من طالب لآخر' };
+      : { t: 'المسابقة الأسبوعية لأحسن قارئ', d: 'جاوب أسئلة قصيرة من منهج صفك في التربية المكتبية، وتختلف الأسئلة من طالب لآخر' };
   }
   function head() { var x = headText(); return '<div class="section-head"><h2>' + x.t + '</h2><p>' + esc(x.d) + '</p></div>'; }
   var ttQuiz = false, ttContest = false;
@@ -125,10 +125,16 @@
         loadCur().then(function (cb) {
           var cid = curIdOf(gsel.value), bank = (cid && cb[cid]) ? cb[cid] : null;
           var on = !!(bank && bank.qs && bank.qs.length >= 4);
-          var bx = $('#cn-books'), ad = $('#cn-add'), nt = $('#cn-cur-note');
-          if (bx) bx.hidden = on;
-          if (ad) ad.hidden = on || n >= 5;
-          if (nt) { nt.hidden = !on; nt.textContent = on ? 'الأسئلة من منهج «' + bank.name + '» في التربية المكتبية، مفيش كتب تكتبها.' : ''; }
+          var bx = $('#cn-books'), ad = $('#cn-add'), nt = $('#cn-cur-note'), go = $('#cn-go');
+          var picked = !!gsel.value;
+          if (bx) bx.hidden = on || picked;
+          if (ad) ad.hidden = on || picked || n >= 5;
+          if (go) go.disabled = picked && !on;
+          if (nt) {
+            nt.hidden = !picked;
+            nt.textContent = on ? 'الأسئلة من منهج «' + bank.name + '» في التربية المكتبية، مفيش كتب تكتبها.'
+              : (picked ? 'أسئلة «' + gsel.value + '» لسه بتتجهز وهتنزل قريبًا. اختار صفًا تاني أو استنى شوية.' : '');
+          }
         }).catch(function () {});
       };
       gsel.addEventListener('change', toggleCur); toggleCur();
@@ -150,7 +156,7 @@
       if (data.name.length < 3) e = 'اكتب اسمك كاملًا.';
       else if (T && !data.subject) e = 'اختر المادة.';
       else if (!data.klass && !T) e = 'اختر الصف والفصل.';
-      else if (!cbk && !books.length && !T) e = 'اكتب اسم كتاب واحد على الأقل.';
+      else if (!cbk && !T) e = 'أسئلة صفك لسه بتتجهز وهتنزل قريبًا. اختار صفًا تاني أو استنى شوية.';
       if (e) { $('#cn-err').textContent = e; return; }
       var btn = $('#cn-go'); btn.disabled = true; btn.textContent = 'جارٍ تجهيز الأسئلة… قد يستغرق دقيقة';
       if (T) data.books = [];

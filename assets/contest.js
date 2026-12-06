@@ -301,7 +301,8 @@
       for (var i = 0; i < qs.length; i++) { var c = root.querySelector('input[name="q' + i + '"]:checked'); if (!c) { $('#cn-err').textContent = 'جاوب كل الأسئلة قبل التسليم (ناقص سؤال ' + (i + 1) + ').'; return; } ans.push(+c.value); }
       var score = 0; qs.forEach(function (q, i) { if (ans[i] === q.a) score++; });
       var b = $('#cn-fin'); b.disabled = true; b.textContent = 'جارٍ التسليم…';
-      api({ op: 'boardsub', name: data.name, klass: data.klass, score: score, total: qs.length }).then(function (g) {
+      try { localStorage.setItem('mols:last', JSON.stringify({ n: data.name, k: data.klass, s: bank.name, sc: score, t: qs.length, ts: Date.now() })); } catch (e) {}
+      api({ op: 'boardsub', name: data.name, klass: data.klass, subject: bank.name, score: score, total: qs.length }).then(function (g) {
         showCurResult(data, bank, score, qs.length, g);
         api({ op: 'board' }).then(function (bb) { if (bb && bb.week) $('#cn-board').innerHTML = renderBoard(bb); }).catch(function () {});
       }).catch(function () { showCurResult(data, bank, score, qs.length, null); });
@@ -312,7 +313,7 @@
     quizMode(false);
     var line = 'نتيجتي في المسابقة الأسبوعية - ' + school() + '\nالاسم: ' + data.name + '\nالصف: ' + data.klass + '\nالمسابقة: منهج ' + bank.name + '\nالنتيجة: ' + score + ' من ' + total;
     var rank = (g && g.ok && g.rank) ? '<p class="cn-cheer">أحسنت يا ' + esc(data.name.split(' ')[0]) + '! ترتيبك الآن ' + g.rank + ' من ' + g.entries + '.</p>'
-      : '<p class="cn-note">' + (g && g.why === 'already' ? 'سجّلنا مشاركتك هذا الأسبوع بالفعل.' : 'درجتك ظاهرة هنا، ولوحة الشرف راجعة قريب.') + '</p>';
+      : '<p class="cn-note">' + (g && g.why === 'already' ? 'سجّلنا مشاركتك هذا الأسبوع بالفعل.' : 'درجتك محفوظة على جهازك وظاهرة هنا، ولوحة الشرف هتتحدث أول ما الاتصال يرجع.') + '</p>';
     $('#cn-main').innerHTML = '<div class="cn-result"><div class="cn-big">' + score + '<small>من ' + total + '</small></div>' + rank +
       '<p class="cn-note">المصدر: ' + esc(bank.src) + '</p>' +
       '<a class="btn btn-gold btn-block" target="_blank" rel="noopener" href="' + waLink(line) + '">أرسل نتيجتي للأمين</a></div>';

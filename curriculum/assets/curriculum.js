@@ -1,5 +1,14 @@
 /* منهج المكتبة — عرض الصفحات من ملفات البيانات. لا اعتماد على أي مورد خارجي. */
 (function () {
+/* Arabic count phrase: 1 وحدة واحدة، 2 وحدتان، 3-10 وحدات، 11+ وحدة */
+function arN(n, few, many, one, two) {
+  n = Number(n) || 0;
+  if (n === 1) return one || (n + ' ' + many);
+  if (n === 2) return two || (n + ' ' + many);
+  if (n >= 3 && n <= 10) return n + ' ' + few;
+  return n + ' ' + many;
+}
+
   'use strict';
 
   var DATA = window.CV_GRADES || [];
@@ -371,7 +380,7 @@
         a.href = hrefFor(g.id);
         a.appendChild(el('strong', null, esc(g.name)));
         var sub = (g.units && g.units.length)
-          ? ((g.units || []).length + ' وحدات · ' + countLessons(g) + ' دروس · ' + ((g.exams || []).length) + ' امتحان')
+          ? (arN((g.units || []).length, 'وحدات', 'وحدة', 'وحدة واحدة', 'وحدتان') + ' · ' + arN(countLessons(g), 'دروس', 'درساً', 'درس واحد', 'درسان') + ' · ' + arN((g.exams || []).length, 'امتحانات', 'امتحاناً', 'امتحان واحد', 'امتحانان'))
           : 'التوزيع الشهري المعتمد فقط — الشرح والامتحانات لسه';
         a.appendChild(el('small', null, esc(sub)));
         a.appendChild(el('span', 'go', 'افتح المنهج ←'));

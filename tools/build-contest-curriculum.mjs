@@ -80,7 +80,14 @@ for (const g of GRADES) {
   });
   if (placed.length >= 4) out.grades[g] = { name: G.name || g, cls: G.cls || '', src: String(G.source || '').trim(), n: placed.length, qs: placed };
 }
-fs.writeFileSync('data/contest-curriculum.json', JSON.stringify(out));
+// المنشور للطلاب: الموجة الأولى المراجعة فقط. الباقي يُحفظ كمسودة تُراجع قبل النشر.
+const PUBLISH = ['kg1','kg2','p1','p2','p3'];
+const pub = { ...out, grades: {} };
+for (const k of PUBLISH) if (out.grades[k]) pub.grades[k] = out.grades[k];
+fs.writeFileSync('data/contest-curriculum.json', JSON.stringify(pub));
+const draft = { ...out, grades: {} };
+for (const k of Object.keys(out.grades)) if (PUBLISH.indexOf(k) < 0) draft.grades[k] = out.grades[k];
+fs.writeFileSync('data/contest-curriculum-draft.json', JSON.stringify(draft));
 const line = Object.keys(out.grades).map((k) => `${k}:${out.grades[k].n}`).join(' ');
 console.log('wave1', WAVE1.map((k) => `${k}:${out.grades[k] ? out.grades[k].n : 0}`).join(' '));
 console.log('all', line);

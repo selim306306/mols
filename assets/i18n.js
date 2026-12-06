@@ -417,7 +417,7 @@
     'index.html': 'nav_home', 'index.html#catalog': 'nav_catalog', 'index.html#ai': 'nav_ai',
     'index.html#reserve': 'nav_reserve', 'index.html#honor': 'nav_honor', 'kids.html': 'nav_kids',
     'inclusion/inclusion.html': 'nav_inclusion', 'curriculum/index.html': 'nav_curriculum',
-    'index.html#about': 'nav_about_school', 'index.html#certs': 'nav_certs', 'about.html': 'nav_about_site'
+    'index.html#about': 'nav_about_school', 'index.html#certs': 'nav_certs', 'about.html': 'nav_about_site', 'stats.html': 'nav_stats'
   };
 
   function get() { try { return sessionStorage.getItem('mols.lang') || 'ar'; } catch (e) { return 'ar'; } }
@@ -2005,6 +2005,32 @@
     "cn_grade_inc": {"ar": "الدمج", "en": "Inclusion", "fr":"Inclusion", "de": "Inklusion", "es": "Inclusión"}
   };
   Object.keys(X19).forEach(function (k) { ['ar','en','fr','de','es'].forEach(function (l) { if (!D[l]) D[l] = {}; if (X19[k][l]) D[l][k] = X19[k][l]; }); TXT[X19[k].ar] = k; });
+  /* X20: contest statistics page (stats.html) */
+  var X20 = {
+    "nav_stats": {"ar": "إحصاء المسابقات", "en": "Contest statistics", "fr": "Statistiques des concours", "de": "Wettbewerbsstatistik", "es": "Estadísticas de concursos"},
+    "st_title": {"ar": "إحصاء المسابقات", "en": "Contest statistics", "fr": "Statistiques des concours", "de": "Wettbewerbsstatistik", "es": "Estadísticas de concursos"},
+    "st_sub": {"ar": "أرقام حقيقية من المشاركات الفعلية في المسابقات الأسبوعية، مجمّعة بدون أي أسماء.", "en": "Real numbers from actual entries in the weekly contests, grouped with no names.", "fr": "Chiffres réels issus des participations aux concours hebdomadaires, regroupés sans aucun nom.", "de": "Echte Zahlen aus den tatsächlichen Teilnahmen an den Wochenwettbewerben, ohne Namen zusammengefasst.", "es": "Cifras reales de las participaciones en los concursos semanales, agrupadas sin ningún nombre."},
+    "st_c_total": {"ar": "إجمالي الدخول", "en": "Total entries", "fr": "Total des participations", "de": "Teilnahmen gesamt", "es": "Total de participaciones"},
+    "st_c_students": {"ar": "عدد التلاميذ", "en": "Students", "fr": "Élèves", "de": "Schüler", "es": "Alumnos"},
+    "st_c_teachers": {"ar": "عدد المعلمين", "en": "Teachers", "fr": "Enseignants", "de": "Lehrkräfte", "es": "Docentes"},
+    "st_c_avg": {"ar": "متوسط النتيجة", "en": "Average score", "fr": "Score moyen", "de": "Durchschnittsergebnis", "es": "Resultado medio"},
+    "st_sec_students": {"ar": "دخول التلاميذ حسب الصف", "en": "Student entries by grade", "fr": "Participations des élèves par classe", "de": "Schülerteilnahmen nach Klasse", "es": "Participaciones de alumnos por grado"},
+    "st_sec_teachers": {"ar": "دخول المعلمين حسب المادة", "en": "Teacher entries by subject", "fr": "Participations des enseignants par matière", "de": "Lehrerteilnahmen nach Fach", "es": "Participaciones de docentes por materia"},
+    "st_sec_avg_g": {"ar": "متوسط النتيجة لكل صف", "en": "Average score per grade", "fr": "Score moyen par classe", "de": "Durchschnitt pro Klasse", "es": "Resultado medio por grado"},
+    "st_sec_avg_s": {"ar": "متوسط النتيجة لكل مادة", "en": "Average score per subject", "fr": "Score moyen par matière", "de": "Durchschnitt pro Fach", "es": "Resultado medio por materia"},
+    "st_zero": {"ar": "لا توجد بيانات بعد. ستظهر الأرقام هنا مع أول مشاركة في المسابقة.", "en": "No data yet. The numbers will appear here with the first contest entry.", "fr": "Pas encore de données. Les chiffres apparaîtront ici dès la première participation.", "de": "Noch keine Daten. Die Zahlen erscheinen hier mit der ersten Teilnahme.", "es": "Aún no hay datos. Las cifras aparecerán aquí con la primera participación."},
+    "st_err": {"ar": "تعذّر تحميل الإحصاء الآن. حاول مرة أخرى بعد قليل.", "en": "The statistics could not be loaded right now. Please try again shortly.", "fr": "Les statistiques sont indisponibles pour le moment. Réessayez dans un instant.", "de": "Die Statistik kann gerade nicht geladen werden. Bitte versuche es gleich noch einmal.", "es": "No se pudieron cargar las estadísticas ahora. Inténtalo de nuevo en un momento."},
+    "st_loading": {"ar": "جارٍ تحميل الأرقام…", "en": "Loading the numbers…", "fr": "Chargement des chiffres…", "de": "Zahlen werden geladen…", "es": "Cargando las cifras…"},
+    "st_unit": {"ar": "دخول", "en": "entries", "fr": "participations", "de": "Teilnahmen", "es": "participaciones"},
+    "st_agg": {"ar": "أرقام مجمّعة فقط، بدون أسماء تلاميذ أو معلمين.", "en": "Aggregate numbers only, no student or teacher names.", "fr": "Chiffres regroupés uniquement, sans noms d'élèves ni d'enseignants.", "de": "Nur zusammengefasste Zahlen, keine Namen von Schülern oder Lehrkräften.", "es": "Solo cifras agrupadas, sin nombres de alumnos ni docentes."},
+    "st_s_arabic": {"ar": "العربية", "en": "Arabic", "fr": "Arabe", "de": "Arabisch", "es": "Árabe"},
+    "st_s_social": {"ar": "الدراسات الاجتماعية", "en": "Social studies", "fr": "Études sociales", "de": "Sozialkunde", "es": "Estudios sociales"},
+    "st_s_religion": {"ar": "التربية الدينية", "en": "Religious education", "fr": "Éducation religieuse", "de": "Religionsunterricht", "es": "Educación religiosa"},
+    "st_s_ict": {"ar": "الحاسب الآلي", "en": "Computing", "fr": "Informatique", "de": "Informatik", "es": "Informática"},
+    "st_s_art": {"ar": "التربية الفنية", "en": "Art", "fr": "Arts plastiques", "de": "Kunst", "es": "Educación artística"},
+    "st_s_sport": {"ar": "التربية الرياضية", "en": "Physical education", "fr": "Éducation physique", "de": "Sport", "es": "Educación física"}
+  };
+  Object.keys(X20).forEach(function (k) { ['ar','en','fr','de','es'].forEach(function (l) { if (!D[l]) D[l] = {}; if (X20[k][l]) D[l][k] = X20[k][l]; }); });
   window.molsI18n = { apply: apply, dict: D, langs: LANGS };
 })();
 

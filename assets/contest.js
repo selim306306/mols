@@ -22,6 +22,9 @@
 
   function nm(s) { s = String(s == null ? '' : s); return /[A-Za-z]/.test(s) && !/[؀-ۿ]/.test(s) ? '<bdi dir="ltr">' + esc(s) + '</bdi>' : esc(s); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function ranges(t) {
+    return esc(t).replace(/(\d+)\s*-\s*(\d+)/g, '<bdi dir="ltr">$1-$2</bdi>');
+  }
   function srcHtml(src) {
     var s = String(src == null ? '' : src).trim();
     if (!s) return '';
@@ -34,10 +37,10 @@
     var mm = before.match(/^([\s\S]*?وزارة التربية والتعليم)([\s\S]*)$/);
     if (mm) { book = mm[1]; unit = mm[2].trim(); }
     var h = '<div class="cn-srcbox"><span class="cn-srclabel">المصدر:</span><div class="cn-srcbody" dir="ltr">';
-    h += '<span class="cn-srcbook" dir="rtl">' + esc(book) + '</span>';
-    if (unit) h += '<span class="cn-srcunit" dir="rtl">' + esc(unit) + '</span>';
+    h += '<span class="cn-srcbook" dir="rtl">' + ranges(book) + '</span>';
+    if (unit) h += '<span class="cn-srcunit" dir="rtl">' + ranges(unit) + '</span>';
     if (url) h += '<a class="cn-srcurl" dir="ltr" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(url) + '</a>';
-    if (date) h += '<span class="cn-srcdate" dir="rtl">' + esc(date) + '</span>';
+    if (date) h += '<span class="cn-srcdate" dir="rtl">' + ranges(date) + '</span>';
     h += '</div></div>';
     return h;
   }

@@ -360,8 +360,11 @@
       $('#cn-back').addEventListener('click', function () { showForm(); });
       return;
     }
-    var subjTxt = (r && r.subject) ? ' — مادة ' + nm(r.subject) : '';
-    var html = '<h3 class="cn-h">الاختبار' + subjTxt + '</h3><div class="cn-prog" aria-live="polite"><div class="cn-prog-bar"><i id="cn-pbar"></i></div><span id="cn-ptxt"></span></div><p class="cn-note">اختر إجابة واحدة لكل سؤال. محاولة واحدة أسبوعيًا لكل مشارك، ولا يمكن إعادة الاختبار قبل السبت القادم.</p><form id="cn-quiz">';
+    var QLG = 'ar'; try { QLG = sessionStorage.getItem('mols.lang') || 'ar'; } catch (e) {}
+    var QH = { ar:['الاختبار','مادة'], en:['The quiz','Subject'], fr:['Le test','Matière'], de:['Das Quiz','Fach'], es:['El test','Materia'] };
+    var qh = QH[QLG] || QH.ar;
+    var subjTxt = (r && r.subject) ? ' — ' + qh[1] + ' ' + nm(r.subject) : '';
+    var html = '<h3 class="cn-h">' + qh[0] + subjTxt + '</h3><div class="cn-prog" aria-live="polite"><div class="cn-prog-bar"><i id="cn-pbar"></i></div><span id="cn-ptxt"></span></div><p class="cn-note">اختر إجابة واحدة لكل سؤال. محاولة واحدة أسبوعيًا لكل مشارك، ولا يمكن إعادة الاختبار قبل السبت القادم.</p><form id="cn-quiz">';
     var qn = 0;
     quizzes.forEach(function (it) {
       html += '<fieldset class="cn-fs"><legend dir="auto">' + esc(it.title) + '</legend>' + (it.src ? '<p class="cn-src">المصدر: مقالة ويكيبيديا («' + esc(it.src) + '»)</p>' : '');

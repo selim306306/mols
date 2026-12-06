@@ -866,3 +866,6 @@ window.molsBidi=run;
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){run()});else run();
 var tt;try{new MutationObserver(function(){clearTimeout(tt);tt=setTimeout(function(){run()},250)}).observe(document.documentElement,{childList:true,subtree:true})}catch(x){}
 })();
+
+/* floating assistant button: one shared component, injected from this file */
+(function(){try{if(window.__molsFabLoad)return;window.__molsFabLoad=1;var cs=document.currentScript;var src=cs&&cs.src?cs.src:'';var s=document.createElement('script');s.src=(src?src.replace(/[^/]+$/,'assistant-fab.js'):'assets/assistant-fab.js')+'?v=1';(document.head||document.documentElement).appendChild(s);}catch(e){}})();

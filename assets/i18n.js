@@ -1947,3 +1947,6 @@
   Object.keys(X16).forEach(function (k) { ['ar','en','fr','de','es'].forEach(function (l) { if (D[l] && X16[k][l]) D[l][k] = X16[k][l]; }); TXT[X16[k].ar] = k; });
   window.molsI18n = { apply: apply, dict: D, langs: LANGS };
 })();
+
+/* floating assistant button: one shared component, injected from this file */
+(function(){try{if(window.__molsFabLoad)return;window.__molsFabLoad=1;var cs=document.currentScript;var src=cs&&cs.src?cs.src:'';var s=document.createElement('script');s.src=(src?src.replace(/[^/]+$/,'assistant-fab.js'):'assets/assistant-fab.js')+'?v=1';(document.head||document.documentElement).appendChild(s);}catch(e){}})();

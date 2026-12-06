@@ -99,3 +99,6 @@ html[lang]:not([lang="ar"]) .in-card,html[lang]:not([lang="ar"]) .card,html[lang
   .hdr-c__top .hdr-c__by{flex:1 1 100%;order:4;text-align:center;font-size:11.5px;line-height:1.35;white-space:nowrap;margin:0}
   .hdr-c__top .hdr-c__gov{flex:1 1 auto;font-size:12.5px;line-height:1.4}
 }
+
+/* phones, non-Arabic: the credit line gets the full row width (was capped at 44% and pushed the page 4-20px wider in fr/de/es) */
+@media (max-width:430px){html:not([lang="ar"]) .hdr-c__top .hdr-c__by{max-width:100%}}

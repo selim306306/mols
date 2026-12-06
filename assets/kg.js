@@ -1,10 +1,3 @@
-  function kgaCount(a, b) {
-    var l = 'ar';
-    try { l = sessionStorage.getItem('mols.lang') || 'ar'; } catch (e) {}
-    if (l === 'ar') return num(a) + ' من ' + num(b);
-    var ofw = { en: ' of ', fr: ' sur ', de: ' von ', es: ' de ' }[l] || ' of ';
-    return a + ofw + b;
-  }
 /* أنشطة KG التفاعلية — حروف عربي، ABC، أرقام، كوّن كلمة، كوّن جملة
    كلها لمس على الموبايل، وتعمل أوفلاين بدون أي مكتبة خارجية. */
 (function () {
@@ -35,6 +28,13 @@
   var AR_NUM = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
 
   function num(n) { return String(n).split('').map(function (d) { return AR_NUM[+d]; }).join(''); }
+  function kgaCount(a, b) {
+    var l = 'ar';
+    try { l = sessionStorage.getItem('mols.lang') || 'ar'; } catch (e) {}
+    if (l === 'ar') return num(a) + ' من ' + num(b);
+    var ofw = { en: ' of ', fr: ' sur ', de: ' von ', es: ' de ' }[l] || ' of ';
+    return a + ofw + b;
+  }
   function rnd(n) { return Math.floor(Math.random() * n); }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = rnd(i + 1); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }

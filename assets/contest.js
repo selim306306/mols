@@ -25,24 +25,26 @@
   function ranges(t) {
     return esc(t).replace(/(\d+)\s*-\s*(\d+)/g, '<bdi dir="ltr">$1-$2</bdi>');
   }
+  function fileName(u) {
+    var m = String(u).match(/\/([^\/?#]+)$/);
+    return m ? m[1] : String(u);
+  }
   function srcHtml(src) {
-    var s = String(src == null ? '' : src).trim();
-    if (!s) return '';
-    var m = s.match(/https?:\/\/[^\s]+/), url = m ? m[0] : '';
-    var before = url ? s.slice(0, s.indexOf(url)) : s;
-    var after = url ? s.slice(s.indexOf(url) + url.length) : '';
-    before = before.replace(/[\s\u2014\u2013-]+$/, '');
-    var date = after.replace(/^[\s\u2014\u2013-]+/, '').trim();
-    var book = before, unit = '';
-    var mm = before.match(/^([\s\S]*?وزارة التربية والتعليم)([\s\S]*)$/);
-    if (mm) { book = mm[1]; unit = mm[2].trim(); }
-    var h = '<div class="cn-srcbox"><span class="cn-srclabel">المصدر:</span><div class="cn-srcbody" dir="ltr">';
-    h += '<span class="cn-srcbook" dir="rtl">' + ranges(book) + '</span>';
-    if (unit) h += '<span class="cn-srcunit" dir="rtl">' + ranges(unit) + '</span>';
-    if (url) h += '<a class="cn-srcurl" dir="ltr" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(url) + '</a>';
-    if (date) h += '<span class="cn-srcdate" dir="rtl">' + ranges(date) + '</span>';
-    h += '</div></div>';
-    return h;
+    if (!src) return '';
+    var h = '<div class="cn-srcbox"><span class="cn-srclabel">المصدر:</span><div class="cn-srcbody">';
+    if (typeof src === 'string') {
+      h += '<span class="cn-line cn-ar" dir="rtl">' + esc(src) + '</span>';
+    } else {
+      if (src.book_ar) h += '<span class="cn-line cn-ar" dir="rtl">' + esc(src.book_ar) + '</span>';
+      if (src.book_la) h += '<span class="cn-line cn-la" dir="ltr">' + esc(src.book_la) + '</span>';
+      if (src.grade) h += '<span class="cn-line cn-ar" dir="rtl">' + esc(src.grade) + '</span>';
+      if (src.term) h += '<span class="cn-line cn-ar" dir="rtl">' + esc(src.term).replace(/(\d{4}\/\d{4})/g, '<bdi dir="ltr">$1</bdi>') + '</span>';
+      if (src.lesson) h += '<span class="cn-line cn-la" dir="ltr">' + esc(src.lesson) + '</span>';
+      if (src.pages) h += '<span class="cn-line cn-ar" dir="rtl">الصفحات: ' + ranges(src.pages) + '</span>';
+      if (src.url) h += '<a class="cn-line cn-srcurl" dir="ltr" href="' + esc(src.url) + '" target="_blank" rel="noopener">' + esc(fileName(src.url)) + '</a>';
+      if (src.date) h += '<span class="cn-line cn-ar" dir="rtl">قرئت في ' + esc(src.date) + '</span>';
+    }
+    return h + '</div></div>';
   }
   function $(sel, el) { return (el || root).querySelector(sel); }
   function school() { var h = document.getElementById('brand-school'); return h ? h.textContent.trim() : ''; }

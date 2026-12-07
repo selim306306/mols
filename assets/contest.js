@@ -163,7 +163,7 @@
       var toggleCur = function () {
         loadCur().then(function (cb) {
           var cid = curIdOf(gsel.value), bank = (cid && cb[cid]) ? cb[cid] : null;
-          var on = !!(bank && bank.qs && bank.qs.length >= 4);
+          var on = !!(bank && ((bank.qs && bank.qs.length >= 4) || (bank.subjects || []).some(function (s) { return s.qs && s.qs.length >= 4; })));
           var bx = $('#cn-books'), ad = $('#cn-add'), nt = $('#cn-cur-note'), go = $('#cn-go');
           var picked = !!gsel.value;
           if (bx) { bx.hidden = on || picked; bx.style.display = (on || picked) ? 'none' : ''; }
@@ -172,7 +172,7 @@
           if (nt) {
             nt.hidden = !picked;
             var gtxt = gsel.options && gsel.options[gsel.selectedIndex] ? gsel.options[gsel.selectedIndex].text : gsel.value;
-            nt.textContent = on ? ((bank.subjects && bank.subjects.length > 1) ? tf('cn_cur_note_multi', 'الأسئلة من منهج «{b}»، وتختار المادة بعد كده.', { b: bank.name }) : tf('cn_cur_note_one', 'الأسئلة من منهج «{b}» في {s}.', { b: bank.name, s: (bank.subjects && bank.subjects[0] ? bank.subjects[0].name : tr('cn_lib_subject', 'التربية المكتبية')) }))
+            nt.textContent = on ? ((bank.pick === 'stage') ? tf('cn_cur_note_stage', 'الأسئلة حسب المرحلة، وتختار مرحلتك بعد كده.', { b: bank.name }) : (bank.subjects && bank.subjects.length > 1) ? tf('cn_cur_note_multi', 'الأسئلة من منهج «{b}»، وتختار المادة بعد كده.', { b: bank.name }) : tf('cn_cur_note_one', 'الأسئلة من منهج «{b}» في {s}.', { b: bank.name, s: (bank.subjects && bank.subjects[0] ? bank.subjects[0].name : tr('cn_lib_subject', 'التربية المكتبية')) }))
               : (picked ? tf('cn_cur_pending', 'أسئلة «{g}» لسه بتتجهز وهتنزل قريبًا. اختار صفًا تاني أو استنى شوية.', { g: gtxt }) : '');
           }
         }).catch(function () {});
@@ -235,6 +235,7 @@
     var s = String(klass || '').trim();
     if (/^kg\s*1/i.test(s)) return 'kg1';
     if (/^kg\s*2/i.test(s)) return 'kg2';
+    if (/دمج|inclusion|inklusion|inclusi[oó]n/i.test(s)) return 'inc';
     var m = s.match(/^(الأول|الاول|الثاني|الثالث|الرابع|الخامس|السادس)\s+(الابتدائي|الإعدادي|الاعدادي|الثانوي)/);
     if (!m) return '';
     var n = CUR_ORD[m[1]], st = m[2];
@@ -310,8 +311,8 @@
   }
 
   function chooseSubject(data, grade) {
-    var subs = grade.subjects || [], m = $('#cn-main');
-    m.innerHTML = '<h3 class="cn-h">' + tr('cn_pick_subject', 'اختر المادة') + '</h3><p class="cn-note">' + tf('cn_cur_head', 'مسابقة {g} — كل مادة أسئلتها من كتابها الرسمي.', { g: esc(grade.name) }) + '</p>' +
+    var subs = grade.subjects || [], m = $('#cn-main'), stg = grade.pick === 'stage';
+    m.innerHTML = '<h3 class="cn-h">' + (stg ? tr('cn_pick_stage', 'اختر المرحلة') : tr('cn_pick_subject', 'اختر المادة')) + '</h3><p class="cn-note">' + (stg ? tf('cn_cur_head_stage', 'مسابقة {g} — اختر مرحلتك، ولكل مرحلة أسئلتها بمستواها.', { g: esc(grade.name) }) : tf('cn_cur_head', 'مسابقة {g} — كل مادة أسئلتها من كتابها الرسمي.', { g: esc(grade.name) })) + '</p>' +
       subs.map(function (s, i) { return '<button type="button" class="btn btn-outline btn-block cn-subj" data-i="' + i + '" style="margin-bottom:10px">' + nm(s.name) + '</button>'; }).join('') +
       '<button type="button" class="btn btn-outline cn-add" id="cn-back2">' + tr('cn_back', 'رجوع') + '</button>';
     quizMode(false);

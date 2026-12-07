@@ -25,8 +25,16 @@
   /* every visible string in this file goes through tr()/tf() so the contest follows the
      chosen language instead of staying Arabic; the Arabic text is the fallback. */
   function clang() { try { return sessionStorage.getItem('mols.lang') || 'ar'; } catch (e) { return 'ar'; } }
+  /* جمل فرع الدمج بالخمس لغات داخل هذا الملف: ملف الترجمة العام أكبر من حد التحرير من الواجهة،
+     وهذه الجمل لا تخص إلا المسابقة. لو أُضيفت لاحقًا إلى assets/i18n.js فنسخة الملف هي التي تُعرض. */
+  var CN_T = {
+    cn_pick_stage: { ar: 'اختر المرحلة', en: 'Choose your stage', fr: 'Choisissez votre niveau', de: 'Wähle deine Stufe', es: 'Elige tu nivel' },
+    cn_cur_head_stage: { ar: 'مسابقة {g} — اختر مرحلتك، ولكل مرحلة أسئلتها بمستواها.', en: 'The {g} contest: choose your stage, and every stage has questions at its own level.', fr: 'Le concours {g} : choisissez votre niveau, chaque niveau a ses questions à son propre niveau.', de: 'Der Wettbewerb {g}: Wähle deine Stufe, jede Stufe hat Fragen auf ihrem Niveau.', es: 'El concurso {g}: elige tu nivel, y cada nivel tiene preguntas a su medida.' },
+    cn_cur_note_stage: { ar: 'الأسئلة حسب المرحلة، وتختار مرحلتك بعد كده.', en: 'The questions follow your stage, which you pick next.', fr: 'Les questions dépendent de votre niveau, que vous choisissez ensuite.', de: 'Die Fragen richten sich nach deiner Stufe, die du danach wählst.', es: 'Las preguntas dependen de tu nivel, que eliges a continuación.' }
+  };
   function tr(k, fb) {
     try { var d = window.molsI18n && window.molsI18n.dict && window.molsI18n.dict[clang()]; if (d && d[k]) return d[k]; } catch (e) {}
+    try { var m = CN_T[k]; if (m) { var l = clang(); if (m[l]) return m[l]; } } catch (e) {}
     return fb;
   }
   function tf(k, fb, v) { return String(tr(k, fb)).replace(/\{(\w+)\}/g, function (m, g) { return v[g] == null ? m : v[g]; }); }

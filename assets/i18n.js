@@ -2031,6 +2031,9 @@
     "st_s_sport": {"ar": "التربية الرياضية", "en": "Physical education", "fr": "Éducation physique", "de": "Sport", "es": "Educación física"}
   };
   Object.keys(X20).forEach(function (k) { ['ar','en','fr','de','es'].forEach(function (l) { if (!D[l]) D[l] = {}; if (X20[k][l]) D[l][k] = X20[k][l]; }); });
+  /* X21: assistant privacy line */
+  var X21 = {"ai_privacy": {"ar": "نحتفظ بنص الأسئلة هنا بدون أي اسم لتحسين المساعد. لا تكتب اسمك ولا رقم تليفونك.", "en": "We keep the text of questions here, with no names, to improve the assistant. Please do not type your name or phone number.", "fr": "Nous conservons le texte des questions, sans aucun nom, pour améliorer l'assistant. N'écris pas ton nom ni ton numéro de téléphone.", "de": "Wir speichern den Text der Fragen ohne Namen, um den Assistenten zu verbessern. Bitte gib weder deinen Namen noch deine Telefonnummer ein.", "es": "Guardamos el texto de las preguntas, sin ningún nombre, para mejorar el asistente. No escribas tu nombre ni tu teléfono."}};
+  Object.keys(X21).forEach(function (k) { ['ar','en','fr','de','es'].forEach(function (l) { if (!D[l]) D[l] = {}; if (X21[k][l]) D[l][k] = X21[k][l]; }); TXT[X21[k].ar] = k; });
   window.molsI18n = { apply: apply, dict: D, langs: LANGS };
 })();
 

@@ -2,9 +2,11 @@
 (function () {
   var URL_ = 'https://fehras-ai.selim30630.workers.dev';
   var SITE = (window.SITE && window.SITE.config && window.SITE.config.id) || 'mols';
-  var GRADES = ['KG1', 'KG2', 'الدمج', 'الأول الابتدائي', 'الثاني الابتدائي', 'الثالث الابتدائي', 'الرابع الابتدائي', 'الخامس الابتدائي', 'السادس الابتدائي', 'الأول الإعدادي', 'الثاني الإعدادي', 'الثالث الإعدادي', 'الأول الثانوي', 'الثاني الثانوي', 'الثالث الثانوي'];
+  var ALLG = ['KG1', 'KG2', 'الدمج', 'الأول الابتدائي', 'الثاني الابتدائي', 'الثالث الابتدائي', 'الرابع الابتدائي', 'الخامس الابتدائي', 'السادس الابتدائي', 'الأول الإعدادي', 'الثاني الإعدادي', 'الثالث الإعدادي', 'الأول الثانوي', 'الثاني الثانوي', 'الثالث الثانوي'];
+  var CFGC = (window.SITE && window.SITE.config && (window.SITE.config.contestClasses || window.SITE.config.classes)) || ALLG;
+  var GRADES = CFGC.filter(function (g) { return ALLG.indexOf(g) >= 0; }); if (!GRADES.length) GRADES = ALLG;
   var GKEY = { 'الدمج': 'cn_grade_inc' };
-  GRADES.slice(3).forEach(function (g, i) { GKEY[g] = 'cn_grade_' + (i + 1); });
+  ALLG.slice(3).forEach(function (g, i) { GKEY[g] = 'cn_grade_' + (i + 1); });
   var SUBJ = [['math', 'Math', 0], ['science', 'Science', 0], ['german', 'German', 0], ['french', 'French', 0], ['english', 'English', 0], ['arabic', 'العربية', 'st_s_arabic'], ['social', 'الدراسات الاجتماعية', 'st_s_social'], ['religion', 'التربية الدينية', 'st_s_religion'], ['ict', 'الحاسب الآلي', 'st_s_ict'], ['art', 'التربية الفنية', 'st_s_art'], ['sport', 'التربية الرياضية', 'st_s_sport']];
   var COL = ['#D9A52C', '#1B4AA0', '#1E9E6A', '#E0603F', '#7A4FC4', '#0E9AB8'];
   var ICONS = [

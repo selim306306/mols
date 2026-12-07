@@ -628,6 +628,7 @@
     var list = state.books.slice(0, 80);
     var payload = {
       mode: 'mols',
+      site: (window.SITE && window.SITE.config && window.SITE.config.id) || '',
       q: userText,
       lang: (function () { try { var L = sessionStorage.getItem('mols.lang') || 'ar'; return { ar: 'العربية', en: 'English', fr: 'français', de: 'Deutsch', es: 'español' }[L] || 'العربية'; } catch (e) { return 'العربية'; } })(),
       books: list.map(function (b, i) { return { id: String(i + 1), t: b.title || '', a: b.author || '', c: b.topic || '' }; })

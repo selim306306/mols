@@ -21,3 +21,5 @@
 .st-bar b{display:block;height:100%;border-radius:99px;min-width:0}
 .st-val{font-size:19px;font-weight:900;color:#091F52;min-width:3.2em;text-align:end;font-variant-numeric:tabular-nums}
 .st-agg{font-size:16px;color:#4a5a78;text-align:center;margin:6px 0 18px}
+.st-card,.st-card span{text-align:center!important}
+.st-card .st-lbl{width:100%}

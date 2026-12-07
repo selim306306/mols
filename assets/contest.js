@@ -88,6 +88,14 @@
     } catch (e) {}
   }
   function dmy(iso) { var p = iso.split('-'); return p[2] + '/' + p[1]; }
+  /* أسبوع المسابقة من السبت إلى الجمعة: معرّف تاريخ السبت هو "أسبوع" الاختبار.
+     بيدخل في بذرة اختيار الأسئلة، فيبقى لكل طالب ورق مختلف كل أسبوع، ولو رجع في نفس الأسبوع
+     يلاقي نفس الورقة (بس مش هيقدر يعيد، المحاولة واحدة أسبوعيًا). */
+  function weekKey() {
+    var d = new Date(), back = (d.getDay() + 1) % 7; /* السبت = 6 → 0 */
+    var sat = new Date(d.getFullYear(), d.getMonth(), d.getDate() - back);
+    return sat.getFullYear() + '-' + (sat.getMonth() + 1) + '-' + sat.getDate();
+  }
 
   function renderSoon() {
     root.innerHTML = '<div class="container">' + head() +
@@ -305,7 +313,7 @@
   }
   function staticQuiz(bk, data, books) {
     if (!bk || !bk.books || !bk.books.length || !books.length) return null;
-    var lv = levelOf(data.klass), seed = seedOf(data.name + '|' + data.klass + '|' + (bk.week || ''));
+    var lv = levelOf(data.klass), seed = seedOf(data.name + '|' + data.klass + '|' + (bk.week || '') + '|' + weekKey());
     var items = [];
     for (var i = 0; i < books.length; i++) {
       var want = normTitle(books[i].t), found = null;
@@ -332,7 +340,7 @@
   }
 
   function startCurQuiz(data, bank) {
-    var seed = seedOf(data.name + '|' + data.klass + '|' + bank.name);
+    var seed = seedOf(data.name + '|' + data.klass + '|' + bank.name + '|' + weekKey());
     var qs = shuffleQs(pickN(bank.qs, Math.min(5, bank.qs.length), seed), seed);
     var m = $('#cn-main');
     var html = '<h3 class="cn-h">' + tf('cn_cur_quiz_t', 'مسابقة {b}', { b: nm(bank.name) }) + '</h3>' +

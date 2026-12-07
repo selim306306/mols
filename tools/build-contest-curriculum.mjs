@@ -103,6 +103,9 @@ for (const k of Object.keys(EXTRA)) {
   const ex = EXTRA[k] || []; if (!ex.length) continue;
   out.grades[k] = { name: NAMES[k] || k, cls: '', src: ex[0].src || '', n: 0, qs: [], subjects: ex.slice() };
 }
+// بنك فرع الدمج: أسئلة عربية مبسّطة بمستويات (ابتدائي/إعدادي/ثانوي) يكتبها أمين المكتبة في data/contest-inclusion.json
+const INCL = (() => { try { return JSON.parse(fs.readFileSync('data/contest-inclusion.json', 'utf8')).grades || {}; } catch (e) { return {}; } })();
+for (const k of Object.keys(INCL)) out.grades[k] = INCL[k];
 // لا مسافة قبل علامة ترقيم: كانت تظهر «______ .» في أسئلة إنجليزي
 const norm = (o) => Array.isArray(o) ? o.map(norm) : (o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, norm(v)])) : (typeof o === 'string' ? o.replace(/\s+([.?!؟:،»])/g, '$1') : o));
 // الفرنسية وحدها: مسافة داخل « » وقبل ? ! : ; — بتتطبق بعد norm لأنه بيشيل المسافة قبل علامات الترقيم.
@@ -118,7 +121,7 @@ const frPunctBanks = (o) => {
   return o;
 };
 // المنشور للطلاب: الموجة الأولى المراجعة فقط. الباقي يُحفظ كمسودة تُراجع قبل النشر.
-const PUBLISH = ['kg1','kg2','p1','p2','p3','p4','p5','p6','e1','e2','e3','s1','s2','s3'];
+const PUBLISH = ['kg1','kg2','p1','p2','p3','p4','p5','p6','e1','e2','e3','s1','s2','s3','inc'];
 const pub = { ...out, grades: {} };
 for (const k of PUBLISH) if (out.grades[k]) pub.grades[k] = out.grades[k];
 fs.writeFileSync('data/contest-curriculum.json', JSON.stringify(frPunctBanks(norm(pub))));

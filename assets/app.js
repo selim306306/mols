@@ -623,7 +623,8 @@
     askAI(text).then(function (reply) {
       aiBusy = false;
       typing.remove();
-      addMsg(reply.text, 'bot');
+      var botMsg = addMsg(reply.text, 'bot');
+      if (reply.aid) addVote(botMsg, reply.aid);
       statsEvent('ai');
       if (reply.books.length) {
         var box = el('div', 'ai-msg ai-msg-bot');
@@ -658,6 +659,34 @@
     $('#ai-messages').appendChild(m);
     scrollAi();
     return m;
+  }
+  /* تقييم الرد: 👍 / 👎 — يُسجَّل مجهولًا (رقم السؤال فقط) لتحليل جودة ردود المساعد */
+  function addVote(msg, aid) {
+    var row = el('div', 'ai-vote');
+    var up = el('button', 'ai-vote-btn', '👍');
+    var dn = el('button', 'ai-vote-btn', '👎');
+    up.type = 'button'; dn.type = 'button';
+    up.setAttribute('aria-label', 'رد مفيد');
+    dn.setAttribute('aria-label', 'رد مش مفيد');
+    var done = el('span', 'ai-vote-done', '');
+    function send(v) {
+      if (row.getAttribute('data-sent')) return;
+      row.setAttribute('data-sent', '1');
+      up.disabled = true; dn.disabled = true;
+      row.classList.add(v > 0 ? 'voted-up' : 'voted-down');
+      done.textContent = v > 0 ? 'شكراً، سجّلنا إن الرد مفيد' : 'شكراً، سجّلنا إن الرد مش مفيد';
+      try {
+        fetch(AI_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ mode: 'mols-stats', op: 'vote', aid: aid, v: v, site: (window.SITE && window.SITE.config && window.SITE.config.id) || '' })
+        }).catch(function () {});
+      } catch (e) {}
+    }
+    up.addEventListener('click', function () { send(1); });
+    dn.addEventListener('click', function () { send(-1); });
+    row.appendChild(up); row.appendChild(dn); row.appendChild(done);
+    msg.appendChild(row);
   }
   function scrollAi() {
     var box = $('#ai-messages');
@@ -710,7 +739,7 @@
           if (b.title && b.title.length > 2 && j.a.indexOf(b.title) !== -1 && books.indexOf(b) === -1) books.push(b);
         });
       }
-      return { text: j.a, books: books.slice(0, 3) };
+      return { text: j.a, books: books.slice(0, 3), aid: j.aid || '' };
     });
   }
 

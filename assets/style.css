@@ -86,6 +86,13 @@
   max-width: 760px; margin: 0 auto; background: #fff; border: 1px solid var(--line);
   border-radius: 20px; box-shadow: var(--shadow); overflow: hidden;
 }.ai-messages{ padding: 24px; max-height: 380px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }.ai-msg{ max-width: 85%; padding: 12px 18px; border-radius: 16px; font-size: 15.5px; line-height: 1.8; white-space: pre-wrap; }.ai-msg-bot{ align-self: flex-start; background: #eef4fb; color: var(--ink); border-start-start-radius: 4px; }.ai-msg-typing{ color: var(--muted); font-style: italic; }.ai-fallback-links{ display: flex; gap: 14px; flex-wrap: wrap; margin-top: 8px; }.ai-fallback-links a{ font-size: 13.5px; font-weight: 700; color: var(--navy, #12325c); text-decoration: underline; }
+.ai-vote{ display: flex; align-items: center; gap: 8px; margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(15,32,58,.12); }
+.ai-vote-btn{ font: inherit; font-size: 16px; line-height: 1; cursor: pointer; background: #fff; border: 1.5px solid var(--line); border-radius: 999px; padding: 5px 12px; min-height: 34px; transition: .18s; }
+.ai-vote-btn:hover:not(:disabled){ border-color: var(--teal); background: #f2fbf9; }
+.ai-vote-btn:disabled{ opacity: .45; cursor: default; }
+.ai-vote.voted-up .ai-vote-btn:first-child{ opacity: 1; border-color: var(--teal); background: #e8f8f4; }
+.ai-vote.voted-down .ai-vote-btn:nth-child(2){ opacity: 1; border-color: #e0453f; background: #fdeeee; }
+.ai-vote-done{ font-size: 12px; color: var(--muted); }
 .ai-rec-books{ display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }.ai-rec-book{
   display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--line);
   border-radius: 12px; padding: 10px 14px;

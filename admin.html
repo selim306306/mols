@@ -67,6 +67,18 @@
 .adm-bar-in strong{font-weight:700;margin-inline-end:auto}
 .adm-bar-in a{color:#F3D77F;text-decoration:none;font-weight:600}
 .adm-bar-in a:hover{text-decoration:underline}
+.aq-wrap{overflow-x:auto;margin-top:10px;border:1px solid #e5e9f0;border-radius:12px}
+table.aq{width:100%;border-collapse:collapse;font-size:13px;min-width:620px}
+table.aq th,table.aq td{border-bottom:1px solid #eef1f6;padding:7px 9px;text-align:right;vertical-align:top}
+table.aq th{background:#f4f7fb;color:#0E2F70;font-weight:700;white-space:nowrap}
+table.aq tr:last-child td{border-bottom:0}
+table.aq td.q{max-width:330px;word-break:break-word}
+.badge2{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.b-ok{background:#e7f8ef;color:#0d7a45}.b-none{background:#fff4e5;color:#a15c00}.b-err{background:#fdecec;color:#b3261e}
+.aq-sum{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.aq-sum label{font-size:13px;margin-bottom:0}
+table.aq{min-width:520px}
+table.aq td.q{max-width:250px}
 @media(max-width:520px){.adm-bar-in{font-size:12.5px;gap:10px}}</style>
 
 
@@ -215,6 +227,27 @@
         <p class="muted">المساعد يعمل بالذكاء الاصطناعي عبر خادم خاص، ولا يحتاج أي مفتاح هنا ولا يظهر أي مفتاح في ملفات الموقع. يرشّح كتباً من فهرس المكتبة فقط، وله حد يومي للأسئلة.</p>
         <input id="f-gemini-key" type="hidden">
       </div>
+      <div class="card">
+        <h2>أسئلة المساعد وجودة الردود</h2>
+        <p class="muted">آخر ٣٠ يوماً. النص مجهول تماماً: بدون اسم أو صف أو IP، وأي رقم هاتف أو بريد أو رابط يُستبدل قبل الحفظ. القسم ده يظهر لأمين المكتبة فقط.</p>
+        <div class="kv aq-sum">
+          <label>عدد الأسئلة<input readonly id="aq-n" value="…"></label>
+          <label>ردود بدون نتيجة<input readonly id="aq-none" value="…"></label>
+          <label>متوسط زمن الرد (مللي)<input readonly id="aq-ms" value="…"></label>
+          <label>👍 / 👎<input readonly id="aq-votes" value="…"></label>
+        </div>
+        <p class="muted" id="aq-top">أكثر المواضيع: …</p>
+        <div class="aq-wrap" id="aq-table-wrap"><p class="muted">جارٍ التحميل…</p></div>
+        <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-outline" id="aq-refresh" type="button">تحديث</button>
+          <button class="btn btn-outline" id="aq-csv" type="button">تنزيل CSV</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>استخدام الذكاء الاصطناعي (كل الطلبات)</h2>
+        <p class="muted">كل نداء لأي مزوّد ذكاء اصطناعي في الموقع: نوع الاستخدام، المزوّد، النتيجة، الزمن — آخر ٧ أيام.</p>
+        <div class="aq-wrap" id="prov-table-wrap"><p class="muted">جارٍ التحميل…</p></div>
+      </div>
     </section>
 
     <!-- publish -->
@@ -246,6 +279,6 @@
 <script src="assets/site-config.js?v=3"></script>
 <script src="assets/reserve-logic.js"></script>
 <script type="module" src="assets/fb.js?v=2"></script>
-<script src="assets/admin.js?v=39"></script>
+<script src="assets/admin.js?v=40"></script>
 </body>
 </html>

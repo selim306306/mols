@@ -63,6 +63,7 @@
     loadData();
     renderReservations();
     loadHoldSetting();
+    loadAskLog();
   }
 
   /* ================= data ================= */
@@ -438,6 +439,110 @@
   var lsBtn = $('#ls-refresh');
   if (lsBtn) lsBtn.addEventListener('click', loadLiveStats);
   loadLiveStats();
+
+
+  /* ================= أسئلة المساعد الذكي واستخدام الذكاء الاصطناعي (لأمين المكتبة فقط) =================
+     القراءة من Cloudflare Analytics Engine عن طريق العامل، وبوابة الدخول رمز Firebase لحساب أمين المكتبة:
+     العامل يتأكد من الرمز عند Firebase نفسه (قواعد Firestore) قبل أن يرجّع أي سؤال. لا سر في أي ملف عام. */
+  var AQ_LABEL = {
+    'ai-books': ['ردّ بكتب', 'b-ok'], 'ai-none': ['رد بدون كتب', 'b-none'], 'rule': ['رد قاعدة', 'b-none'],
+    'fail': ['فشل الرد', 'b-err'], 'busy-ip': ['حد الجهاز', 'b-err'], 'busy-cap': ['حد يومي', 'b-err'],
+    'guard': ['سؤال مرفوض', 'b-err'], 'nocatalog': ['فهرس فاضي', 'b-err'], 'error': ['خطأ', 'b-err'], 'long': ['سؤال طويل', 'b-err']
+  };
+  var AQ_USE = { assistant: 'المساعد الذكي', translate: 'ترجمة رد المساعد', contest: 'توليد أسئلة المسابقة', 'contest-verify': 'مراجعة أسئلة المسابقة', probe: 'تشخيص', ai: 'استخدام آخر' };
+  var AQ_STOP = {};
+  ('في من على عن الى إلى ما ماذا هل هو هي انا أنا عايز عاوز اريد أريد كتاب كتب عندك عندكم فيه فيها from the a an is of for to and in what who book books about me my do you have any there le la les des un une que qui el los las una de hay ich der die das und ein eine ist was gibt').split(' ').forEach(function (w) { AQ_STOP[w] = 1; });
+  var AQ = { rows: [], prov: [], votes: {}, at: '' };
+  function aqEsc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function aqDate(ts) {
+    try { var d = new Date(String(ts).replace(' ', 'T') + 'Z'); return d.toLocaleString('ar-EG-u-nu-latn', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }); }
+    catch (e) { return String(ts || ''); }
+  }
+  function aqToken() {
+    var F = window.PortalFB;
+    if (!F || !F.admin || !F.admin.token) return Promise.resolve('');
+    try { return Promise.resolve(F.admin.token()).catch(function () { return ''; }); } catch (e) { return Promise.resolve(''); }
+  }
+  function loadAskLog() {
+    var wrap = $('#aq-table-wrap');
+    if (!wrap) return;
+    wrap.innerHTML = '<p class="muted">جارٍ التحميل…</p>';
+    aqToken().then(function (idt) {
+      if (!idt) throw new Error('auth');
+      return fetch(STATS_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode: 'mols-stats', op: 'aqlog', idt: idt }) })
+        .then(function (r) { return r.json().then(function (j) { return { st: r.status, j: j }; }); });
+    }).then(function (res) {
+      var j = res.j || {};
+      if (res.st !== 200 || j.ok !== true) throw new Error(j.why || 'fail');
+      AQ.rows = j.asks || []; AQ.prov = j.prov || []; AQ.votes = {}; AQ.at = j.at || '';
+      (j.fb || []).forEach(function (r) {
+        var k = r.aid; if (!k) return;
+        AQ.votes[k] = AQ.votes[k] || { up: 0, dn: 0 };
+        var n = Number(r.n) || 0;
+        if (String(r.v) === '1') AQ.votes[k].up += n; else AQ.votes[k].dn += n;
+      });
+      aqRender();
+    }).catch(function (e) {
+      var m = e && e.message;
+      wrap.innerHTML = '<p class="muted">' + (m === 'auth' ? 'لازم الدخول بحساب أمين المكتبة لعرض الأسئلة.' : m === 'op' ? 'خدمة السجل غير مفعّلة بعد على الخادم.' : 'تعذّر تحميل سجل الأسئلة الآن — جرّب «تحديث».') + '</p>';
+    });
+  }
+  function aqRender() {
+    var rows = AQ.rows || [], noRes = 0, msSum = 0, msN = 0, up = 0, dn = 0, words = {};
+    rows.forEach(function (r) {
+      var nb = Number(r.nbooks) || 0;
+      if (!nb) noRes++;
+      var ms = Number(r.ms) || 0; if (ms > 0) { msSum += ms; msN++; }
+      var v = AQ.votes[r.aid]; if (v) { up += v.up; dn += v.dn; }
+      String(r.q || '').replace(/[؟،؛«»\u061F]/g, ' ').split(/[^\u0600-\u06FFA-Za-z\u00C0-\u017F]+/).forEach(function (w) {
+        w = w.replace(/^(وال|بال|كال|فال|ال)/, '');
+        if (w.length < 3 || AQ_STOP[w] || AQ_STOP[w.toLowerCase()]) return;
+        words[w] = (words[w] || 0) + 1;
+      });
+    });
+    $('#aq-n').value = rows.length;
+    $('#aq-none').value = noRes;
+    $('#aq-ms').value = msN ? Math.round(msSum / msN) : 0;
+    $('#aq-votes').value = up + ' / ' + dn;
+    var top = Object.keys(words).sort(function (a, b) { return words[b] - words[a]; }).slice(0, 10);
+    $('#aq-top').textContent = 'أكثر ١٠ كلمات في الأسئلة: ' + (top.length ? top.map(function (w) { return w + ' (' + words[w] + ')'; }).join('، ') : 'لا بيانات بعد');
+    var h = '<table class="aq"><thead><tr><th>التاريخ</th><th>السؤال</th><th>النتيجة</th><th>كتب</th><th>زمن (مللي)</th><th>التقييم</th></tr></thead><tbody>';
+    rows.slice(0, 200).forEach(function (r) {
+      var L = AQ_LABEL[r.outcome] || [r.outcome || '—', 'b-none'];
+      var v = AQ.votes[r.aid] || { up: 0, dn: 0 };
+      h += '<tr><td dir="ltr">' + aqEsc(aqDate(r.timestamp)) + '</td>' +
+        '<td class="q">' + aqEsc(r.q) + (r.books ? '<br><small class="muted">' + aqEsc(r.books) + '</small>' : '') + '</td>' +
+        '<td><span class="badge2 ' + L[1] + '">' + aqEsc(L[0]) + '</span>' + (r.why ? ' <small class="muted">' + aqEsc(r.why) + '</small>' : '') + '</td>' +
+        '<td>' + (Number(r.nbooks) || 0) + '</td><td dir="ltr">' + (Number(r.ms) || 0) + '</td>' +
+        '<td dir="ltr">' + ((v.up || v.dn) ? '👍 ' + v.up + ' · 👎 ' + v.dn : '—') + '</td></tr>';
+    });
+    h += '</tbody></table>';
+    $('#aq-table-wrap').innerHTML = rows.length ? h : '<p class="muted">لا أسئلة مسجّلة في آخر ٣٠ يوماً.</p>';
+    var p = '<table class="aq"><thead><tr><th>الاستخدام</th><th>المزوّد</th><th>النتيجة</th><th>مرات</th><th>متوسط الزمن</th></tr></thead><tbody>';
+    (AQ.prov || []).forEach(function (r) {
+      p += '<tr><td>' + aqEsc(AQ_USE[r.use] || r.use || '—') + '</td><td dir="ltr">' + aqEsc(r.prov) + '</td><td dir="ltr">' + aqEsc(r.res) + '</td><td>' + (Number(r.n) || 0) + '</td><td dir="ltr">' + (Number(r.ms) || 0) + '</td></tr>';
+    });
+    p += '</tbody></table>';
+    $('#prov-table-wrap').innerHTML = (AQ.prov || []).length ? p : '<p class="muted">لا نداءات مسجّلة في آخر ٧ أيام.</p>';
+  }
+  function aqCsv() {
+    if (!AQ.rows.length) { toast('لا يوجد ما يُصدَّر'); return; }
+    var head = ['التاريخ', 'السؤال', 'اللغة', 'النتيجة', 'السبب', 'عدد الكتب', 'الكتب المرشحة', 'الزمن (مللي)', 'مفيد', 'غير مفيد', 'الموقع'];
+    var lines = [head.join(',')];
+    AQ.rows.forEach(function (r) {
+      var v = AQ.votes[r.aid] || { up: 0, dn: 0 };
+      var cells = [aqDate(r.timestamp), r.q, r.lang, (AQ_LABEL[r.outcome] || [r.outcome || ''])[0], r.why || '', Number(r.nbooks) || 0, r.books || '', Number(r.ms) || 0, v.up, v.dn, r.site || 'mols'];
+      lines.push(cells.map(function (c) { var x = String(c == null ? '' : c); return /[",\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; }).join(','));
+    });
+    var blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'assistant-questions-' + new Date().toISOString().slice(0, 10) + '.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+  }
+  var aqBtn = $('#aq-refresh'); if (aqBtn) aqBtn.addEventListener('click', loadAskLog);
+  var aqCsvBtn = $('#aq-csv'); if (aqCsvBtn) aqCsvBtn.addEventListener('click', aqCsv);
 
   $('#lock-hint').textContent = 'جارٍ التحميل…';
   if (window.PortalFB) initLock(); else window.addEventListener('portalfb', initLock);

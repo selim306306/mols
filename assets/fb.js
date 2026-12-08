@@ -91,6 +91,7 @@ if (enabled) {
     const adminEmail = () => auth.currentUser && !auth.currentUser.isAnonymous ? auth.currentUser.email : '';
     api.admin = {
       onAuth: (cb) => A.onAuthStateChanged(auth, (u) => cb(u && !u.isAnonymous ? { email: u.email, uid: u.uid } : null)),
+      token: () => (auth.currentUser ? auth.currentUser.getIdToken() : Promise.resolve('')),
       signIn: () => A.signInWithPopup(auth, new A.GoogleAuthProvider()),
       signOut: () => A.signOut(auth),
       async list() {

@@ -15,6 +15,40 @@
     'linear-gradient(150deg,#3f3f06,#c9a227)'
   ];
 
+  /* book colour code: computed from the first 3 digits of the class number
+     (فهرس المكتبة: 000 أبيض، 100 أصفر، 200 أخضر، 300 برتقالي، 400 أزرق،
+      500 أحمر غامق، 600 أحمر فاتح، 700 أسود، 800 رمادي، 900 بنفسجي) */
+  var BOOK_COLORS = [
+    { k: 0,   hex: '#ffffff', key: 'col_000' },
+    { k: 100, hex: '#f2c200', key: 'col_100' },
+    { k: 200, hex: '#1f9d55', key: 'col_200' },
+    { k: 300, hex: '#ef7c1a', key: 'col_300' },
+    { k: 400, hex: '#1d5fbf', key: 'col_400' },
+    { k: 500, hex: '#a11212', key: 'col_500' },
+    { k: 600, hex: '#e0453f', key: 'col_600' },
+    { k: 700, hex: '#1b1b1b', key: 'col_700' },
+    { k: 800, hex: '#7b8794', key: 'col_800' },
+    { k: 900, hex: '#7b3fbf', key: 'col_900' }
+  ];
+  /* colour of a book = function of its class number, never a stored value,
+     so any new book gets its own colour without touching the code */
+  function bookColor(classNo) {
+    var digits = String(classNo == null ? '' : classNo).replace(/[^0-9]/g, '');
+    if (digits.length < 3) return null;
+    var n = parseInt(digits.slice(0, 3), 10);
+    if (isNaN(n)) return null;
+    var bucket = Math.floor(n / 100) * 100;
+    for (var i = 0; i < BOOK_COLORS.length; i++) {
+      if (BOOK_COLORS[i].k === bucket) return BOOK_COLORS[i];
+    }
+    return null;
+  }
+  var TOPIC_KEYS = { 'الأدب والقصص': 'tp_adab_qisas' };
+  function topicLabel(t) {
+    var k = TOPIC_KEYS[t];
+    return k ? cnT(k, t) : t;
+  }
+
   function $(s) { return document.querySelector(s); }
   function el(tag, cls, html) {
     var e = document.createElement(tag);
@@ -234,7 +268,7 @@
       all.addEventListener('click', function () { pick(''); });
       tabBar.appendChild(all);
       tabs.forEach(function (t) {
-        var b = el('button', 'sc-tab' + (curTab === t ? ' on' : ''), esc(t));
+        var b = el('button', 'sc-tab' + (curTab === t ? ' on' : ''), esc(topicLabel(t)));
         b.type = 'button';
         b.addEventListener('click', function () { pick(t); });
         tabBar.appendChild(b);
@@ -264,7 +298,7 @@
         cover.appendChild(el('span', 'sc-cover-mark', '&#128214;'));
       }
       var body = el('div', 'sc-body');
-      if (b.topic) body.appendChild(el('span', 'sc-tag', esc(b.topic)));
+      if (b.topic) body.appendChild(el('span', 'sc-tag', esc(topicLabel(b.topic))));
       body.appendChild(el('div', 'sc-title', esc(b.title)));
       if (b.author) {
         var au = el('div', 'sc-author');
@@ -336,7 +370,7 @@
     all.addEventListener('click', function () { setTopic('', all); });
     box.appendChild(all);
     bookTopics().forEach(function (t) {
-      var c = el('button', 'chip', esc(t));
+      var c = el('button', 'chip', esc(topicLabel(t)));
       c.addEventListener('click', function () { setTopic(t, c); });
       box.appendChild(c);
     });
@@ -356,23 +390,42 @@
   }
   function catCard(b, i) {
     var card = el('div', 'book-card');
-    var cover = el('div', 'book-cover');
+    var col = bookColor(b.classNo);
+    var cover = el('div', 'book-cover' + (b.cover ? ' has-img' : ''));
     cover.style.background = GRADIENTS[i % GRADIENTS.length];
     if (b.cover) {
-      var img = el('img'); img.src = b.cover; img.alt = ''; img.loading = 'lazy';
-      img.onerror = function () { img.remove(); };
+      var img = el('img'); img.src = b.cover; img.alt = b.title || ''; img.loading = 'lazy';
+      img.onerror = function () { img.remove(); cover.classList.remove('has-img'); };
       cover.appendChild(img);
     }
     cover.appendChild(el('span', null, esc((b.title || '؟').trim().charAt(0))));
     card.appendChild(cover);
+    if (col) {
+      var spine = el('i', 'book-spine');
+      spine.style.background = col.hex;
+      spine.title = cnT('cn_color_prefix', 'اللون: ') + cnT(col.key, '');
+      card.appendChild(spine);
+    }
     var body = el('div', 'book-body');
-    if (b.topic) body.appendChild(el('div', 'book-topic', esc(b.topic)));
+    var tags = el('div', 'book-tags');
+    if (b.topic) tags.appendChild(el('span', 'book-topic', esc(topicLabel(b.topic))));
+    if (col) {
+      var cw = el('span', 'book-color');
+      var dot = el('i', 'book-color-dot');
+      dot.style.background = col.hex;
+      cw.appendChild(dot);
+      cw.appendChild(document.createTextNode(cnT('cn_color_prefix', 'اللون: ') + cnT(col.key, '')));
+      tags.appendChild(cw);
+    }
+    if (tags.childNodes.length) body.appendChild(tags);
     body.appendChild(el('div', 'book-title', esc(b.title)));
-    if (b.author) body.appendChild(el('div', 'book-author', esc(b.author)));
+    if (b.subtitle) body.appendChild(el('div', 'book-sub', esc(b.subtitle)));
+    if (b.author) body.appendChild(el('div', 'book-author', esc(cnT('cn_by_prefix', 'تأليف: ') + b.author)));
     var meta = [];
-    if (b.generalNo) meta.push('<span class="bm"><span class="bm-k">' + esc(cnT('cn_no_prefix', 'الرقم العام: ')) + '</span> <bdi>' + esc(b.generalNo) + '</bdi></span>');
-    if (b.shelf) meta.push('<span class="bm"><span class="bm-k">' + esc(cnT('cn_shelf_prefix', 'الرف: ')) + '</span> <bdi>' + esc(b.shelf) + '</bdi></span>');
+    if (b.generalNo) meta.push('<span class="bm"><span class="bm-k">' + esc(cnT('cn_no_prefix', 'الرقم العام: ').trim()) + '</span> <bdi>' + esc(b.generalNo) + '</bdi></span>');
+    if (b.shelf) meta.push('<span class="bm"><span class="bm-k">' + esc(cnT('cn_shelf_prefix', 'الرف: ').trim()) + '</span> <bdi>' + esc(b.shelf) + '</bdi></span>');
     if (meta.length) body.appendChild(el('div', 'book-meta', meta.join(' · ')));
+    if (b.summary) body.appendChild(el('p', 'book-summary', esc(b.summary)));
     var btn = el('button', 'btn btn-outline', 'احجز هذا الكتاب');
     btn.addEventListener('click', function () {
       prefillReserve(b.title);

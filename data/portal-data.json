@@ -57,5 +57,25 @@
     "week": "",
     "achievement": ""
   },
-  "books": []
+  "books": [
+    {
+      "id": "6134",
+      "title": "ملح وفلفل",
+      "subtitle": "الجزء الثالث",
+      "author": "نادر أبو الفتوح",
+      "illustrator": "محسن رفعت",
+      "publisher": "دار الياس العصرية للطباعة والنشر — القاهرة",
+      "year": "2008",
+      "isbn": "9789773041175",
+      "language": "العربية",
+      "series": "ملح وفلفل",
+      "topic": "الأدب والقصص",
+      "classification": "قصة",
+      "classNo": "800",
+      "colorOnly": true,
+      "generalNo": "6134",
+      "summary": "الجزء الثالث من سلسلة ملح وفلفل، وفيه ثلاث قصص قصيرة: حمارى بدون ذيل، عين العقل، أكلة السمك.",
+      "cover": "assets/img/books/molh-wa-felfel-3.webp"
+    }
+  ]
 }

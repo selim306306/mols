@@ -597,10 +597,82 @@
   /* ---------- AI assistant (real AI via private Worker, no local fallback) ---------- */
   var AI_URL = 'https://fehras-ai.selim30630.workers.dev';
   var aiBusy = false;
+  /* ---------- تعريف الزائر: الاسم والصفة — مرة واحدة لكل جهاز، وبيتبعتوا مع كل سؤال ---------- */
+  var PV_TXT = {
+    ar: { greet: 'أهلاً يا {name}! 👋 أنا مساعد مكتبة مكة. اسألني عن أي كتاب أو موضوع بتحبه وأنا أدور لك في الفهرس.',
+          onb_t: 'أهلاً بيك في مكتبة مكة!', onb_p: 'أنا مساعد المكتبة الذكي. قبل ما نبدأ، اسمك إيه؟', onb_ph: 'اكتب اسمك هنا', onb_go: 'يلا نبدأ', role_q: 'وإنت مين؟', roles: ['طالب', 'معلم', 'زائر'],
+          chips: ['كتب عن الفضاء', 'قصص مغامرات', 'كتب علمية للأطفال', 'إزاي أحجز كتاب؟'] },
+    en: { greet: 'Hi {name}! 👋 I am the Makkah library assistant. Ask me about any book or topic and I will search our catalogue.',
+          onb_t: 'Welcome to the Makkah library!', onb_p: 'I am the library AI assistant. First, what is your name?', onb_ph: 'Type your name', onb_go: 'Let us start', role_q: 'And you are?', roles: ['Student', 'Teacher', 'Visitor'],
+          chips: ['Books about space', 'Adventure stories', 'Science books for kids', 'How do I reserve a book?'] },
+    fr: { greet: "Bonjour {name} ! 👋 Je suis l'assistant de la bibliothèque de Makkah. Demande-moi un livre ou un sujet et je cherche dans le catalogue.",
+          onb_t: 'Bienvenue à la bibliothèque de Makkah !', onb_p: "Je suis l'assistant IA de la bibliothèque. D'abord, quel est ton nom ?", onb_ph: 'Écris ton nom', onb_go: 'Commençons', role_q: 'Et vous êtes ?', roles: ['Élève', 'Enseignant', 'Visiteur'],
+          chips: ["Livres sur l'espace", "Histoires d'aventure", "Livres de sciences pour enfants", 'Comment réserver un livre ?'] },
+    de: { greet: 'Hallo {name}! 👋 Ich bin der Assistent der Makkah-Bibliothek. Frag mich nach einem Buch oder Thema und ich suche im Katalog.',
+          onb_t: 'Willkommen in der Makkah-Bibliothek!', onb_p: 'Ich bin der KI-Assistent der Bibliothek. Wie heißt du?', onb_ph: 'Namen eingeben', onb_go: 'Los geht es', role_q: 'Und du bist?', roles: ['Schüler', 'Lehrer', 'Gast'],
+          chips: ['Bücher über das Weltall', 'Abenteuergeschichten', 'Sachbücher für Kinder', 'Wie reserviere ich ein Buch?'] },
+    es: { greet: '¡Hola {name}! 👋 Soy el asistente de la biblioteca de Makkah. Pregúntame por un libro o un tema y busco en el catálogo.',
+          onb_t: '¡Bienvenido a la biblioteca de Makkah!', onb_p: 'Soy el asistente de IA de la biblioteca. Primero, ¿cómo te llamas?', onb_ph: 'Escribe tu nombre', onb_go: 'Empecemos', role_q: '¿Y tú eres?', roles: ['Estudiante', 'Profesor', 'Visitante'],
+          chips: ['Libros sobre el espacio', 'Historias de aventura', 'Libros de ciencia para niños', '¿Cómo reservo un libro?'] }
+  };
+  function pvLang() { try { return PV_TXT[sessionStorage.getItem('mols.lang') || 'ar'] ? (sessionStorage.getItem('mols.lang') || 'ar') : 'ar'; } catch (e) { return 'ar'; } }
+  function pvTxt() { return PV_TXT[pvLang()] || PV_TXT.ar; }
+  var PV_K = { nm: 'mols.pv.nm', rl: 'mols.pv.rl' };
+  function pvGet(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+  function pvSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  var visitor = { nm: pvGet(PV_K.nm), rl: pvGet(PV_K.rl) };
+  function aiGreet() {
+    var box = $('#ai-messages');
+    if (!box) return;
+    box.innerHTML = '';
+    addMsg(pvTxt().greet.replace('{name}', visitor.nm || ''), 'bot');
+  }
+  function onbInit() {
+    var onb = $('#ai-onb');
+    if (!onb) return;
+    if (visitor.nm && visitor.rl) { onb.hidden = true; aiGreet(); return; }
+    onb.hidden = false;
+    var T = pvTxt();
+    try {
+      var t1 = onb.querySelector('.ai-onb-top strong'), t2 = onb.querySelector('.ai-onb-top p');
+      if (t1 && T.onb_t) t1.textContent = T.onb_t;
+      if (t2 && T.onb_p) t2.textContent = T.onb_p;
+      var rq = $('#ai-roles span'); if (rq && T.role_q) rq.textContent = T.role_q;
+      var gb = $('#ai-name-go'); if (gb && T.onb_go) gb.textContent = T.onb_go;
+    } catch (e) {}
+    var inp = $('#ai-name');
+    if (inp && T.onb_ph) inp.setAttribute('placeholder', T.onb_ph);
+    Array.prototype.forEach.call(document.querySelectorAll('#ai-roles button'), function (b, i) {
+      if (T.roles && T.roles[i]) b.textContent = T.roles[i];
+    });
+    if (visitor.nm) { $('#ai-onb-name').hidden = true; $('#ai-roles').hidden = false; inp.value = visitor.nm; }
+    else { try { setTimeout(function () { inp.focus(); }, 400); } catch (e) {} }
+    function go() {
+      var v = String(inp.value || '').replace(/[^\u0600-\u06FFa-zA-Z\s'’-]/g, '').replace(/\s+/g, ' ').trim().slice(0, 24);
+      if (v.length < 2) { inp.classList.add('ai-bad'); try { inp.focus(); } catch (e) {} setTimeout(function () { inp.classList.remove('ai-bad'); }, 900); return; }
+      visitor.nm = v; pvSet(PV_K.nm, v);
+      $('#ai-onb-name').hidden = true;
+      $('#ai-roles').hidden = false;
+    }
+    $('#ai-name-go').addEventListener('click', go);
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+    Array.prototype.forEach.call(document.querySelectorAll('#ai-roles button'), function (b) {
+      b.addEventListener('click', function () {
+        visitor.rl = b.getAttribute('data-role') || 'visitor';
+        pvSet(PV_K.rl, visitor.rl);
+        onb.hidden = true;
+        aiGreet();
+        try { $('#ai-input').focus(); } catch (e) {}
+      });
+    });
+  }
+  onbInit();
   var aiForm = $('#ai-form');
   aiForm.addEventListener('submit', function (e) {
     e.preventDefault();
     if (aiBusy) return;
+    var onbEl = $('#ai-onb');
+    if (onbEl && (!visitor.nm || !visitor.rl)) { onbEl.hidden = false; try { $('#ai-name').focus(); } catch (x) {} return; }
     var input = $('#ai-input');
     var text = input.value.trim();
     if (!text) return;
@@ -631,9 +703,12 @@
         var rec = el('div', 'ai-rec-books');
         reply.books.forEach(function (b) {
           var row = el('div', 'ai-rec-book');
-          row.appendChild(el('span', 'dot'));
-          row.appendChild(el('strong', null, esc(b.title)));
-          if (b.author) row.appendChild(el('small', null, esc(b.author)));
+          if (b.cover) { var im = el('img', 'ai-rec-cover'); im.src = b.cover; im.alt = ''; im.loading = 'lazy'; row.appendChild(im); }
+          var mid = el('div', 'ai-rec-mid');
+          mid.appendChild(el('strong', null, esc(b.title)));
+          if (b.author) mid.appendChild(el('small', null, esc(b.author)));
+          if (b.topic) mid.appendChild(el('small', 'ai-rec-topic', esc(b.topic)));
+          row.appendChild(mid);
           var a = el('a', null, 'احجزه');
           a.href = '#reserve';
           a.addEventListener('click', function () { prefillReserve(b.title); });
@@ -709,10 +784,12 @@
   function askAI(userText) {
     var list = state.books.slice(0, 80);
     var payload = {
-      mode: 'mols',
+      mode: 'mols-pv',
       site: (window.SITE && window.SITE.config && window.SITE.config.id) || '',
       q: userText,
       lang: (function () { try { var L = sessionStorage.getItem('mols.lang') || 'ar'; return { ar: 'العربية', en: 'English', fr: 'français', de: 'Deutsch', es: 'español' }[L] || 'العربية'; } catch (e) { return 'العربية'; } })(),
+      nm: visitor.nm || '',
+      rl: visitor.rl || 'visitor',
       books: list.map(function (b, i) { return { id: String(i + 1), t: b.title || '', a: b.author || '', c: b.topic || '' }; })
     };
     var ctl = window.AbortController ? new AbortController() : null;

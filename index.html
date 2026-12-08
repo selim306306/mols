@@ -18,7 +18,7 @@
 <meta name="twitter:image" content="https://selim306306.github.io/mols/site/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/tajawal-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css?v=1">
-<link rel="stylesheet" href="assets/style.css?v=93">
+<link rel="stylesheet" href="assets/style.css?v=94">
 <link rel="stylesheet" href="assets/contest.css?v=17">
 <link rel="stylesheet" href="assets/p2.css?v=3">
 <link rel="stylesheet" href="assets/palette.css?v=18">
@@ -184,15 +184,32 @@
         <p>لا تعرف ماذا تقرأ؟ صف اهتماماتك وسيرشّح لك كتباً من مكتبتنا.</p>
       </div>
       <div class="ai-box">
-        <div class="ai-messages" id="ai-messages">
-          <div class="ai-msg ai-msg-bot">أهلاً بك في مكتبة المدرسة! 📚 أخبرني: ما الذي تحبه؟ قصص مغامرات؟ علوم؟ تاريخ؟ وسأرشح لك كتاباً من فهرسنا.</div>
+        <div class="ai-onb" id="ai-onb" hidden>
+          <div class="ai-onb-top">
+            <span class="ai-avatar" aria-hidden="true">📚</span>
+            <div>
+              <strong>أهلاً بيك في مكتبة مكة!</strong>
+              <p>أنا مساعد المكتبة الذكي. قبل ما نبدأ، اسمك إيه؟</p>
+            </div>
+          </div>
+          <div class="ai-onb-name" id="ai-onb-name">
+            <input type="text" id="ai-name" maxlength="24" placeholder="اكتب اسمك هنا" autocomplete="off" inputmode="text">
+            <button type="button" class="btn btn-primary" id="ai-name-go">يلا نبدأ</button>
+          </div>
+          <div class="ai-roles" id="ai-roles" hidden>
+            <span>وإنت مين؟</span>
+            <button type="button" data-role="student">طالب</button>
+            <button type="button" data-role="teacher">معلم</button>
+            <button type="button" data-role="visitor">زائر</button>
+          </div>
         </div>
+        <div class="ai-messages" id="ai-messages"></div>
         <form class="ai-form" id="ai-form">
           <input type="text" id="ai-input" placeholder="مثال: أحب القصص عن الفضاء والعلماء…" autocomplete="off">
           <button type="submit" class="btn btn-primary" id="ai-send">اسأل</button>
         </form>
         <p class="ai-note" id="ai-note" hidden></p>
-        <p class="ai-note ai-privacy" id="ai-privacy">نحتفظ بنص الأسئلة هنا بدون أي اسم لتحسين المساعد. لا تكتب اسمك ولا رقم تليفونك.</p>
+        <p class="ai-note ai-privacy" id="ai-privacy">بنحتفظ بالسؤال والاسم اللي كتبته عشان نحسّن المساعد. مفيش رقم تليفون ولا إيميل ولا IP، والاسم بيتشال من أي إعلان.</p>
       </div>
     </div>
   </section>
@@ -313,7 +330,7 @@
 <script src="assets/site-config.js?v=3"></script>
 <script src="assets/reserve-logic.js"></script>
 <script type="module" src="assets/fb.js?v=2"></script>
-<script src="assets/app.js?v=69"></script>
+<script src="assets/app.js?v=70"></script>
 <script src="assets/contest.js?v=56"></script>
 <script src="assets/p2.js?v=3" defer></script>
 <script src="assets/i18n.js?v=40"></script>

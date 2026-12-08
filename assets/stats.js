@@ -18,6 +18,7 @@
   var data = null, failed = false;
   function lang() { try { return sessionStorage.getItem('mols.lang') || 'ar'; } catch (e) { return 'ar'; } }
   function t(k, fb) { var d = window.molsI18n && window.molsI18n.dict; var l = lang(); return (d && d[l] && d[l][k]) || (d && d.ar && d.ar[k]) || fb; }
+  function fmtTime(iso) { try { var d = new Date(iso); return new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }).format(d); } catch (e) { return String(iso || ''); } }
   function num(n) { try { return new Intl.NumberFormat('en-US').format(n); } catch (e) { return String(n); } }
   function pct(n) { return num(Math.round(n * 10) / 10) + '%'; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -41,6 +42,8 @@
     document.getElementById('st-cards').innerHTML = cards.map(function (c, i) {
       return '<div class="st-card st-c' + (i + 1) + '"><span class="st-ic" aria-hidden="true">' + ICONS[i] + '</span><span class="st-num">' + c[2] + '</span><span class="st-lbl">' + esc(t(c[0], c[1])) + '</span></div>';
     }).join('');
+    var upd = document.getElementById('st-updated');
+    if (upd) upd.textContent = (data && data.updated) ? (t('st_updated', 'آخر تحديث: ') + fmtTime(data.updated)) : '';
     var msg = document.getElementById('st-msg');
     msg.textContent = failed ? t('st_err', 'تعذّر تحميل الإحصاء الآن. حاول مرة أخرى بعد قليل.') : !data ? t('st_loading', 'جارٍ تحميل الأرقام…') : (tt.entries === 0 ? t('st_zero', 'لا توجد بيانات بعد. ستظهر الأرقام هنا مع أول مشاركة في المسابقة.') : '');
     var gi = GRADES.map(function (g) { return { n: gName(g), v: st[g] ? st[g].n : 0 }; });

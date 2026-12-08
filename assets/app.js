@@ -107,7 +107,7 @@
       if (n) countUp(n, map[id] || 0);
     });
   }
-  function statsEvent(t) {
+  function statsEvent(t, extra) {
     if (IS_ADMIN_DEVICE) return;
     if (t.indexOf('sec:') === 0) {
       try {
@@ -115,7 +115,7 @@
         sessionStorage.setItem(SKEY(t), '1');
       } catch (e2) {}
     }
-    statsPost({ op: 'event', t: t }, function () {
+    statsPost(Object.assign({ op: 'event', t: t }, extra || {}), function () {
       if (t === 'reserve' || t === 'ai') statsPost({ op: 'read' }, renderLiveStats);
     });
   }
@@ -581,7 +581,7 @@
         msgEl.hidden = false; return;
       }
       msgEl.hidden = true;
-      statsEvent('reserve');
+      statsEvent('reserve', { book: book, klass: klass });   /* الكتاب والصف فقط للتنبيه على تيليجرام، بدون اسم الطالب */
       var d = r.expiresAt, ds = d.toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' });
       $('#reserve-done-text').textContent = 'سجّلنا طلب حجز «' + book + '». يؤكده أمين المكتبة عند حضورك، ويُلغى تلقائيًا بعد نهاية يوم ' + ds + ' إذا لم تستلمه.';
       $('#reserve-form').hidden = true;

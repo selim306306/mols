@@ -504,13 +504,23 @@
     $('#aq-none').value = noRes;
     $('#aq-ms').value = msN ? Math.round(msSum / msN) : 0;
     $('#aq-votes').value = up + ' / ' + dn;
+    var names = {}, roles = { student: 0, teacher: 0, visitor: 0 }, outside = 0;
+    rows.forEach(function (r) {
+      var nm = String(r.nm || '').trim(); if (nm) names[nm] = 1;
+      var rl = String(r.rl || ''); if (roles[rl] !== undefined) roles[rl]++;
+      if (String(r.cc || '') && String(r.cc) !== 'EG') outside++;
+    });
+    var whoEl = $('#aq-who');
+    if (whoEl) whoEl.value = Object.keys(names).length + ' اسم · ' + roles.student + ' طالب · ' + roles.teacher + ' معلم · ' + roles.visitor + ' زائر · ' + outside + ' من بره مصر';
     var top = Object.keys(words).sort(function (a, b) { return words[b] - words[a]; }).slice(0, 10);
     $('#aq-top').textContent = 'أكثر ١٠ كلمات في الأسئلة: ' + (top.length ? top.map(function (w) { return w + ' (' + words[w] + ')'; }).join('، ') : 'لا بيانات بعد');
-    var h = '<table class="aq"><thead><tr><th>التاريخ</th><th>السؤال</th><th>النتيجة</th><th>كتب</th><th>زمن (مللي)</th><th>التقييم</th></tr></thead><tbody>';
+    var ROLE_AR = { student: 'طالب', teacher: 'معلم', visitor: 'زائر' };
+    var h = '<table class="aq"><thead><tr><th>التاريخ</th><th>مين</th><th>السؤال</th><th>النتيجة</th><th>كتب</th><th>زمن (مللي)</th><th>التقييم</th></tr></thead><tbody>';
     rows.slice(0, 200).forEach(function (r) {
       var L = AQ_LABEL[r.outcome] || [r.outcome || '—', 'b-none'];
       var v = AQ.votes[r.aid] || { up: 0, dn: 0 };
       h += '<tr><td dir="ltr">' + aqEsc(aqDate(r.timestamp)) + '</td>' +
+        '<td>' + (r.nm ? aqEsc(r.nm) : '<small class="muted">—</small>') + (r.rl ? ' <small class="muted">' + aqEsc(ROLE_AR[r.rl] || r.rl) + '</small>' : '') + (String(r.cc || '') && String(r.cc) !== 'EG' ? ' <small class="muted">(بره مصر)</small>' : '') + '</td>' +
         '<td class="q">' + aqEsc(r.q) + (r.books ? '<br><small class="muted">' + aqEsc(r.books) + '</small>' : '') + '</td>' +
         '<td><span class="badge2 ' + L[1] + '">' + aqEsc(L[0]) + '</span>' + (r.why ? ' <small class="muted">' + aqEsc(r.why) + '</small>' : '') + '</td>' +
         '<td>' + (Number(r.nbooks) || 0) + '</td><td dir="ltr">' + (Number(r.ms) || 0) + '</td>' +
@@ -527,11 +537,11 @@
   }
   function aqCsv() {
     if (!AQ.rows.length) { toast('لا يوجد ما يُصدَّر'); return; }
-    var head = ['التاريخ', 'السؤال', 'اللغة', 'النتيجة', 'السبب', 'عدد الكتب', 'الكتب المرشحة', 'الزمن (مللي)', 'مفيد', 'غير مفيد', 'الموقع'];
+    var head = ['التاريخ', 'الاسم', 'الصفة', 'البلد', 'السؤال', 'اللغة', 'النتيجة', 'السبب', 'عدد الكتب', 'الكتب المرشحة', 'الزمن (مللي)', 'مفيد', 'غير مفيد', 'الموقع'];
     var lines = [head.join(',')];
     AQ.rows.forEach(function (r) {
       var v = AQ.votes[r.aid] || { up: 0, dn: 0 };
-      var cells = [aqDate(r.timestamp), r.q, r.lang, (AQ_LABEL[r.outcome] || [r.outcome || ''])[0], r.why || '', Number(r.nbooks) || 0, r.books || '', Number(r.ms) || 0, v.up, v.dn, r.site || 'mols'];
+      var cells = [aqDate(r.timestamp), r.nm || '', r.rl || '', r.cc === 'EG' ? 'مصر' : (r.cc ? 'بره مصر' : ''), r.q, r.lang, (AQ_LABEL[r.outcome] || [r.outcome || ''])[0], r.why || '', Number(r.nbooks) || 0, r.books || '', Number(r.ms) || 0, v.up, v.dn, r.site || 'mols'];
       lines.push(cells.map(function (c) { var x = String(c == null ? '' : c); return /[",\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; }).join(','));
     });
     var blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });

@@ -581,7 +581,7 @@
         msgEl.hidden = false; return;
       }
       msgEl.hidden = true;
-      statsEvent('reserve', { book: book, klass: klass, name: name });   /* الاسم والصف والكتاب لتنبيه أمين المكتبة على تيليجرام */
+      statsEvent('reserve', { book: book, klass: klass, name: name, grade: $('#reserve-grade').value, section: $('#reserve-section').value });   /* الاسم والصف والفصل والكتاب لتنبيه أمين المكتبة على تيليجرام */
       var d = r.expiresAt, ds = d.toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' });
       $('#reserve-done-text').textContent = 'سجّلنا طلب حجز «' + book + '». يؤكده أمين المكتبة عند حضورك، ويُلغى تلقائيًا بعد نهاية يوم ' + ds + ' إذا لم تستلمه.';
       $('#reserve-form').hidden = true;

@@ -244,7 +244,7 @@
             <span>أنا ولي أمر الطالب/الطالبة وأوافق على حفظ اسمه وفصله لغرض حجز الكتاب وإعارته من مكتبة المدرسة فقط، ويُحذفان عند انتهاء الغرض أو إلغاء الحجز.</span></label>
           <button type="submit" class="btn btn-primary btn-block">إرسال الحجز</button>
           <p class="form-hint" id="reserve-hint">الحجز طلب مبدئي: الاسم والفصل فقط، بدون رقم هاتف. يؤكده أمين المكتبة عند حضورك بعد مراجعة المخزون، ويُلغى تلقائيًا بعد <span id="reserve-hold-days">٣</span> أيام عمل. الحد الأقصى كتابان لكل طالب.</p>
-          <p class="form-hint data-line" id="reserve-data-line">المحفوظ: اسم الطالب وفصله فقط، في قاعدة بيانات المكتبة على Firebase، ويُحذفان عند تسليم الكتاب أو إلغاء الحجز أو انتهاء مدته.</p>
+          <p class="form-hint data-line" id="reserve-data-line">الحجز بيتحفظ في قاعدة بيانات المكتبة على Firebase، وبياناته (اسم الطالب والصف والكتاب) بتوصل لأمين المكتبة على بوت تيليجرام المكتبة عشان يجهّز الكتاب، ومش بتظهر لأي حد تاني. البيانات بتُحذف عند تسليم الكتاب أو إلغاء الحجز أو انتهاء مدته.</p>
           <p class="res-limit" id="reserve-off" hidden role="status"></p>
         </form>
         <div class="reserve-done card" id="reserve-done" hidden>
@@ -330,7 +330,7 @@
 <script src="assets/site-config.js?v=3"></script>
 <script src="assets/reserve-logic.js"></script>
 <script type="module" src="assets/fb.js?v=2"></script>
-<script src="assets/app.js?v=71"></script>
+<script src="assets/app.js?v=72"></script>
 <script src="assets/contest.js?v=56"></script>
 <script src="assets/p2.js?v=3" defer></script>
 <script src="assets/i18n.js?v=41"></script>

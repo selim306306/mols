@@ -576,6 +576,17 @@
       });
     });
   }
+  (function () {
+    var cb = $('#reserve-consent');
+    if (!cb) return;
+    function resMsgNow(txt) {
+      var m = $('#reserve-limit');
+      if (!m) { m = el('p', 'res-limit'); m.id = 'reserve-limit'; m.setAttribute('role', 'alert'); var f = $('#reserve-form'); f.insertBefore(m, f.querySelector('button[type=submit]')); }
+      m.textContent = txt; m.hidden = false;
+    }
+    cb.addEventListener('invalid', function () { resMsgNow(RES_MSG.consent); });
+    cb.addEventListener('change', function () { var m = $('#reserve-limit'); if (m && cb.checked) m.hidden = true; });
+  })();
   reserveOff('جارٍ تجهيز الحجز…');
   window.addEventListener('portalfb', reserveSetup);
   if (window.PortalFB) reserveSetup();

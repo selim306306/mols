@@ -121,10 +121,10 @@
   },
   "card_ai_s": {
     "ar": "اسأل .. واحصل على إجابة",
-    "en": "Ask .. get an answer",
-    "fr":"Demandez .. obtenez une réponse",
-    "de": "Fragen .. Antwort erhalten",
-    "es": "Pregunta .. obtén una respuesta"
+    "en": "Ask and get an answer",
+    "fr":"Posez votre question, obtenez une réponse",
+    "de": "Fragen und Antwort bekommen",
+    "es": "Pregunta y obtén una respuesta"
   },
   "sec_hours_p1": {
     "ar": "أمين المكتبة موجود لاستقبال الحجوزات وتسليم الكتب.",

@@ -124,11 +124,60 @@ const frPunctBanks = (o) => {
 const PUBLISH = ['kg1','kg2','p1','p2','p3','p4','p5','p6','e1','e2','e3','s1','s2','s3','inc'];
 const pub = { ...out, grades: {} };
 for (const k of PUBLISH) if (out.grades[k]) pub.grades[k] = out.grades[k];
-fs.writeFileSync('data/contest-curriculum.json', JSON.stringify(frPunctBanks(norm(pub))));
+const published = frPunctBanks(norm(pub));
+
+// نفس تنسيق الملف المنشور بالضبط: مسافة واحدة للبادئة، سطر لكل قيمة، وسطر جديد في الآخر.
+// (المنشور مكتوب بالشكل ده، ولو كتبناه مضغوط الحجم ينزل لـ275KB والفرق يبان كأن أسئلة ضاعت.)
+const json = (o) => JSON.stringify(o, null, 1) + '\n';
+
+// حراسة قبل الكتابة: التوليد عمره ما يقلّل بنك أو أسئلة عن الملف الموجود.
+// أي نقص معناه إن مصدر ناقص (ملف منهج أو بنك مش موجود، أو صف مش في data/contest-subjects.json
+// أو data/contest-inclusion.json)، فالكتابة بتتوقف والملف المنشور يفضل زي ما هو. لو النقص مقصود: --force
+const FILE = 'data/contest-curriculum.json';
+const tally = (o) => {
+  const t = { banks: 0, qs: 0, byGrade: {} };
+  for (const [g, v] of Object.entries((o && o.grades) || {})) {
+    const banks = {};
+    let qs = (v.qs || []).length;
+    for (const b of (v.subjects || [])) { banks[b.id] = (b.qs || []).length; qs += banks[b.id]; t.banks++; }
+    t.qs += qs;
+    t.byGrade[g] = { qs, banks };
+  }
+  return t;
+};
+const FORCE = process.argv.includes('--force');
+const losses = [];
+if (fs.existsSync(FILE)) {
+  let old = null; try { old = JSON.parse(fs.readFileSync(FILE, 'utf8')); } catch (e) { old = null; }
+  if (old) {
+    const a = tally(old), b = tally(published);
+    for (const [g, ga] of Object.entries(a.byGrade)) {
+      const gb = b.byGrade[g];
+      if (!gb) { losses.push(`${g}: الصف كله اتشال (${ga.qs} سؤال)`); continue; }
+      for (const [id, n] of Object.entries(ga.banks)) {
+        if (!(id in gb.banks)) losses.push(`${g}/${id}: البنك اتشال (${n} سؤال)`);
+        else if (gb.banks[id] < n) losses.push(`${g}/${id}: ${n} → ${gb.banks[id]} سؤال`);
+      }
+      if (gb.qs < ga.qs) losses.push(`${g}: أسئلة الصف ${ga.qs} → ${gb.qs}`);
+    }
+    if (b.banks < a.banks) losses.push(`إجمالي البنوك ${a.banks} → ${b.banks}`);
+    if (b.qs < a.qs) losses.push(`إجمالي الأسئلة ${a.qs} → ${b.qs}`);
+  }
+}
+if (losses.length && !FORCE) {
+  console.error('توقف التوليد: الناتج أقل من الملف المنشور، والملف ما اتغيرش.');
+  for (const l of losses) console.error('  - ' + l);
+  console.error('لو النقص مقصود شغّل: node tools/build-contest-curriculum.mjs --force');
+  process.exit(1);
+}
+
+fs.writeFileSync(FILE, json(published));
 const draft = { ...out, grades: {} };
 for (const k of Object.keys(out.grades)) if (PUBLISH.indexOf(k) < 0) draft.grades[k] = out.grades[k];
-fs.writeFileSync('data/contest-curriculum-draft.json', JSON.stringify(frPunctBanks(norm(draft))));
+fs.writeFileSync('data/contest-curriculum-draft.json', json(frPunctBanks(norm(draft))));
+const t = tally(published);
 const line = Object.keys(out.grades).map((k) => `${k}:${out.grades[k].n}`).join(' ');
 console.log('wave1', WAVE1.map((k) => `${k}:${out.grades[k] ? out.grades[k].n : 0}`).join(' '));
 console.log('all', line);
-console.log('bytes', fs.statSync('data/contest-curriculum.json').size);
+console.log('banks', t.banks, 'questions', t.qs, 'grades', Object.keys(t.byGrade).length);
+console.log('bytes', fs.statSync(FILE).size);

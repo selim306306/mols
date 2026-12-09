@@ -354,6 +354,13 @@
       if (m2) return ({en:'Picture ',fr:'Image ',de:'Bild ',es:'Imagen '}[lang]||'Picture ') + latn(m2[1]);
       var m4 = bs.match(/^([\u0660-\u0669\d]+)\s*من\s*([\u0660-\u0669\d]+)$/);
       if (m4) return ({en:latn(m4[1]) + ' of ' + latn(m4[2]),fr:latn(m4[1]) + ' sur ' + latn(m4[2]),de:latn(m4[1]) + ' von ' + latn(m4[2]),es:latn(m4[1]) + ' de ' + latn(m4[2])}[lang]||(latn(m4[1]) + ' of ' + latn(m4[2])));
+      var mgl = bs.match(/^(.+?)\s*·\s*(سهل|متوسط|صعب)$/);
+      if (mgl) {
+        var gsub = mgl[1].trim(), gk = TXT[gsub];
+        var gsubOut = gk ? (d[gk] || gsub) : gsub;
+        var glv = { 'سهل': {en:'Easy',fr:'Facile',de:'Leicht',es:'Fácil'}, 'متوسط': {en:'Medium',fr:'Moyen',de:'Mittel',es:'Medio'}, 'صعب': {en:'Hard',fr:'Difficile',de:'Schwer',es:'Difícil'} }[mgl[2]];
+        return gsubOut + ' · ' + ((glv && glv[lang]) || mgl[2]);
+      }
       var mbk = bs.match(/^(?:كتاب|الكتاب)\s+([\u0660-\u0669\d]+)$/);
       if (mbk) return ({en:'Book ',fr:'Livre ',de:'Buch ',es:'Libro '}[lang]||'Book ') + latn(mbk[1]);
       var m5 = bs.match(/^المصدر:\s*(.+)$/);
@@ -2070,6 +2077,32 @@
     "kga_prompt2": {"ar": "عُدّ الصور واختار الرقم", "en": "Count the pictures and choose the number", "fr": "Comptez les images et choisissez le nombre", "de": "Zähle die Bilder und wähle die Zahl", "es": "Cuenta las imágenes y elige el número"},
     "kd_links_note2": {"ar": "الروابط تفتح الموقع الرسمي لصاحب الشخصية. الصور تبقى على موقعها ولا نحفظها هنا.", "en": "The links open the official site of the character owner. The images stay on that site and are not stored here.", "fr": "Les liens ouvrent le site officiel du personnage. Les images restent sur ce site et ne sont pas stockées ici.", "de": "Die Links öffnen die offizielle Seite des Rechteinhabers. Die Bilder bleiben dort und werden hier nicht gespeichert.", "es": "Los enlaces abren el sitio oficial del personaje. Las imágenes se quedan en ese sitio y no se guardan aquí."},
   };
+  /* X23: games pages (games/index.html, games/memory.html) */
+  var X23 = {
+    "gm_sub_reading": {"ar": "قراءة", "en": "Reading", "fr": "Lecture", "de": "Lesen", "es": "Lectura"},
+    "gm_sub_phon": {"ar": "وعي صوتي", "en": "Phonological awareness", "fr": "Conscience phonologique", "de": "Phonologisches Bewusstsein", "es": "Conciencia fonológica"},
+    "gm_sub_aud": {"ar": "تمييز سمعي", "en": "Listening skills", "fr": "Discrimination auditive", "de": "Hörunterscheidung", "es": "Discriminación auditiva"},
+    "gm_sub_ready": {"ar": "استعداد قرائي", "en": "Reading readiness", "fr": "Préparation à la lecture", "de": "Lesereife", "es": "Preparación lectora"},
+    "gm_sub_count": {"ar": "العد", "en": "Counting", "fr": "Comptage", "de": "Zählen", "es": "Conteo"},
+    "gm_sub_num": {"ar": "ربط عددي", "en": "Number matching", "fr": "Association de nombres", "de": "Zahlen zuordnen", "es": "Asociación de números"},
+    "gm_sub_colors": {"ar": "ألوان", "en": "Colours", "fr": "Couleurs", "de": "Farben", "es": "Colores"},
+    "gm_sub_visual": {"ar": "إدراك بصري", "en": "Visual perception", "fr": "Perception visuelle", "de": "Visuelle Wahrnehmung", "es": "Percepción visual"},
+    "gm_sub_sort": {"ar": "تصنيف", "en": "Sorting", "fr": "Tri", "de": "Sortieren", "es": "Clasificación"},
+    "gm_sub_mem": {"ar": "ذاكرة", "en": "Memory", "fr": "Mémoire", "de": "Gedächtnis", "es": "Memoria"},
+    "gm_sub_seq": {"ar": "تسلسل", "en": "Sequencing", "fr": "Séquence", "de": "Reihenfolge", "es": "Secuencias"},
+    "gm_sub_motor": {"ar": "تآزر بصري حركي", "en": "Visual-motor coordination", "fr": "Coordination visuo-motrice", "de": "Auge-Hand-Koordination", "es": "Coordinación visomotora"},
+    "gm_count_pick": {"ar": "عدّ واختار الرقم", "en": "Count and pick the number", "fr": "Compter et choisir le nombre", "de": "Zählen und die Zahl wählen", "es": "Cuenta y elige el número"},
+    "gm_colors": {"ar": "الألوان", "en": "Colours", "fr": "Couleurs", "de": "Farben", "es": "Colores"},
+    "gm_mem_title": {"ar": "لعبة الذاكرة بالحروف", "en": "Letter memory game", "fr": "Jeu de mémoire des lettres", "de": "Buchstaben-Memory", "es": "Juego de memoria de letras"},
+    "gm_mem_how": {"ar": "اقلب بطاقتين، ولو الحرفين زي بعض يفضلوا مفتوحين.", "en": "Flip two cards; if the letters match, they stay open.", "fr": "Retournez deux cartes ; si les lettres sont identiques, elles restent visibles.", "de": "Drehe zwei Karten um; passen die Buchstaben, bleiben sie offen.", "es": "Voltea dos cartas; si las letras coinciden, se quedan abiertas."},
+    "gm_tries": {"ar": "المحاولات:", "en": "Attempts:", "fr": "Essais :", "de": "Versuche:", "es": "Intentos:"},
+    "gm_restart": {"ar": "ابدأ من جديد", "en": "Start again", "fr": "Recommencer", "de": "Neu starten", "es": "Empezar de nuevo"},
+    "gm_back_site": {"ar": "رجوع إلى الموقع", "en": "Back to the site", "fr": "Retour au site", "de": "Zurück zur Website", "es": "Volver al sitio"},
+    "gm_back_lib": {"ar": "رجوع للمكتبة", "en": "Back to the library", "fr": "Retour à la bibliothèque", "de": "Zurück zur Bibliothek", "es": "Volver a la biblioteca"},
+    "gm_cards": {"ar": "بطاقات اللعبة", "en": "Game cards", "fr": "Cartes du jeu", "de": "Spielkarten", "es": "Cartas del juego"},
+    "gm_card_flipped": {"ar": "بطاقة مقلوبة", "en": "Flipped card", "fr": "Carte retournée", "de": "Umgedrehte Karte", "es": "Carta volteada"},
+  };
+  Object.keys(X23).forEach(function (k) { ['ar','en','fr','de','es'].forEach(function (l) { if (!D[l]) D[l] = {}; if (X23[k][l]) D[l][k] = X23[k][l]; }); TXT[X23[k].ar] = k; });
   Object.keys(X22).forEach(function (k) { ['ar','en','fr','de','es'].forEach(function (l) { if (!D[l]) D[l] = {}; if (X22[k][l]) D[l][k] = X22[k][l]; }); TXT[X22[k].ar] = k; });
   Object.keys(X19).forEach(function (k) { ['ar','en','fr','de','es'].forEach(function (l) { if (!D[l]) D[l] = {}; if (X19[k][l]) D[l][k] = X19[k][l]; }); TXT[X19[k].ar] = k; });
   /* X20: contest statistics page (stats.html) */

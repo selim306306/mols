@@ -160,27 +160,6 @@
       var many = days.split(' و').length > 2;
       $('#hero-days').textContent = 'أمين المكتبة موجود ' + (many ? 'أيام ' : 'يومي ') + days + ' — تُجهَّز الكتب المحجوزة للاستلام في ' + (many ? 'هذه الأيام' : 'هذين اليومين');
       $('#reserve-days-note').textContent = (many ? 'أيام ' : 'يومي ') + days;
-      try {
-        var LG = pvLang();
-        if (LG !== 'ar') {
-          var WD = {
-            en: { 'الأحد':'Sunday','الاثنين':'Monday','الثلاثاء':'Tuesday','الأربعاء':'Wednesday','الخميس':'Thursday','الجمعة':'Friday','السبت':'Saturday' },
-            fr: { 'الأحد':'dimanche','الاثنين':'lundi','الثلاثاء':'mardi','الأربعاء':'mercredi','الخميس':'jeudi','الجمعة':'vendredi','السبت':'samedi' },
-            de: { 'الأحد':'Sonntag','الاثنين':'Montag','الثلاثاء':'Dienstag','الأربعاء':'Mittwoch','الخميس':'Donnerstag','الجمعة':'Freitag','السبت':'Samstag' },
-            es: { 'الأحد':'domingo','الاثنين':'lunes','الثلاثاء':'martes','الأربعاء':'miércoles','الخميس':'jueves','الجمعة':'viernes','السبت':'sábado' }
-          }[LG] || {};
-          var SEP = { en: ' and ', fr: ' et ', de: ' und ', es: ' y ' }[LG] || ' and ';
-          var HD = {
-            en: 'The librarian is present on {d}. Reserved books are prepared for collection on those days.',
-            fr: 'Le bibliothécaire est présent : {d}. Les livres réservés sont préparés pour le retrait ces jours-là.',
-            de: 'Die Bibliothek ist anwesend: {d}. Reservierte Bücher werden an diesen Tagen zur Abholung vorbereitet.',
-            es: 'El bibliotecario está presente: {d}. Los libros reservados se preparan para recogerlos esos días.'
-          }[LG] || '';
-          var list = days.split(' و').map(function (x) { var k = x.trim(); return WD[k] || k; }).filter(Boolean).join(SEP);
-          if (HD) $('#hero-days').textContent = HD.split('{d}').join(list);
-          $('#reserve-days-note').textContent = ' — ' + list;
-        }
-      } catch (e) {}
       var dl = days.split(' و').map(function (x) { return x.trim(); }).filter(Boolean);
       var r2 = document.getElementById('svc-day2');
       var d1 = document.querySelector('#svc-list .svc-day');

@@ -54,3 +54,8 @@ body:not(.home) .site-header{background:linear-gradient(180deg,var(--navy) 0%,va
   box-shadow:0 6px 16px -6px rgba(0,0,0,.45);
   text-align:start;overflow-wrap:anywhere;word-break:normal}@media (max-width:719px){.hh-title h1.brand-plate,.home .hh-title h1.brand-plate{font-size:15px;padding:4px 11px!important;padding-inline:11px!important;border-radius:11px}
 }.ph-ar{display:inline-flex;align-items:center;vertical-align:-2px}.ph-ar svg{display:block}
+/* tiles heading in the reader language (Arabic base rule above) */
+html[lang="en"] .tiles-wrap::before{content:"Start here"}
+html[lang="fr"] .tiles-wrap::before{content:"Commencez ici"}
+html[lang="de"] .tiles-wrap::before{content:"Hier starten"}
+html[lang="es"] .tiles-wrap::before{content:"Empieza aquí"}

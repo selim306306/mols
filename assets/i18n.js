@@ -354,6 +354,8 @@
       if (m2) return ({en:'Picture ',fr:'Image ',de:'Bild ',es:'Imagen '}[lang]||'Picture ') + latn(m2[1]);
       var m4 = bs.match(/^([\u0660-\u0669\d]+)\s*من\s*([\u0660-\u0669\d]+)$/);
       if (m4) return ({en:latn(m4[1]) + ' of ' + latn(m4[2]),fr:latn(m4[1]) + ' sur ' + latn(m4[2]),de:latn(m4[1]) + ' von ' + latn(m4[2]),es:latn(m4[1]) + ' de ' + latn(m4[2])}[lang]||(latn(m4[1]) + ' of ' + latn(m4[2])));
+      var mbk = bs.match(/^(?:كتاب|الكتاب)\s+([\u0660-\u0669\d]+)$/);
+      if (mbk) return ({en:'Book ',fr:'Livre ',de:'Buch ',es:'Libro '}[lang]||'Book ') + latn(mbk[1]);
       var m5 = bs.match(/^المصدر:\s*(.+)$/);
       if (m5) return ({en:'Source: ',fr:'Source : ',de:'Quelle: ',es:'Fuente: '}[lang]||'Source: ') + m5[1];
       var m3 = bs.match(/^الجولة\s*([\u0660-\u0669\d]+)\s*من\s*([\u0660-\u0669\d]+)$/);
@@ -384,11 +386,20 @@
       if (!el) continue;
       var tg = el.tagName;
       if (tg === 'SCRIPT' || tg === 'STYLE' || tg === 'TITLE') continue;
-      if (tg === 'OPTION' && el.value !== '') continue;
+      if (tg === 'OPTION' && el.value !== '' && !TXT[((n.nodeValue || '').trim())]) continue;
       if (!orig.has(n)) { if (!/[\u0600-\u06FF]/.test(n.nodeValue || '')) continue; orig.set(n, n.nodeValue); }
       var base = orig.get(n), bs = (base || '').trim();
       if (lang === 'ar') { if (n.nodeValue !== base) n.nodeValue = base; continue; }
       var work = bs;
+      if (el.id === 'reserve-days-note') {
+        var rn = bs.match(/^(يومي|أيام)\s+(.+)$/);
+        if (rn) {
+          var rpre = { en: 'on ', fr: 'le ', de: 'am ', es: 'los ' }[lang] || 'on ';
+          work = rpre + dayWords(rn[2], lang);
+          if (n.nodeValue !== work) n.nodeValue = work;
+          continue;
+        }
+      }
       if (el.id === 'hero-days') {
         var hm = bs.match(/^أمين المكتبة موجود (.+) — تُجهَّز الكتب المحجوزة للاستلام في (.+)$/);
         if (hm) {
@@ -2051,6 +2062,15 @@
     "cn_grade_12": {"ar": "الثالث الثانوي", "en": "Secondary 3", "fr":"Secondaire 3", "de": "Oberstufe 3", "es": "Secundaria 3"},
     "cn_grade_inc": {"ar": "الدمج", "en": "Inclusion", "fr":"Inclusion", "de": "Inklusion", "es": "Inclusión"}
   };
+  /* X22: leftover UI labels found by the live sweep (nav arrows, kids filters, book dots) */
+  var X22 = {
+    "nav_prev": {"ar": "السابق", "en": "Previous", "fr": "Précédent", "de": "Zurück", "es": "Anterior"},
+    "nav_next": {"ar": "التالي", "en": "Next", "fr": "Suivant", "de": "Weiter", "es": "Siguiente"},
+    "kids_all_sections": {"ar": "كل الأقسام", "en": "All sections", "fr": "Toutes les sections", "de": "Alle Bereiche", "es": "Todas las secciones"},
+    "kga_prompt2": {"ar": "عُدّ الصور واختار الرقم", "en": "Count the pictures and choose the number", "fr": "Comptez les images et choisissez le nombre", "de": "Zähle die Bilder und wähle die Zahl", "es": "Cuenta las imágenes y elige el número"},
+    "kd_links_note2": {"ar": "الروابط تفتح الموقع الرسمي لصاحب الشخصية. الصور تبقى على موقعها ولا نحفظها هنا.", "en": "The links open the official site of the character owner. The images stay on that site and are not stored here.", "fr": "Les liens ouvrent le site officiel du personnage. Les images restent sur ce site et ne sont pas stockées ici.", "de": "Die Links öffnen die offizielle Seite des Rechteinhabers. Die Bilder bleiben dort und werden hier nicht gespeichert.", "es": "Los enlaces abren el sitio oficial del personaje. Las imágenes se quedan en ese sitio y no se guardan aquí."},
+  };
+  Object.keys(X22).forEach(function (k) { ['ar','en','fr','de','es'].forEach(function (l) { if (!D[l]) D[l] = {}; if (X22[k][l]) D[l][k] = X22[k][l]; }); TXT[X22[k].ar] = k; });
   Object.keys(X19).forEach(function (k) { ['ar','en','fr','de','es'].forEach(function (l) { if (!D[l]) D[l] = {}; if (X19[k][l]) D[l][k] = X19[k][l]; }); TXT[X19[k].ar] = k; });
   /* X20: contest statistics page (stats.html) */
   var X20 = {

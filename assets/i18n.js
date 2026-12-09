@@ -361,6 +361,18 @@
         var glv = { 'سهل': {en:'Easy',fr:'Facile',de:'Leicht',es:'Fácil'}, 'متوسط': {en:'Medium',fr:'Moyen',de:'Mittel',es:'Medio'}, 'صعب': {en:'Hard',fr:'Difficile',de:'Schwer',es:'Difícil'} }[mgl[2]];
         return gsubOut + ' · ' + ((glv && glv[lang]) || mgl[2]);
       }
+      var mrg = bs.match(/^([\u0660-\u0669\d]+)\s*منطقة$/);
+      if (mrg) {
+        var rgn = latn(mrg[1]);
+        var rgu = { en:' region', fr:' zone', de:' Bereich', es:' zona' }[lang] || ' region';
+        var rpl = { en:'s', fr:'s', de:'e', es:'s' }[lang] || 's';
+        return rgn + rgu + (rgn === '1' ? '' : rpl);
+      }
+      var mltr = bs.match(/^([\u0660-\u0669\d]+)\s*من\s*([\u0660-\u0669\d]+)\s*حروف$/);
+      if (mltr) {
+        var l1 = latn(mltr[1]), l2 = latn(mltr[2]);
+        return ({ en: l1 + ' of ' + l2 + ' letters', fr: l1 + ' sur ' + l2 + ' lettres', de: l1 + ' von ' + l2 + ' Buchstaben', es: l1 + ' de ' + l2 + ' letras' }[lang] || (l1 + ' of ' + l2 + ' letters'));
+      }
       var mbk = bs.match(/^(?:كتاب|الكتاب)\s+([\u0660-\u0669\d]+)$/);
       if (mbk) return ({en:'Book ',fr:'Livre ',de:'Buch ',es:'Libro '}[lang]||'Book ') + latn(mbk[1]);
       var m5 = bs.match(/^المصدر:\s*(.+)$/);

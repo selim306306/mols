@@ -160,6 +160,27 @@
       var many = days.split(' و').length > 2;
       $('#hero-days').textContent = 'أمين المكتبة موجود ' + (many ? 'أيام ' : 'يومي ') + days + ' — تُجهَّز الكتب المحجوزة للاستلام في ' + (many ? 'هذه الأيام' : 'هذين اليومين');
       $('#reserve-days-note').textContent = (many ? 'أيام ' : 'يومي ') + days;
+      try {
+        var LG = pvLang();
+        if (LG !== 'ar') {
+          var WD = {
+            en: { 'الأحد':'Sunday','الاثنين':'Monday','الثلاثاء':'Tuesday','الأربعاء':'Wednesday','الخميس':'Thursday','الجمعة':'Friday','السبت':'Saturday' },
+            fr: { 'الأحد':'dimanche','الاثنين':'lundi','الثلاثاء':'mardi','الأربعاء':'mercredi','الخميس':'jeudi','الجمعة':'vendredi','السبت':'samedi' },
+            de: { 'الأحد':'Sonntag','الاثنين':'Montag','الثلاثاء':'Dienstag','الأربعاء':'Mittwoch','الخميس':'Donnerstag','الجمعة':'Freitag','السبت':'Samstag' },
+            es: { 'الأحد':'domingo','الاثنين':'lunes','الثلاثاء':'martes','الأربعاء':'miércoles','الخميس':'jueves','الجمعة':'viernes','السبت':'sábado' }
+          }[LG] || {};
+          var SEP = { en: ' and ', fr: ' et ', de: ' und ', es: ' y ' }[LG] || ' and ';
+          var HD = {
+            en: 'The librarian is present on {d}. Reserved books are prepared for collection on those days.',
+            fr: 'Le bibliothécaire est présent : {d}. Les livres réservés sont préparés pour le retrait ces jours-là.',
+            de: 'Die Bibliothek ist anwesend: {d}. Reservierte Bücher werden an diesen Tagen zur Abholung vorbereitet.',
+            es: 'El bibliotecario está presente: {d}. Los libros reservados se preparan para recogerlos esos días.'
+          }[LG] || '';
+          var list = days.split(' و').map(function (x) { var k = x.trim(); return WD[k] || k; }).filter(Boolean).join(SEP);
+          if (HD) $('#hero-days').textContent = HD.split('{d}').join(list);
+          $('#reserve-days-note').textContent = ' — ' + list;
+        }
+      } catch (e) {}
       var dl = days.split(' و').map(function (x) { return x.trim(); }).filter(Boolean);
       var r2 = document.getElementById('svc-day2');
       var d1 = document.querySelector('#svc-list .svc-day');
@@ -551,7 +572,7 @@
       if (!ok) { reserveOff('الحجز غير متاح حاليًا. حاول لاحقًا.'); return; }
       reserveOff('');
       fb.admin.getSettings().then(function (s) {
-        var n = $('#reserve-hold-days'); if (n) n.textContent = String(s.holdWorkingDays).replace(/\d/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; });
+        var n = $('#reserve-hold-days'); if (n) { var hv = String(s.holdWorkingDays); n.textContent = pvLang() === 'ar' ? hv.replace(/\d/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; }) : hv; }
       });
     });
   }
@@ -582,8 +603,17 @@
       }
       msgEl.hidden = true;
       statsEvent('reserve', { book: book, klass: klass, name: name, grade: $('#reserve-grade').value, section: $('#reserve-section').value });   /* الاسم والصف والفصل والكتاب لتنبيه أمين المكتبة على تيليجرام */
-      var d = r.expiresAt, ds = d.toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' });
-      $('#reserve-done-text').textContent = 'سجّلنا طلب حجز «' + book + '». يؤكده أمين المكتبة عند حضورك، ويُلغى تلقائيًا بعد نهاية يوم ' + ds + ' إذا لم تستلمه.';
+      var L0 = pvLang();
+      var LOC = { ar: 'ar-EG', en: 'en-GB', fr: 'fr-FR', de: 'de-DE', es: 'es-ES' }[L0] || 'ar-EG';
+      var ds = r.expiresAt.toLocaleDateString(LOC, { weekday: 'long', day: 'numeric', month: 'long' });
+      var TPL = {
+        ar: 'سجّلنا طلب حجز «{b}». يؤكده أمين المكتبة عند حضورك، ويُلغى تلقائيًا بعد نهاية يوم {d} إذا لم تستلمه.',
+        en: 'We recorded your reservation for «{b}». The librarian confirms it when you arrive, and it is cancelled automatically after the end of {d} if you do not collect it.',
+        fr: 'Nous avons enregistré votre réservation de « {b} ». Le bibliothécaire la confirme à votre arrivée ; elle est annulée automatiquement après la fin du {d} si vous ne la retirez pas.',
+        de: 'Wir haben deine Reservierung für «{b}» gespeichert. Die Bibliothek bestätigt sie bei deinem Besuch; sie wird nach Ablauf des {d} automatisch storniert, wenn du sie nicht abholst.',
+        es: 'Hemos registrado tu reserva de «{b}». El bibliotecario la confirma cuando llegues y se cancela automáticamente al final del {d} si no la recoges.'
+      };
+      $('#reserve-done-text').textContent = (TPL[L0] || TPL.ar).split('{b}').join(book).split('{d}').join(ds);
       $('#reserve-form').hidden = true;
       $('#reserve-done').hidden = false;
     });

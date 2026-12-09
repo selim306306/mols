@@ -220,38 +220,38 @@
   <section class="section section-alt" id="reserve">
     <div class="container">
       <div class="section-head">
-        <h2>حجز كتاب</h2>
-        <p>اختر كتابك وسنجهزه لك لاستلامه من المكتبة <span id="reserve-days-note"></span></p>
+        <h2 data-i18n="rv_h2">حجز كتاب</h2>
+        <p><span data-i18n="rv_sub">اختر كتابك وسنجهزه لك لاستلامه من المكتبة</span> <span id="reserve-days-note"></span></p>
       </div>
       <div class="reserve-wrap">
         <form class="reserve-form card" id="reserve-form">
-          <label>الكتاب
+          <label><span data-i18n="rv_book">الكتاب</span>
             <input type="text" id="reserve-book-input" list="books-datalist" placeholder="ابحث عن الكتاب في الفهرس…" required>
             <datalist id="books-datalist"></datalist>
           </label>
-          <label>الاسم
+          <label><span data-i18n="rv_name">الاسم</span>
             <input type="text" id="reserve-name" placeholder="اسم الطالب / المعلم" required minlength="2" maxlength="40" autocomplete="off">
           </label>
           <div class="form-row">
-            <label>الصف
+            <label><span data-i18n="rv_grade">الصف</span>
               <select id="reserve-grade" required><option value="">اختر الصف</option></select>
             </label>
-            <label>الفصل
+            <label><span data-i18n="rv_class">الفصل</span>
               <select id="reserve-section" required><option value="">اختر الفصل</option></select>
             </label>
           </div>
           <label class="consent-row"><input type="checkbox" id="reserve-consent" required>
-            <span>أنا ولي أمر الطالب/الطالبة وأوافق على حفظ اسمه وفصله لغرض حجز الكتاب وإعارته من مكتبة المدرسة فقط، ويُحذفان عند انتهاء الغرض أو إلغاء الحجز.</span></label>
-          <button type="submit" class="btn btn-primary btn-block">إرسال الحجز</button>
-          <p class="form-hint" id="reserve-hint">الحجز طلب مبدئي: الاسم والفصل فقط، بدون رقم هاتف. يؤكده أمين المكتبة عند حضورك بعد مراجعة المخزون، ويُلغى تلقائيًا بعد <span id="reserve-hold-days">٣</span> أيام عمل. الحد الأقصى كتابان لكل طالب.</p>
-          <p class="form-hint data-line" id="reserve-data-line">الحجز بيتحفظ في قاعدة بيانات المكتبة على Firebase، وبياناته (اسم الطالب والصف والكتاب) بتوصل لأمين المكتبة على بوت تيليجرام المكتبة عشان يجهّز الكتاب، ومش بتظهر لأي حد تاني. البيانات بتُحذف عند تسليم الكتاب أو إلغاء الحجز أو انتهاء مدته.</p>
+            <span>أنا ولي أمر الطالب/الطالبة، وأوافق على حفظ اسمه وفصله وبيانات الكتاب المحجوز لتنفيذ الحجز والإعارة من مكتبة المدرسة فقط، وأعلم أن إشعار الحجز قد يصل إلى أمين المكتبة على تطبيق تيليجرام، وأن بيانات الحجز تُحذف من الموقع عند تسليم الكتاب أو إلغاء الحجز أو انتهاء مدته.</span></label>
+          <button type="submit" class="btn btn-primary btn-block" data-i18n="rv_send">إرسال الحجز</button>
+          <p class="form-hint" id="reserve-hint"><span data-i18n="rv_hint1">الحجز طلب مبدئي: الاسم والفصل فقط، بدون رقم هاتف. يؤكده أمين المكتبة عند حضورك بعد مراجعة المخزون، ويُلغى تلقائيًا بعد </span><span id="reserve-hold-days">٣</span><span data-i18n="rv_hint2"> أيام عمل. الحد الأقصى كتابان لكل طالب.</span></p>
+          <p class="form-hint data-line" id="reserve-data-line" data-i18n="rv_data">الحجز بيتحفظ في قاعدة بيانات المكتبة على Firebase، وبياناته (اسم الطالب والصف والكتاب) بتوصل لأمين المكتبة على بوت تيليجرام المكتبة عشان يجهّز الكتاب، ومش بتظهر لأي حد تاني. البيانات بتُحذف عند تسليم الكتاب أو إلغاء الحجز أو انتهاء مدته.</p>
           <p class="res-limit" id="reserve-off" hidden role="status"></p>
         </form>
         <div class="reserve-done card" id="reserve-done" hidden>
           <div class="done-icon">✓</div>
-          <h3>تم تسجيل حجزك</h3>
+          <h3 data-i18n="rv_done_t">تم تسجيل حجزك</h3>
           <p id="reserve-done-text"></p>
-          <button class="btn btn-outline" id="reserve-again">حجز كتاب آخر</button>
+          <button class="btn btn-outline" id="reserve-again" data-i18n="rv_again">حجز كتاب آخر</button>
         </div>
       </div>
     </div>
@@ -330,9 +330,9 @@
 <script src="assets/site-config.js?v=3"></script>
 <script src="assets/reserve-logic.js"></script>
 <script type="module" src="assets/fb.js?v=2"></script>
-<script src="assets/app.js?v=73"></script>
+<script src="assets/app.js?v=74"></script>
 <script src="assets/contest.js?v=56"></script>
 <script src="assets/p2.js?v=3" defer></script>
-<script src="assets/i18n.js?v=41"></script>
+<script src="assets/i18n.js?v=42"></script>
 </body>
 </html>

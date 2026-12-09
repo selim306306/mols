@@ -426,11 +426,25 @@
 
   function txt(el, v) { if (el && v && el.textContent !== v) el.textContent = v; }
 
+  function di18n(lang) {
+    var d = D[lang] || D.ar;
+    var els = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (!el.hasAttribute('data-i18n-ar')) el.setAttribute('data-i18n-ar', el.textContent);
+      var ar = el.getAttribute('data-i18n-ar');
+      var k = el.getAttribute('data-i18n');
+      var v = lang === 'ar' ? ar : (d[k] || ar);
+      if (el.textContent !== v) el.textContent = v;
+    }
+  }
   function apply(lang) {
     var d = D[lang] || D.ar;
     var html = document.documentElement;
     html.setAttribute('lang', lang);
     html.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+    var rsvSec = document.getElementById('reserve');
+    if (rsvSec) rsvSec.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
     document.querySelectorAll('.hdr-c__nav a').forEach(function (a) {
       var k = NAV[(a.getAttribute('href') || '').trim().replace(/^\.\.\//, '').replace(/^\.\//, '')];
       if (k && d[k]) txt(a, d[k]);
@@ -484,6 +498,7 @@
     var dl = { ar:'ar-EG-u-nu-latn', en:'en-GB', fr:'fr-FR', de:'de-DE', es:'es-ES' }[lang] || 'en-GB';
     var dt = document.querySelector('.hdr-c__date');
     if (dt) { try { var d0 = new Date(dt.getAttribute('datetime') || Date.now()); dt.textContent = new Intl.DateTimeFormat(dl, { weekday:'long', day:'numeric', month:'long', year:'numeric' }).format(d0); } catch (e) {} }
+    di18n(lang);
     sweep(lang);
     phsweep(lang);
     phsweep(lang);
@@ -932,6 +947,19 @@
     "gm_t13": {"ar":"أدوات الدمج","en":"Inclusion tools","fr":"Outils d’inclusion","de":"Inklusionswerkzeuge","es":"Herramientas de inclusión"},
     "gm_t14": {"ar":"جاهز للتغيير","en":"Ready to change","fr":"Prêt à changer","de":"Bereit zur Änderung","es":"Listo para cambiar"},
     "gm_t15": {"ar":"بطاقات المشاعر","en":"Feelings cards","fr":"Cartes des émotions","de":"Gefühlskarten","es":"Tarjetas de emociones"},
+    "rv_consent_text": {"ar": "أنا ولي أمر الطالب/الطالبة، وأوافق على حفظ اسمه وفصله وبيانات الكتاب المحجوز لتنفيذ الحجز والإعارة من مكتبة المدرسة فقط، وأعلم أن إشعار الحجز قد يصل إلى أمين المكتبة على تطبيق تيليجرام، وأن بيانات الحجز تُحذف من الموقع عند تسليم الكتاب أو إلغاء الحجز أو انتهاء مدته.", "en": "I am the student's guardian and I agree to the storage of the student's name, class and reserved book to carry out the reservation and lending at the school library only. I understand that the reservation notice may reach the librarian on Telegram, and that the reservation data is deleted from the site when the book is handed over, the reservation is cancelled or its period ends.", "fr": "Je suis le tuteur ou la tutrice de l’élève et j’accepte l’enregistrement de son nom, de sa classe et du livre réservé pour la réservation et le prêt à la bibliothèque de l’école uniquement. Je sais que la notification de réservation peut parvenir au bibliothécaire sur Telegram et que les données de réservation sont supprimées du site lors de la remise du livre, de l’annulation de la réservation ou à la fin de son délai.", "de": "Ich bin die Erziehungsberechtigte bzw. der Erziehungsberechtigte der Schülerin oder des Schülers und stimme der Speicherung von Name, Klasse und reserviertem Buch zu, ausschließlich für die Reservierung und Ausleihe in der Schulbibliothek. Mir ist bekannt, dass die Reservierungsbenachrichtigung den Bibliothekar über Telegram erreichen kann und dass die Reservierungsdaten auf der Website gelöscht werden, sobald das Buch ausgehändigt, die Reservierung storniert oder die Frist abgelaufen ist.", "es": "Soy el tutor o la tutora del estudiante y acepto el registro de su nombre, su clase y el libro reservado únicamente para la reserva y el préstamo en la biblioteca escolar. Entiendo que el aviso de reserva puede llegar al bibliotecario por Telegram y que los datos de la reserva se eliminan del sitio cuando se entrega el libro, se cancela la reserva o termina su plazo."},
+    "rv_sub": {"ar": "اختر كتابك وسنجهزه لك لاستلامه من المكتبة", "en": "Choose your book and we will prepare it for collection from the library", "fr": "Choisissez votre livre : nous le préparons pour le retrait à la bibliothèque", "de": "Wähle dein Buch: Wir bereiten es zur Abholung in der Bibliothek vor", "es": "Elige tu libro: lo preparamos para que lo recojas en la biblioteca"},
+    "rv_h2": {"ar": "حجز كتاب", "en": "Reserve a book", "fr": "Réserver un livre", "de": "Buch reservieren", "es": "Reservar un libro"},
+    "rv_book": {"ar": "الكتاب", "en": "Book", "fr": "Livre", "de": "Buch", "es": "Libro"},
+    "rv_name": {"ar": "الاسم", "en": "Name", "fr": "Nom", "de": "Name", "es": "Nombre"},
+    "rv_grade": {"ar": "الصف", "en": "Grade", "fr": "Niveau", "de": "Klasse", "es": "Grado"},
+    "rv_class": {"ar": "الفصل", "en": "Class", "fr": "Classe", "de": "Gruppe", "es": "Grupo"},
+    "rv_send": {"ar": "إرسال الحجز", "en": "Send the reservation", "fr": "Envoyer la réservation", "de": "Reservierung senden", "es": "Enviar la reserva"},
+    "rv_hint1": {"ar": "الحجز طلب مبدئي: الاسم والفصل فقط، بدون رقم هاتف. يؤكده أمين المكتبة عند حضورك بعد مراجعة المخزون، ويُلغى تلقائيًا بعد ", "en": "A reservation is a first request: name and class only, no phone number. The librarian confirms it when you arrive after checking the stock, and it is cancelled automatically after ", "fr": "La réservation est une demande préalable : nom et classe uniquement, sans numéro de téléphone. Le bibliothécaire la confirme à votre arrivée après vérification du stock, et elle est annulée automatiquement après ", "de": "Eine Reservierung ist eine Voranfrage: nur Name und Klasse, keine Telefonnummer. Die Bibliothek bestätigt sie bei deinem Besuch nach Prüfung des Bestands; sie wird automatisch storniert nach ", "es": "La reserva es una solicitud previa: solo nombre y clase, sin número de teléfono. El bibliotecario la confirma cuando llegues tras revisar el stock, y se cancela automáticamente después de "},
+    "rv_hint2": {"ar": " أيام عمل. الحد الأقصى كتابان لكل طالب.", "en": " working days. Maximum two books per student.", "fr": " jours ouvrés. Deux livres maximum par élève.", "de": " Arbeitstagen. Höchstens zwei Bücher pro Schülerin oder Schüler.", "es": " días laborables. Máximo dos libros por alumno."},
+    "rv_data": {"ar": "الحجز بيتحفظ في قاعدة بيانات المكتبة على Firebase، وبياناته (اسم الطالب والصف والكتاب) بتوصل لأمين المكتبة على بوت تيليجرام المكتبة عشان يجهّز الكتاب، ومش بتظهر لأي حد تاني. البيانات بتُحذف عند تسليم الكتاب أو إلغاء الحجز أو انتهاء مدته.", "en": "The reservation is stored in the library database on Firebase. Its details (student name, class and book) reach the librarian on the library's Telegram bot so the book can be prepared, and are not shown to anyone else. The data is deleted when the book is handed over, the reservation is cancelled or its period ends.", "fr": "La réservation est enregistrée dans la base de données de la bibliothèque sur Firebase. Ses données (nom de l’élève, classe et livre) parviennent au bibliothécaire via le bot Telegram de la bibliothèque pour préparer le livre, et ne sont montrées à personne d’autre. Les données sont supprimées lors de la remise du livre, de l’annulation de la réservation ou à la fin de son délai.", "de": "Die Reservierung wird in der Bibliotheksdatenbank bei Firebase gespeichert. Ihre Angaben (Name, Klasse und Buch) erreichen den Bibliothekar über den Telegram-Bot der Bibliothek, damit das Buch vorbereitet werden kann, und werden niemand sonst angezeigt. Die Daten werden gelöscht, sobald das Buch ausgehändigt, die Reservierung storniert oder die Frist abgelaufen ist.", "es": "La reserva se guarda en la base de datos de la biblioteca en Firebase. Sus datos (nombre del estudiante, clase y libro) llegan al bibliotecario por el bot de Telegram de la biblioteca para preparar el libro, y no se muestran a nadie más. Los datos se eliminan cuando se entrega el libro, se cancela la reserva o termina su plazo."},
+    "rv_done_t": {"ar": "تم تسجيل حجزك", "en": "Your reservation is recorded", "fr": "Votre réservation est enregistrée", "de": "Deine Reservierung ist gespeichert", "es": "Tu reserva está registrada"},
+    "rv_again": {"ar": "حجز كتاب آخر", "en": "Reserve another book", "fr": "Réserver un autre livre", "de": "Ein weiteres Buch reservieren", "es": "Reservar otro libro"},
   };
   var TXT4 = {
     "عالم الطفل": "kd_world_t",
@@ -1337,6 +1365,7 @@
     "أدوات الدمج": "gm_t13",
     "جاهز للتغيير": "gm_t14",
     "بطاقات المشاعر": "gm_t15",
+    "أنا ولي أمر الطالب/الطالبة، وأوافق على حفظ اسمه وفصله وبيانات الكتاب المحجوز لتنفيذ الحجز والإعارة من مكتبة المدرسة فقط، وأعلم أن إشعار الحجز قد يصل إلى أمين المكتبة على تطبيق تيليجرام، وأن بيانات الحجز تُحذف من الموقع عند تسليم الكتاب أو إلغاء الحجز أو انتهاء مدته.": "rv_consent_text",
   };
   var PRE4 = {
     "الرقم العام: ": "cn_no_prefix",
@@ -2053,7 +2082,7 @@
   /* X21: assistant privacy line */
   var X21 = {"ai_privacy": {"ar": "بيتسجل السؤال والاسم والصفة والبلد عشان نحسّن المساعد، من غير رقم تليفون ولا إيميل ولا IP.", "en": "The question, your name, your role and your country are recorded to improve the assistant, with no phone number, email or IP address.", "fr": "La question, votre nom, votre rôle et votre pays sont enregistrés pour améliorer l'assistant, sans numéro de téléphone, e-mail ni adresse IP.", "de": "Frage, Name, Rolle und Land werden gespeichert, um den Assistenten zu verbessern, ohne Telefonnummer, E-Mail oder IP-Adresse.", "es": "La pregunta, tu nombre, tu función y tu país se guardan para mejorar el asistente, sin número de teléfono, correo electrónico ni IP."}};
   Object.keys(X21).forEach(function (k) { ['ar','en','fr','de','es'].forEach(function (l) { if (!D[l]) D[l] = {}; if (X21[k][l]) D[l][k] = X21[k][l]; }); TXT[X21[k].ar] = k; });
-  window.molsI18n = { apply: apply, dict: D, langs: LANGS };
+  window.molsI18n = { apply: apply, dict: D, txt: TXT, langs: LANGS };
 })();
 
 /* floating assistant button: one shared component, injected from this file */

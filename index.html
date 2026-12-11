@@ -28,6 +28,40 @@
 <link rel="apple-touch-icon" href="site/apple-touch-icon.png" data-cfg-href="assets.appleTouch">
 <script src="site/school.config.js?v=3"></script>
 <meta name="theme-color" content="#1f3a5f">
+<style id="xmas-deco">
+/* ===== زينة الكريسماس (طبقة إضافية فقط) ===== */
+.xm-band{position:relative;overflow:hidden;color:#fff;background:linear-gradient(180deg,#0B2559 0%,#0E2F70 100%);border-bottom:2px solid #D9A52C}
+.xm-band__garland{position:absolute;top:0;inset-inline:0;height:26px;display:flex;align-items:flex-start;justify-content:space-between;padding:0 6px;pointer-events:none}
+.xm-bulb{width:9px;height:9px;border-radius:50%;margin-top:4px;background:radial-gradient(circle at 35% 30%,#fff,#F3D77F 45%,#D9A52C 100%);box-shadow:0 0 10px 3px rgba(243,215,127,.55);animation:xm-twinkle 3.4s ease-in-out infinite}
+.xm-bulb:nth-child(3n+1){background:radial-gradient(circle at 35% 30%,#fff,#FF8A7A 45%,#C0392B 100%);box-shadow:0 0 10px 3px rgba(255,120,100,.5)}
+.xm-bulb:nth-child(3n+2){background:radial-gradient(circle at 35% 30%,#fff,#9BE8B0 45%,#1E7A46 100%);box-shadow:0 0 10px 3px rgba(120,230,160,.45)}
+@keyframes xm-twinkle{0%,100%{opacity:.55;transform:scale(.9)}50%{opacity:1;transform:scale(1.12)}}
+.xm-band__in{position:relative;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 96px;align-items:center;gap:10px;padding:16px 14px 12px}
+@media (min-width:900px){.xm-band__in{grid-template-columns:1fr 112px;gap:22px;padding:18px 24px 16px 150px}}
+.xm-count{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.xm-lbl{font-weight:800;font-size:15px;color:#F3D77F}
+.xm-main{display:flex;align-items:baseline;gap:8px}
+.xm-num{font-size:46px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+@media (min-width:900px){.xm-num{font-size:40px}}
+.xm-unit{font-size:14px;font-weight:800}
+.xm-time{font-size:12.5px;font-weight:700;color:rgba(255,255,255,.82);font-variant-numeric:tabular-nums}
+.xm-wreath{display:block;width:96px;height:96px;object-fit:contain}
+@media (min-width:900px){.xm-wreath{width:112px;height:112px}}
+.xm-santa{display:none}
+@media (min-width:900px){.xm-santa{display:block;position:absolute;left:8px;bottom:0;width:126px;height:auto;pointer-events:none}}
+.xm-stage{position:relative;background:#0E2F70;border-bottom:2px solid #D9A52C;line-height:0;overflow:hidden}
+.xm-stage img{display:block;width:100%;height:auto;max-height:360px;object-fit:contain;object-position:center bottom}
+.xm-snow{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.xm-flake{position:absolute;top:-14px;border-radius:50%;background:radial-gradient(circle,#fff 0%,rgba(255,255,255,.8) 45%,rgba(255,255,255,0) 72%);animation:xm-fall linear infinite}
+@keyframes xm-fall{0%{transform:translate3d(0,-20px,0);opacity:0}8%{opacity:.9}100%{transform:translate3d(20px,105vh,0);opacity:.1}}
+.xm-music{position:fixed;inset-inline-start:14px;bottom:14px;z-index:70;display:inline-flex;align-items:center;justify-content:center;gap:0;width:52px;height:52px;padding:0;border:1.5px solid rgba(243,215,127,.6);border-radius:50%;cursor:pointer;background:linear-gradient(180deg,#0E2F70,#091F52);color:#fff;font-size:19px;box-shadow:0 10px 22px -10px rgba(6,23,63,.8)}
+.xm-music:focus-visible{outline:3px solid #F3D77F;outline-offset:2px}
+.xm-music[aria-pressed="true"]{background:linear-gradient(180deg,#D9A52C,#8A6208);color:#091F52}
+@media (prefers-reduced-motion: reduce){
+  .xm-flake{animation-duration:90s !important;opacity:.35 !important}
+  .xm-bulb{animation:none !important}
+}
+</style>
 </head>
 <body class="home">
 
@@ -90,6 +124,20 @@
       </form>
     </div>
 </div>
+
+<!-- زينة الكريسماس: شريط العداد + صورة الستاند -->
+<section class="xm-band" aria-label="عد تنازلي">
+  <div class="xm-band__garland" aria-hidden="true"></div>
+  <div class="xm-band__in">
+    <img class="xm-santa" alt="" aria-hidden="true">
+    <div class="xm-count">
+      <span class="xm-lbl" id="xmLbl">باقي على السنة الجديدة</span>
+      <span class="xm-main"><span class="xm-num" id="xmDays">0</span><span class="xm-unit" id="xmUnit">يوم</span><span class="xm-time" id="xmTime">00:00:00</span></span>
+    </div>
+    <img class="xm-wreath" alt="" aria-hidden="true">
+  </div>
+</section>
+<section class="xm-stage" aria-hidden="true"><img alt="" aria-hidden="true"></section>
 
 <main>
   <section class="feat-wrap" aria-label="أقسام مميزة">
@@ -334,5 +382,149 @@
 <script src="assets/contest.js?v=56"></script>
 <script src="assets/p2.js?v=3" defer></script>
 <script src="assets/i18n.js?v=46"></script>
+
+<!-- زينة الكريسماس: الثلج + زرار الموسيقى + الصور + السكربت -->
+<div class="xm-snow" aria-hidden="true"></div>
+<button class="xm-music" id="xmMusic" type="button" aria-pressed="false" aria-label="تشغيل الموسيقى" title="تشغيل الموسيقى">♪</button>
+<script src="art-mob2.js"></script>
+<script src="art-santa2.js"></script>
+<script src="art-wreath.js"></script>
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- نصوص العداد بلغات الموقع (بيتزامن مع مبدّل اللغة بتاعهم) ---------- */
+  var T = {
+    ar:{lbl:'باقي على السنة الجديدة', unit:'يوم'},
+    en:{lbl:'Days to the New Year', unit:'days'},
+    fr:{lbl:'Jours avant la nouvelle année', unit:'jours'},
+    de:{lbl:'Tage bis zum neuen Jahr', unit:'Tage'},
+    es:{lbl:'Días para el año nuevo', unit:'días'}
+  };
+  var lblEl=document.getElementById('xmLbl'), unitEl=document.getElementById('xmUnit');
+  function lang(){ var l=(document.documentElement.lang||'ar').slice(0,2).toLowerCase(); return T[l]?l:'ar'; }
+  function paintLang(){ var t=T[lang()]; if(lblEl) lblEl.textContent=t.lbl; if(unitEl) unitEl.textContent=t.unit; }
+  paintLang();
+  try { new MutationObserver(paintLang).observe(document.documentElement,{attributes:true,attributeFilter:['lang']}); } catch(e){}
+
+  /* ---------- الصور ---------- */
+  function setArt(sel, uri){ var el=document.querySelector(sel); if(el&&uri){ el.src=uri; } }
+  setArt('.xm-wreath', window.__ART_WREATH);
+  setArt('.xm-santa', window.__ART_SANTA);
+  setArt('.xm-stage img', window.__ART_MOB);
+
+  /* ---------- ثلج على الصفحة كلها ---------- */
+  var snow=document.querySelector('.xm-snow');
+  if (snow){
+    var n = (window.matchMedia && window.matchMedia('(max-width:600px)').matches) ? 22 : 34, html='';
+    for (var i=0;i<n;i++){
+      var sz=(Math.random()*6+4).toFixed(1), l=(Math.random()*100).toFixed(1),
+          d=(Math.random()*14+11).toFixed(1), dl=(-Math.random()*24).toFixed(1),
+          o=(Math.random()*0.5+0.35).toFixed(2);
+      html+='<span class="xm-flake" style="width:'+sz+'px;height:'+sz+'px;left:'+l+'%;animation-duration:'+d+'s;animation-delay:'+dl+'s;opacity:'+o+'"></span>';
+    }
+    snow.innerHTML=html;
+  }
+
+  /* ---------- أنوار في شريط العداد ---------- */
+  var g=document.querySelector('.xm-band__garland');
+  if (g){
+    var b='';
+    for (var j=0;j<16;j++){ b+='<span class="xm-bulb" style="animation-delay:'+(-j*0.18).toFixed(2)+'s"></span>'; }
+    g.innerHTML=b;
+  }
+
+  /* ---------- العداد التنازلي: ١ يناير من السنة القادمة ---------- */
+  var dEl=document.getElementById('xmDays'), tEl=document.getElementById('xmTime');
+  function tick(){
+    var now=new Date(), target=new Date(now.getFullYear()+1,0,1,0,0,0);
+    var s=Math.max(0,Math.floor((target-now)/1000));
+    var d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60), sec=s%60;
+    if(dEl) dEl.textContent=d;
+    if(tEl) tEl.textContent=(h<10?'0':'')+h+':'+(m<10?'0':'')+m+':'+(sec<10?'0':'')+sec;
+  }
+  tick(); setInterval(tick,1000);
+
+  /* ---------- الموسيقى: قائمة تشغيل، بزر فقط، بدون تشغيل تلقائي ---------- */
+  var TRACKS=[
+    { src:'https://cdn.pixabay.com/download/audio/2026/10/23/audio_1ecd15d759.mp3?filename=atlasaudio-christmas-orchestral-625691.mp3', gain:0.89 },
+    { src:'https://cdn.pixabay.com/download/audio/2024/10/14/audio_08fb2cd2f1.mp3?filename=clavier-music-warm-and-soft-christmas-piano-instrumental-250832.mp3', gain:1.26 },
+    { src:'https://cdn.pixabay.com/download/audio/2026/10/16/audio_5d13d0115f.mp3?filename=atlasaudio-upbeat-christmas-621615.mp3', gain:0.86 }
+  ];
+  var VOL=0.35, XFADE=1.6;
+  var btn=document.getElementById('xmMusic');
+  var players=[new Audio(),new Audio()];
+  var cur=0, active=0, playingNow=false, errCount=0;
+  players.forEach(function(a){ a.preload='auto'; a.volume=0; });
+
+  function paint(on){
+    if(!btn) return;
+    btn.setAttribute('aria-pressed', on?'true':'false');
+    btn.setAttribute('aria-label', on?'إيقاف الموسيقى':'تشغيل الموسيقى');
+    btn.title = on?'إيقاف الموسيقى':'تشغيل الموسيقى';
+  }
+  function savePref(on){ try{ localStorage.setItem('xmasMusicOn', on?'1':'0'); }catch(e){} }
+
+  function fade(a,to,ms){
+    if (a._ft){ clearInterval(a._ft); a._ft=null; }
+    var v0=a.volume, steps=Math.max(1,Math.round(ms/50)), k=0;
+    a._ft=setInterval(function(){
+      k++;
+      a.volume=Math.max(0,Math.min(1,v0+(to-v0)*(k/steps)));
+      if (k>=steps){ clearInterval(a._ft); a._ft=null; if (to===0){ try{ a.pause(); }catch(e){} } }
+    },50);
+  }
+
+  function startTrack(i){
+    cur=((i%TRACKS.length)+TRACKS.length)%TRACKS.length;
+    var old=players[active];
+    active=1-active;
+    var a=players[active];
+    a._sw=false;
+    a.src=TRACKS[cur].src;
+    a.currentTime=0;
+    a.volume=0;
+    var p=a.play(); if (p&&p.then) p.catch(function(){});
+    fade(a, VOL*TRACKS[cur].gain, 900);
+    if (old!==a && !old.paused) fade(old, 0, XFADE*1000);
+  }
+
+  players.forEach(function(a){
+    a.addEventListener('playing', function(){ errCount=0; playingNow=true; paint(true); });
+    a.addEventListener('timeupdate', function(){
+      if (a!==players[active] || a.paused || !a.duration) return;
+      if (a.duration-a.currentTime<=XFADE && !a._sw){ a._sw=true; startTrack(cur+1); }
+    });
+    a.addEventListener('ended', function(){ if (a===players[active]) startTrack(cur+1); });
+    a.addEventListener('error', function(){
+      if (a!==players[active]) return;
+      errCount++;
+      if (errCount>=TRACKS.length){ playingNow=false; paint(false); return; }
+      startTrack(cur+1);
+    });
+  });
+
+  function play(){
+    savePref(true);
+    var a=players[active];
+    if (a && a.src && a.currentTime>0.2 && (!a.duration || a.currentTime<a.duration-0.5)){
+      var p=a.play(); if (p&&p.then) p.catch(function(){});
+      fade(a, VOL*TRACKS[cur].gain, 600);
+    } else {
+      startTrack(cur);
+    }
+  }
+  function pause(){
+    players.forEach(function(a){ fade(a,0,500); });
+    playingNow=false; paint(false); savePref(false);
+  }
+  if (btn){
+    btn.addEventListener('click', function(){ if (playingNow) pause(); else play(); });
+    paint(false);
+  }
+  window.addEventListener('pagehide', function(){ players.forEach(function(a){ try{ a.pause(); }catch(e){} }); });
+})();
+
+</script>
 </body>
 </html>

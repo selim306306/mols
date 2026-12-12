@@ -441,10 +441,10 @@
 <script src="assets/site-config.js?v=3"></script>
 <script src="assets/reserve-logic.js"></script>
 <script type="module" src="assets/fb.js?v=2"></script>
-<script src="assets/app.js?v=76"></script>
+<script src="assets/app.js?v=77"></script>
 <script src="assets/contest.js?v=56"></script>
 <script src="assets/p2.js?v=3" defer></script>
-<script src="assets/i18n.js?v=46"></script>
+<script src="assets/i18n.js?v=47"></script>
 
 <!-- زينة الكريسماس: الثلج + زرار الموسيقى + الصور + السكربت -->
 <div class="xm-snow" aria-hidden="true"></div>
@@ -587,21 +587,26 @@
     btn.addEventListener('click', function(){ if (playingNow) pause(); else play(); });
     paint(false);
   }
-  /* المتصفح بيمنع أي تشغيل قبل تفاعل من الزائر، فلو الزرار كان متسيب مفعّل من زيارة قديمة
-     أول لمسة/كليك/مفتاح على الصفحة يشغّل الموسيقى بدل ما تفضل ساكتة */
+  /* المتصفح بيمنع أي تشغيل قبل تفاعل من الزائر. الموسيقى تلقائية: أول تفاعل حقيقي
+     (لمسة/كليك/مفتاح/سكرول، أو أي زرار دخول أو شاشة ترحيب) يشغّلها فورًا، إلا لو الزائر
+     كان قافلها بنفسه من زرار الصوت (xmasMusicOn === '0') فتفضل مقفولة وما ترجعش لوحدها. */
   (function(){
-    var armed=false;
-    try{ armed = localStorage.getItem('xmasMusicOn')==='1'; }catch(e){}
-    if (!armed) return;
-    function kick(){
-      document.removeEventListener('pointerdown', kick, true);
-      document.removeEventListener('touchstart', kick, true);
-      document.removeEventListener('keydown', kick, true);
-      if (!playingNow) play();
+    var off=false;
+    try{ off = localStorage.getItem('xmasMusicOn')==='0'; }catch(e){}
+    if (off) return;
+    var busy=false;
+    var EVTS=['pointerdown','touchstart','touchend','click','keydown','wheel','scroll'];
+    function stop(){
+      EVTS.forEach(function(t){ window.removeEventListener(t, kick, {capture:true}); });
     }
-    document.addEventListener('pointerdown', kick, true);
-    document.addEventListener('touchstart', kick, true);
-    document.addEventListener('keydown', kick, true);
+    function kick(){
+      if (playingNow){ stop(); return; }
+      if (busy) return;
+      busy=true;
+      play();
+      setTimeout(function(){ busy=false; if (playingNow) stop(); }, 900);
+    }
+    EVTS.forEach(function(t){ window.addEventListener(t, kick, {capture:true, passive:true}); });
   })();
   window.addEventListener('pagehide', function(){ players.forEach(function(a){ try{ a.pause(); }catch(e){} }); });
 })();

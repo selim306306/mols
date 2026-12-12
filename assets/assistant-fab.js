@@ -39,6 +39,8 @@
     'letter-spacing:0}',
     '.mols-fab svg{width:20px;height:20px;flex:0 0 20px;display:block}',
     '.mols-fab:active{transform:scale(.97)}',
+    '.mols-fab__mascot{position:absolute;left:6px;bottom:calc(100% - 14px);height:46px;width:auto;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(10,26,60,.3))}',
+    '@media (max-width:600px){.mols-fab{min-height:40px;padding:9px 13px 9px 10px;gap:6px;font-size:13px;bottom:12px}.mols-fab svg{width:16px;height:16px;flex:0 0 16px}.mols-fab__mascot{height:36px;left:4px;bottom:calc(100% - 11px)}.mols-fab.is-lifted{bottom:58px}body{padding-bottom:104px}.site-footer{padding-bottom:calc(36px + 76px)}}',
     '.mols-fab.is-lifted{bottom:82px}',
     '.mols-fab[hidden]{display:none}',
     '.mols-fab.is-away{opacity:0;pointer-events:none;transform:scale(.9);animation:none!important}',
@@ -57,13 +59,14 @@
   var a = document.createElement('a');
   a.className = 'mols-fab';
   a.href = ROOT + 'index.html#ai';
-  a.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H8l-4 3v-4.5A8.5 8.5 0 0 1 12.5 3 8.5 8.5 0 0 1 21 11.5z"/></svg><span class="mols-fab__t"></span>';
+  a.innerHTML = '<img class="mols-fab__mascot" src="' + ROOT + 'assets/img/xm-snowman.webp" alt="" aria-hidden="true" decoding="async"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H8l-4 3v-4.5A8.5 8.5 0 0 1 12.5 3 8.5 8.5 0 0 1 21 11.5z"/></svg><span class="mols-fab__t"></span>';
 
   function paint() {
     var lg = lang();
     var d = L[lg] || L.ar;
     /* always the physical bottom-left, in every language and on every page */
-    a.style.left = '16px'; a.style.right = 'auto';
+    var narrow = (window.innerWidth || document.documentElement.clientWidth || 0) < 601;
+    a.style.left = narrow ? '12px' : '16px'; a.style.right = 'auto';
     a.setAttribute('aria-label', d.aria);
     var sp = a.querySelector('.mols-fab__t');
     if (sp && sp.textContent !== d.t) sp.textContent = d.t;
@@ -193,6 +196,7 @@
       new MutationObserver(function () { paint(); var bx = document.getElementById('mols-ai-chips'); if (bx) paintChips(bx); applyAssistantUi(); }).observe(html, { attributes: true, attributeFilter: ['lang', 'dir'] });
     }
     document.addEventListener('mols:lang', paint);
+    window.addEventListener('resize', paint);
 
     /* never stack on the back-to-top button */
     var top = document.getElementById('to-top');

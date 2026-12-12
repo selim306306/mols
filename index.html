@@ -62,6 +62,28 @@
   .xm-bulb{animation:none !important}
 }
 </style>
+<style id="xmas-deco2">
+/* ===== زينة الكريسماس ٢: حبل أنوار على الهيدر + كرات متدلية + زينة الفوتر ===== */
+.xm-lights{position:relative;height:46px;background:linear-gradient(180deg,#0E2F70 0%,#0B2559 100%);pointer-events:none}
+@media (max-width:899px){.xm-lights{height:40px}}
+.xm-lights__wire,.xm-foot__wire{position:absolute;inset:0;width:100%;height:100%;display:block}
+.xm-lights .xm-b,.xm-foot .xm-b{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#F3D77F 45%,#D9A52C 100%);animation:xm-tw 3.4s ease-in-out infinite}
+.xm-lights .xm-b{width:10px;height:10px;box-shadow:0 0 10px 3px rgba(243,215,127,.55),0 0 22px 9px rgba(217,165,44,.22)}
+.xm-foot .xm-b{width:8px;height:8px;box-shadow:0 0 8px 2px rgba(243,215,127,.5),0 0 18px 7px rgba(217,165,44,.18)}
+.xm-lights .xm-b.c1,.xm-foot .xm-b.c1{background:radial-gradient(circle at 35% 30%,#fff,#FF8A7A 45%,#C0392B 100%);box-shadow:0 0 10px 3px rgba(255,120,100,.5),0 0 22px 9px rgba(192,57,43,.2)}
+.xm-lights .xm-b.c2,.xm-foot .xm-b.c2{background:radial-gradient(circle at 35% 30%,#fff,#9BE8B0 45%,#1E7A46 100%);box-shadow:0 0 10px 3px rgba(120,230,160,.45),0 0 22px 9px rgba(30,122,70,.18)}
+@keyframes xm-tw{0%,100%{opacity:.5;transform:scale(.9)}50%{opacity:1;transform:scale(1.12)}}
+.xm-bauble{position:absolute;top:0;display:flex;flex-direction:column;align-items:center;transform-origin:top center;animation:xm-swing 6.2s ease-in-out infinite alternate;z-index:2}
+.xm-bauble i{display:block;width:1px;height:var(--th,13px);background:linear-gradient(180deg,rgba(217,165,44,.9),rgba(217,165,44,.4))}
+.xm-bauble b{display:block;width:var(--sz,18px);height:var(--sz,18px);border-radius:50%;background:radial-gradient(circle at 32% 26%,#FFF7DF 0%,#F3D77F 26%,#D9A52C 62%,#8A6208 100%);box-shadow:0 6px 12px -6px rgba(6,23,63,.55),inset 0 -2px 4px rgba(138,98,8,.5);position:relative}
+.xm-bauble.red b{background:radial-gradient(circle at 32% 26%,#FFD9D9 0%,#C0392B 30%,#8B2635 70%,#5C1520 100%)}
+.xm-bauble.green b{background:radial-gradient(circle at 32% 26%,#D9FFE4 0%,#1E7A46 35%,#0F4A2A 75%,#08301B 100%)}
+.xm-bauble b::after{content:"";position:absolute;top:2px;inset-inline-start:4px;width:30%;height:22%;border-radius:50%;background:rgba(255,255,255,.75);filter:blur(1px)}
+@keyframes xm-swing{from{transform:rotate(-3.5deg)}to{transform:rotate(3.5deg)}}
+@media (max-width:899px){.xm-bauble{display:none}}
+.xm-foot{position:absolute;top:0;inset-inline:0;height:26px;pointer-events:none;z-index:3}
+@media (prefers-reduced-motion: reduce){.xm-lights .xm-b,.xm-foot .xm-b,.xm-bauble{animation:none !important}}
+</style>
 </head>
 <body class="home">
 
@@ -72,6 +94,12 @@
     <p class="hdr-c__by">إعداد وتطوير محمد حامد</p>
     <time class="hdr-c__date" datetime="2026-12-04">الجمعة، 4 ديسمبر 2026</time>
     <label class="hdr-c__burger" for="hdr-c-chk" aria-label="القائمة"><span></span></label>
+  </div>
+  <!-- زينة: حبل أنوار على الهيدر + كرات متدلية -->
+  <div class="xm-lights" aria-hidden="true">
+    <svg class="xm-lights__wire" aria-hidden="true"><defs><linearGradient id="xm-wire-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A6208"/><stop offset=".5" stop-color="#D9A52C"/><stop offset="1" stop-color="#8A6208"/></linearGradient></defs></svg>
+    <div class="xm-lights__bulbs"></div>
+    <div class="xm-lights__baubles"></div>
   </div>
   <div class="hdr-c__band">
     <img class="hdr-c__logo" src="site/logo.webp" alt="شعار المدرسة" width="56" height="56">
@@ -361,6 +389,12 @@
 </main>
 
 <footer class="site-footer" id="contact">
+  <!-- زينة الفوتر -->
+  <div class="xm-foot" aria-hidden="true">
+    <svg class="xm-foot__wire" aria-hidden="true"><defs><linearGradient id="xm-wire-f" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A6208"/><stop offset=".5" stop-color="#D9A52C"/><stop offset="1" stop-color="#8A6208"/></linearGradient></defs></svg>
+    <div class="xm-foot__bulbs"></div>
+  </div>
+
   <svg class="foot-wave" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40V22C200 -2 420 34 640 16C780 5 900 8 1000 18V40Z" fill="#d9a52c"/><path d="M0 40V30C220 10 430 40 650 24C790 14 900 16 1000 26V40Z" fill="#0b2559"/></svg>
   <div class="container foot-in">
     <div class="foot-r"><p class="footer-school" id="footer-school"></p><p class="foot-motto">معًا .. نبني بالمعرفة</p></div>
@@ -525,6 +559,128 @@
   window.addEventListener('pagehide', function(){ players.forEach(function(a){ try{ a.pause(); }catch(e){} }); });
 })();
 
+</script>
+<script>
+/* ===== زينة ٢: أنوار الهيدر والكرات وزينة الفوتر + الصفحة تفتح من فوق ===== */
+(function(){
+  "use strict";
+
+  /* ---------- ١) حبل الأنوار والكرات ---------- */
+  function pts(W, baseY, amp, n){
+    var a = [], i;
+    for (i = 0; i <= n; i++){ var t = i / n; a.push([t * W, baseY + amp * Math.sin(Math.PI * t)]); }
+    return a;
+  }
+  function drawRope(svg, box, o){
+    if (!svg || !box) return;
+    var W = Math.max(320, document.documentElement.clientWidth || window.innerWidth || 0);
+    var n = Math.max(6, Math.min(o.max, Math.round(W / o.gap)));
+    var P = pts(W, o.baseY, o.amp, n), i;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + o.h);
+    var d = P.map(function(p, k){ return (k ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' ');
+    var path = svg.querySelector('path');
+    if (!path){
+      path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('fill', 'none');
+      path.setAttribute('stroke', o.wire);
+      path.setAttribute('stroke-width', '2');
+      path.setAttribute('stroke-linecap', 'round');
+      svg.appendChild(path);
+    }
+    path.setAttribute('d', d);
+    box.innerHTML = '';
+    for (i = 0; i < n; i++){
+      var bx = (P[i][0] + P[i + 1][0]) / 2;
+      var by = (P[i][1] + P[i + 1][1]) / 2 + o.drop;
+      var b = document.createElement('i');
+      b.className = 'xm-b' + (i % 3 === 1 ? ' c1' : (i % 3 === 2 ? ' c2' : ''));
+      b.style.left = (bx - o.size / 2).toFixed(1) + 'px';
+      b.style.top = by.toFixed(1) + 'px';
+      b.style.animationDelay = (i * 0.17).toFixed(2) + 's';
+      box.appendChild(b);
+    }
+  }
+  function drawBaubles(box, o){
+    if (!box) return;
+    box.innerHTML = '';
+    var W = Math.max(320, document.documentElement.clientWidth || window.innerWidth || 0);
+    if (W < 900) return;
+    var spots = [[0.045, 20, 'gold'], [0.115, 15, 'red'], [0.19, 22, 'green'], [0.81, 22, 'red'], [0.885, 15, 'gold'], [0.955, 20, 'green']];
+    spots.forEach(function(s, i){
+      var t = s[0], y = o.baseY + o.amp * Math.sin(Math.PI * t);
+      var el = document.createElement('span');
+      el.className = 'xm-bauble' + (s[2] === 'red' ? ' red' : (s[2] === 'green' ? ' green' : ''));
+      el.style.left = (t * W - s[1] / 2).toFixed(1) + 'px';
+      el.style.top = y.toFixed(1) + 'px';
+      el.style.setProperty('--th', '13px');
+      el.style.setProperty('--sz', s[1] + 'px');
+      el.style.animationDelay = (-i * 0.9).toFixed(2) + 's';
+      el.innerHTML = '<i></i><b></b>';
+      box.appendChild(el);
+    });
+  }
+  function build(){
+    var band = document.querySelector('.xm-lights');
+    if (band){
+      var small = (document.documentElement.clientWidth || 0) < 900;
+      var o = {h: band.clientHeight || 46, baseY: 7, amp: small ? 12 : 18, gap: small ? 48 : 66,
+               max: small ? 14 : 26, drop: 6, size: small ? 9 : 10, wire: 'url(#xm-wire-g)'};
+      drawRope(band.querySelector('.xm-lights__wire'), band.querySelector('.xm-lights__bulbs'), o);
+      drawBaubles(band.querySelector('.xm-lights__baubles'), o);
+    }
+    var foot = document.querySelector('.xm-foot');
+    if (foot){
+      drawRope(foot.querySelector('.xm-foot__wire'), foot.querySelector('.xm-foot__bulbs'),
+        {h: foot.clientHeight || 26, baseY: 4, amp: 9, gap: 58, max: 22, drop: 5, size: 8, wire: 'url(#xm-wire-f)'});
+    }
+  }
+  build();
+  var rt;
+  window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(build, 180); });
+
+  /* ---------- ٢) الصفحة تفتح من فوق، مش بتنزل لوحدها ---------- */
+  (function(){
+    try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+
+    /* app.js بيعمل focus على خانة اسم الزائر في «المساعد الذكي» بعد ٤٠٠ مللي،
+       والـfocus العادي بينزّل الصفحة لحد الخانة. نخليه focus من غير scroll. */
+    var nameBox = document.getElementById('ai-name');
+    if (nameBox){
+      var nativeFocus = HTMLElement.prototype.focus;
+      nameBox.focus = function (opts){
+        var o = (opts && typeof opts === 'object') ? opts : {};
+        if (o.preventScroll === undefined) o.preventScroll = true;
+        try { return nativeFocus.call(this, o); } catch (e) { return nativeFocus.call(this, opts); }
+      };
+    }
+
+    /* لو الخانة بره الشاشة ما تسيبش التركيز عليها (عشان مايتكتبش فيها بالغلط) */
+    setTimeout(function(){
+      if (document.activeElement === nameBox){
+        var r = nameBox.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > (window.innerHeight || 0)) { try { nameBox.blur(); } catch (e) {} }
+      }
+    }, 1200);
+
+    var moved = false;
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (ev){
+      window.addEventListener(ev, function(){ moved = true; }, { passive: true, once: true });
+    });
+    function keepTop(){
+      if (moved) return;
+      var h = location.hash;
+      if (h && h.length > 1) return;
+      if (window.pageYOffset > 0) window.scrollTo(0, 0);
+    }
+    window.addEventListener('load', function(){
+      keepTop();
+      setTimeout(keepTop, 250);
+      setTimeout(keepTop, 700);
+      setTimeout(keepTop, 1400);
+    });
+    document.addEventListener('DOMContentLoaded', function(){ setTimeout(keepTop, 120); });
+  })();
+})();
 </script>
 </body>
 </html>

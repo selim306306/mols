@@ -112,9 +112,70 @@
 .hh-copy .cn-cta svg{width:16px;height:16px}
 @keyframes cn-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
 @media (max-width:719px){.hh-copy .cn-cta{min-height:39px;padding:0 15px;font-size:13.5px;margin-top:11px}}
+/* ===== شاشة الدخول (welcome): البوستر + زرار دخول، مرة واحدة في الجلسة ===== */
+.wl{position:fixed;inset:0;z-index:9999;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,3vh,26px);padding:clamp(12px,3vw,30px);background:radial-gradient(120% 90% at 50% 20%,#123A7D 0%,#0B2559 46%,#061534 100%);transition:opacity .32s ease}
+.wl[hidden]{display:none!important}
+.wl.is-out{opacity:0;pointer-events:none}
+.wl__stage{flex:1 1 auto;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+.wl__poster{display:block;max-width:100%;max-height:100%;width:auto;height:auto;border-radius:16px;box-shadow:0 30px 70px -24px rgba(0,0,0,.8),0 0 0 1px rgba(243,215,127,.32);-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+.wl__btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:56px;min-width:min(300px,84vw);padding:0 clamp(30px,8vw,56px);border:2px solid rgba(255,247,223,.75);border-radius:999px;cursor:pointer;background:linear-gradient(180deg,#F6DD8F 0%,#F3D77F 18%,#D9A52C 62%,#B8861B 100%);color:#0B2559;font:800 clamp(18px,4.6vw,22px)/1 Tajawal,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.2px;box-shadow:0 14px 30px -12px rgba(217,165,44,.85),inset 0 1px 0 rgba(255,255,255,.6);-webkit-tap-highlight-color:transparent}
+.wl__btn:hover{filter:brightness(1.04)}
+.wl__btn:active{transform:scale(.985)}
+.wl__btn:focus-visible{outline:3px solid #FFF7DF;outline-offset:3px}
+html.wl-open,html.wl-open body{overflow:hidden!important}
+@media (max-width:380px){.wl__btn{min-height:52px}}
+@media (prefers-reduced-motion:no-preference){.wl__btn{animation:wl-in .5s ease-out both}}
+@keyframes wl-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body class="home">
+
+<!-- شاشة الدخول: مدخل الموقع. تظهر مرة واحدة في الجلسة، ودوسة «دخول» هي التفاعل اللي بيسمح للموسيقى تشتغل -->
+<div class="wl" id="wl" role="dialog" aria-modal="true" aria-labelledby="wlBtn">
+  <div class="wl__stage">
+    <img class="wl__poster" id="wlPoster" src="assets/img/welcome-poster.webp" alt="مكتبة مدرسة مكة المكرمة الرسمية للغات" width="1400" height="1400" fetchpriority="high" decoding="async">
+  </div>
+  <button class="wl__btn" id="wlBtn" type="button">دخول</button>
+</div>
+<script>
+(function(){
+  "use strict";
+  var T = { ar:'دخول', en:'Enter', fr:'Entrer', de:'Eintreten', es:'Entrar' };
+  var box = document.getElementById('wl'), btn = document.getElementById('wlBtn');
+  if (!box || !btn) return;
+  var seen = false;
+  try { seen = sessionStorage.getItem('mols.welcome') === '1'; } catch (e) {}
+  if (seen){ if (box.parentNode) box.parentNode.removeChild(box); return; }
+  var lg = 'ar';
+  try { lg = sessionStorage.getItem('mols.lang') || document.documentElement.lang || 'ar'; } catch (e) {}
+  lg = String(lg || 'ar').slice(0, 2);
+  btn.textContent = T[lg] || T.ar;
+  try { document.documentElement.classList.add('wl-open'); } catch (e) {}
+  var done = false;
+  function enter(){
+    if (done) return;
+    done = true;
+    try { sessionStorage.setItem('mols.welcome', '1'); } catch (e) {}
+    /* الدوسة دي تفاعل حقيقي، فالموسيقى تبدأ منها فورًا — إلا لو الزائر كان قافلها بنفسه من زرار ♪ */
+    var off = false;
+    try { off = localStorage.getItem('xmasMusicOnV2') === '0'; } catch (e) {}
+    if (!off){
+      try {
+        var on = window.__xmState ? window.__xmState() : false;
+        if (window.__xmPlay && !on) window.__xmPlay();
+      } catch (e) {}
+    }
+    box.classList.add('is-out');
+    try { document.documentElement.classList.remove('wl-open'); } catch (e) {}
+    setTimeout(function(){ if (box.parentNode) box.parentNode.removeChild(box); }, 340);
+    var top = document.getElementById('top');
+    if (top){ try { top.setAttribute('tabindex','-1'); top.focus({preventScroll:true}); } catch (e) {} }
+  }
+  btn.addEventListener('click', enter);
+  box.addEventListener('keydown', function(e){ if (e.key === 'Escape') enter(); });
+  setTimeout(function(){ try { btn.focus({preventScroll:true}); } catch (e) {} }, 80);
+})();
+</script>
 
 <header class="hdr-c" dir="rtl" id="top">
   <input type="checkbox" id="hdr-c-chk" class="hdr-c__chk">
@@ -611,6 +672,9 @@
     players.forEach(function(a){ fade(a,0,500); });
     playingNow=false; paint(false); savePref(false);
   }
+  /* شاشة الدخول بتنادي الدالتين دول من جوه دوسة الزرار نفسها */
+  window.__xmPlay = play;
+  window.__xmState = function(){ return playingNow; };
   if (btn){
     btn.addEventListener('click', function(){ if (playingNow) pause(); else play(); });
     paint(false);

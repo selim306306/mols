@@ -57,6 +57,8 @@
 .xm-music{position:fixed;inset-inline-start:14px;bottom:14px;z-index:70;display:inline-flex;align-items:center;justify-content:center;gap:0;width:52px;height:52px;padding:0;border:1.5px solid rgba(243,215,127,.6);border-radius:50%;cursor:pointer;background:linear-gradient(180deg,#0E2F70,#091F52);color:#fff;font-size:19px;box-shadow:0 10px 22px -10px rgba(6,23,63,.8)}
 .xm-music:focus-visible{outline:3px solid #F3D77F;outline-offset:2px}
 .xm-music[aria-pressed="true"]{background:linear-gradient(180deg,#D9A52C,#8A6208);color:#091F52}
+@keyframes xm-music-pulse{0%{box-shadow:0 0 0 0 rgba(243,215,127,.85)}70%{box-shadow:0 0 0 18px rgba(243,215,127,0)}100%{box-shadow:0 0 0 0 rgba(243,215,127,0)}}
+.xm-music.xm-pulse{animation:xm-music-pulse 1.2s ease-out 2}
 @media (prefers-reduced-motion: reduce){
   .xm-flake{animation-duration:90s !important;opacity:.35 !important}
   .xm-bulb{animation:none !important}
@@ -508,19 +510,39 @@
   }
   tick(); setInterval(tick,1000);
 
-  /* ---------- الموسيقى: قائمة تشغيل، بزر فقط، بدون تشغيل تلقائي ---------- */
-  /* الموسيقى من Wikimedia Commons (موسيقى فرقة القوات الجوية الأمريكية — ملك عام) لأن روابط Pixabay
-     كانت بتعلّق من غير رد خالص فمفيش صوت. الملفات دي بترجع 206 audio/mpeg من نفس الأصل بتاع الموقع. */
+  /* ---------- الموسيقى: تلقائية من أول تفاعل، مع زرار للتحكم ---------- */
+  /* الأصل موسيقى ملك عام من Wikimedia Commons (فرقة القوات الجوية الأمريكية)، لكن الملفات بقت
+     محلية ومضغوطة (AAC مونو ٤٨ ك/ث، ٤٥ و٦٠ و٢٢ ثانية) عشان تبدأ فورًا على نت الموبايل
+     بدل ما يبدأ التحميل لحظة اللمس وياخد ثواني. */
   var TRACKS=[
-    { src:'https://upload.wikimedia.org/wikipedia/commons/7/72/Jingle_Bells_%282020%29_-_Starlifter_and_Roots_in_Blue_-_United_States_Air_Force_Band_of_Mid-America.mp3', gain:0.95 },
-    { src:'https://upload.wikimedia.org/wikipedia/commons/6/65/We_Wish_You_a_Merry_Christmas_%282020%29_-_Starlifter_and_Roots_in_Blue_-_United_States_Air_Force_Band_of_Mid-America.mp3', gain:0.95 },
-    { src:'https://upload.wikimedia.org/wikipedia/commons/8/8a/Deck_the_Halls_-_Singing_Sergeants_-_United_States_Air_Force_Band.mp3', gain:0.95 }
+    { src:'assets/audio/xmas-1.m4a', gain:0.95 },
+    { src:'assets/audio/xmas-2.m4a', gain:0.95 },
+    { src:'assets/audio/xmas-3.m4a', gain:0.95 }
   ];
   var VOL=0.35, XFADE=1.6;
   var btn=document.getElementById('xmMusic');
   var players=[new Audio(),new Audio()];
   var cur=0, active=0, playingNow=false, errCount=0;
   players.forEach(function(a){ a.preload='auto'; a.volume=0; });
+  /* التراك الأول بيبدأ تحميله مع تحميل الصفحة، فأول لمسة بتلاقي الصوت جاهز ويشتغل فورًا */
+  try{ players[0]._key=0; players[0].src=TRACKS[0].src; players[0].load(); }catch(e){}
+  /* وبعد أول تشغيل بنحمّل التراكات التانية في الخلفية عشان التنقل بينهم يبقى سلس */
+  var warmed=false;
+  function warmRest(){
+    if (warmed) return;
+    warmed=true;
+    for (var i=1;i<TRACKS.length;i++){
+      try{ var w=new Audio(); w.preload='auto'; w.src=TRACKS[i].src; w.load(); }catch(e){}
+    }
+  }
+  /* نبضة على زرار الصوت لو التشغيل اتأخر أو المتصفح منعه — إشارة من غير كلام */
+  function pulse(){
+    if (!btn) return;
+    btn.classList.remove('xm-pulse');
+    void btn.offsetWidth;
+    btn.classList.add('xm-pulse');
+    setTimeout(function(){ btn.classList.remove('xm-pulse'); }, 3000);
+  }
 
   function paint(on){
     if(!btn) return;
@@ -549,8 +571,8 @@
     active=1-active;
     var a=players[active];
     a._sw=false;
-    a.src=TRACKS[cur].src;
-    a.currentTime=0;
+    if (a._key!==cur){ a._key=cur; a.src=TRACKS[cur].src; }
+    try{ a.currentTime=0; }catch(e){}
     a.volume=0;
     var p=a.play(); if (p&&p.then) p.catch(function(){});
     fade(a, VOL*TRACKS[cur].gain, 900);
@@ -558,7 +580,7 @@
   }
 
   players.forEach(function(a){
-    a.addEventListener('playing', function(){ errCount=0; playingNow=true; paint(true); });
+    a.addEventListener('playing', function(){ errCount=0; playingNow=true; paint(true); warmRest(); });
     a.addEventListener('timeupdate', function(){
       if (a!==players[active] || a.paused || !a.duration) return;
       if (a.duration-a.currentTime<=XFADE && !a._sw){ a._sw=true; startTrack(cur+1); }
@@ -600,7 +622,7 @@
       off = localStorage.getItem(PREF)==='0';
     }catch(e){}
     if (off) return;
-    var busy=false;
+    var busy=false, tries=0;
     var EVTS=['pointerdown','touchstart','touchend','click','keydown','wheel','scroll'];
     function stop(){
       EVTS.forEach(function(t){ window.removeEventListener(t, kick, {capture:true}); });
@@ -608,9 +630,17 @@
     function kick(){
       if (playingNow){ stop(); return; }
       if (busy) return;
-      busy=true;
+      busy=true; tries++;
       play();
-      setTimeout(function(){ busy=false; if (playingNow) stop(); }, 900);
+      /* لو مفيش صوت خلال ٧٠٠ مللي (نت بطيء أو المتصفح منع التشغيل) جرّب تاني،
+         ونبّض زرار الصوت عشان الزائر يعرف إن فيه صوت مستني */
+      setTimeout(function(){
+        busy=false;
+        if (playingNow){ stop(); return; }
+        if (tries<=3) play();
+        pulse();
+        setTimeout(function(){ if (playingNow) stop(); }, 1200);
+      }, 700);
     }
     EVTS.forEach(function(t){ window.addEventListener(t, kick, {capture:true, passive:true}); });
   })();

@@ -98,8 +98,9 @@
 .xm-band .xm-santa{width:auto;height:104px;bottom:2px}
 .hdr-c__band{position:relative}
 .hh-hero{position:relative}
+.xm-tree-m{display:none}
 .xm-tree{position:absolute;inset-inline-end:10px;bottom:0;width:390px;height:auto;z-index:1;pointer-events:none;filter:drop-shadow(0 12px 20px rgba(6,23,63,.45))}
-@media (max-width:899px){.xm-tree{display:none}}
+@media (max-width:899px){.xm-tree{display:none}.xm-tree-m{display:block;position:absolute;inset-inline-end:6px;bottom:64px;height:clamp(104px,33vw,148px);width:auto;z-index:1;pointer-events:none;filter:drop-shadow(0 10px 16px rgba(6,23,63,.5))}}
 
 .xm-pooh{position:absolute;inset-inline-end:12px;top:50%;transform:translateY(-50%);width:auto;height:64px;pointer-events:none;filter:drop-shadow(0 4px 9px rgba(6,23,63,.2))}
 @media (min-width:900px){.xm-pooh{height:78px;inset-inline-end:26px}}
@@ -157,9 +158,24 @@
   </nav>
 </header>
 <script>(function(){var t=document.querySelector(".hdr-c__date");if(t){var d=new Date(),p=function(n){return(n<10?"0":"")+n};t.setAttribute("datetime",d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate()));try{t.textContent=new Intl.DateTimeFormat("ar-EG-u-nu-latn",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(d)}catch(e){}}var h=document.getElementById("hdr-school"),c=window.SCHOOL_CONFIG;if(h&&c&&c.school&&c.school.name)h.textContent="مكتبة "+c.school.name;})();</script>
+<!-- زينة الكريسماس: شريط العداد + صورة الستاند -->
+<section class="xm-band" aria-label="عد تنازلي">
+  <div class="xm-band__garland" aria-hidden="true"></div>
+  <div class="xm-band__in">
+    <img class="xm-santa" alt="" aria-hidden="true">
+    <div class="xm-count">
+      <span class="xm-lbl" id="xmLbl">باقي على السنة الجديدة</span>
+      <span class="xm-main"><span class="xm-num" id="xmDays">0</span><span class="xm-unit" id="xmUnit">يوم</span><span class="xm-time" id="xmTime">00:00:00</span></span>
+    </div>
+    <span class="xm-year" id="xmYear">2027</span>
+    <img class="xm-snowman" src="assets/img/xm-snowman.webp" alt="" aria-hidden="true" width="393" height="520" loading="eager" decoding="async">
+  </div>
+</section>
+<section class="xm-stage" aria-hidden="true"><img alt="" aria-hidden="true"></section>
 <div class="container hh">
 <div class="hh-hero">
       <img class="xm-tree" src="assets/img/xm-tree.webp" alt="" aria-hidden="true" width="840" height="660" loading="lazy" decoding="async">
+      <img class="xm-tree-m" src="assets/img/xm-tree-m.webp" alt="" aria-hidden="true" width="182" height="300" loading="lazy" decoding="async">
       <picture><source media="(max-width: 640px)" srcset="assets/img/hero-library-m.webp" width="1400" height="600"><img class="hh-img" src="assets/img/hero-library.webp" alt="" width="1536" height="1024" fetchpriority="high"></picture>
       <svg class="hh-shape" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
         <defs>
@@ -183,20 +199,7 @@
     </div>
 </div>
 
-<!-- زينة الكريسماس: شريط العداد + صورة الستاند -->
-<section class="xm-band" aria-label="عد تنازلي">
-  <div class="xm-band__garland" aria-hidden="true"></div>
-  <div class="xm-band__in">
-    <img class="xm-santa" alt="" aria-hidden="true">
-    <div class="xm-count">
-      <span class="xm-lbl" id="xmLbl">باقي على السنة الجديدة</span>
-      <span class="xm-main"><span class="xm-num" id="xmDays">0</span><span class="xm-unit" id="xmUnit">يوم</span><span class="xm-time" id="xmTime">00:00:00</span></span>
-    </div>
-    <span class="xm-year" id="xmYear">2027</span>
-    <img class="xm-snowman" src="assets/img/xm-snowman.webp" alt="" aria-hidden="true" width="393" height="520" loading="eager" decoding="async">
-  </div>
-</section>
-<section class="xm-stage" aria-hidden="true"><img alt="" aria-hidden="true"></section>
+
 
 <main>
   <section class="feat-wrap" aria-label="أقسام مميزة">

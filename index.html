@@ -81,7 +81,7 @@
 .xm-bauble b::after{content:"";position:absolute;top:2px;inset-inline-start:4px;width:30%;height:22%;border-radius:50%;background:rgba(255,255,255,.75);filter:blur(1px)}
 @keyframes xm-swing{from{transform:rotate(-3.5deg)}to{transform:rotate(3.5deg)}}
 @media (max-width:899px){.xm-bauble{display:none}}
-.xm-foot{position:absolute;top:0;inset-inline:0;height:26px;pointer-events:none;z-index:3}
+.xm-foot{position:absolute;top:-14px;inset-inline:0;height:40px;pointer-events:none;z-index:3}
 @media (prefers-reduced-motion: reduce){.xm-lights .xm-b,.xm-foot .xm-b,.xm-bauble{animation:none !important}}
 </style>
 </head>
@@ -631,7 +631,7 @@
     var foot = document.querySelector('.xm-foot');
     if (foot){
       drawRope(foot.querySelector('.xm-foot__wire'), foot.querySelector('.xm-foot__bulbs'),
-        {h: foot.clientHeight || 26, baseY: 4, amp: 9, gap: 58, max: 22, drop: 5, size: 8, wire: 'url(#xm-wire-f)'});
+        {h: foot.clientHeight || 40, baseY: 4, amp: 9, gap: 58, max: 22, drop: 5, size: 8, wire: 'url(#xm-wire-f)'});
     }
   }
   build();

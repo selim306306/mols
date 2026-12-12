@@ -504,10 +504,12 @@
   tick(); setInterval(tick,1000);
 
   /* ---------- الموسيقى: قائمة تشغيل، بزر فقط، بدون تشغيل تلقائي ---------- */
+  /* الموسيقى من Wikimedia Commons (موسيقى فرقة القوات الجوية الأمريكية — ملك عام) لأن روابط Pixabay
+     كانت بتعلّق من غير رد خالص فمفيش صوت. الملفات دي بترجع 206 audio/mpeg من نفس الأصل بتاع الموقع. */
   var TRACKS=[
-    { src:'https://cdn.pixabay.com/download/audio/2026/10/23/audio_1ecd15d759.mp3?filename=atlasaudio-christmas-orchestral-625691.mp3', gain:0.89 },
-    { src:'https://cdn.pixabay.com/download/audio/2024/10/14/audio_08fb2cd2f1.mp3?filename=clavier-music-warm-and-soft-christmas-piano-instrumental-250832.mp3', gain:1.26 },
-    { src:'https://cdn.pixabay.com/download/audio/2026/10/16/audio_5d13d0115f.mp3?filename=atlasaudio-upbeat-christmas-621615.mp3', gain:0.86 }
+    { src:'https://upload.wikimedia.org/wikipedia/commons/7/72/Jingle_Bells_%282020%29_-_Starlifter_and_Roots_in_Blue_-_United_States_Air_Force_Band_of_Mid-America.mp3', gain:0.95 },
+    { src:'https://upload.wikimedia.org/wikipedia/commons/6/65/We_Wish_You_a_Merry_Christmas_%282020%29_-_Starlifter_and_Roots_in_Blue_-_United_States_Air_Force_Band_of_Mid-America.mp3', gain:0.95 },
+    { src:'https://upload.wikimedia.org/wikipedia/commons/8/8a/Deck_the_Halls_-_Singing_Sergeants_-_United_States_Air_Force_Band.mp3', gain:0.95 }
   ];
   var VOL=0.35, XFADE=1.6;
   var btn=document.getElementById('xmMusic');
@@ -580,6 +582,22 @@
     btn.addEventListener('click', function(){ if (playingNow) pause(); else play(); });
     paint(false);
   }
+  /* المتصفح بيمنع أي تشغيل قبل تفاعل من الزائر، فلو الزرار كان متسيب مفعّل من زيارة قديمة
+     أول لمسة/كليك/مفتاح على الصفحة يشغّل الموسيقى بدل ما تفضل ساكتة */
+  (function(){
+    var armed=false;
+    try{ armed = localStorage.getItem('xmasMusicOn')==='1'; }catch(e){}
+    if (!armed) return;
+    function kick(){
+      document.removeEventListener('pointerdown', kick, true);
+      document.removeEventListener('touchstart', kick, true);
+      document.removeEventListener('keydown', kick, true);
+      if (!playingNow) play();
+    }
+    document.addEventListener('pointerdown', kick, true);
+    document.addEventListener('touchstart', kick, true);
+    document.addEventListener('keydown', kick, true);
+  })();
   window.addEventListener('pagehide', function(){ players.forEach(function(a){ try{ a.pause(); }catch(e){} }); });
 })();
 

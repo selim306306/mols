@@ -528,7 +528,10 @@
     btn.setAttribute('aria-label', on?'إيقاف الموسيقى':'تشغيل الموسيقى');
     btn.title = on?'إيقاف الموسيقى':'تشغيل الموسيقى';
   }
-  function savePref(on){ try{ localStorage.setItem('xmasMusicOn', on?'1':'0'); }catch(e){} }
+  /* مفتاح جديد للموسيقى: أي «مقفول» محفوظ من النسخة القديمة (xmasMusicOn) بيتلغي مرة واحدة،
+     فالموسيقى بترجع تلقائية للجميع، وأي اختيار جديد من الزرار بيتحفظ في المفتاح الجديد ويُحترم. */
+  var PREF='xmasMusicOnV2';
+  function savePref(on){ try{ localStorage.setItem(PREF, on?'1':'0'); }catch(e){} }
 
   function fade(a,to,ms){
     if (a._ft){ clearInterval(a._ft); a._ft=null; }
@@ -592,7 +595,10 @@
      كان قافلها بنفسه من زرار الصوت (xmasMusicOn === '0') فتفضل مقفولة وما ترجعش لوحدها. */
   (function(){
     var off=false;
-    try{ off = localStorage.getItem('xmasMusicOn')==='0'; }catch(e){}
+    try{
+      localStorage.removeItem('xmasMusicOn');            /* التفضيل القديم بيتشال خلاص */
+      off = localStorage.getItem(PREF)==='0';
+    }catch(e){}
     if (off) return;
     var busy=false;
     var EVTS=['pointerdown','touchstart','touchend','click','keydown','wheel','scroll'];

@@ -84,6 +84,22 @@
 .xm-foot{position:absolute;top:-14px;inset-inline:0;height:40px;pointer-events:none;z-index:3}
 @media (prefers-reduced-motion: reduce){.xm-lights .xm-b,.xm-foot .xm-b,.xm-bauble{animation:none !important}}
 </style>
+<style id="xmas-deco3">
+/* ===== زينة الكريسماس ٣: رقم 2027 نص واضح بدل صورة الإكليل + رجل ثلج + تصغير زر المسابقة ===== */
+.xm-band__in{display:flex;align-items:center;justify-content:space-between;gap:10px}
+@media (min-width:900px){.xm-band__in{gap:16px}}
+.xm-band__in>.xm-count{flex:1 1 auto;min-width:0}
+.xm-year{flex:none;display:block;font-weight:900;font-size:28px;line-height:1;letter-spacing:.5px;font-variant-numeric:tabular-nums;color:#F3D77F;text-shadow:0 2px 0 rgba(6,23,63,.55),0 0 16px rgba(243,215,127,.55),0 0 34px rgba(217,165,44,.35);-webkit-text-stroke:.4px rgba(255,244,214,.55);user-select:none}
+@media (min-width:900px){.xm-year{font-size:40px;text-shadow:0 3px 0 rgba(6,23,63,.5),0 0 20px rgba(243,215,127,.6),0 0 44px rgba(217,165,44,.4)}}
+.xm-snowman{flex:none;display:block;height:60px;width:auto;align-self:flex-end;margin-bottom:-10px;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(6,23,63,.45))}
+@media (min-width:900px){.xm-snowman{height:92px;margin-bottom:-14px;margin-inline-start:-4px}}
+@media (max-width:365px){.xm-year{font-size:26px}.xm-snowman{height:56px;margin-bottom:-8px}}
+/* زر المسابقة في الهيرو: أصغر شوية مع الحفاظ على شكله كزر أساسي */
+.hh-copy .cn-cta{min-height:42px;padding:0 18px;font-size:15px;gap:8px;margin-top:14px;box-shadow:0 7px 16px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.6)}
+.hh-copy .cn-cta svg{width:16px;height:16px}
+@keyframes cn-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+@media (max-width:719px){.hh-copy .cn-cta{min-height:39px;padding:0 15px;font-size:13.5px;margin-top:11px}}
+</style>
 </head>
 <body class="home">
 
@@ -162,7 +178,8 @@
       <span class="xm-lbl" id="xmLbl">باقي على السنة الجديدة</span>
       <span class="xm-main"><span class="xm-num" id="xmDays">0</span><span class="xm-unit" id="xmUnit">يوم</span><span class="xm-time" id="xmTime">00:00:00</span></span>
     </div>
-    <img class="xm-wreath" alt="" aria-hidden="true">
+    <span class="xm-year" id="xmYear">2027</span>
+    <img class="xm-snowman" src="assets/img/xm-snowman.webp" alt="" aria-hidden="true" width="393" height="520" loading="eager" decoding="async">
   </div>
 </section>
 <section class="xm-stage" aria-hidden="true"><img alt="" aria-hidden="true"></section>

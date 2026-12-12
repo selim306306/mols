@@ -263,7 +263,18 @@
     });
   }
   /* follow the site language pill: its apply() is wrapped so games re-render too */
+  var watching = false;
+  function watchHtml() {
+    if (watching || !window.MutationObserver) return;
+    watching = true;
+    new MutationObserver(function (list) {
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].attributeName === 'lang') { write('lang', null); fire(); return; }
+      }
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  }
   function hook() {
+    watchHtml();
     var m = window.molsI18n;
     if (m && m.apply && !m.__kijiHooked) {
       m.__kijiHooked = 1;

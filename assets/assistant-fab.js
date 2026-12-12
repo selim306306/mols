@@ -39,8 +39,8 @@
     'letter-spacing:0}',
     '.mols-fab svg{width:20px;height:20px;flex:0 0 20px;display:block}',
     '.mols-fab:active{transform:scale(.97)}',
-    '.mols-fab__mascot{position:absolute;left:6px;bottom:calc(100% - 14px);height:46px;width:auto;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(10,26,60,.3))}',
-    '@media (max-width:600px){.mols-fab{width:46px;min-height:46px;padding:0;gap:0;justify-content:center;border-radius:50%;bottom:14px}.mols-fab__t{display:none}.mols-fab svg{width:22px;height:22px;flex:0 0 22px}.mols-fab__mascot{height:38px;left:50%;margin-left:-13px;bottom:calc(100% - 10px)}.mols-fab.is-lifted{bottom:60px}body{padding-bottom:104px}.site-footer{padding-bottom:calc(36px + 72px)}}',
+    '.mols-fab__mascot{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(100% - 14px);height:46px;width:auto;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(10,26,60,.3))}',
+    '@media (max-width:600px){.mols-fab{width:46px;min-height:46px;padding:0;gap:0;justify-content:center;border-radius:50%;bottom:14px}.mols-fab__t{display:none}.mols-fab svg{width:22px;height:22px;flex:0 0 22px}.mols-fab__mascot{height:34px;bottom:calc(100% - 10px)}.mols-fab.is-lifted{bottom:60px}body{padding-bottom:104px}.site-footer{padding-bottom:calc(36px + 72px)}}',
     '.mols-fab.is-lifted{bottom:82px}',
     '.mols-fab[hidden]{display:none}',
     '.mols-fab.is-away{opacity:0;pointer-events:none;transform:scale(.9);animation:none!important}',
@@ -59,7 +59,7 @@
   var a = document.createElement('a');
   a.className = 'mols-fab';
   a.href = ROOT + 'index.html#ai';
-  a.innerHTML = '<img class="mols-fab__mascot" src="' + ROOT + 'assets/img/xm-fab-santa.webp" alt="" aria-hidden="true" decoding="async"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H8l-4 3v-4.5A8.5 8.5 0 0 1 12.5 3 8.5 8.5 0 0 1 21 11.5z"/></svg><span class="mols-fab__t"></span>';
+  a.innerHTML = '<img class="mols-fab__mascot" src="' + ROOT + 'assets/img/xm-fab-deer.webp" alt="" aria-hidden="true" decoding="async"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H8l-4 3v-4.5A8.5 8.5 0 0 1 12.5 3 8.5 8.5 0 0 1 21 11.5z"/></svg><span class="mols-fab__t"></span>';
 
   function paint() {
     var lg = lang();

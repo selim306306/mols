@@ -644,6 +644,29 @@
     }
     EVTS.forEach(function(t){ window.addEventListener(t, kick, {capture:true, passive:true}); });
   })();
+
+  /* محاولة تشغيل تلقائي محضة أول ما الصفحة تجهز (من غير أي تفاعل): كروم وسفاري بيسمحوا بيها
+     للزوار اللي زاروا الموقع قبل كده أو عندهم تفاعل سابق مع الصوت. لو رفضوا مفيش أي حاجة
+     بتتغير في الصفحة، وأول لمسة بتبدأ الصوت زي ما هو. محاولات قليلة مؤدبة، مفيش لوب. */
+  (function(){
+    var off=false;
+    try{ off = localStorage.getItem(PREF)==='0'; }catch(e){}
+    if (off) return;
+    var tries=0;
+    function attempt(){
+      if (playingNow || tries>=3) return;
+      tries++;
+      play();
+    }
+    function burst(){
+      attempt();
+      setTimeout(attempt, 1000);
+      setTimeout(attempt, 2500);
+    }
+    if (document.readyState==='complete' || document.readyState==='interactive') setTimeout(burst, 0);
+    else window.addEventListener('load', burst);
+    document.addEventListener('visibilitychange', function(){ if (!document.hidden) attempt(); });
+  })();
   window.addEventListener('pagehide', function(){ players.forEach(function(a){ try{ a.pause(); }catch(e){} }); });
 })();
 

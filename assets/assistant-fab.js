@@ -85,12 +85,16 @@
     var lifted = a.classList.contains('is-lifted');
     var base = mobile ? (lifted ? 150 : 84) : (lifted ? 82 : 22);
     var steps = mobile ? [0, 66, 132, 198] : [0, 66, 132];
+    var up = mobile ? 24 : 34;                 /* the mascot sticks out above the button */
     var vw = window.innerWidth || 0, vh = window.innerHeight || 0;
     var cands = document.querySelectorAll('a[href],button,input,select,textarea,label,[role="button"],[tabindex]');
+    /* the rect is read once and the vertical position is worked out arithmetically, because a
+       css transition on bottom would hand back the old position straight after a change */
+    var f0 = a.getBoundingClientRect();
+    var chosen = base;
     for (var i = 0; i < steps.length; i++) {
-      a.style.bottom = (base + steps[i]) + 'px';
-      var f = a.getBoundingClientRect();
-      var box = { left: f.left - 4, right: f.right + 4, top: f.top - 34, bottom: f.bottom + 4 };
+      var b = base + steps[i];
+      var box = { left: f0.left - 4, right: f0.right + 4, top: vh - b - f0.height - up, bottom: vh - b + 4 };
       var bad = false;
       for (var j = 0; j < cands.length; j++) {
         var el = cands[j];
@@ -100,9 +104,12 @@
         if (r.bottom < 0 || r.top > vh || r.right < 0 || r.left > vw) continue;
         if (overlaps(box, r)) { bad = true; break; }
       }
-      if (!bad) return;
+      chosen = b;
+      if (!bad) break;
     }
+    a.style.bottom = chosen + 'px';
   }
+
 
   function onIndex() {
     var p = location.pathname;

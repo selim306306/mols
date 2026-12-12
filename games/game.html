@@ -1,6 +1,6 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>لعبة</title><link rel="preload" href="../assets/fonts/tajawal-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/fonts/fonts.css?v=1">
-<link rel="stylesheet" href="css/kiji.css?v=2">
+<link rel="stylesheet" href="css/kiji.css?v=3">
 <link rel="stylesheet" href="../assets/header-final.css?v=11"><link rel="icon" href="../site/favicon.ico" sizes="any"></head><body>
 <header class="hdr-c" dir="rtl">
   <input type="checkbox" id="hdr-c-chk" class="hdr-c__chk">
@@ -37,9 +37,16 @@
   </nav>
 </header>
 <script>(function(){var t=document.querySelector(".hdr-c__date");if(t){var d=new Date(),p=function(n){return(n<10?"0":"")+n};t.setAttribute("datetime",d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate()));try{t.textContent=new Intl.DateTimeFormat("ar-EG-u-nu-latn",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(d)}catch(e){}}var h=document.getElementById("hdr-school"),c=window.SCHOOL_CONFIG;if(h&&c&&c.school&&c.school.name)h.textContent="مكتبة "+c.school.name;})();</script>
-<div class="top" dir="rtl"><a class="btn dark back" href="index.html" aria-label="رجوع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><h1 id="ti"></h1></div><div class="wrap"><div id="app"></div></div>
-<script src="js/engine.js?v=3"></script><script src="js/twem.js"></script><script src="js/games.js?v=3"></script><script>
-var id=(location.search.match(/g=(\w+)/)||[])[1],def=Kiji.G[id];
-if(!def){document.getElementById('app').textContent='اللعبة مش موجودة'}else{Kiji.META.forEach(function(m){if(m[0]===id)document.getElementById('ti').textContent=m[1]});Kiji.start(def)}
+<div class="top" dir="rtl"><a class="btn dark back" href="index.html" aria-label="رجوع" id="bk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><h1 id="ti"></h1></div><div class="wrap"><div id="app"></div></div>
+<script src="js/i18n.js?v=1"></script><script src="js/engine.js?v=4"></script><script src="js/twem.js"></script><script src="js/games.js?v=4"></script><script>
+var gid=(location.search.match(/g=(\w+)/)||[])[1],gdef=Kiji.G[gid],glvl=null;
+function kijiStart(){var app=document.getElementById('app');app.innerHTML='';
+ if(!gdef){document.getElementById('app').textContent=KijiI18n.T('ui_notfound');return}
+ var nm=KijiI18n.T(gid);document.getElementById('ti').textContent=nm;document.title=nm;
+ document.getElementById('bk').setAttribute('aria-label',KijiI18n.T('ui_back'));
+ Kiji.start(gdef,glvl);glvl=Kiji.store.get('lvl.'+gid,0);
+}
+kijiStart();
+document.addEventListener('kiji:lang',function(){glvl=Kiji.store.get('lvl.'+gid,0);kijiStart()});
 </script><script src="../assets/i18n.js?v=46"></script>
 </body></html>

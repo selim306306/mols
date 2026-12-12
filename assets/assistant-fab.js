@@ -40,7 +40,7 @@
     '.mols-fab svg{width:20px;height:20px;flex:0 0 20px;display:block}',
     '.mols-fab:active{transform:scale(.97)}',
     '.mols-fab__mascot{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(100% - 14px);height:46px;width:auto;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(10,26,60,.3))}',
-    '@media (max-width:600px){.mols-fab{width:46px;min-height:46px;padding:0;gap:0;justify-content:center;border-radius:50%;bottom:14px}.mols-fab__t{display:none}.mols-fab svg{width:22px;height:22px;flex:0 0 22px}.mols-fab__mascot{height:34px;bottom:calc(100% - 10px)}.mols-fab.is-lifted{bottom:60px}body{padding-bottom:104px}.site-footer{padding-bottom:calc(36px + 72px)}}',
+    '@media (max-width:600px){.mols-fab{width:44px;min-height:44px;padding:0;gap:0;justify-content:center;border-radius:50%;bottom:84px}.mols-fab__t{display:none}.mols-fab svg{width:22px;height:22px;flex:0 0 22px}.mols-fab__mascot{height:32px;bottom:calc(100% - 9px)}.mols-fab.is-lifted{bottom:150px}body{padding-bottom:104px}.site-footer{padding-bottom:calc(36px + 72px)}}',
     '.mols-fab.is-lifted{bottom:82px}',
     '.mols-fab[hidden]{display:none}',
     '.mols-fab.is-away{opacity:0;pointer-events:none;transform:scale(.9);animation:none!important}',
@@ -64,12 +64,44 @@
   function paint() {
     var lg = lang();
     var d = L[lg] || L.ar;
-    /* always the physical bottom-left, in every language and on every page */
+    /* desktop keeps the physical bottom-left; on phones the bottom corners belong to the
+       music button and the hero search field, so it sits above the music button on the right */
     var narrow = (window.innerWidth || document.documentElement.clientWidth || 0) < 601;
-    a.style.left = narrow ? '6px' : '16px'; a.style.right = 'auto';
+    a.style.left = narrow ? 'auto' : '16px';
+    a.style.right = narrow ? '8px' : 'auto';
     a.setAttribute('aria-label', d.aria);
     var sp = a.querySelector('.mols-fab__t');
     if (sp && sp.textContent !== d.t) sp.textContent = d.t;
+  }
+
+  /* keep the floating button off anything people tap (search field, its magnifier, buttons,
+     links). Raises it in steps until nothing interactive sits under it. */
+  function overlaps(x, y) {
+    return !(x.right < y.left || x.left > y.right || x.bottom < y.top || x.top > y.bottom);
+  }
+
+  function avoidTaps() {
+    var mobile = (window.innerWidth || document.documentElement.clientWidth || 0) < 601;
+    var lifted = a.classList.contains('is-lifted');
+    var base = mobile ? (lifted ? 150 : 84) : (lifted ? 82 : 22);
+    var steps = mobile ? [0, 66, 132, 198] : [0, 66, 132];
+    var vw = window.innerWidth || 0, vh = window.innerHeight || 0;
+    var cands = document.querySelectorAll('a[href],button,input,select,textarea,label,[role="button"],[tabindex]');
+    for (var i = 0; i < steps.length; i++) {
+      a.style.bottom = (base + steps[i]) + 'px';
+      var f = a.getBoundingClientRect();
+      var box = { left: f.left - 4, right: f.right + 4, top: f.top - 34, bottom: f.bottom + 4 };
+      var bad = false;
+      for (var j = 0; j < cands.length; j++) {
+        var el = cands[j];
+        if (el === a || a.contains(el) || el.disabled) continue;
+        var r = el.getBoundingClientRect();
+        if (!r.width || !r.height) continue;
+        if (r.bottom < 0 || r.top > vh || r.right < 0 || r.left > vw) continue;
+        if (overlaps(box, r)) { bad = true; break; }
+      }
+      if (!bad) return;
+    }
   }
 
   function onIndex() {
@@ -186,6 +218,10 @@
   function ready() {
     document.body.appendChild(a);
     paint();
+    avoidTaps();
+    setTimeout(avoidTaps, 400);
+    setTimeout(avoidTaps, 1400);
+    if (window.addEventListener) window.addEventListener('load', avoidTaps);
     buildChips();
     watchAssistant();
     try { if (!sessionStorage.getItem('mols.fabPulse')) { a.classList.add('is-pulse'); sessionStorage.setItem('mols.fabPulse', '1'); } } catch (e) {}
@@ -195,13 +231,13 @@
     if (window.MutationObserver) {
       new MutationObserver(function () { paint(); var bx = document.getElementById('mols-ai-chips'); if (bx) paintChips(bx); applyAssistantUi(); }).observe(html, { attributes: true, attributeFilter: ['lang', 'dir'] });
     }
-    document.addEventListener('mols:lang', paint);
-    window.addEventListener('resize', paint);
+    document.addEventListener('mols:lang', function () { paint(); avoidTaps(); });
+    window.addEventListener('resize', function () { paint(); avoidTaps(); });
 
     /* never stack on the back-to-top button */
     var top = document.getElementById('to-top');
     if (top) {
-      var lift = function () { a.classList.toggle('is-lifted', !top.hidden); };
+      var lift = function () { a.classList.toggle('is-lifted', !top.hidden); avoidTaps(); };
       lift();
       if (window.MutationObserver) new MutationObserver(lift).observe(top, { attributes: true, attributeFilter: ['hidden'] });
     }

@@ -40,7 +40,7 @@
     '.mols-fab svg{width:20px;height:20px;flex:0 0 20px;display:block}',
     '.mols-fab:active{transform:scale(.97)}',
     '.mols-fab__mascot{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(100% - 14px);height:46px;width:auto;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(10,26,60,.3))}',
-    '@media (max-width:600px){.mols-fab{width:44px;min-height:44px;padding:0;gap:0;justify-content:center;border-radius:50%;bottom:84px}.mols-fab__t{display:none}.mols-fab svg{width:22px;height:22px;flex:0 0 22px}.mols-fab__mascot{height:30px;bottom:calc(100% - 18px)}.mols-fab.is-lifted{bottom:150px}body{padding-bottom:104px}.site-footer{padding-bottom:calc(36px + 72px)}}',
+    '@media (max-width:600px){.mols-fab{width:44px;min-height:44px;padding:0;gap:0;justify-content:center;border-radius:50%;bottom:96px}.mols-fab__t{display:none}.mols-fab svg{width:22px;height:22px;flex:0 0 22px}.mols-fab__mascot{height:30px;bottom:calc(100% - 18px)}.mols-fab.is-lifted{bottom:162px}body{padding-bottom:104px}.site-footer{padding-bottom:calc(36px + 72px)}}',
     '.mols-fab.is-lifted{bottom:82px}',
     '.mols-fab[hidden]{display:none}',
     '.mols-fab.is-away{opacity:0;pointer-events:none;transform:scale(.9);animation:none!important}',
@@ -83,7 +83,7 @@
   function avoidTaps() {
     var mobile = (window.innerWidth || document.documentElement.clientWidth || 0) < 601;
     var lifted = a.classList.contains('is-lifted');
-    var base = mobile ? (lifted ? 150 : 84) : (lifted ? 82 : 22);
+    var base = mobile ? (lifted ? 162 : 96) : (lifted ? 82 : 22);
     var steps = mobile ? [0, 66, 132, 198] : [0, 66, 132];
     var up = mobile ? 14 : 34;                 /* the mascot sticks out above the button */
     var vw = window.innerWidth || 0, vh = window.innerHeight || 0;
@@ -228,7 +228,7 @@
     avoidTaps();
     setTimeout(avoidTaps, 400);
     setTimeout(avoidTaps, 1400);
-    if (window.addEventListener) window.addEventListener('load', avoidTaps);
+    if (window.addEventListener) window.addEventListener('load', function () { avoidTaps(); setTimeout(avoidTaps, 800); });
     buildChips();
     watchAssistant();
     try { if (!sessionStorage.getItem('mols.fabPulse')) { a.classList.add('is-pulse'); sessionStorage.setItem('mols.fabPulse', '1'); } } catch (e) {}

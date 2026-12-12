@@ -59,7 +59,7 @@
   var a = document.createElement('a');
   a.className = 'mols-fab';
   a.href = ROOT + 'index.html#ai';
-  a.innerHTML = '<img class="mols-fab__mascot" src="' + ROOT + 'assets/img/xm-snowman.webp" alt="" aria-hidden="true" decoding="async"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H8l-4 3v-4.5A8.5 8.5 0 0 1 12.5 3 8.5 8.5 0 0 1 21 11.5z"/></svg><span class="mols-fab__t"></span>';
+  a.innerHTML = '<img class="mols-fab__mascot" src="' + ROOT + 'assets/img/xm-fab-santa.webp" alt="" aria-hidden="true" decoding="async"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H8l-4 3v-4.5A8.5 8.5 0 0 1 12.5 3 8.5 8.5 0 0 1 21 11.5z"/></svg><span class="mols-fab__t"></span>';
 
   function paint() {
     var lg = lang();

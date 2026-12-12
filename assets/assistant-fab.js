@@ -84,8 +84,8 @@
     var mobile = (window.innerWidth || document.documentElement.clientWidth || 0) < 601;
     var lifted = a.classList.contains('is-lifted');
     var base = mobile ? (lifted ? 162 : 96) : (lifted ? 82 : 22);
-    var steps = mobile ? [0, 66, 132, 198] : [0, 66, 132];
-    var up = mobile ? 14 : 34;                 /* the mascot sticks out above the button */
+    var steps = mobile ? [0, 54, 108] : [0, 66, 132];
+    var up = mobile ? 6 : 34;                 /* the mascot sticks out above the button */
     var vw = window.innerWidth || 0, vh = window.innerHeight || 0;
     var cands = document.querySelectorAll('a[href],button,input,select,textarea,label,[role="button"],[tabindex]');
     /* the rect is read once and the vertical position is worked out arithmetically, because a
@@ -104,8 +104,8 @@
         if (r.bottom < 0 || r.top > vh || r.right < 0 || r.left > vw) continue;
         if (overlaps(box, r)) { bad = true; break; }
       }
-      chosen = b;
-      if (!bad) break;
+      if (!bad) { chosen = b; break; }
+      if (i === steps.length - 1) chosen = base;   /* nowhere is clear: stay put rather than fly up */
     }
     a.style.bottom = chosen + 'px';
   }

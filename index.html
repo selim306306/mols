@@ -105,8 +105,9 @@
 @keyframes xm-music-pulse{0%{box-shadow:0 0 0 0 rgba(243,215,127,.85)}70%{box-shadow:0 0 0 18px rgba(243,215,127,0)}100%{box-shadow:0 0 0 0 rgba(243,215,127,0)}}
 .xm-music.xm-pulse{animation:xm-music-pulse 1.2s ease-out 2}
 
-/* ---------- شريط المدرسة: مساحة الصورة الجانبية ---------- */
-.hdr-c__band{position:relative}
+/* ---------- شريط المدرسة: الشعار والاسم في وسط الشريط ---------- */
+.hdr-c__band{position:relative;justify-content:center;text-align:center}
+.hdr-c__band>div{min-width:0}
 .hh-hero{position:relative}
 /* زر المسابقة في الهيرو */
 .hh-copy .cn-cta{min-height:42px;padding:0 18px;font-size:15px;gap:8px;margin-top:14px;box-shadow:0 7px 16px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.6)}
@@ -208,7 +209,6 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
   </div>
   <div class="hdr-c__band">
     <img class="hdr-c__logo" src="site/logo.webp" alt="شعار المدرسة" width="56" height="56">
-    <img class="xm-pooh" src="assets/img/xm-pooh.webp" alt="" aria-hidden="true" width="148" height="240" loading="eager" decoding="async">
     <div>
       <h1 class="hdr-c__name" id="hdr-school">مكتبة مدرسة مكة المكرمة الرسمية للغات</h1>
       <p class="hdr-c__tag">بوابتك إلى المعرفة والإبداع</p>

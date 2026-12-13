@@ -43,7 +43,7 @@
   function jumpOnce() {
     if (done || scrolled) return true;
     var el = target();
-    if (!el) return true;
+    if (!el) return false;   /* القسم لسه ما اترسمش، نجرب تاني بعد شوية */
     if (locked()) return false;
     var r = el.getBoundingClientRect();
     if (Math.abs(r.top) < 6) { done = true; return true; }

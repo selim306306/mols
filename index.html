@@ -590,13 +590,13 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
   tick(); setInterval(tick,1000);
 
   /* ---------- الموسيقى: تلقائية من أول تفاعل، مع زرار للتحكم ---------- */
-  /* الأصل موسيقى ملك عام من Wikimedia Commons (فرقة القوات الجوية الأمريكية)، لكن الملفات بقت
-     محلية ومضغوطة (AAC مونو ٤٨ ك/ث، ٤٥ و٦٠ و٢٢ ثانية) عشان تبدأ فورًا على نت الموبايل
-     بدل ما يبدأ التحميل لحظة اللمس وياخد ثواني. */
+  /* المقطوعة: «Carol of the Bells (Shchedryk)» — لحن Mykola Leontovych (١٩١٦) بأداء
+     United States Air Force Heritage of America Band. التأليف والتسجيل ملك عام
+     (PD-USGov-Military-Air Force)، مفيش أي نسبة مطلوبة. الملف محلي AAC مونو ٦٤ ك/ث،
+     دقيقة و٥٠ ثانية، ٩٠٦ كيلوبايت بس، عشان تبدأ فورًا على نت الموبايل بدل ما يبدأ
+     التحميل لحظة اللمس وياخد ثواني. */
   var TRACKS=[
-    { src:'assets/audio/xmas-1.m4a', gain:0.95 },
-    { src:'assets/audio/xmas-2.m4a', gain:0.95 },
-    { src:'assets/audio/xmas-3.m4a', gain:0.95 }
+    { src:'assets/audio/shchedryk.m4a', gain:0.95 }
   ];
   var VOL=0.35, XFADE=1.6;
   var btn=document.getElementById('xmMusic');

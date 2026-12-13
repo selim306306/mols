@@ -46,12 +46,18 @@
     if (!el) return false;   /* القسم لسه ما اترسمش، نجرب تاني بعد شوية */
     if (locked()) return false;
     var r = el.getBoundingClientRect();
-    if (Math.abs(r.top) < 6) { done = true; return true; }
-    try { el.scrollIntoView({ block: "start" }); } catch (e) { try { el.scrollIntoView(); } catch (e2) {} }
-    /* ما نعتبرهاش خلصت غير لما القسم يوصل فعلًا: الصفحة بتكبر بالتدريج، وأول محاولة
-       ممكن تقع والصفحة لسه قصيرة فتتنفذ على الفاضي. */
+    if (Math.abs(r.top) < 40) { done = true; return true; }
+    /* القفزة العادية (scrollIntoView) بتتحول لتمرير ناعم لو الصفحة فيها scroll-behavior:smooth،
+       وساعتها القياس بيفضل صفر والتمرير ما بيكملش. بنوقف النعومة لحظة القفزة ونرجّعها بعدها. */
+    var de = document.documentElement;
+    var prev = de.style.scrollBehavior;
+    de.style.scrollBehavior = "auto";
+    var y = Math.max(0, Math.round(r.top + (window.pageYOffset || 0) - 6));
+    try { window.scrollTo(0, y); } catch (e) {}
+    if (prev) de.style.scrollBehavior = prev;
+    else setTimeout(function () { de.style.scrollBehavior = ""; }, 350);
     var r2 = el.getBoundingClientRect();
-    if (Math.abs(r2.top) < 40) { done = true; return true; }
+    if (Math.abs(r2.top) < 60) { done = true; return true; }
     return false;
   }
   function tick() {

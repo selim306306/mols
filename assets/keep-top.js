@@ -48,8 +48,11 @@
     var r = el.getBoundingClientRect();
     if (Math.abs(r.top) < 6) { done = true; return true; }
     try { el.scrollIntoView({ block: "start" }); } catch (e) { try { el.scrollIntoView(); } catch (e2) {} }
-    done = true;
-    return true;
+    /* ما نعتبرهاش خلصت غير لما القسم يوصل فعلًا: الصفحة بتكبر بالتدريج، وأول محاولة
+       ممكن تقع والصفحة لسه قصيرة فتتنفذ على الفاضي. */
+    var r2 = el.getBoundingClientRect();
+    if (Math.abs(r2.top) < 40) { done = true; return true; }
+    return false;
   }
   function tick() {
     if (!hashId()) { goTop(); return; }

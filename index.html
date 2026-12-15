@@ -104,6 +104,8 @@
 .xm-music[aria-pressed="true"]{background:linear-gradient(180deg,#D9A52C,#8A6208);color:#091F52}
 @keyframes xm-music-pulse{0%{box-shadow:0 0 0 0 rgba(243,215,127,.85)}70%{box-shadow:0 0 0 18px rgba(243,215,127,0)}100%{box-shadow:0 0 0 0 rgba(243,215,127,0)}}
 .xm-music.xm-pulse{animation:xm-music-pulse 1.2s ease-out 2}
+.xm-music{transition:opacity .18s ease,transform .18s ease}
+.xm-music.xm-away{opacity:0;pointer-events:none;transform:scale(.9)}
 
 /* ---------- شريط المدرسة: الشعار والاسم في وسط الشريط ---------- */
 .hdr-c__band{position:relative;justify-content:center;text-align:center}
@@ -567,6 +569,16 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
   ];
   var VOL=0.35, XFADE=1.6;
   var btn=document.getElementById('xmMusic');
+  /* زرار الموسيقى عايم فوق قسم المسابقة وبيغطي زرار «ابدأ الاختبار» على الموبايل (٣٦٠) —
+     بيختفي وهو جوه قسم المسابقة، والموسيقى بتكمل شغل عادي، ويرجع بعد ما تخرج منه. */
+  (function(){
+    var sec=document.getElementById('contest');
+    if(!sec||!btn||!('IntersectionObserver' in window)) return;
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ btn.classList.toggle('xm-away', e.isIntersecting); });
+    },{threshold:0});
+    io.observe(sec);
+  })();
   var players=[new Audio(),new Audio()];
   var cur=0, active=0, playingNow=false, errCount=0;
   players.forEach(function(a){ a.preload='auto'; a.volume=0; });

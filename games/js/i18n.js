@@ -228,8 +228,28 @@
     gc5_c: ['ترميها', 'throw it away', 'le jeter', 'es wegwerfen', 'tirarlo'],
   };
 
+  var Z = {
+    bk_from: ['من كتاب: {a}', 'From the book: {a}', 'Du livre : {a}', 'Aus dem Buch: {a}', 'Del libro: {a}'],
+    pg_note4: ['نصوص القراءة وكلمات ألعاب الحروف من كتب مكتبة مكة المكرمة اللي على الموقع (الفهرس).', 'The reading texts and the letter-game words come from the Makkah library books on this site (the catalogue).', 'Les textes de lecture et les mots des jeux de lettres viennent des livres de la bibliothèque de La Mecque présents sur le site (le catalogue).', 'Die Lesetexte und die Wörter der Buchstabenspiele stammen aus den Büchern der Mekka-Bücherei auf dieser Seite (Katalog).', 'Los textos de lectura y las palabras de los juegos de letras vienen de los libros de la biblioteca de La Meca que están en el sitio (el catálogo).'],
+    rd1_title: ['حكايات كامل كيلاني — كامل كيلاني', 'Tales of Kamel Kilani — Kamel Kilani', 'Contes de Kamel Kilani — Kamel Kilani', 'Geschichten von Kamel Kilani — Kamel Kilani', 'Cuentos de Kamel Kilani — Kamel Kilani'],
+    rd1_text: ['في مكتبتنا كتاب «حكايات كامل كيلاني». فيه حكايات وأساطير قديمة أعاد كامل كيلاني صياغتها للأطفال بلغة سهلة.', 'In our library there is a book called Tales of Kamel Kilani. It holds old tales and legends that Kamel Kilani rewrote for children in simple language.', 'Dans notre bibliothèque, il y a le livre Contes de Kamel Kilani. Il rassemble des contes et des légendes anciens que Kamel Kilani a réécrits pour les enfants dans une langue simple.', 'In unserer Bücherei steht das Buch Geschichten von Kamel Kilani. Es enthält alte Märchen und Sagen, die Kamel Kilani für Kinder in einfacher Sprache neu erzählt hat.', 'En nuestra biblioteca está el libro Cuentos de Kamel Kilani. Reúne cuentos y leyendas antiguos que Kamel Kilani reescribió para los niños en un lenguaje sencillo.'],
+    rd1_q: ['مين اللي أعاد صياغة الحكايات للأطفال؟', 'Who rewrote the tales for children?', 'Qui a réécrit les contes pour les enfants ?', 'Wer hat die Märchen für Kinder neu erzählt?', '¿Quién reescribió los cuentos para los niños?'],
+    rd1_a: ['كامل كيلاني', 'Kamel Kilani', 'Kamel Kilani', 'Kamel Kilani', 'Kamel Kilani'],
+    rd1_b: ['نجيب محفوظ', 'Naguib Mahfouz', 'Naguib Mahfouz', 'Naguib Mahfouz', 'Naguib Mahfouz'],
+    rd2_title: ['الأيام — طه حسين', 'The Days — Taha Hussein', 'Les Jours — Taha Hussein', 'Die Tage — Taha Hussein', 'Los días — Taha Hussein'],
+    rd2_text: ['كتاب «الأيام» سيرة ذاتية كتبها طه حسين. يحكي طفولته في الريف، ثم رحلته إلى الأزهر، ثم دراسته في السوربون بفرنسا.', 'The Days is an autobiography by Taha Hussein. It tells of his childhood in the countryside, then his years at Al-Azhar, then his study at the Sorbonne in France.', 'Les Jours est une autobiographie de Taha Hussein. Il raconte son enfance à la campagne, puis ses années à Al-Azhar, puis ses études à la Sorbonne en France.', 'Die Tage ist eine Autobiografie von Taha Hussein. Er erzählt von seiner Kindheit auf dem Land, dann von den Jahren in Al-Azhar und vom Studium an der Sorbonne in Frankreich.', 'Los días es una autobiografía de Taha Hussein. Cuenta su infancia en el campo, luego sus años en Al-Azhar y sus estudios en la Sorbona, en Francia.'],
+    rd2_q: ['إيه نوع كتاب «الأيام»؟', 'What kind of book is The Days?', 'Quel genre de livre est Les Jours ?', 'Was für ein Buch sind Die Tage?', '¿Qué tipo de libro es Los días?'],
+    rd2_a: ['سيرة ذاتية', 'an autobiography', 'une autobiographie', 'eine Autobiografie', 'una autobiografía'],
+    rd2_b: ['ديوان شعر', 'a poetry collection', 'un recueil de poèmes', 'ein Gedichtband', 'un libro de poesía'],
+    rd3_title: ['أهل الكهف — توفيق الحكيم', 'The Cave People — Tawfiq al-Hakim', 'Les Gens de la caverne — Tawfiq al-Hakim', 'Die Höhlenmenschen — Taufiq al-Hakim', 'La gente de la cueva — Tawfiq al-Hakim'],
+    rd3_text: ['مسرحية «أهل الكهف» كتبها توفيق الحكيم. تحكي عن ثلاثة عادوا من الكهف بعد ثلاثمئة سنة، فوجدوا الناس والزمن قد تغيّروا.', 'The play The Cave People was written by Tawfiq al-Hakim. It tells of three people who come back from the cave after three hundred years and find the people and the times changed.', 'La pièce Les Gens de la caverne a été écrite par Tawfiq al-Hakim. Trois personnes reviennent de la caverne après trois cents ans et trouvent les gens et le temps changés.', 'Das Stück Die Höhlenmenschen stammt von Taufiq al-Hakim. Drei Menschen kehren nach dreihundert Jahren aus der Höhle zurück und finden die Menschen und die Zeit verändert.', 'La obra La gente de la cueva la escribió Tawfiq al-Hakim. Tres personas vuelven de la cueva tras trescientos años y encuentran cambiados a la gente y al tiempo.'],
+    rd3_q: ['مين كتب مسرحية «أهل الكهف»؟', 'Who wrote The Cave People?', 'Qui a écrit Les Gens de la caverne ?', 'Wer schrieb Die Höhlenmenschen?', '¿Quién escribió La gente de la cueva?'],
+    rd3_a: ['توفيق الحكيم', 'Tawfiq al-Hakim', 'Tawfiq al-Hakim', 'Taufiq al-Hakim', 'Tawfiq al-Hakim'],
+    rd3_b: ['يوسف السباعي', 'Youssef El-Sebai', 'Youssef El-Sebai', 'Youssef El-Sebai', 'Youssef El-Sebai'],
+  };
+
   /* ---- lookup and language state ---- */
-  var ALL = [S, P, N, C, NT, X, Y];
+  var ALL = [S, P, N, C, NT, X, Y, Z];
   var PAGE = {
     pg_title: ['عالم الطفل', 'Kids world', 'Le monde de l enfant', 'Kinderwelt', 'El mundo del niño'],
     pg_games: ['ألعاب', 'Games', 'Jeux', 'Spiele', 'Juegos'],

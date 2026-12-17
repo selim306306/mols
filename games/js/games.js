@@ -32,6 +32,9 @@ function distract(c,l,n){var pl=pool(l).map(function(x){return x[0]}).filter(fun
 function opt(h,ok,s){return {h:h+(s?'<small>'+s+'</small>':''),ok:ok}}
 function A(t,l){return K.pick(t,l)}
 var G={};
+/* words and texts taken from the Makkah library books on the site (data/book-bands.json + catalogue) */
+var BOOKW=[['قصر','قصر الشوق'],['الشوق','قصر الشوق'],['زينب','زينب'],['سارة','سارة'],['فيض','فيض الخاطر'],['أرض','أرض النفاق'],['أهل','أهل الكهف'],['حياة','حياة محمد'],['محمد','حياة محمد'],['دعاء','دعاء الكروان'],['الكهف','أهل الكهف'],['الشرق','عصفور من الشرق'],['عصفور','عصفور من الشرق'],['الأيام','الأيام'],['الحرافيش','الحرافيش'],['السكرية','السكرية'],['القصرين','بين القصرين'],['عبقرية','عبقرية محمد'],['النفاق','أرض النفاق'],['الخاطر','فيض الخاطر']];
+function BW(l){var min=[3,4,5][l],max=[3,4,6][l],a=BOOKW.filter(function(w){return w[0].length>=min&&w[0].length<=max});return a.length?a:BOOKW}
 G.lettermatch={id:'lettermatch',t:'match',gen:function(l){var n=[3,4,5][l];return {prompt:T('p_lettermatch'),pairs:A(pool(l),n).map(function(x){return {l:x[0],r:x[2]+'<small>'+x[1]+'</small>'}})}}};
 G.lettergrab={id:'lettergrab',t:'choose',gen:function(l){var n=[2,3,4][l],pl=pool(l),c=pl[K.rnd(pl.length)][0];var o=[c].concat(distract(c,l,n-1));return {prompt:T('p_lettergrab')+' <b style="font-size:40px">'+c+'</b>',options:o.map(function(x){return opt(x,x===c)})}}};
 G.samesound={id:'samesound',t:'choose',gen:function(l){var g=GL();if(g==='fr'||g==='de'){var n2=[2,3,4][l],pl2=pool(l),x2=pl2[K.rnd(pl2.length)];var oth=K.shuffle(pl2.filter(function(z){return z[0]!==x2[0]})).slice(0,n2-1);
@@ -40,10 +43,13 @@ G.samesound={id:'samesound',t:'choose',gen:function(l){var g=GL();if(g==='fr'||g
  return {prompt:T('p_samesound'),show:w[0][1]+'<div style="font-size:20px">'+w[0][0]+'</div>',options:[opt(w[1][1],true,w[1][0])].concat(others.map(function(o){return opt(o[1],false,o[0])}))}}};
 G.listen={id:'listen',t:'choose',noteKey:'n_listen',gen:function(l){var n=[2,3,4][l],pl=pool(l),x=pl[K.rnd(pl.length)];var o=[x[0]].concat(distract(x[0],l,n-1));var sp=K.hasSpeech();
  return {prompt:sp?T('p_listen'):T('ui_speech_off',{a:x[1],b:x[2]}),say:sp?T('ui_say_letter',{a:x[0],b:x[1]}):'',options:o.map(function(z){return opt(z,z===x[0])})}}};
-G.missing={id:'missing',t:'choose',gen:function(l){var WX=WORDX(),w=WX[K.rnd(WX.length)],chars=w[0].split('').filter(function(c){return 'ةء'.indexOf(c)<0});var m=chars[K.rnd(chars.length)];var idx=w[0].indexOf(m);var 
-disp=w[0].split('').map(function(c,i){return i===idx?'<span class="blank">&nbsp;</span>':'<span>'+c+'</span>'}).join(' ');
- var n=[2,3,4][l];var o=[m].concat(distract(m,l,n+2).filter(function(z){return w[0].indexOf(z)<0}).slice(0,n-1));
- return {prompt:T('p_missing'),show:w[1]+'<div class="wordbox" style="direction:'+DIR()+'">'+disp+'</div>',options:o.map(function(z){return opt(z,z===m)})}}};
+G.missing={id:'missing',t:'choose',gen:function(l){var word,lbl='';
+ if(GL()==='ar'){var bw=BW(l),w2=bw[K.rnd(bw.length)];word=w2[0];lbl=T('bk_from',{a:w2[1]})}
+ else{var WX=WORDX(),w=WX[K.rnd(WX.length)];word=w[0];lbl=w[1]}
+ var chars=word.split('').filter(function(c){return 'ةء'.indexOf(c)<0}),m=chars[K.rnd(chars.length)],idx=word.indexOf(m);
+ var disp=word.split('').map(function(c,i){return i===idx?'<span class="blank">&nbsp;</span>':'<span>'+c+'</span>'}).join(' ');
+ var n=[2,3,4][l],o=[m].concat(distract(m,l,n+2).filter(function(z){return word.indexOf(z)<0}).slice(0,n-1));
+ return {prompt:T('p_missing'),show:(lbl?'<div class="booklbl">'+lbl+'</div>':'')+'<div class="wordbox" style="direction:'+DIR()+'">'+disp+'</div>',options:o.map(function(z){return opt(z,z===m)})}}};
 function WORDX(){var g=GL();return g==='en'?WORDS_EN:g==='fr'?WORDS_FR:g==='de'?WORDS_DE:WORDS}
 G.count={id:'count',t:'choose',gen:function(l){var max=[3,5,9][l],n=1+K.rnd(max),e=NUMEM[K.rnd(NUMEM.length)];var o=[n];while(o.length<3){var z=1+K.rnd(Math.max(max,3)+1);if(o.indexOf(z)<0)o.push(z)}
  return {prompt:T('p_count'),show:'<div style="font-size:42px;line-height:1.3">'+new Array(n+1).join(e)+'</div>',options:o.map(function(z){return opt(K.num(z),z===n)})}}};
@@ -58,17 +64,29 @@ G.order={id:'order',t:'order',gen:function(l){var pl=l===0?SEQ.slice(0,4):SEQ;va
 G.maze={id:'maze',t:'maze'};
 
 /* ---- new games: letters and sounds ---- */
-G.firstsound={id:'firstsound',t:'choose',gen:function(l){var pl=pool(l),x=pl[K.rnd(pl.length)];var o=[x[0]].concat(distract(x[0],l,[2,3,3][l]-1));
+G.firstsound={id:'firstsound',t:'choose',gen:function(l){
+ if(GL()==='ar'){var bw=BW(l),w=bw[K.rnd(bw.length)],c=w[0].charAt(0),bo=[c].concat(distract(c,l,[2,3,3][l]-1));
+  return {prompt:T('p_firstsound'),show:'<div class="wordlbl">'+w[0]+'</div><div class="booklbl">'+T('bk_from',{a:w[1]})+'</div>',options:K.shuffle(bo.map(function(z){return opt(z,z===c)}))}}
+ var pl=pool(l),x=pl[K.rnd(pl.length)];var o=[x[0]].concat(distract(x[0],l,[2,3,3][l]-1));
  return {prompt:T('p_firstsound'),show:x[2]+'<div class="wordlbl">'+x[1]+'</div>',options:K.shuffle(o.map(function(z){return opt(z,z===x[0])}))}}};
 var CHAIN={ar:[['قلم','✏️'],['شمس','☀️'],['قمر','🌙'],['سمك','🐟'],['كتاب','📖'],['وردة','🌹'],['تفاح','🍎'],['جمل','🐪'],['نحلة','🐝'],['حصان','🐴'],['ليمون','🍋'],['مدرسة','🏫'],['مفتاح','🔑'],['موز','🍌'],['بطة','🦆']],
  en:[['cat','🐱'],['sun','☀️'],['book','📖'],['fish','🐟'],['moon','🌙'],['star','⭐'],['tree','🌳'],['milk','🥛'],['hand','✋'],['ship','🚢'],['apple','🍎'],['bread','🍞'],['train','🚂'],['water','💧']]};
-G.letterchain={id:'letterchain',t:'order',gen:function(l){var len=[3,4,5][l],all=CHAIN.ar,words;
+G.letterchain={id:'letterchain',t:'order',gen:function(l){
+ if(GL()==='ar'){var bw=BW(l),w=bw[K.rnd(bw.length)];
+  return {prompt:T('p_letterchain')+'<div class="wordlbl">'+w[0]+'</div><div class="booklbl">'+T('bk_from',{a:w[1]})+'</div>',steps:w[0].split('').map(function(c){return '<b class="lt">'+c+'</b>'})}}
+ var len=[3,4,5][l],all=CHAIN.ar,words;
  if(GL()!=='ar'){all=CHAIN.en;words=all.filter(function(w){return l===0?w[0].length===3:w[0].length>=4})}
  else words=all.filter(function(w){return l===0?w[0].length===3:(l===1?w[0].length===4:w[0].length>=5)});
  if(!words.length)words=all;
  var w=words[K.rnd(words.length)];
  return {prompt:T('p_letterchain')+'<div class="wordlbl">'+w[1]+' '+w[0]+'</div>',steps:w[0].split('').map(function(c){return '<b class="lt">'+c+'</b>'})}}};
-G.endsound={id:'endsound',t:'choose',gen:function(l){var pl=pool(l);
+G.endsound={id:'endsound',t:'choose',gen:function(l){
+ if(GL()==='ar'){for(var t2=0;t2<20;t2++){var x2=BOOKW[K.rnd(BOOKW.length)],last2=x2[0].slice(-1),same2=BOOKW.filter(function(z){return z[0].slice(-1)===last2&&z[0]!==x2[0]});
+   if(!same2.length)continue;
+   var cand2=same2[K.rnd(same2.length)],oth2=K.shuffle(BOOKW.filter(function(z){return z[0].slice(-1)!==last2})).slice(0,[2,3,3][l]-1);
+   if(!oth2.length)continue;
+   return {prompt:T('p_endsound'),show:'<div class="wordlbl">'+x2[0]+'</div><div class="booklbl">'+T('bk_from',{a:x2[1]})+'</div>',options:K.shuffle([opt(cand2[0],true,cand2[1])].concat(oth2.map(function(o){return opt(o[0],false,o[1])})))}}}
+ var pl=pool(l);
  for(var tryn=0;tryn<12;tryn++){var x=pl[K.rnd(pl.length)],last=x[1].slice(-1);var same=pl.filter(function(z){return z[1].slice(-1)===last&&z[0]!==x[0]});
   if(!same.length)continue;
   var cand=same[K.rnd(same.length)];var others=K.shuffle(pl.filter(function(z){return z[1].slice(-1)!==last})).slice(0,[2,3,3][l]-1);
@@ -137,16 +155,17 @@ G.feelings={id:'feelings',t:'custom',noteKey:'n_feelings',run:function(b,K){
  var F=[['😀','fe_happy','fe_happy_a'],['😢','fe_sad','fe_sad_a'],['😠','fe_angry','fe_angry_a'],['😨','fe_afraid','fe_afraid_a'],['😴','fe_tired','fe_tired_a'],['🤩','fe_excited','fe_excited_a']];
  b.innerHTML='<div class="prompt">'+T('fe_prompt')+'</div><div class="opts" id="o"></div><div class="stage" id="big" style="display:none"></div>';
  F.forEach(function(c){var e=document.createElement('button');e.className='opt';e.innerHTML=c[0]+'<small>'+T(c[1])+'</small>';e.onclick=function(){var g=document.getElementById('big');g.style.display='block';g.innerHTML='<div class="big">'+c[0]+'</div><div style="font-size:24px">'+T('fe_i_am')+' '+T(c[1])+'</div><div style="font-size:18px;margin-top:6px">'+T(c[2])+'</div>';K.say(T(c[1]));K.good()};document.getElementById('o').appendChild(e)})}};
-var RDQ=[['rd_q1','rd_q1a','rd_q1b'],['rd_q2','rd_q2a','rd_q2b']];
+var RD=[['rd1_title','rd1_text','rd1_q','rd1_a','rd1_b'],['rd2_title','rd2_text','rd2_q','rd2_a','rd2_b'],['rd3_title','rd3_text','rd3_q','rd3_a','rd3_b']];
 G.ready={id:'ready',t:'custom',noteKey:'n_ready',run:function(b,K){
  var A=[['reading','📖','rd_reading'],['coloring','🎨','rd_coloring'],['play','🧩','rd_play'],['break','🍎','rd_break'],['home','🎒','rd_home']];
- var now=0,next=1,timer=null,left=60;
+ var now=0,next=1,timer=null,left=60,rdIdx=0;
  function stop(){if(timer){clearInterval(timer);timer=null}}
  function panel(i){
   var p=document.getElementById('pn');if(!p)return;var a=A[i][0];
   if(a==='reading'){
-   p.innerHTML='<div class="panel"><h3>'+T('rd_title')+'</h3><p class="rdtext">'+T('rd_text')+'</p><div id="q"></div><button class="btn" id="cl">'+T('ui_back')+'</button></div>';
-   readq(document.getElementById('q'));
+   var bk=RD[rdIdx%RD.length];rdIdx++;
+   p.innerHTML='<div class="panel"><h3>'+T(bk[0])+'</h3><p class="rdtext">'+T(bk[1])+'</p><div id="q"></div><button class="btn" id="cl">'+T('ui_back')+'</button></div>';
+   readq(document.getElementById('q'),bk);
   }else if(a==='break'){
    left=60;
    p.innerHTML='<div class="panel"><h3>'+T('ui_break')+'</h3><div class="timer" id="tm">'+K.num(left)+'</div><button class="btn pri" id="bs">'+T('ui_break_start')+'</button> <button class="btn" id="cl">'+T('ui_back')+'</button></div>';
@@ -161,15 +180,13 @@ G.ready={id:'ready',t:'custom',noteKey:'n_ready',run:function(b,K){
   }
   var cl=document.getElementById('cl');if(cl)cl.onclick=function(){stop();p.innerHTML=''};
  }
- function readq(host){
-  if(!host)return;var i=0;
-  function q(){if(i>=RDQ.length){host.innerHTML='<p class="note">'+T('ui_q_right')+'</p>';return}
-   var d=RDQ[i];host.innerHTML='<div class="prompt">'+T(d[0])+'</div><div class="opts"></div>';
-   var o=host.querySelector('.opts');
-   K.shuffle([[d[1],1],[d[2],0]]).forEach(function(x){var e=document.createElement('button');e.className='opt';e.innerHTML='<span class="txtopt">'+T(x[0])+'</span>';e.onclick=function(){
-    if(x[1]){K.good();e.className='opt good';setTimeout(function(){i++;q()},500)}else{K.bad();e.className='opt bad';setTimeout(function(){e.className='opt'},400)}};o.appendChild(e)});
-  }
-  q();
+ function readq(host,bk){
+  if(!host||!bk)return;
+  host.innerHTML='<div class="prompt">'+T(bk[2])+'</div><div class="opts"></div>';
+  var o=host.querySelector('.opts');
+  K.shuffle([[bk[3],1],[bk[4],0]]).forEach(function(x){var e=document.createElement('button');e.className='opt';e.innerHTML='<span class="txtopt">'+T(x[0])+'</span>';e.onclick=function(){
+   if(x[1]){K.good();e.className='opt good';var n=document.createElement('p');n.className='note';n.textContent=T('ui_q_right');host.appendChild(n)}
+   else{K.bad();e.className='opt bad';setTimeout(function(){e.className='opt'},400)}};o.appendChild(e)});
  }
  function draw(){
   stop();

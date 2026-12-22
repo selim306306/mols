@@ -98,7 +98,7 @@
     $('#f-books').value = st.books || 0;
     $('#f-loans').value = st.loans || 0;
     $('#f-students').value = st.students || 0;
-    $('#f-classes').value = st.classes || 0;
+    $('#f-classes-count').value = st.classes || 0;
     $('#f-honor-student').value = h.student || '';
     $('#f-honor-class').value = h.klass || '';
     $('#f-honor-week').value = h.week || '';
@@ -183,7 +183,7 @@
       books: +$('#f-books').value || 0,
       loans: +$('#f-loans').value || 0,
       students: +$('#f-students').value || 0,
-      classes: +$('#f-classes').value || 0
+      classes: +$('#f-classes-count').value || 0
     };
     draft.honor = {
       student: $('#f-honor-student').value.trim(),

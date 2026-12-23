@@ -647,11 +647,10 @@
     box.innerHTML = '';
     addMsg(pvTxt().greet.replace('{name}', visitor.nm || ''), 'bot');
   }
-  function onbInit() {
+  /* onboarding texts follow the site language, also when it is switched after the page loaded */
+  function onbPaint() {
     var onb = $('#ai-onb');
     if (!onb) return;
-    if (visitor.nm && visitor.rl) { onb.hidden = true; aiGreet(); return; }
-    onb.hidden = false;
     var T = pvTxt();
     try {
       var t1 = onb.querySelector('.ai-onb-top strong'), t2 = onb.querySelector('.ai-onb-top p');
@@ -665,6 +664,16 @@
     Array.prototype.forEach.call(document.querySelectorAll('#ai-roles button'), function (b, i) {
       if (T.roles && T.roles[i]) b.textContent = T.roles[i];
     });
+  }
+  document.addEventListener('mols:lang', function () { try { onbPaint(); } catch (e) {} });
+
+  function onbInit() {
+    var onb = $('#ai-onb');
+    if (!onb) return;
+    if (visitor.nm && visitor.rl) { onb.hidden = true; aiGreet(); return; }
+    onb.hidden = false;
+    onbPaint();
+    var inp = $('#ai-name');
     if (visitor.nm) { $('#ai-onb-name').hidden = true; $('#ai-roles').hidden = false; inp.value = visitor.nm; }
     else { try { setTimeout(function () { inp.focus(); }, 400); } catch (e) {} }
     function go() {

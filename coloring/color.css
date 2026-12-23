@@ -149,3 +149,17 @@ html, body { margin: 0; height: 100%; background: #FBF7EF; }
 
 /* v2: على الشاشات الضيقة جدًا (320) صغّر المربع قليلًا حتى يفضل الصف في سطر واحد بدون سكرول أفقي */
 @media (max-width: 359px) { .swatch { min-height: 38px; } }
+
+/* ===== المساعد العائم على صفحات التلوين (موبايل) =====
+   الزر ثابت فوق أدوات الرسم فكان يغطي أول لون وزر حجم الفرشاة.
+   هنا بنحجز شريط صغير تحت الأدوات، والزر يقعد فيه: ظاهر دايمًا ومش فوق أي أداة. */
+@media (max-width: 600px) {
+  body { padding-bottom: 0 !important; }
+  .color-app { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  .mols-fab {
+    left: 8px !important; right: auto !important; bottom: 8px !important;
+    width: 44px; min-height: 44px; border-radius: 50%; padding: 0; gap: 0; justify-content: center;
+  }
+  .mols-fab__mascot { display: none; }
+  .mols-fab.is-lifted { bottom: 8px !important; }
+}

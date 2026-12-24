@@ -103,10 +103,13 @@ html[lang]:not([lang="ar"]) .in-card,html[lang]:not([lang="ar"]) .card,html[lang
 /* phones, non-Arabic: the credit line gets the full row width (was capped at 44% and pushed the page 4-20px wider in fr/de/es) */
 @media (max-width:430px){html:not([lang="ar"]) .hdr-c__top .hdr-c__by{max-width:100%}}
 
-/* ===== 24 ديسمبر 2026: صورة تذكارية مجسمة للفنان محمد منير في هيرو الصفحة الرئيسية ===== */
-.hh-hero::before{content:"";position:absolute;inset:0;background:url(img/hero-mounir.webp) left center/cover no-repeat;pointer-events:none;z-index:1;opacity:1;-webkit-mask-image:none;mask-image:none}
+/* ===== 24 December 2026: real Mounir photo in the home hero: background cut out, large, frameless ===== */
+.home .hh-hero{min-height:470px}
+.hh-hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:1;background:url(img/hero-king2.webp) left bottom/44% auto no-repeat,radial-gradient(360px 320px at 22% 44%,rgba(243,215,127,.18),rgba(243,215,127,0) 70%);-webkit-mask-image:none;mask-image:none}
+.hh-hero .hh-copy{padding-left:40%}
 .hh-hero .hh-copy,.hh-hero .hh-search{z-index:2}
-@media (max-width:640px){
-  .hh-hero::before{position:relative;inset:auto;display:block;width:calc(100% + 36px);height:210px;margin:-26px -18px 14px;background:url(img/hero-mounir-m.webp) center/cover no-repeat;border-radius:22px 22px 0 0;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 62%,rgba(0,0,0,0) 100%);mask-image:linear-gradient(180deg,#000 0%,#000 62%,rgba(0,0,0,0) 100%)}
+@media (max-width:719px){
+  .home .hh-hero{min-height:0;padding-top:0}
+  .hh-hero::before{position:relative;inset:auto;display:block;width:100%;height:330px;margin:0 0 6px;background:url(img/hero-king-m2.webp) center top/auto 100% no-repeat;border-radius:0;-webkit-mask-image:none;mask-image:none}
+  .hh-hero .hh-copy{padding-left:0}
 }
-@media (max-width:430px){.hh-hero::before{height:180px}}

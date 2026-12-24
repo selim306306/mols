@@ -43,7 +43,7 @@
       return '<div class="st-card st-c' + (i + 1) + '"><span class="st-ic" aria-hidden="true">' + ICONS[i] + '</span><span class="st-num">' + c[2] + '</span><span class="st-lbl">' + esc(t(c[0], c[1])) + '</span></div>';
     }).join('');
     var upd = document.getElementById('st-updated');
-    if (upd) upd.textContent = (data && data.updated) ? (t('st_updated', 'آخر تحديث: ') + fmtTime(data.updated)) : '';
+    if (upd) upd.textContent = data ? t('st_live', 'الأرقام محدثة لحظة الفتح') : '';
     var msg = document.getElementById('st-msg');
     msg.textContent = failed ? t('st_err', 'تعذّر تحميل الإحصاء الآن. حاول مرة أخرى بعد قليل.') : !data ? t('st_loading', 'جارٍ تحميل الأرقام…') : (tt.entries === 0 ? t('st_zero', 'لا توجد بيانات بعد. ستظهر الأرقام هنا مع أول مشاركة في المسابقة.') : '');
     var gi = GRADES.map(function (g) { return { n: gName(g), v: st[g] ? st[g].n : 0 }; });

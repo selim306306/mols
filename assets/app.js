@@ -1053,10 +1053,11 @@
 (function () {
   var lb = document.getElementById('cert-lb'); if (!lb) return;
   var im = lb.querySelector('img');
+  function certImg() { if (!im) { im = document.createElement('img'); im.alt = 'شهادة التقدير'; lb.appendChild(im); } return im; }
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('.cert-btn');
-    if (b) { im.src = b.getAttribute('data-cert'); lb.hidden = false; return; }
-    if (e.target === lb || (e.target.closest && e.target.closest('.cert-x'))) { lb.hidden = true; im.removeAttribute('src'); }
+    if (b) { certImg().src = b.getAttribute('data-cert'); lb.hidden = false; return; }
+    if (e.target === lb || (e.target.closest && e.target.closest('.cert-x'))) { lb.hidden = true; if (im) im.removeAttribute('src'); }
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') lb.hidden = true; });
 })();

@@ -104,8 +104,7 @@ html[lang]:not([lang="ar"]) .in-card,html[lang]:not([lang="ar"]) .card,html[lang
 @media (max-width:430px){html:not([lang="ar"]) .hdr-c__top .hdr-c__by{max-width:100%}}
 
 /* ===== 24 ديسمبر 2026: صورة تذكارية مجسمة للفنان محمد منير في هيرو الصفحة الرئيسية ===== */
-.hh-hero::before{content:"";position:absolute;inset:0;background:url(img/hero-mounir.webp) left center/cover no-repeat;pointer-events:none;z-index:0}
-.hh-hero .hh-shape{z-index:1}
+.hh-hero::before{content:"";position:absolute;inset:0;background:url(img/hero-mounir.webp) left center/cover no-repeat;pointer-events:none;z-index:1}
 .hh-hero .hh-copy,.hh-hero .hh-search{z-index:2}
 @media (max-width:640px){
   .hh-hero::before{position:relative;inset:auto;display:block;width:100%;height:200px;background:url(img/hero-mounir-m.webp) center/cover no-repeat}

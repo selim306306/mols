@@ -1,0 +1,38 @@
+{
+  "_note": "إعدادات الشهادات: مجلد القوالب + إحداثيات خانة الاسم وخانة التاريخ + الخط واللون، وملف كل نوع. أي قالب جديد من التصميم بيتغيّر هنا بس من غير كود.",
+  "template_dir": "assets/cert/templates/",
+  "canvas": [
+    3508,
+    2480
+  ],
+  "name": {
+    "x": 1920,
+    "y": 1211,
+    "w": 1240,
+    "size": 112,
+    "colour": "#0F5B36",
+    "stroke": "rgba(255,250,225,.55)",
+    "stroke_w": 2,
+    "weight": 900,
+    "font": "Cairo",
+    "baseline": "middle",
+    "align": "center"
+  },
+  "date": {
+    "x": 1754,
+    "y": 2034,
+    "w": 3400,
+    "size": 34,
+    "colour": "#4A3A22",
+    "weight": 600,
+    "font": "Cairo",
+    "baseline": "middle",
+    "align": "center"
+  },
+  "variants": {
+    "winner_teachers": "winner-teachers.webp",
+    "winner_students": "winner-students.webp",
+    "participation_teachers": "participation-teachers.webp",
+    "participation_students": "participation-students.webp"
+  }
+}

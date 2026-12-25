@@ -30,6 +30,12 @@
   var CN_T = {
     cn_pick_stage: { ar: 'اختر المرحلة', en: 'Choose your stage', fr: 'Choisissez votre niveau', de: 'Wähle deine Stufe', es: 'Elige tu nivel' },
     cn_cur_head_stage: { ar: 'مسابقة {g} — اختر مرحلتك، ولكل مرحلة أسئلتها بمستواها.', en: 'The {g} contest: choose your stage, and every stage has questions at its own level.', fr: 'Le concours {g} : choisissez votre niveau, chaque niveau a ses questions à son propre niveau.', de: 'Der Wettbewerb {g}: Wähle deine Stufe, jede Stufe hat Fragen auf ihrem Niveau.', es: 'El concurso {g}: elige tu nivel, y cada nivel tiene preguntas a su medida.' },
+    cert_participation: { ar: 'تحميل شهادة المشاركة (JPG)', en: 'Download participation certificate (JPG)', fr: 'Télécharger l’attestation de participation (JPG)', de: 'Teilnahmeurkunde herunterladen (JPG)', es: 'Descargar el certificado de participación (JPG)' },
+    cert_appreciation: { ar: 'شهادة تقدير لأعلى درجة (JPG)', en: 'Top-score certificate of appreciation (JPG)', fr: 'Certificat de reconnaissance du meilleur score (JPG)', de: 'Anerkennungsurkunde für die höchste Punktzahl (JPG)', es: 'Certificado de reconocimiento a la mejor puntuación (JPG)' },
+    cert_archive_h: { ar: 'أرشيف الشهادات', en: 'Certificates archive', fr: 'Archives des certificats', de: 'Urkundenarchiv', es: 'Archivo de certificados' },
+    cert_archive_sub: { ar: 'شهادات الفائزين في الأسابيع السابقة، محفوظة بالاسم والتاريخ ولا تُحذف.', en: 'Certificates of winners from previous weeks, kept with name and date and never removed.', fr: 'Les certificats des lauréats des semaines précédentes, conservés avec le nom et la date et jamais supprimés.', de: 'Urkunden der Gewinner früherer Wochen, mit Name und Datum aufbewahrt und nie entfernt.', es: 'Certificados de los ganadores de semanas anteriores, guardados con nombre y fecha y nunca eliminados.' },
+    cert_prep: { ar: 'جارٍ تجهيز الشهادة…', en: 'Preparing the certificate…', fr: 'Préparation du certificat…', de: 'Urkunde wird erstellt…', es: 'Preparando el certificado…' },
+    cert_fail: { ar: 'تعذّر تجهيز الشهادة الآن. جرّب تاني.', en: 'Could not prepare the certificate right now. Please try again.', fr: 'Impossible de préparer le certificat maintenant. Réessayez.', de: 'Die Urkunde konnte gerade nicht erstellt werden. Bitte erneut versuchen.', es: 'No se pudo preparar el certificado ahora. Inténtalo de nuevo.' },
     cn_cur_note_stage: { ar: 'الأسئلة حسب المرحلة، وتختار مرحلتك بعد كده.', en: 'The questions follow your stage, which you pick next.', fr: 'Les questions dépendent de votre niveau, que vous choisissez ensuite.', de: 'Die Fragen richten sich nach deiner Stufe, die du danach wählst.', es: 'Las preguntas dependen de tu nivel, que eliges a continuación.' }
   };
   function tr(k, fb) {
@@ -105,14 +111,15 @@
 
   function renderBoard(b) {
     var hide = cfg.hidden || [];
-    function rows(list) {
+    function rows(list, withCert) {
       list = (list || []).filter(function (e) { return hide.indexOf(e.id) < 0; });
       if (!list.length) return '';
       return '<ol class="cn-list">' + list.slice(0, 5).map(function (e, i) {
         return '<li><span class="cn-rk">' + (i + 1) + '</span><span class="cn-nm">' + esc(e.n) + '<small>' + esc(e.c) + '</small></span><span class="cn-sc">' + e.s + '<small>' + tf('cn_out_of', 'من {n}', { n: e.t }) + '</small></span></li>';
-      }).join('') + '</ol>';
+      }).join('') + '</ol>' +
+        (withCert ? '<p style="margin:10px 0 0">' + certBtnHtml('appreciation', tr('cert_appreciation', 'شهادة تقدير لأعلى درجة (JPG)'), list[0].n, track) + '</p>' : '');
     }
-    var cur = rows(b && b.current);
+    var cur = rows(b && b.current, true);
     var last = b && b.lastWeek ? rows(b.lastWeek.top) : '';
     var WK = { ar:['أسبوع ',' إلى ',' (السبت – الجمعة)'], en:['Week ',' to ',' (Sat – Fri)'], fr:['Semaine ',' au ',' (sam. – ven.)'], de:['Woche ',' bis ',' (Sa. – Fr.)'], es:['Semana ',' al ',' (sáb. – vie.)'] };
     var lg = 'ar'; try { lg = sessionStorage.getItem('mols.lang') || 'ar'; } catch (e) {}
@@ -121,6 +128,7 @@
     var out = w;
     out += cur ? '<h3 class="cn-h">' + tr('cn_top_week', 'المتصدرون هذا الأسبوع') + '</h3>' + cur : '<p class="cn-empty">' + tr('cn_empty', 'لا توجد نتائج بعد هذا الأسبوع. كن أول المشاركين!') + '</p>';
     if (last) out += '<h3 class="cn-h">' + tr('cn_last_week', 'أبطال الأسبوع الماضي') + '</h3>' + last;
+    if (cur || last) out += renderArchive();
     if (cur || last) out += '<p class="cn-note cn-board-line"><b>' + tr('cn_opt_head', 'المشاركة اختيارية:') + '</b> ' + tr('cn_opt_body', 'يُعرض اسم الطالب وفصله بعد المشاركة، ويُحذفان بطلب ولي الأمر في أي وقت.') + '</p>';
     return out;
   }
@@ -129,6 +137,7 @@
     root.innerHTML = '<div class="container">' + head() + tabsHtml() +
       '<div class="cn-grid"><div class="cn-card" id="cn-main"></div>' +
       '<div class="cn-card" id="cn-board">' + renderBoard(b) + '</div></div></div>';
+    bindBoardCerts(); bindArchiveCerts();
     showForm();
     var lgSel = document.getElementById('mols-lang');
     if (lgSel && !lgSel.__cnHook) {
@@ -365,7 +374,7 @@
       try { localStorage.setItem('mols:last', JSON.stringify({ n: data.name, k: data.klass, s: bank.name, sc: score, t: qs.length, ts: Date.now() })); } catch (e) {}
       api({ op: 'boardsub', name: data.name, klass: data.klass, subject: bank.name, score: score, total: qs.length }).then(function (g) {
         showCurResult(data, bank, score, qs.length, g);
-        api({ op: 'board' }).then(function (bb) { if (bb && bb.week) $('#cn-board').innerHTML = renderBoard(bb); }).catch(function () {});
+        api({ op: 'board' }).then(function (bb) { if (bb && bb.week) { $('#cn-board').innerHTML = renderBoard(bb); bindBoardCerts(); bindArchiveCerts(); } }).catch(function () {});
       }).catch(function () { showCurResult(data, bank, score, qs.length, null); });
     });
   }
@@ -377,11 +386,74 @@
       : '<p class="cn-note">' + (g && g.why === 'already' ? tr('cn_already_short', 'سجّلنا مشاركتك هذا الأسبوع بالفعل.') : tr('cn_offline_grade', 'درجتك محفوظة على جهازك وظاهرة هنا، ولوحة الشرف هتتحدث أول ما الاتصال يرجع.')) + '</p>';
     $('#cn-main').innerHTML = '<div class="cn-result"><div class="cn-big">' + score + '<small>' + tf('cn_out_of', 'من {n}', { n: total }) + '</small></div>' + rank +
       srcHtml(bank.src) +
-      '<a class="btn btn-gold btn-block" target="_blank" rel="noopener" href="' + waLink(line) + '">' + tr('cn_send_wa', 'أرسل نتيجتي للأمين') + '</a></div>';
+      '<a class="btn btn-gold btn-block" target="_blank" rel="noopener" href="' + waLink(line) + '">' + tr('cn_send_wa', 'أرسل نتيجتي للأمين') + '</a>' +
+      certBtnHtml('participation', tr('cert_participation', 'تحميل شهادة المشاركة (JPG)'), data.name, track) + '</div>';
+    bindCert($('#cn-main'), 'participation', data.name);
     $('#cn-main').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   function waLink(text) { return 'https://wa.me/' + libWa + '?text=' + encodeURIComponent(text); }
+
+  /* ===== شهادات المسابقة: ترسم الاسم والتاريخ على قالب الشهادة وتصدّر JPG على جهاز المشارك.
+     القوالب وإحداثيات خانات الاسم والتاريخ في data/cert-template.json، فلو التصميم سلّم قالبًا
+     جديدًا بيتغيّر الملف ده بس من غير كود. الأرشيف في data/cert-archive.json: كل أسبوع سطر
+     لكل فرع، ومفيش حذف. ===== */
+  var AR_MON = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+  var ARCHIVE = { weeks: [] };
+  function arNum(n) { return String(n).replace(/[0-9]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'[+c]; }); }
+  function certToday() { var d = new Date(); return arNum(d.getDate()) + ' ' + AR_MON[d.getMonth()] + ' ' + arNum(d.getFullYear()); }
+  function certIso() { var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); }
+  function certBtnHtml(kind, label, name, trk, small) {
+    var cls = small ? 'btn btn-outline cn-cert cn-cert-sm' : 'btn btn-outline btn-block cn-cert';
+    var st = small ? ' style="margin-inline-start:8px;padding:5px 12px;font-size:13px"' : '';
+    return '<button type="button" class="' + cls + '"' + st + ' data-cert="' + kind + '"' +
+      (name ? ' data-n="' + esc(name) + '"' : '') + (trk ? ' data-t="' + esc(trk) + '"' : '') + ' hidden>' + esc(label) + '</button>';
+  }
+  function bindCert(scope, kind, fallbackName) {
+    if (!window.MolsCert) return;
+    var btn = scope.querySelector('.cn-cert[data-cert="' + kind + '"]');
+    if (!btn || btn.__bound) return;
+    var nm0 = btn.getAttribute('data-n') || fallbackName || '';
+    var trk = btn.getAttribute('data-t') || track;
+    window.MolsCert.ready().then(function (c) {
+      if (!c || !nm0) return;
+      btn.hidden = false; btn.__bound = 1;
+      btn.addEventListener('click', function () {
+        var old = btn.textContent;
+        btn.disabled = true; btn.textContent = tr('cert_prep', 'جارٍ تجهيز الشهادة…');
+        window.MolsCert.download({ kind: kind, track: trk, name: nm0, date: certToday(), iso: certIso() })
+          .then(function (ok) {
+            btn.disabled = false; btn.textContent = old;
+            if (!ok) { btn.textContent = tr('cert_fail', 'تعذّر تجهيز الشهادة الآن. جرّب تاني.'); setTimeout(function () { btn.textContent = old; }, 4000); }
+          });
+      });
+    }).catch(function () {});
+  }
+  function bindBoardCerts() { var bd = $('#cn-board'); if (bd) bindCert(bd, 'appreciation'); }
+  function dmy2(iso) { var p = String(iso || '').split('-'); return p.length === 3 ? p[2] + '/' + p[1] : iso; }
+  function renderArchive() {
+    var list = (ARCHIVE && ARCHIVE.weeks) || [];
+    if (!list.length) return '';
+    var seen = {}, out = '';
+    list.forEach(function (e) { seen[e.week] = seen[e.week] || []; seen[e.week].push(e); });
+    var wks = Object.keys(seen).sort().reverse();
+    wks.forEach(function (w) {
+      out += '<li style="margin:0 0 10px"><b>أسبوع ' + dmy2(w) + '</b><ul style="margin:6px 0 0;padding-inline-start:18px">' +
+        seen[w].map(function (e) {
+          return '<li>' + esc(e.name) + (e.klass ? ' <small>(' + esc(e.klass) + ')</small>' : '') +
+            (e.score != null ? ' <small>' + e.score + (e.total ? '/' + e.total : '') + '</small>' : '') +
+            ' ' + certBtnHtml('appreciation', tr('cert_appreciation', 'شهادة تقدير لأعلى درجة (JPG)'), e.name, e.track || 'students', true) + '</li>';
+        }).join('') + '</ul></li>';
+    });
+    return '<details class="cn-archive" style="margin-top:18px;border-top:1px solid var(--line);padding-top:12px">' +
+      '<summary style="cursor:pointer;font-weight:800;color:var(--navy);padding:4px 0">' + tr('cert_archive_h', 'أرشيف الشهادات') + ' (' + list.length + ')</summary>' +
+      '<p class="cn-note" style="margin:8px 0 10px">' + tr('cert_archive_sub', 'شهادات الفائزين في الأسابيع السابقة، محفوظة بالاسم والتاريخ ولا تُحذف.') + '</p>' +
+      '<ul style="list-style:none;padding:0;margin:0">' + out + '</ul></details>';
+  }
+  function bindArchiveCerts() {
+    var ar = root.querySelector('.cn-archive'); if (!ar) return;
+    [].forEach.call(ar.querySelectorAll('.cn-cert[data-cert="appreciation"]'), function (b) { bindCert(ar, 'appreciation', b.getAttribute('data-n')); });
+  }
 
   function startQuiz(data, r) {
     var m = $('#cn-main');
@@ -445,7 +517,9 @@
     $('#cn-main').innerHTML = '<div class="cn-result"><div class="cn-big">' + g.score + '<small>' + tf('cn_out_of', 'من {n}', { n: g.total }) + '</small></div>' +
       '<p class="cn-cheer">' + tf('cn_cheer', 'أحسنت يا {n}! ترتيبك الآن {r} من {e}.', { n: esc(data.name.split(' ')[0]), r: g.rank, e: g.entries }) + '</p>' +
       '<p class="cn-note">' + tr('cn_result_note', 'لتأكيد مشاركتك أرسل نتيجتك للأمين عبر واتساب ليتواصل معك إن فزت.') + '</p>' +
-      '<a class="btn btn-gold btn-block" target="_blank" rel="noopener" href="' + waLink(t) + '">' + tr('cn_send_wa', 'أرسل نتيجتي للأمين') + '</a></div>';
+      '<a class="btn btn-gold btn-block" target="_blank" rel="noopener" href="' + waLink(t) + '">' + tr('cn_send_wa', 'أرسل نتيجتي للأمين') + '</a>' +
+      certBtnHtml('participation', tr('cert_participation', 'تحميل شهادة المشاركة (JPG)'), data.name, track) + '</div>';
+    bindCert($('#cn-main'), 'participation', data.name);
     $('#cn-main').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
@@ -453,8 +527,10 @@
     guardToTop();
     Promise.all([
       fetch('data/contest.json?_=' + Date.now()).then(function (r) { return r.json(); }).catch(function () { return {}; }),
-      fetch('data/portal-data.json').then(function (r) { return r.json(); }).catch(function () { return {}; })
+      fetch('data/portal-data.json').then(function (r) { return r.json(); }).catch(function () { return {}; }),
+      fetch('data/cert-archive.json?_=' + Date.now()).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
     ]).then(function (a) {
+      if (a[2] && a[2].weeks && a[2].weeks.length) ARCHIVE = a[2];
       cfg.enabled = !!(a[0] && a[0].enabled); cfg.teachers = !!(a[0] && a[0].teachers); cfg.hidden = (a[0] && a[0].hidden) || [];
       var w = a[1] && a[1].librarian && a[1].librarian.whatsapp; if (w) libWa = String(w).replace(/\D/g, '');
       addTag(cfg.enabled); if (!cfg.enabled) return renderSoon();

@@ -2169,6 +2169,12 @@
     "cert_tab": {"ar": "اعرض شهاداتي الثلاث", "en": "Show my three certificates", "fr": "Afficher mes trois certificats", "de": "Meine drei Urkunden anzeigen", "es": "Ver mis tres certificados"}
   };
   Object.keys(X25).forEach(function (k) { ['ar','en','fr','de','es'].forEach(function (l) { if (!D[l]) D[l] = {}; if (X25[k][l]) D[l][k] = X25[k][l]; }); TXT[X25[k].ar] = k; });
+  /* X26: music toggle button */
+  var X26 = {
+    "music_on": {"ar": "تشغيل الموسيقى", "en": "Play music", "fr": "Activer la musique", "de": "Musik einschalten", "es": "Activar la música"},
+    "music_off": {"ar": "إيقاف الموسيقى", "en": "Stop music", "fr": "Couper la musique", "de": "Musik ausschalten", "es": "Detener la música"}
+  };
+  Object.keys(X26).forEach(function (k) { ['ar','en','fr','de','es'].forEach(function (l) { if (!D[l]) D[l] = {}; if (X26[k][l]) D[l][k] = X26[k][l]; }); TXT[X26[k].ar] = k; });
   window.molsI18n = { apply: apply, dict: D, txt: TXT, langs: LANGS };
 })();
 

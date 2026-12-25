@@ -554,6 +554,282 @@
   var aqBtn = $('#aq-refresh'); if (aqBtn) aqBtn.addEventListener('click', loadAskLog);
   var aqCsvBtn = $('#aq-csv'); if (aqCsvBtn) aqCsvBtn.addEventListener('click', aqCsv);
 
+
+  /* ================= music (mixer) ================= */
+  /* الملف بيتنشر على الموقع زي بيانات البوابة بالظبط (نفس مفتاح GitHub)،
+     والملفات الصوتية بتترفع على assets/audio/ جوه الريبو نفسه — مفيش هوست خارجي. */
+  var MUSIC_PATH = 'data/music.json';
+  var MUSIC_DIR = 'assets/audio/';
+  var MUSIC_DEFAULT_VOL = 0.35;
+  var music = null, mxFile = null, mxBusy = false, mxLib = null;
+
+  function mxMsg(t, bad) {
+    var e = $('#mx-status'); if (!e) return;
+    e.textContent = t || ''; e.style.color = bad ? '#b3261e' : '';
+  }
+  function mxPct(v) { return Math.round(v * 100) + '٪'; }
+  function mxEsc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function mxSlug(t) {
+    return String(t || '').trim().toLowerCase()
+      .replace(/[^\w\u0621-\u064A\- ]+/g, '').replace(/\s+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '').slice(0, 48) || 'track';
+  }
+  function mxRepLabel(r) { return r === 0 ? '∞' : (r === 1 ? 'مرة' : String(r) + ' مرات'); }
+  function mxCh() { return (music && music.channels) || []; }
+
+  function mxRender() {
+    var box = $('#mx-list'); if (!box || !music) return;
+    if (!mxCh().length) { box.innerHTML = '<p class="muted">مفيش تراكات. ضيف تراك تحت.</p>'; return; }
+    box.innerHTML = mxCh().map(function (t, i) {
+      var rep = (typeof t.repeat === 'number' ? t.repeat : 1);
+      var opts = [[1, 'مرة'], [2, 'مرتين'], [3, '٣ مرات'], [5, '٥ مرات'], [10, '١٠ مرات'], [0, '∞ تكرار']]
+        .map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === rep ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('');
+      return '<div class="mx-row' + (i === 0 ? ' on' : '') + '" draggable="true" data-i="' + i + '">' +
+        '<span class="mx-grip" aria-hidden="true">⋮⋮</span>' +
+        '<input type="radio" name="mx-start" value="' + i + '"' + (i === 0 ? ' checked' : '') + ' aria-label="يبدأ بيه">' +
+        '<span class="mx-t"><b>' + mxEsc(t.title || t.id || 'تراك') + '</b><small>' + mxEsc(t.src) + '</small></span>' +
+        '<input type="range" class="mx-vol" data-vol="' + i + '" min="0" max="100" step="5" value="' + Math.round((t.volume == null ? 1 : t.volume) * 100) + '" aria-label="فوليوم التراك" dir="ltr">' +
+        '<button type="button" class="mx-mini mute' + (t.muted ? ' on' : '') + '" data-mute="' + i + '" aria-label="كتم">' + (t.muted ? '🔇' : '🔊') + '</button>' +
+        '<button type="button" class="mx-mini' + (t.solo ? ' on' : '') + '" data-solo="' + i + '" aria-label="سولو">S</button>' +
+        '<button type="button" class="mx-mini" data-restart="' + i + '" aria-label="إعادة من الأول">↺</button>' +
+        '<select data-rep="' + i + '" aria-label="التكرار">' + opts + '</select>' +
+        (mxCh().length > 1 ? '<button type="button" class="mx-del" data-del="' + i + '">حذف</button>' : '') +
+        '</div>';
+    }).join('');
+  }
+
+  function mxSyncPreview() {
+    if (window.MolsMixer && music) window.MolsMixer.configure(music);
+  }
+
+  function mxLoad() {
+    return fetch(MUSIC_PATH + '?_=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        music = window.MolsMusic ? window.MolsMusic.normalize(j) : (j || { enabled: true, master: MUSIC_DEFAULT_VOL, crossfade: 1.6, mode: 'sequence', channels: [] });
+        var en = $('#mx-enabled'), vol = $('#mx-volume');
+        if (en) en.checked = music.enabled !== false;
+        if (vol) { vol.value = String(Math.round((typeof music.master === 'number' ? music.master : MUSIC_DEFAULT_VOL) * 100)); $('#mx-vol-val').textContent = mxPct(vol.value / 100); }
+        if ($('#mx-mode')) $('#mx-mode').value = music.mode === 'mixer' ? 'mixer' : 'sequence';
+        if ($('#mx-xfade')) $('#mx-xfade').value = String(typeof music.crossfade === 'number' ? music.crossfade : 1.6);
+        mxRender(); mxSyncPreview();
+      })
+      .catch(function () { mxMsg('تعذّر تحميل إعدادات الموسيقى.', true); });
+  }
+
+  function mxGhGet(path) {
+    var token = $('#f-gh-token') ? $('#f-gh-token').value.trim() : '';
+    if (!token) return Promise.reject(new Error('مفتاح GitHub مطلوب — املأه في تاب «النشر» أولاً'));
+    return fetch('https://api.github.com/repos/' + GH_REPO + '/contents/' + path + '?ref=' + GH_BRANCH,
+      { headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json' } })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+  }
+  function mxGhPut(path, base64, message) {
+    var token = $('#f-gh-token') ? $('#f-gh-token').value.trim() : '';
+    if (!token) return Promise.reject(new Error('مفتاح GitHub مطلوب — املأه في تاب «النشر» أولاً'));
+    var api = 'https://api.github.com/repos/' + GH_REPO + '/contents/' + path;
+    var hdr = { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json' };
+    return fetch(api + '?ref=' + GH_BRANCH, { headers: hdr })
+      .then(function (r) { return r.status === 404 ? {} : r.json(); })
+      .then(function (ex) {
+        return fetch(api, {
+          method: 'PUT',
+          headers: Object.assign({ 'Content-Type': 'application/json' }, hdr),
+          body: JSON.stringify({ message: message, content: base64, branch: GH_BRANCH, sha: ex.sha })
+        });
+      })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+  }
+  function mxB64(buf) {
+    var bytes = new Uint8Array(buf), bin = '', i, CH = 0x8000;
+    for (i = 0; i < bytes.length; i += CH) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
+    return btoa(bin);
+  }
+
+  function mxPublish() {
+    if (!music || mxBusy) return;
+    mxBusy = true; mxMsg('جارٍ النشر…');
+    var payload = {
+      _note: 'إعدادات موسيقى الموقع (ميكسر). لوحة التحكم بتعدّل الملف ده وتنشره، والموقع بيقراه لكل الزوار. master/volume من 0 لـ1، repeat: 0 = تكرار لا نهائي، mode: sequence أو mixer.',
+      enabled: music.enabled !== false,
+      master: music.master,
+      crossfade: music.crossfade,
+      mode: music.mode,
+      channels: mxCh()
+    };
+    mxGhPut(MUSIC_PATH, btoa(unescape(encodeURIComponent(JSON.stringify(payload, null, 2)))), 'تحديث موسيقى الموقع من لوحة التحكم')
+      .then(function () { mxMsg('اتنشر — التعديل بيظهر للزوار خلال دقيقة تقريباً.'); toast('تم نشر إعدادات الموسيقى'); })
+      .catch(function (x) { mxMsg('فشل النشر (' + x.message + ')', true); })
+      .then(function () { mxBusy = false; });
+  }
+
+  function mxAdd() {
+    if (!music || !mxFile || mxBusy) return;
+    var title = ($('#mx-new-title').value || '').trim() || mxFile.name.replace(/\.[^.]+$/, '');
+    var ext = (mxFile.name.split('.').pop() || 'mp3').toLowerCase();
+    if (['mp3', 'm4a', 'ogg', 'wav', 'aac'].indexOf(ext) < 0) { mxMsg('صيغة غير مدعومة — استخدم MP3 أو M4A أو OGG.', true); return; }
+    if (mxFile.size > 20 * 1024 * 1024) { mxMsg('الملف أكبر من ٢٠ ميجا — صغّره الأول.', true); return; }
+    mxBusy = true; mxMsg('جارٍ رفع الملف…');
+    var path = MUSIC_DIR + mxSlug(title) + '.' + ext;
+    mxFile.arrayBuffer().then(function (buf) { return mxGhPut(path, mxB64(buf), 'إضافة تراك موسيقى: ' + title); })
+      .then(function () {
+        mxCh().push({ id: mxSlug(title), title: title, src: path, volume: 1, gain: 1, repeat: 1, loop: false, startAt: 0, autoplay: true, muted: false, solo: false });
+        mxRender(); mxSyncPreview();
+        mxFile = null; $('#mx-file').value = ''; $('#mx-new-title').value = '';
+        $('#mx-file-info').textContent = ''; $('#mx-add').disabled = true;
+        mxMsg('اترفع الملف. دوس «حفظ ونشر على الموقع» عشان التراكات تتحدّث للزوار.');
+      })
+      .catch(function (x) { mxMsg('فشل رفع الملف (' + x.message + ')', true); })
+      .then(function () { mxBusy = false; });
+  }
+
+  function mxLoadLib() {
+    mxMsg('جارٍ قراءة مكتبة الموقع…');
+    return mxGhGet(MUSIC_DIR.replace(/\/$/, '')).then(function (list) {
+      mxLib = (list || []).filter(function (f) { return f.type === 'file' && /\.(mp3|m4a|ogg|wav|aac)$/i.test(f.name); });
+      var sel = $('#mx-lib-sel');
+      sel.innerHTML = mxLib.map(function (f, i) {
+        var have = mxCh().some(function (t) { return t.src === MUSIC_DIR + f.name; });
+        return '<option value="' + i + '"' + (have ? ' disabled' : '') + '>' + mxEsc(f.name) + (have ? ' (مضاف)' : '') + '</option>';
+      }).join('');
+      sel.hidden = false; $('#mx-lib-add').hidden = false;
+      mxMsg(mxLib.length ? 'اختار ملف من المكتبة وأضفه.' : 'مفيش ملفات صوتية في مكتبة الموقع.', !mxLib.length);
+    }).catch(function (x) { mxMsg('تعذّر قراءة المكتبة (' + x.message + ')', true); });
+  }
+  function mxAddFromLib() {
+    if (!music || !mxLib) return;
+    var i = +$('#mx-lib-sel').value;
+    var f = mxLib[i]; if (!f) return;
+    var src = MUSIC_DIR + f.name;
+    if (mxCh().some(function (t) { return t.src === src; })) { mxMsg('التراك ده مضاف بالفعل.', true); return; }
+    mxCh().push({ id: f.name.replace(/\.[^.]+$/, ''), title: f.name.replace(/\.[^.]+$/, ''), src: src, volume: 1, gain: 1, repeat: 1, loop: false, startAt: 0, autoplay: true, muted: false, solo: false });
+    mxRender(); mxSyncPreview(); mxMsg('اتضاف من المكتبة. دوس «حفظ ونشر على الموقع».');
+  }
+
+  /* ---- معاينة: نفس محرك الموقع. sequence = تراك ورا تراك، mixer = القنوات مع بعض ---- */
+  var mxA = null, mxOn = false, mxIdx = 0, mxCount = 0;
+  function mxTrack(i) { return mxCh()[i]; }
+  function mxNextIdx(from) {
+    var t = mxTrack(from) || {}, rep = (typeof t.repeat === 'number' ? t.repeat : 1);
+    if (rep === 0) return from;
+    if (mxCount < rep) return from;
+    mxCount = 0;
+    return (from + 1) % mxCh().length;
+  }
+  function mxNow(t) {
+    var e = $('#mx-now'); if (!e) return;
+    if (!t) { e.textContent = 'استمع للتشغيل قبل النشر'; return; }
+    e.textContent = 'شغّال: ' + (t.title || t.id || '') + ' — تكرار ' + mxRepLabel(typeof t.repeat === 'number' ? t.repeat : 1);
+  }
+  function mxPlayAt(i) {
+    if (!music || !mxCh().length) return;
+    if (music.mode === 'mixer') { mxSyncPreview(); window.MolsMixer.start(); mxOn = true; $('#mx-play').textContent = '⏸'; mxNow(mxCh()[0]); return; }
+    if (!mxA) { mxA = new Audio(); mxA.preload = 'auto'; mxA.addEventListener('ended', function () { mxPlayAt(mxNextIdx(mxIdx)); }); }
+    mxIdx = ((i % mxCh().length) + mxCh().length) % mxCh().length;
+    mxCount++;
+    var t = mxCh()[mxIdx];
+    mxA.src = t.src;
+    mxA.volume = Math.max(0, Math.min(1, (music.master || MUSIC_DEFAULT_VOL) * (t.volume == null ? 1 : t.volume) * (typeof t.gain === 'number' ? t.gain : 1)));
+    mxA.muted = !!t.muted;
+    try { mxA.currentTime = Number(t.startAt) > 0 ? Number(t.startAt) : 0; } catch (e) {}
+    var p = mxA.play(); if (p && p.catch) p.catch(function () {});
+    mxOn = true; $('#mx-play').textContent = '⏸'; mxNow(t);
+  }
+  function mxStopPreview() {
+    if (mxA) { try { mxA.pause(); } catch (e) {} }
+    if (window.MolsMixer) window.MolsMixer.stop();
+    mxOn = false; if ($('#mx-play')) $('#mx-play').textContent = '▶';
+  }
+  function mxToggle() { if (mxOn) { mxStopPreview(); return; } mxPlayAt(0); }
+  function mxSkip() { mxCount = 0; if (music && music.mode === 'mixer') { mxPlayAt(0); return; } mxPlayAt((mxIdx + 1) % (mxCh().length || 1)); }
+
+  (function mxInit() {
+    var panel = $('#panel-music');
+    if (!panel) return;
+    mxLoad();
+    $('#mx-enabled').addEventListener('change', function (e) { if (music) music.enabled = e.target.checked; });
+    $('#mx-volume').addEventListener('input', function (e) {
+      var v = Math.max(0, Math.min(100, parseInt(e.target.value, 10) || 0)) / 100;
+      $('#mx-vol-val').textContent = mxPct(v);
+      if (music) { music.master = v; mxSyncPreview(); }
+    });
+    if ($('#mx-mode')) $('#mx-mode').addEventListener('change', function (e) { if (music) { music.mode = e.target.value; mxStopPreview(); mxSyncPreview(); } });
+    if ($('#mx-xfade')) $('#mx-xfade').addEventListener('input', function (e) { if (music) music.crossfade = Math.max(0, Math.min(15, parseFloat(e.target.value) || 0)); });
+    $('#mx-list').addEventListener('click', function (e) {
+      if (!music) return;
+      var t = e.target.closest ? e.target.closest('[data-del],[data-mute],[data-solo],[data-restart]') : null;
+      if (!t) return;
+      var i;
+      if (t.hasAttribute('data-del')) { i = +t.getAttribute('data-del'); if (mxCh().length > 1) { mxCh().splice(i, 1); mxRender(); mxSyncPreview(); } return; }
+      if (t.hasAttribute('data-mute')) { i = +t.getAttribute('data-mute'); mxCh()[i].muted = !mxCh()[i].muted; mxRender(); mxSyncPreview(); return; }
+      if (t.hasAttribute('data-solo')) { i = +t.getAttribute('data-solo'); mxCh()[i].solo = !mxCh()[i].solo; mxRender(); mxSyncPreview(); return; }
+      if (t.hasAttribute('data-restart')) {
+        i = +t.getAttribute('data-restart');
+        if (music.mode === 'mixer' && window.MolsMixer) { mxSyncPreview(); window.MolsMixer.restart(i); mxOn = true; $('#mx-play').textContent = '⏸'; }
+        else { mxCount = 0; mxPlayAt(i); }
+        mxNow(mxCh()[i]);
+      }
+    });
+    $('#mx-list').addEventListener('input', function (e) {
+      if (!music || !e.target.hasAttribute('data-vol')) return;
+      var i = +e.target.getAttribute('data-vol');
+      if (!mxCh()[i]) return;
+      mxCh()[i].volume = Math.max(0, Math.min(100, parseInt(e.target.value, 10) || 0)) / 100;
+      if (music.mode === 'mixer' && window.MolsMixer) window.MolsMixer.setChannel(i, { volume: mxCh()[i].volume });
+      else if (mxA && mxOn) { var t = mxCh()[mxIdx] || {}; mxA.volume = Math.max(0, Math.min(1, (music.master || MUSIC_DEFAULT_VOL) * (t.volume == null ? 1 : t.volume) * (t.gain || 1))); }
+    });
+    $('#mx-list').addEventListener('change', function (e) {
+      if (!music) return;
+      if (e.target.name === 'mx-start') {
+        var i = +e.target.value;
+        if (i > 0) { var t = mxCh().splice(i, 1)[0]; mxCh().unshift(t); mxRender(); mxSyncPreview(); }
+      } else if (e.target.hasAttribute('data-rep')) {
+        var k = +e.target.getAttribute('data-rep');
+        if (mxCh()[k]) mxCh()[k].repeat = +e.target.value;
+      }
+    });
+    var dragFrom = -1;
+    $('#mx-list').addEventListener('dragstart', function (e) {
+      var row = e.target.closest && e.target.closest('.mx-row'); if (!row) return;
+      dragFrom = +row.getAttribute('data-i'); row.classList.add('drag');
+      try { e.dataTransfer.setData('text/plain', String(dragFrom)); e.dataTransfer.effectAllowed = 'move'; } catch (x) {}
+    });
+    $('#mx-list').addEventListener('dragend', function (e) {
+      var row = e.target.closest && e.target.closest('.mx-row'); if (row) row.classList.remove('drag');
+    });
+    $('#mx-list').addEventListener('dragover', function (e) { if (dragFrom >= 0) e.preventDefault(); });
+    $('#mx-list').addEventListener('drop', function (e) {
+      e.preventDefault();
+      var row = e.target.closest && e.target.closest('.mx-row'); if (!row || dragFrom < 0 || !music) return;
+      var to = +row.getAttribute('data-i');
+      if (to === dragFrom) { dragFrom = -1; return; }
+      var t = mxCh().splice(dragFrom, 1)[0];
+      mxCh().splice(to, 0, t);
+      dragFrom = -1; mxRender(); mxSyncPreview();
+    });
+    var zone = $('#mx-zone'), file = $('#mx-file');
+    zone.addEventListener('click', function () { file.click(); });
+    file.addEventListener('change', function () {
+      mxFile = file.files && file.files[0] ? file.files[0] : null;
+      if (!mxFile) { $('#mx-file-info').textContent = ''; $('#mx-add').disabled = true; return; }
+      $('#mx-file-info').textContent = mxFile.name + ' — ' + (mxFile.size / 1048576).toFixed(1) + ' ميجا';
+      if (!$('#mx-new-title').value.trim()) $('#mx-new-title').value = mxFile.name.replace(/\.[^.]+$/, '');
+      $('#mx-add').disabled = false;
+    });
+    $('#mx-add').addEventListener('click', mxAdd);
+    $('#mx-publish').addEventListener('click', mxPublish);
+    $('#mx-lib').addEventListener('click', mxLoadLib);
+    $('#mx-lib-add').addEventListener('click', mxAddFromLib);
+    $('#mx-play').addEventListener('click', mxToggle);
+    $('#mx-skip').addEventListener('click', mxSkip);
+    $('#mx-mute').addEventListener('click', function () {
+      if (!music) return;
+      var allMuted = mxCh().every(function (c) { return c.muted; });
+      mxCh().forEach(function (c) { c.muted = !allMuted; });
+      mxRender(); mxSyncPreview();
+      $('#mx-mute').textContent = allMuted ? '🔊' : '🔇';
+    });
+  })();
+
   $('#lock-hint').textContent = 'جارٍ التحميل…';
   if (window.PortalFB) initLock(); else window.addEventListener('portalfb', initLock);
 })();

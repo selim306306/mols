@@ -540,6 +540,8 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
   <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="18 15 12 9 6 15"/></svg>
 </button>
 
+<script src="assets/music.js?v=2"></script>
+<script src="assets/mixer.js?v=1"></script>
 <script src="assets/site-config.js?v=3"></script>
 <script src="assets/reserve-logic.js"></script>
 <script type="module" src="assets/fb.js?v=2"></script>
@@ -588,6 +590,8 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
      (PD-USGov-Military-Air Force)، مفيش أي نسبة مطلوبة. الملف محلي AAC مونو ٦٤ ك/ث،
      دقيقة و٥٠ ثانية، ٩٠٦ كيلوبايت بس، عشان تبدأ فورًا على نت الموبايل بدل ما يبدأ
      التحميل لحظة اللمس وياخد ثواني. */
+  /* القايمة دي افتراضية بس — الإعدادات الحقيقية بتيجي من data/music.json اللي لوحة التحكم
+     بتنشره، فمحمد يقدر يغيّر التراك أو يضيف تراكات أو يوطّي الصوت من غير ما نلمس الكود. */
   var TRACKS=[
     { src:'assets/audio/shchedryk.m4a', gain:0.95 }
   ];
@@ -626,11 +630,21 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
     setTimeout(function(){ btn.classList.remove('xm-pulse'); }, 3000);
   }
 
+  /* نصوص الزرار بخمس لغات من قاموس الموقع، ولو مش موجودة بترجع للعربي */
+  function mxLabel(k, fb){
+    try{
+      var lg = sessionStorage.getItem('mols.lang') || 'ar';
+      var d = window.molsI18n && window.molsI18n.dict && window.molsI18n.dict[lg];
+      if (d && d[k]) return d[k];
+    }catch(e){}
+    return fb;
+  }
   function paint(on){
     if(!btn) return;
+    var lbl = on ? mxLabel('music_off','إيقاف الموسيقى') : mxLabel('music_on','تشغيل الموسيقى');
     btn.setAttribute('aria-pressed', on?'true':'false');
-    btn.setAttribute('aria-label', on?'إيقاف الموسيقى':'تشغيل الموسيقى');
-    btn.title = on?'إيقاف الموسيقى':'تشغيل الموسيقى';
+    btn.setAttribute('aria-label', lbl);
+    btn.title = lbl;
   }
   /* مفتاح جديد للموسيقى: أي «مقفول» محفوظ من النسخة القديمة (xmasMusicOn) بيتلغي مرة واحدة،
      فالموسيقى بترجع تلقائية للجميع، وأي اختيار جديد من الزرار بيتحفظ في المفتاح الجديد ويُحترم. */
@@ -647,8 +661,20 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
     },50);
   }
 
+  /* عدّاد تشغيل كل تراك — بيحكم التكرار (repeat) اللي بيتظبط من لوحة التحكم:
+     0 = تكرار لا نهائي، 1 = مرة واحدة، أي رقم = عدد المرات. */
+  var plays={};
+  function advance(from){
+    var t=TRACKS[from]||{}, rep=(typeof t.repeat==='number'?t.repeat:1);
+    var n=plays[from]||0;
+    if (rep===0) return from;
+    if (n<rep) return from;
+    plays[from]=0;
+    return (from+1)%TRACKS.length;
+  }
   function startTrack(i){
     cur=((i%TRACKS.length)+TRACKS.length)%TRACKS.length;
+    plays[cur]=(plays[cur]||0)+1;
     var old=players[active];
     active=1-active;
     var a=players[active];
@@ -665,9 +691,9 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
     a.addEventListener('playing', function(){ errCount=0; playingNow=true; paint(true); warmRest(); });
     a.addEventListener('timeupdate', function(){
       if (a!==players[active] || a.paused || !a.duration) return;
-      if (a.duration-a.currentTime<=XFADE && !a._sw){ a._sw=true; startTrack(cur+1); }
+      if (a.duration-a.currentTime<=XFADE && !a._sw){ a._sw=true; startTrack(advance(cur)); }
     });
-    a.addEventListener('ended', function(){ if (a===players[active]) startTrack(cur+1); });
+    a.addEventListener('ended', function(){ if (a===players[active]) startTrack(advance(cur)); });
     a.addEventListener('error', function(){
       if (a!==players[active]) return;
       errCount++;
@@ -677,6 +703,12 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
   });
 
   function play(){
+    if (typeof musicOn !== 'undefined' && !musicOn) return;
+    if (mixerMode){
+      savePref(true);
+      if (window.MolsMixer){ window.MolsMixer.start(); playingNow = true; paint(true); }
+      return;
+    }
     savePref(true);
     var a=players[active];
     if (a && a.src && a.currentTime>0.2 && (!a.duration || a.currentTime<a.duration-0.5)){
@@ -687,12 +719,50 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
     }
   }
   function pause(){
+    if (mixerMode && window.MolsMixer) window.MolsMixer.stop();
     players.forEach(function(a){ fade(a,0,500); });
     playingNow=false; paint(false); savePref(false);
   }
   /* شاشة الدخول بتنادي الدالتين دول من جوه دوسة الزرار نفسها */
   window.__xmPlay = play;
   window.__xmState = function(){ return playingNow; };
+
+  /* ---------- إعدادات المالك: تشغيل/إيقاف، التراكات، الصوت، ووضع الميكسر ---------- */
+  var musicOn = true, mixerMode = false;
+  function applyMusicCfg(c){
+    if (!c) return;
+    musicOn = c.enabled !== false;
+    if (!musicOn){
+      players.forEach(function(a){ try{ a.pause(); }catch(e){} });
+      if (window.MolsMixer) window.MolsMixer.stop(true);
+      playingNow = false; paint(false);
+      if (btn) btn.hidden = true;
+      return;
+    }
+    if (typeof c.master === 'number') VOL = c.master;
+    if (typeof c.crossfade === 'number') XFADE = c.crossfade;
+    var chs = c.channels || [];
+    mixerMode = (c.mode === 'mixer');
+    if (chs.length){
+      var same = TRACKS.length === chs.length && TRACKS.every(function(t,i){ return t.src === chs[i].src; });
+      TRACKS = chs.map(function(t){ return { src:t.src, gain:(typeof t.gain === 'number' ? t.gain : 1), repeat:(typeof t.repeat === 'number' ? t.repeat : 1) }; });
+      plays = {}; cur = 0;
+      if (!same){
+        try{ players[0]._key = 0; players[0].src = TRACKS[0].src; players[0].load(); }catch(e){}
+        warmed = false;
+      }
+    }
+    if (window.MolsMixer){
+      window.MolsMixer.configure(c);
+      if (!mixerMode) window.MolsMixer.stop(true);
+    }
+    paint(playingNow);
+  }
+  if (window.MolsMusic) window.MolsMusic.load().then(applyMusicCfg);
+  /* قراءة حالة الموسيقى (للاختبار والصيانة): الإعداد المطبّق دلوقتي على الصفحة */
+  window.__xmCfg = function(){
+    return { on: musicOn, vol: VOL, mode: mixerMode ? 'mixer' : 'sequence', tracks: TRACKS.map(function(t){ return { src:t.src, repeat:t.repeat }; }), playing: playingNow };
+  };
   if (btn){
     btn.addEventListener('click', function(){ if (playingNow) pause(); else play(); });
     paint(false);

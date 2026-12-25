@@ -1,0 +1,47 @@
+{
+  "enabled": true,
+  "master": 0.5,
+  "crossfade": 2,
+  "mode": "mixer",
+  "channels": [
+    {
+      "id": "shchedryk",
+      "title": "Carol of the Bells",
+      "src": "assets/audio/shchedryk.m4a",
+      "volume": 0.8,
+      "gain": 0.95,
+      "repeat": 1,
+      "loop": true,
+      "startAt": 0,
+      "autoplay": true,
+      "muted": false,
+      "solo": false
+    },
+    {
+      "id": "xmas-1",
+      "title": "عيد ميلاد ١",
+      "src": "assets/audio/xmas-1.mp3",
+      "volume": 0.4,
+      "gain": 1,
+      "repeat": 2,
+      "loop": false,
+      "startAt": 5,
+      "autoplay": true,
+      "muted": false,
+      "solo": false
+    },
+    {
+      "id": "xmas-2",
+      "title": "عيد ميلاد ٢",
+      "src": "assets/audio/xmas-2.mp3",
+      "volume": 1,
+      "gain": 1,
+      "repeat": 0,
+      "loop": true,
+      "startAt": 0,
+      "autoplay": false,
+      "muted": false,
+      "solo": false
+    }
+  ]
+}

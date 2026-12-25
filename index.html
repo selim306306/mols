@@ -459,22 +459,20 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
       <div class="honor-card" id="honor-card">
         <div class="honor-empty" id="honor-empty">تُعلن لوحة الشرف قريباً — اقرأ أكثر ليكون اسمك هنا! 🏆</div>
       </div>
-      <details id="contest-cert" style="margin-top:26px;padding-top:18px;border-top:1px solid var(--line)">
-        <summary style="cursor:pointer;font-size:19px;font-weight:800;color:var(--navy);padding:6px 0">شهادة تقدير معتمدة</summary>
-        <div style="padding-top:6px">
-          <p class="muted" style="margin:0 0 14px">شهادة تقدير معتمدة من إدارة المدرسة للفائزين في المسابقة الأسبوعية لأحسن قارئ — يمكن تحميلها من الأزرار بالأسفل.</p>
-          <div class="certs-grid">
-            <figure class="cert cert-main">
-              <button type="button" class="cert-btn" data-cert="assets/cert/contest-cert-teacher-2026-12-25.webp" aria-label="تكبير شهادة التقدير المعتمدة"><img src="assets/cert/contest-cert-teacher-2026-12-25.webp" alt="شهادة تقدير معتمدة — المسابقة الأسبوعية لأحسن قارئ، فرع المعلمين" width="1600" height="1131" loading="lazy"></button>
-              <figcaption>شهادة تقدير — المسابقة الأسبوعية لأحسن قارئ، فرع المعلمين (الأسبوع 19/12 – 25/12)</figcaption>
-            </figure>
-          </div>
-          <p style="display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 0">
-            <a class="btn btn-gold" href="assets/cert/contest-cert-teacher-2026-12-25.jpg" download>تحميل الشهادة (JPG)</a>
-            <a class="btn btn-outline" href="assets/cert/contest-cert-teacher-2026-12-25.pdf" download>تحميل الشهادة (PDF)</a>
-          </p>
+      <div id="contest-cert" style="margin-top:26px;padding-top:20px;border-top:1px solid var(--line)">
+        <h3 style="margin:0 0 6px;font-size:19px">شهادة تقدير معتمدة</h3>
+        <p class="muted" style="margin:0 0 14px">شهادة تقدير معتمدة من إدارة المدرسة للفائزين في المسابقة الأسبوعية لأحسن قارئ — يمكن تحميلها من الأزرار بالأسفل.</p>
+        <div class="certs-grid">
+          <figure class="cert cert-main">
+            <button type="button" class="cert-btn" data-cert="assets/cert/contest-cert-teacher-2026-12-25.webp" aria-label="تكبير شهادة التقدير المعتمدة"><img src="assets/cert/contest-cert-teacher-2026-12-25.webp" alt="شهادة تقدير معتمدة — المسابقة الأسبوعية لأحسن قارئ، فرع المعلمين" width="1600" height="1131" loading="lazy"></button>
+            <figcaption>شهادة تقدير — المسابقة الأسبوعية لأحسن قارئ، فرع المعلمين (الأسبوع 19/12 – 25/12)</figcaption>
+          </figure>
         </div>
-      </details>
+        <p style="display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 0">
+          <a class="btn btn-gold" href="assets/cert/contest-cert-teacher-2026-12-25.jpg" download>تحميل الشهادة (JPG)</a>
+          <a class="btn btn-outline" href="assets/cert/contest-cert-teacher-2026-12-25.pdf" download>تحميل الشهادة (PDF)</a>
+        </p>
+      </div>
     </div>
   </section>
 
@@ -496,7 +494,9 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
         <h2>شهادات وإنجازات أمين المكتبة</h2>
         <p data-cfg="librarian.line"></p>
       </div>
-      <div class="certs-wrap">
+      <details id="certs-tab" style="margin-top:6px">
+        <summary data-i18n="cert_tab" style="cursor:pointer;font-size:19px;font-weight:800;color:var(--navy);padding:8px 0">اعرض شهاداتي الثلاث</summary>
+        <div class="certs-wrap" style="padding-top:8px">
         <div class="certs-info">
           <h3>إنجازات موثّقة</h3>
           <ul>
@@ -512,6 +512,7 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
           <figure class="cert"><button type="button" class="cert-btn" data-cert="assets/img/cert-3.webp" aria-label="تكبير شهادة المركز الأمريكي بالقاهرة"><img src="assets/img/cert-3.webp" alt="شهادة مشاركة من المركز الأمريكي بالقاهرة في المهارات الرقمية" loading="lazy"></button><figcaption>شهادة مشاركة: المهارات الرقمية، المركز الأمريكي بالقاهرة</figcaption></figure>
         </div>
       </div>
+      </details>
     </div>
   </section>
   <div class="cert-lb" id="cert-lb" hidden><button type="button" class="cert-x" aria-label="إغلاق">&times;</button></div>
@@ -545,7 +546,7 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
 <script src="assets/app.js?v=83"></script>
 <script src="assets/contest.js?v=56"></script>
 <script src="assets/p2.js?v=3" defer></script>
-<script src="assets/i18n.js?v=54"></script>
+<script src="assets/i18n.js?v=55"></script>
 <script src="assets/keep-top.js?v=6"></script>
 
 <!-- زينة محايدة: كونفيتي + زرار الموسيقى + السكربت -->

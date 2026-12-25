@@ -2164,6 +2164,11 @@
     "ccert_pdf": {"ar": "تحميل الشهادة (PDF)", "en": "Download the certificate (PDF)", "fr": "Télécharger le certificat (PDF)", "de": "Urkunde herunterladen (PDF)", "es": "Descargar el certificado (PDF)"}
   };
   Object.keys(X24).forEach(function (k) { ['ar','en','fr','de','es'].forEach(function (l) { if (!D[l]) D[l] = {}; if (X24[k][l]) D[l][k] = X24[k][l]; }); TXT[X24[k].ar] = k; });
+  /* X25: librarian certificates tab */
+  var X25 = {
+    "cert_tab": {"ar": "اعرض شهاداتي الثلاث", "en": "Show my three certificates", "fr": "Afficher mes trois certificats", "de": "Meine drei Urkunden anzeigen", "es": "Ver mis tres certificados"}
+  };
+  Object.keys(X25).forEach(function (k) { ['ar','en','fr','de','es'].forEach(function (l) { if (!D[l]) D[l] = {}; if (X25[k][l]) D[l][k] = X25[k][l]; }); TXT[X25[k].ar] = k; });
   window.molsI18n = { apply: apply, dict: D, txt: TXT, langs: LANGS };
 })();
 

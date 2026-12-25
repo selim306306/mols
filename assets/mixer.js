@@ -32,6 +32,15 @@
       a.src = ch.src;
       a.loop = !!ch.loop;
       a.volume = 0;
+      /* نهاية المقطع: لو القناة محددة لها endAt نقف عندها ونرجّع للبداية أو نكمل حسب loop */
+      a.addEventListener('timeupdate', function () {
+        var end = Number(ch.endAt);
+        if (!(end > 0)) return;
+        if (a.currentTime >= end - 0.05) {
+          if (ch.loop) { try { a.currentTime = Number(ch.startAt) > 0 ? Number(ch.startAt) : 0; } catch (e) {} }
+          else { try { a.pause(); } catch (e) {} }
+        }
+      });
       return { cfg: ch, el: a, plays: 0 };
     });
     applyVolumes();

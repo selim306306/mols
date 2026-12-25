@@ -14,7 +14,7 @@
     master: 0.35,
     crossfade: 1.6,
     mode: 'sequence',
-    channels: [{ id: 'shchedryk', title: 'Carol of the Bells (Shchedryk)', src: 'assets/audio/shchedryk.m4a', volume: 1, gain: 0.95, repeat: 1, loop: false, startAt: 0, autoplay: true, muted: false, solo: false }]
+    channels: [{ id: 'shchedryk', title: 'Carol of the Bells (Shchedryk)', src: 'assets/audio/shchedryk.m4a', volume: 1, gain: 0.95, repeat: 1, loop: false, startAt: 0, endAt: 0, autoplay: true, muted: false, solo: false }]
   };
   var cache = null;
 
@@ -39,6 +39,7 @@
       repeat: Math.floor(num(t.repeat, 1, 0, 999)),
       loop: !!t.loop,
       startAt: num(t.startAt, 0, 0, 86400),
+      endAt: num(t.endAt, 0, 0, 86400),
       autoplay: t.autoplay !== false,
       muted: !!t.muted,
       solo: !!t.solo

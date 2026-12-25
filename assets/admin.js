@@ -583,16 +583,32 @@
       var rep = (typeof t.repeat === 'number' ? t.repeat : 1);
       var opts = [[1, 'مرة'], [2, 'مرتين'], [3, '٣ مرات'], [5, '٥ مرات'], [10, '١٠ مرات'], [0, '∞ تكرار']]
         .map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === rep ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('');
-      return '<div class="mx-row' + (i === 0 ? ' on' : '') + '" draggable="true" data-i="' + i + '">' +
-        '<span class="mx-grip" aria-hidden="true">⋮⋮</span>' +
-        '<input type="radio" name="mx-start" value="' + i + '"' + (i === 0 ? ' checked' : '') + ' aria-label="يبدأ بيه">' +
-        '<span class="mx-t"><b>' + mxEsc(t.title || t.id || 'تراك') + '</b><small>' + mxEsc(t.src) + '</small></span>' +
-        '<input type="range" class="mx-vol" data-vol="' + i + '" min="0" max="100" step="5" value="' + Math.round((t.volume == null ? 1 : t.volume) * 100) + '" aria-label="فوليوم التراك" dir="ltr">' +
-        '<button type="button" class="mx-mini mute' + (t.muted ? ' on' : '') + '" data-mute="' + i + '" aria-label="كتم">' + (t.muted ? '🔇' : '🔊') + '</button>' +
-        '<button type="button" class="mx-mini' + (t.solo ? ' on' : '') + '" data-solo="' + i + '" aria-label="سولو">S</button>' +
-        '<button type="button" class="mx-mini" data-restart="' + i + '" aria-label="إعادة من الأول">↺</button>' +
-        '<select data-rep="' + i + '" aria-label="التكرار">' + opts + '</select>' +
-        (mxCh().length > 1 ? '<button type="button" class="mx-del" data-del="' + i + '">حذف</button>' : '') +
+      var vol = Math.round((t.volume == null ? 1 : t.volume) * 100);
+      var st = (t.startAt == null ? 0 : t.startAt);
+      var en = (t.endAt == null ? 0 : t.endAt);
+      return '<div class="mx-card' + (i === 0 ? ' on' : '') + '" draggable="true" data-i="' + i + '">' +
+        '<div class="mx-card-top">' +
+          '<span class="mx-grip" aria-hidden="true">⋮⋮</span>' +
+          '<b class="mx-name">' + mxEsc(t.title || t.id || 'تراك') + '</b>' +
+        '</div>' +
+        '<small class="mx-src">' + mxEsc(t.src) + '</small>' +
+        '<div class="mx-btns">' +
+          '<button type="button" class="mx-btn" data-play="' + i + '">▶ تشغيل</button>' +
+          '<button type="button" class="mx-btn mute' + (t.muted ? ' on' : '') + '" data-mute="' + i + '">' + (t.muted ? '🔇 مكتوم' : '🔊 كتم') + '</button>' +
+          '<button type="button" class="mx-btn' + (t.solo ? ' on' : '') + '" data-solo="' + i + '">S سولو</button>' +
+          (mxCh().length > 1 ? '<button type="button" class="mx-btn del" data-del="' + i + '">🗑 حذف</button>' : '') +
+        '</div>' +
+        '<details class="mx-card-adv"><summary>إعدادات التراك</summary>' +
+          '<label class="mx-field">الصوت<input type="range" class="mx-vol" data-vol="' + i + '" min="0" max="100" step="5" value="' + vol + '" dir="ltr"></label>' +
+          '<label class="mx-field">التكرار<select data-rep="' + i + '">' + opts + '</select></label>' +
+          '<div class="mx-seg">' +
+            '<label>من (ثانية)<input type="number" min="0" step="1" data-start="' + i + '" value="' + st + '" dir="ltr"></label>' +
+            '<label>إلى (ثانية)<input type="number" min="0" step="1" data-end="' + i + '" value="' + en + '" dir="ltr"></label>' +
+          '</div>' +
+          '<p class="mx-hint">«إلى» = 0 يعني لآخر التراك.</p>' +
+          '<button type="button" class="mx-btn" data-segplay="' + i + '">▶ سمّع المقطع</button>' +
+          '<label class="mx-start" style="margin-top:10px"><input type="radio" name="mx-start" value="' + i + '"' + (i === 0 ? ' checked' : '') + '> يبدأ بيه</label>' +
+        '</details>' +
         '</div>';
     }).join('');
   }
@@ -742,6 +758,27 @@
   function mxToggle() { if (mxOn) { mxStopPreview(); return; } mxPlayAt(0); }
   function mxSkip() { mxCount = 0; if (music && music.mode === 'mixer') { mxPlayAt(0); return; } mxPlayAt((mxIdx + 1) % (mxCh().length || 1)); }
 
+  /* سمّع المقطع: بيشتغل من غير حفظ — من startAt لـ endAt وبس */
+  var mxSegA = null;
+  function mxPlaySegment(i) {
+    var t = mxCh()[i]; if (!t) return;
+    if (mxSegA) { try { mxSegA.pause(); } catch (e) {} }
+    mxSegA = new Audio();
+    mxSegA.src = t.src;
+    mxSegA.volume = Math.max(0, Math.min(1, (music.master || MUSIC_DEFAULT_VOL) * (t.volume == null ? 1 : t.volume) * (typeof t.gain === 'number' ? t.gain : 1)));
+    var st = Number(t.startAt) > 0 ? Number(t.startAt) : 0;
+    var en = Number(t.endAt) > 0 ? Number(t.endAt) : 0;
+    mxSegA.addEventListener('loadedmetadata', function () {
+      try { mxSegA.currentTime = st; } catch (e) {}
+    });
+    mxSegA.addEventListener('timeupdate', function () {
+      var stopAt = en > 0 ? en : (mxSegA.duration || 0);
+      if (mxSegA.currentTime >= stopAt - 0.05) { try { mxSegA.pause(); } catch (e) {} }
+    });
+    var p = mxSegA.play(); if (p && p.catch) p.catch(function () {});
+    var e2 = $('#mx-now'); if (e2) e2.textContent = 'سمّع المقطع: ' + (t.title || t.id || '') + ' — من ' + st + ' إلى ' + (en > 0 ? en : 'النهاية');
+  }
+
   (function mxInit() {
     var panel = $('#panel-music');
     if (!panel) return;
@@ -756,9 +793,17 @@
     if ($('#mx-xfade')) $('#mx-xfade').addEventListener('input', function (e) { if (music) music.crossfade = Math.max(0, Math.min(15, parseFloat(e.target.value) || 0)); });
     $('#mx-list').addEventListener('click', function (e) {
       if (!music) return;
-      var t = e.target.closest ? e.target.closest('[data-del],[data-mute],[data-solo],[data-restart]') : null;
+      var t = e.target.closest ? e.target.closest('[data-del],[data-mute],[data-solo],[data-restart],[data-play],[data-segplay]') : null;
       if (!t) return;
       var i;
+      if (t.hasAttribute('data-play')) {
+        i = +t.getAttribute('data-play');
+        if (music.mode === 'mixer' && window.MolsMixer) { mxSyncPreview(); window.MolsMixer.restart(i); mxOn = true; $('#mx-play').textContent = '⏸'; }
+        else { mxCount = 0; mxPlayAt(i); }
+        mxNow(mxCh()[i]);
+        return;
+      }
+      if (t.hasAttribute('data-segplay')) { mxPlaySegment(+t.getAttribute('data-segplay')); return; }
       if (t.hasAttribute('data-del')) { i = +t.getAttribute('data-del'); if (mxCh().length > 1) { mxCh().splice(i, 1); mxRender(); mxSyncPreview(); } return; }
       if (t.hasAttribute('data-mute')) { i = +t.getAttribute('data-mute'); mxCh()[i].muted = !mxCh()[i].muted; mxRender(); mxSyncPreview(); return; }
       if (t.hasAttribute('data-solo')) { i = +t.getAttribute('data-solo'); mxCh()[i].solo = !mxCh()[i].solo; mxRender(); mxSyncPreview(); return; }
@@ -770,7 +815,17 @@
       }
     });
     $('#mx-list').addEventListener('input', function (e) {
-      if (!music || !e.target.hasAttribute('data-vol')) return;
+      if (!music) return;
+      if (e.target.hasAttribute('data-start') || e.target.hasAttribute('data-end')) {
+        var si = +e.target.getAttribute('data-start');
+        var ei = +e.target.getAttribute('data-end');
+        var k2 = isNaN(si) ? ei : si;
+        var ch = mxCh()[k2]; if (!ch) return;
+        var v = Math.max(0, parseInt(e.target.value, 10) || 0);
+        if (!isNaN(si)) ch.startAt = v; else ch.endAt = v;
+        return;
+      }
+      if (!e.target.hasAttribute('data-vol')) return;
       var i = +e.target.getAttribute('data-vol');
       if (!mxCh()[i]) return;
       mxCh()[i].volume = Math.max(0, Math.min(100, parseInt(e.target.value, 10) || 0)) / 100;
@@ -789,17 +844,17 @@
     });
     var dragFrom = -1;
     $('#mx-list').addEventListener('dragstart', function (e) {
-      var row = e.target.closest && e.target.closest('.mx-row'); if (!row) return;
+      var row = e.target.closest && e.target.closest('.mx-card'); if (!row) return;
       dragFrom = +row.getAttribute('data-i'); row.classList.add('drag');
       try { e.dataTransfer.setData('text/plain', String(dragFrom)); e.dataTransfer.effectAllowed = 'move'; } catch (x) {}
     });
     $('#mx-list').addEventListener('dragend', function (e) {
-      var row = e.target.closest && e.target.closest('.mx-row'); if (row) row.classList.remove('drag');
+      var row = e.target.closest && e.target.closest('.mx-card'); if (row) row.classList.remove('drag');
     });
     $('#mx-list').addEventListener('dragover', function (e) { if (dragFrom >= 0) e.preventDefault(); });
     $('#mx-list').addEventListener('drop', function (e) {
       e.preventDefault();
-      var row = e.target.closest && e.target.closest('.mx-row'); if (!row || dragFrom < 0 || !music) return;
+      var row = e.target.closest && e.target.closest('.mx-card'); if (!row || dragFrom < 0 || !music) return;
       var to = +row.getAttribute('data-i');
       if (to === dragFrom) { dragFrom = -1; return; }
       var t = mxCh().splice(dragFrom, 1)[0];

@@ -680,7 +680,7 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
     var a=players[active];
     a._sw=false;
     if (a._key!==cur){ a._key=cur; a.src=TRACKS[cur].src; }
-    try{ a.currentTime=0; }catch(e){}
+    try{ a.currentTime = (TRACKS[cur] && TRACKS[cur].startAt > 0) ? TRACKS[cur].startAt : 0; }catch(e){}
     a.volume=0;
     var p=a.play(); if (p&&p.then) p.catch(function(){});
     fade(a, VOL*TRACKS[cur].gain, 900);
@@ -691,7 +691,10 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
     a.addEventListener('playing', function(){ errCount=0; playingNow=true; paint(true); warmRest(); });
     a.addEventListener('timeupdate', function(){
       if (a!==players[active] || a.paused || !a.duration) return;
-      if (a.duration-a.currentTime<=XFADE && !a._sw){ a._sw=true; startTrack(advance(cur)); }
+      /* لو التراك محدد له نهاية (endAt) بنقف عندها، وإلا بنكمل لآخر الملف */
+      var endAt = TRACKS[cur] && TRACKS[cur].endAt > 0 ? TRACKS[cur].endAt : a.duration;
+      if (a.currentTime >= endAt - 0.05){ if (!a._sw){ a._sw=true; startTrack(advance(cur)); } return; }
+      if (endAt - a.currentTime <= XFADE && !a._sw){ a._sw=true; startTrack(advance(cur)); }
     });
     a.addEventListener('ended', function(){ if (a===players[active]) startTrack(advance(cur)); });
     a.addEventListener('error', function(){
@@ -745,7 +748,7 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
     mixerMode = (c.mode === 'mixer');
     if (chs.length){
       var same = TRACKS.length === chs.length && TRACKS.every(function(t,i){ return t.src === chs[i].src; });
-      TRACKS = chs.map(function(t){ return { src:t.src, gain:(typeof t.gain === 'number' ? t.gain : 1), repeat:(typeof t.repeat === 'number' ? t.repeat : 1) }; });
+      TRACKS = chs.map(function(t){ return { src:t.src, gain:(typeof t.gain === 'number' ? t.gain : 1), repeat:(typeof t.repeat === 'number' ? t.repeat : 1), startAt:(typeof t.startAt === 'number' ? t.startAt : 0), endAt:(typeof t.endAt === 'number' ? t.endAt : 0) }; });
       plays = {}; cur = 0;
       if (!same){
         try{ players[0]._key = 0; players[0].src = TRACKS[0].src; players[0].load(); }catch(e){}

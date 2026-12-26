@@ -30,7 +30,7 @@
   var CN_T = {
     cn_pick_stage: { ar: 'اختر المرحلة', en: 'Choose your stage', fr: 'Choisissez votre niveau', de: 'Wähle deine Stufe', es: 'Elige tu nivel' },
     cn_cur_head_stage: { ar: 'مسابقة {g} — اختر مرحلتك، ولكل مرحلة أسئلتها بمستواها.', en: 'The {g} contest: choose your stage, and every stage has questions at its own level.', fr: 'Le concours {g} : choisissez votre niveau, chaque niveau a ses questions à son propre niveau.', de: 'Der Wettbewerb {g}: Wähle deine Stufe, jede Stufe hat Fragen auf ihrem Niveau.', es: 'El concurso {g}: elige tu nivel, y cada nivel tiene preguntas a su medida.' },
-    cert_participation: { ar: 'تحميل شهادة المشاركة (JPG)', en: 'Download participation certificate (JPG)', fr: 'Télécharger l’attestation de participation (JPG)', de: 'Teilnahmeurkunde herunterladen (JPG)', es: 'Descargar el certificado de participación (JPG)' },
+    cert_participation: { ar: 'تحميل شهادة التقدير (JPG)', en: 'Download certificate of appreciation (JPG)', fr: 'Télécharger le certificat de reconnaissance (JPG)', de: 'Anerkennungsurkunde herunterladen (JPG)', es: 'Descargar el certificado de reconocimiento (JPG)' },
     cert_appreciation: { ar: 'شهادة تقدير لأعلى درجة (JPG)', en: 'Top-score certificate of appreciation (JPG)', fr: 'Certificat de reconnaissance du meilleur score (JPG)', de: 'Anerkennungsurkunde für die höchste Punktzahl (JPG)', es: 'Certificado de reconocimiento a la mejor puntuación (JPG)' },
     cert_archive_h: { ar: 'أرشيف الشهادات', en: 'Certificates archive', fr: 'Archives des certificats', de: 'Urkundenarchiv', es: 'Archivo de certificados' },
     cert_archive_sub: { ar: 'شهادات الفائزين في الأسابيع السابقة، محفوظة بالاسم والتاريخ ولا تُحذف.', en: 'Certificates of winners from previous weeks, kept with name and date and never removed.', fr: 'Les certificats des lauréats des semaines précédentes, conservés avec le nom et la date et jamais supprimés.', de: 'Urkunden der Gewinner früherer Wochen, mit Name und Datum aufbewahrt und nie entfernt.', es: 'Certificados de los ganadores de semanas anteriores, guardados con nombre y fecha y nunca eliminados.' },
@@ -387,7 +387,7 @@
     $('#cn-main').innerHTML = '<div class="cn-result"><div class="cn-big">' + score + '<small>' + tf('cn_out_of', 'من {n}', { n: total }) + '</small></div>' + rank +
       srcHtml(bank.src) +
       '<a class="btn btn-gold btn-block" target="_blank" rel="noopener" href="' + waLink(line) + '">' + tr('cn_send_wa', 'أرسل نتيجتي للأمين') + '</a>' +
-      certBtnHtml('participation', tr('cert_participation', 'تحميل شهادة المشاركة (JPG)'), data.name, track) + '</div>';
+      certBtnHtml('participation', tr('cert_participation', 'تحميل شهادة التقدير (JPG)'), data.name, track) + '</div>';
     bindCert($('#cn-main'), 'participation', data.name);
     $('#cn-main').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -518,7 +518,7 @@
       '<p class="cn-cheer">' + tf('cn_cheer', 'أحسنت يا {n}! ترتيبك الآن {r} من {e}.', { n: esc(data.name.split(' ')[0]), r: g.rank, e: g.entries }) + '</p>' +
       '<p class="cn-note">' + tr('cn_result_note', 'لتأكيد مشاركتك أرسل نتيجتك للأمين عبر واتساب ليتواصل معك إن فزت.') + '</p>' +
       '<a class="btn btn-gold btn-block" target="_blank" rel="noopener" href="' + waLink(t) + '">' + tr('cn_send_wa', 'أرسل نتيجتي للأمين') + '</a>' +
-      certBtnHtml('participation', tr('cert_participation', 'تحميل شهادة المشاركة (JPG)'), data.name, track) + '</div>';
+      certBtnHtml('participation', tr('cert_participation', 'تحميل شهادة التقدير (JPG)'), data.name, track) + '</div>';
     bindCert($('#cn-main'), 'participation', data.name);
     $('#cn-main').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }

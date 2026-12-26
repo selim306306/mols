@@ -64,7 +64,23 @@
       },
       "date": null
     },
-    "participation_teachers": "participation-teachers.webp",
+    "participation_teachers": {
+      "file": "winner-teachers.webp",
+      "name": {
+        "x": 2175,
+        "y": 1310,
+        "w": 1560,
+        "size": 158,
+        "colour": "#EFC96A",
+        "stroke": "rgba(88,57,7,.9)",
+        "stroke_w": 4,
+        "weight": 900,
+        "font": "Cairo",
+        "baseline": "middle",
+        "align": "center"
+      },
+      "date": null
+    },
     "participation_students": {
       "file": "winner-students.webp",
       "name": {

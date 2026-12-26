@@ -1,0 +1,27 @@
+/* ===== 26 Dec 2026: verified Mohamed Mounir portrait as a free-standing element in the home hero ===== */
+.hh-hero::before{background:none!important}
+.hh{position:relative}
+.hh-king-wrap{position:absolute;z-index:6;left:0;bottom:-20px;width:50%;aspect-ratio:1/1;pointer-events:none}
+.hh-king{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;
+  filter:drop-shadow(0 26px 34px rgba(3,12,34,.62)) drop-shadow(0 0 40px rgba(243,215,127,.18));
+  animation:king-float 9s ease-in-out infinite;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 80%,rgba(0,0,0,.35) 94%,rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(180deg,#000 0%,#000 80%,rgba(0,0,0,.35) 94%,rgba(0,0,0,0) 100%)}
+.hh-king-glow{position:absolute;left:-4%;right:-4%;top:10%;bottom:14%;border-radius:50%;
+  background:radial-gradient(50% 50% at 50% 50%,rgba(243,215,127,.26),rgba(243,215,127,.08) 58%,rgba(243,215,127,0) 74%);
+  filter:blur(16px)}
+.hh-king-shadow{position:absolute;left:20%;right:20%;bottom:-10px;height:30px;border-radius:50%;
+  background:radial-gradient(50% 50% at 50% 50%,rgba(2,8,24,.6),rgba(2,8,24,0) 72%);filter:blur(8px)}
+.hh-credit{display:block;margin:6px auto 0;padding:0 12px;max-width:1100px;text-align:center;font-size:11px;line-height:1.5;opacity:.7;color:#8fa4c4}
+.hh-credit a{color:inherit;text-decoration:underline}
+@keyframes king-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@media (prefers-reduced-motion:reduce){.hh-king{animation:none}}
+@media (max-width:719px){
+  .hh-hero::before{display:none!important}
+  .hh-king-wrap{left:50%;top:-14px;bottom:auto;width:80%;transform:translateX(-50%)}
+  .home .hh-hero{padding-top:298px}
+  .hh-hero .hh-copy{padding-left:0}
+  .hh-credit{font-size:10.5px;margin-top:4px}
+}
+@media (min-width:641px){ .hh-hero{overflow-x:clip} }
+.hh-king-wrap{overflow:hidden}

@@ -75,17 +75,21 @@
     return cfg().then(function (c) {
       if (!c) return null;
       var key = variantKey(opts);
-      var file = (c.variants[key] && (c.variants[key].file || c.variants[key])) || null;
+      var v = c.variants[key];
+      var isObj = !!(v && typeof v === 'object');
+      var file = (v && (v.file || v)) || null;
       if (!file) return null;
       var src = (c.template_dir || '') + file;
-      return Promise.all([loadImg(src), fontsReady(c)]).then(function (a) {
+      var nbox = (isObj && v.name) || c.name;
+      var dbox = (isObj && ('date' in v)) ? v.date : c.date;
+      return Promise.all([loadImg(src), fontsReady({ name: nbox, date: dbox })]).then(function (a) {
         var img = a[0];
         var cv = document.createElement('canvas');
         cv.width = img.naturalWidth; cv.height = img.naturalHeight;
         var ctx = cv.getContext('2d');
         ctx.drawImage(img, 0, 0);
-        drawField(ctx, opts.name, c.name);
-        drawField(ctx, opts.date, c.date);
+        drawField(ctx, opts.name, nbox);
+        drawField(ctx, opts.date, dbox);
         return new Promise(function (res) {
           cv.toBlob(function (b) { res(b ? { blob: b, width: cv.width, height: cv.height } : null); }, 'image/jpeg', 0.93);
         });

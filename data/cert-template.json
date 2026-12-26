@@ -1,5 +1,5 @@
 {
-  "_note": "إعدادات الشهادات: مجلد القوالب + إحداثيات خانة الاسم وخانة التاريخ + الخط واللون، وملف كل نوع. أي قالب جديد من التصميم بيتغيّر هنا بس من غير كود.",
+  "_note": "إعدادات الشهادات: مجلد القوالب + إحداثيات خانة الاسم وخانة التاريخ + الخط واللون، وملف كل نوع. أي قالب جديد من التصميم بيتغيّر هنا بس من غير كود. يمكن لأي variant إنه يحدد file/name/date بتاعته، وdate: null يعني القالب فيه التاريخ مطبوع.",
   "template_dir": "assets/cert/templates/",
   "canvas": [
     3508,
@@ -30,7 +30,23 @@
     "align": "center"
   },
   "variants": {
-    "winner_teachers": "winner-teachers.webp",
+    "winner_teachers": {
+      "file": "winner-teachers.webp",
+      "name": {
+        "x": 2175,
+        "y": 1310,
+        "w": 1560,
+        "size": 158,
+        "colour": "#EFC96A",
+        "stroke": "rgba(88,57,7,.9)",
+        "stroke_w": 4,
+        "weight": 900,
+        "font": "Cairo",
+        "baseline": "middle",
+        "align": "center"
+      },
+      "date": null
+    },
     "winner_students": "winner-students.webp",
     "participation_teachers": "participation-teachers.webp",
     "participation_students": "participation-students.webp"

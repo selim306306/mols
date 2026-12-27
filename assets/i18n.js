@@ -2180,3 +2180,66 @@
 
 /* floating assistant button: one shared component, injected from this file */
 (function(){try{if(window.__molsFabLoad)return;window.__molsFabLoad=1;var cs=document.currentScript;var src=cs&&cs.src?cs.src:'';var s=document.createElement('script');s.src=(src?src.replace(/[^/]+$/,'assistant-fab.js'):'assets/assistant-fab.js')+'?v=11';(document.head||document.documentElement).appendChild(s);}catch(e){}})();
+
+/* ===== MOLS 27 Dec 2026: تبويب «إنتاج المكتبة» في قائمة كل الصفحات + تثبيت أسماء اللغات ===== */
+(function () {
+  "use strict";
+  var NAMES = { ar: 'العربية', en: 'English', fr: 'Français', de: 'Deutsch', es: 'Español' };
+  var TAB = {
+    ar: 'إنتاج المكتبة', en: 'Library Productions', fr: 'Productions de la bibliothèque',
+    de: 'Produktionen der Bibliothek', es: 'Producciones de la biblioteca'
+  };
+  var CSS = '.hdr-c__navprod>a{display:flex;align-items:center;gap:7px;background:linear-gradient(90deg,rgba(243,215,127,.22),rgba(243,215,127,.06));color:var(--hdr-gold-soft,#f3d77f);font-weight:800;box-shadow:inset 0 0 0 1px rgba(243,215,127,.35)}'
+    + '.hdr-c__navprod>a:hover{background:linear-gradient(90deg,rgba(243,215,127,.34),rgba(243,215,127,.12))}'
+    + '.hdr-c__navprod>a[aria-current]{box-shadow:inset 0 -3px 0 var(--hdr-gold,#d9a52c),inset 0 0 0 1px rgba(243,215,127,.45)}'
+    + '.hdr-c__navprod svg{width:17px;height:17px;flex:0 0 auto}'
+    + '@media(min-width:900px){.hdr-c__navprod{margin-inline-end:6px}}';
+  function curLang() {
+    var l = 'ar';
+    try { l = sessionStorage.getItem('mols.lang') || document.documentElement.lang || 'ar'; } catch (e) {}
+    l = String(l || 'ar').slice(0, 2);
+    return TAB[l] ? l : 'ar';
+  }
+  function fixNames() {
+    var sel = document.getElementById('mols-lang');
+    if (!sel || !sel.options) return;
+    for (var i = 0; i < sel.options.length; i++) {
+      var o = sel.options[i];
+      if (o && NAMES[o.value] && o.textContent !== NAMES[o.value]) o.textContent = NAMES[o.value];
+    }
+  }
+  function prodHref() {
+    var p = location.pathname, i = p.indexOf('/mols/');
+    var rest = i >= 0 ? p.slice(i + 6) : '';
+    var n = (rest.match(/\//g) || []).length;
+    var pre = ''; for (var k = 0; k < n; k++) pre += '../';
+    return pre + 'production.html';
+  }
+  function addTab() {
+    var nav = document.querySelector('.hdr-c__nav');
+    if (!nav || nav.querySelector('.hdr-c__navprod')) return;
+    var ul = nav.querySelector('ul');
+    if (!ul) return;
+    var li = document.createElement('li');
+    li.className = 'hdr-c__navprod';
+    var a = document.createElement('a');
+    a.href = prodHref();
+    a.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.4l6 3.6-6 3.6z" fill="currentColor" stroke="none"/></svg><span></span>';
+    a.querySelector('span').textContent = TAB[curLang()] || TAB.ar;
+    if (/production\.html$/.test(location.pathname)) a.setAttribute('aria-current', 'page');
+    li.appendChild(a);
+    ul.insertBefore(li, ul.firstChild);
+    if (!document.getElementById('prodtab-css')) {
+      var st = document.createElement('style');
+      st.id = 'prodtab-css'; st.textContent = CSS;
+      (document.head || document.documentElement).appendChild(st);
+    }
+  }
+  function labelTab() {
+    var s = document.querySelector('.hdr-c__navprod span');
+    if (s) s.textContent = TAB[curLang()] || TAB.ar;
+  }
+  function boot() { addTab(); fixNames(); labelTab(); setTimeout(function(){ addTab(); fixNames(); labelTab(); }, 600); }
+  document.addEventListener('mols:lang', function () { setTimeout(function(){ addTab(); fixNames(); labelTab(); }, 0); });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();

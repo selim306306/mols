@@ -147,5 +147,6 @@
 })();
 </script>
 
+<script>(function(){var t=document.querySelector(".hdr-c__date");if(t){var d=new Date(),p=function(n){return(n<10?"0":"")+n};t.setAttribute("datetime",d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate()));try{t.textContent=new Intl.DateTimeFormat("ar-EG-u-nu-latn",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(d)}catch(e){}}var h=document.getElementById("hdr-school"),c=window.SCHOOL_CONFIG;if(h&&c&&c.school&&c.school.name)h.textContent="مكتبة "+c.school.name;})();</script>
 </body>
 </html>

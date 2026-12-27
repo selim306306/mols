@@ -2200,12 +2200,15 @@
     l = String(l || 'ar').slice(0, 2);
     return TAB[l] ? l : 'ar';
   }
+  /* أسماء اللغات لا تُترجم: نخليها في خاصية label ونفرّغ النص حتى لا يلمسها مترجم الصفحة */
   function fixNames() {
     var sel = document.getElementById('mols-lang');
     if (!sel || !sel.options) return;
     for (var i = 0; i < sel.options.length; i++) {
       var o = sel.options[i];
-      if (o && NAMES[o.value] && o.textContent !== NAMES[o.value]) o.textContent = NAMES[o.value];
+      if (!o || !NAMES[o.value]) continue;
+      if (o.getAttribute('label') !== NAMES[o.value]) o.setAttribute('label', NAMES[o.value]);
+      if (o.textContent !== '') o.textContent = '';
     }
   }
   function prodHref() {
@@ -2239,7 +2242,22 @@
     var s = document.querySelector('.hdr-c__navprod span');
     if (s) s.textContent = TAB[curLang()] || TAB.ar;
   }
-  function boot() { addTab(); fixNames(); labelTab(); setTimeout(function(){ addTab(); fixNames(); labelTab(); }, 600); }
-  document.addEventListener('mols:lang', function () { setTimeout(function(){ addTab(); fixNames(); labelTab(); }, 0); });
+  function all() { addTab(); fixNames(); labelTab(); }
+  function boot() {
+    all();
+    setTimeout(all, 400);
+    setTimeout(all, 1500);
+    var sel = document.getElementById('mols-lang');
+    if (sel && window.MutationObserver) {
+      try {
+        new MutationObserver(function () { fixNames(); })
+          .observe(sel, { childList: true });
+      } catch (e) {}
+    }
+  }
+  document.addEventListener('mols:lang', function () { setTimeout(all, 0); setTimeout(all, 300); });
+  document.addEventListener('change', function (e) {
+    if (e && e.target && e.target.id === 'mols-lang') { setTimeout(fixNames, 0); setTimeout(fixNames, 300); }
+  }, true);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

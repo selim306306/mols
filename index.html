@@ -142,6 +142,67 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
 @keyframes wl-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.cb-conf,.cb-spark,.cb-fw,.cb-bal,.cb-star,.cb-star b,.cb-lights .cb-b,.cb-foot .cb-b,.cb-wl .cb-b{animation:none!important}.cb-conf{display:none}}
 </style>
+<style>
+.prod-main{padding:18px 0 40px;background:linear-gradient(180deg,#fbf9f3 0%,#f4efe2 100%)}
+.prod-wrap{max-width:1100px;margin:0 auto;padding:0 14px}
+.prod-head{text-align:center;margin:6px 0 18px}
+.prod-kicker{margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.5px;color:#a8853a}
+.prod-h{margin:0;font-size:26px;line-height:1.25;color:#0c112d;font-weight:900}
+.prod-sub{margin:8px auto 0;max-width:640px;font-size:14px;line-height:1.7;color:#4b4a44}
+.prod-grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:600px){.prod-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:980px){.prod-grid{grid-template-columns:1fr 1fr 1fr;gap:18px}}
+.prod-card{background:#fff;border:1px solid #e7e1d1;border-radius:16px;overflow:hidden;box-shadow:0 3px 14px rgba(12,17,45,.09);display:flex;flex-direction:column}
+.prod-thumb{position:relative;display:block;width:100%;padding:0;border:0;background:#0c112d;aspect-ratio:16/9;cursor:pointer;overflow:hidden}
+.prod-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s ease}
+.prod-card:hover .prod-thumb img{transform:scale(1.03)}
+.prod-play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,rgba(12,17,45,0) 40%,rgba(12,17,45,.45) 100%)}
+.prod-play i{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.prod-play i::after{content:"";display:block;width:0;height:0;border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #0c112d;margin-inline-start:4px}
+.prod-dur{position:absolute;bottom:8px;inset-inline-start:8px;background:rgba(12,17,45,.86);color:#EFC96A;font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px;direction:ltr}
+.prod-body{padding:10px 12px 13px;display:flex;flex-direction:column;gap:4px}
+.prod-title{font-size:16px;font-weight:800;color:#0c112d;line-height:1.35}
+.prod-kind{font-size:12px;color:#8a6a22;font-weight:700}
+.prod-frame{width:100%;aspect-ratio:16/9;border:0;display:block;background:#000}
+.prod-note{text-align:center;margin:18px 0 0;font-size:13px;color:#6f6d63}
+/* تبويب إنتاج المكتبة — أول عنصر في القائمة، مميّز بالدهبي */
+.hdr-c__navprod>a{display:flex;align-items:center;gap:7px;background:linear-gradient(90deg,rgba(243,215,127,.22),rgba(243,215,127,.06));color:var(--hdr-gold-soft,#f3d77f);font-weight:800;box-shadow:inset 0 0 0 1px rgba(243,215,127,.35)}
+.hdr-c__navprod>a:hover{background:linear-gradient(90deg,rgba(243,215,127,.34),rgba(243,215,127,.12))}
+.hdr-c__navprod>a[aria-current]{box-shadow:inset 0 -3px 0 var(--hdr-gold,#d9a52c),inset 0 0 0 1px rgba(243,215,127,.45)}
+.hdr-c__navprod svg{width:17px;height:17px;flex:0 0 auto}
+@media(min-width:900px){.hdr-c__navprod{margin-inline-end:6px}}
+
+/* ===== بانر إنتاج المكتبة ===== */
+.phb{position:relative;display:flex;align-items:center;gap:12px;overflow:hidden;text-decoration:none;background:linear-gradient(90deg,#0b2559,#0E2F70 45%,#123a86);border-top:2px solid #d9a52c;border-bottom:2px solid #d9a52c;padding:12px 14px}
+.phb__glow{position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(243,215,127,.30) 50%,transparent 65%);transform:translateX(-120%);animation:phbSweep 7s ease-in-out infinite;pointer-events:none}
+@keyframes phbSweep{0%{transform:translateX(-120%)}55%,100%{transform:translateX(120%)}}
+.phb__ico{flex:0 0 auto;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(243,215,127,.16);border:1.5px solid rgba(243,215,127,.6);color:#f3d77f}
+.phb__ico svg{width:22px;height:22px}
+.phb__txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.phb__t{font-size:17px;font-weight:900;color:#f3d77f;line-height:1.3}
+.phb__s{font-size:12.5px;font-style:normal;color:#e8eefb;opacity:.92;line-height:1.4}
+.phb__cta{margin-inline-start:auto;flex:0 0 auto;display:flex;align-items:center;gap:6px;background:#f3d77f;color:#0b2559;font-weight:900;font-size:13px;padding:8px 12px;border-radius:999px;white-space:nowrap}
+.phb__cta svg{animation:phbNudge 1.8s ease-in-out infinite}
+@keyframes phbNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-4px)}}
+@media(prefers-reduced-motion:reduce){.phb__glow,.phb__cta svg{animation:none}}
+@media(max-width:420px){.phb{padding:10px 12px;gap:9px}.phb__ico{width:34px;height:34px}.phb__ico svg{width:19px;height:19px}.phb__t{font-size:15.5px}.phb__s{font-size:11.5px}.phb__cta{font-size:12px;padding:7px 10px}}
+/* ===== قسم إنتاج المكتبة ===== */
+.prod-home{padding:18px 0 26px;background:linear-gradient(180deg,#fbf9f3 0%,#f4efe2 100%)}
+/* صف أفقي: الكروت جنب بعض (سكرول ناعم على الموبايل) */
+#prod-home-grid{display:flex;flex-wrap:nowrap;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:2px 0 8px;scrollbar-width:none}
+#prod-home-grid::-webkit-scrollbar{height:0}
+#prod-home-grid .prod-card{flex:0 0 78%;max-width:78%;scroll-snap-align:start}
+@media(min-width:600px){#prod-home-grid .prod-card{flex:0 0 47%;max-width:47%}}
+@media(min-width:980px){#prod-home-grid{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;gap:16px}#prod-home-grid .prod-card{flex:auto;max-width:none}}
+.prod-home-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 2px}
+.prod-home-h{margin:0;font-size:20px;font-weight:900;color:#0c112d;flex:1;min-width:0}
+.prod-more{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:800;color:#0b2559;text-decoration:none;background:rgba(243,215,127,.35);padding:6px 10px;border-radius:999px;white-space:nowrap;flex:0 0 auto}
+.prod-more:hover{background:rgba(243,215,127,.6)}
+.prod-home-sub{margin:0 0 12px;font-size:13px;color:#5b5749}
+@media(min-width:600px){.prod-home-h{font-size:22px}}
+@media(min-width:900px){.prod-home{padding-bottom:58px}}
+
+</style>
 </head>
 <body class="home">
 
@@ -220,6 +281,7 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
 
   <nav class="hdr-c__nav" aria-label="القائمة الرئيسية">
     <ul>
+      <li class="hdr-c__navprod"><a href="production.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.4l6 3.6-6 3.6z" fill="currentColor" stroke="none"/></svg><span data-nav-prod>إنتاج المكتبة</span></a></li>
       <li class="hdr-c__home"><a href="index.html">الرئيسية</a></li>
       <li><a href="index.html#catalog" aria-current="page">الفهرس</a></li>
       <li><a href="index.html#ai">المساعد الذكي</a></li>
@@ -250,6 +312,21 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
       <span class="cb-main"><span class="cb-num" id="xmDays">0</span><span class="cb-unit" id="xmUnit">يوم</span><span class="cb-time" id="xmTime">00:00:00</span></span>
     </div>
     <span class="cb-year" id="xmYear">2027</span>
+  </div>
+</section>
+<a class="phb" href="production.html" aria-label="إنتاج المكتبة">
+  <span class="phb__glow" aria-hidden="true"></span>
+  <span class="phb__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M10 8.4l6 3.6-6 3.6z" fill="currentColor" stroke="none"/></svg></span>
+  <span class="phb__txt"><b class="phb__t" data-pb="t">إنتاج المكتبة</b><i class="phb__s" data-pb="s">أغاني وكليبات من إنتاج مكتبتنا</i></span>
+  <span class="phb__cta"><span data-pb="c">شوف الكليبات</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span>
+</a>
+<section class="prod-home" id="productions" aria-labelledby="prod-home-h">
+  <div class="prod-wrap">
+    <div class="prod-home-head">
+      <h2 class="prod-home-h" id="prod-home-h" data-pb="h">إنتاج المكتبة</h2>
+      <a class="prod-more" href="production.html"><span data-pb="all">شوف الكل</span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    </div>
+    <div class="prod-grid" id="prod-home-grid"></div>
   </div>
 </section>
 <div class="container hh">
@@ -551,7 +628,7 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
 <script src="assets/cert-gen.js?v=1"></script>
 <script src="assets/contest.js?v=58"></script>
 <script src="assets/p2.js?v=3" defer></script>
-<script src="assets/i18n.js?v=55"></script>
+<script src="assets/i18n.js?v=56"></script>
 <script src="assets/keep-top.js?v=6"></script>
 
 <!-- زينة محايدة: كونفيتي + زرار الموسيقى + السكربت -->
@@ -1022,5 +1099,50 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
 })();
 </script>
 
+<script>
+(function(){
+  var ITEMS=[
+    {id:'1PBDqZq_9xo',ar:'افتح كتابك',en:'Open Your Book',fr:'Ouvre ton livre',de:'\u00d6ffne dein Buch',es:'Abre tu libro',kind:'song'},
+    {id:'HagLou3MoxE',ar:'المكتبة مش رفوف وبس',en:'More Than Shelves',fr:'Plus que des \u00e9tag\u00e8res',de:'Mehr als Regale',es:'M\u00e1s que estanter\u00edas',kind:'song'},
+    {id:'VasicFgnBwQ',ar:'مكة مدرستنا',en:'Makkah, Our School',fr:'La Mecque, notre \u00e9cole',de:'Mekka, unsere Schule',es:'La Meca, nuestra escuela',kind:'song'}
+  ];
+  var L={
+    ar:{t:'إنتاج المكتبة',s:'أغاني وكليبات من إنتاج مكتبتنا',c:'شوف الكليبات',h:'إنتاج المكتبة',sub:'أغاني وكليبات من إنتاج المكتبة',all:'شوف الكل',song:'أغنية',film:'فيلم قصير',play:'تشغيل',nav:'إنتاج المكتبة'},
+    en:{t:'Library Productions',s:'Songs and clips made by our library',c:'Watch the clips',h:'Library Productions',sub:'Songs and clips produced by the library',all:'See all',song:'Song',film:'Short film',play:'Play',nav:'Library Productions'},
+    fr:{t:'Productions de la bibliothèque',s:'Chansons et clips r\u00e9alis\u00e9s par notre bibliothèque',c:'Voir les clips',h:'Productions de la bibliothèque',sub:'Chansons et clips produits par la bibliothèque',all:'Voir tout',song:'Chanson',film:'Court m\u00e9trage',play:'Lire',nav:'Productions de la bibliothèque'},
+    de:{t:'Produktionen der Bibliothek',s:'Lieder und Clips aus unserer Bibliothek',c:'Clips ansehen',h:'Produktionen der Bibliothek',sub:'Lieder und Clips der Bibliothek',all:'Alle ansehen',song:'Lied',film:'Kurzfilm',play:'Abspielen',nav:'Produktionen der Bibliothek'},
+    es:{t:'Producciones de la biblioteca',s:'Canciones y v\u00eddeos creados por nuestra biblioteca',c:'Ver los vídeos',h:'Producciones de la biblioteca',sub:'Canciones y v\u00eddeos de la biblioteca',all:'Ver todo',song:'Canci\u00f3n',film:'Cortometraje',play:'Reproducir',nav:'Producciones de la biblioteca'}
+  };
+  function lang(){ try{ var v=sessionStorage.getItem('mols.lang'); if(v&&L[v]) return v; }catch(e){} var d=(document.documentElement.getAttribute('lang')||'ar').slice(0,2); return L[d]?d:'ar'; }
+  function esc(t){ return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function card(it,t){
+    var title=it[lang()]||it.ar;
+    return '<article class="prod-card">'+
+      '<button class="prod-thumb" type="button" data-play="'+it.id+'" aria-label="'+esc(t.play)+' — '+esc(title)+'">'+
+        '<img src="https://i.ytimg.com/vi/'+it.id+'/hqdefault.jpg" alt="'+esc(title)+'" loading="lazy" width="480" height="360">'+
+        '<span class="prod-play"><i></i></span>'+
+      '</button>'+
+      '<div class="prod-body"><span class="prod-title">'+esc(title)+'</span><span class="prod-kind">'+esc(t[it.kind]||'')+'</span></div>'+
+    '</article>';
+  }
+  function apply(){
+    var t=L[lang()];
+    document.querySelectorAll('[data-pb]').forEach(function(el){ var k=el.getAttribute('data-pb'); if(t[k]) el.textContent=t[k]; });
+    var nav=document.querySelector('[data-nav-prod]'); if(nav&&t.nav) nav.textContent=t.nav;
+    var g=document.getElementById('prod-home-grid'); if(g) g.innerHTML=ITEMS.map(function(it){return card(it,t);}).join('');
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('[data-play]'):null;
+    if(!b) return;
+    var id=b.getAttribute('data-play');
+    var box=document.createElement('div');
+    box.innerHTML='<iframe class="prod-frame" src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0&modestbranding=1" title="video" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>';
+    b.parentNode.replaceChild(box.firstChild,b);
+  });
+  document.addEventListener('mols:lang',apply);
+  new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',apply); else apply();
+})();
+</script>
 </body>
 </html>

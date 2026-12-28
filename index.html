@@ -218,9 +218,10 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
 .mm-modal{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px}
 .mm-modal[hidden]{display:none}
 .mm-modal__scrim{position:absolute;inset:0;background:rgba(6,16,38,.72);backdrop-filter:blur(3px)}
-.mm-modal__panel{position:relative;z-index:1;display:flex;gap:22px;width:min(780px,100%);max-height:88vh;overflow:auto;
-  background:#fff;border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.45);padding:22px;
+.mm-modal__panel{position:relative;z-index:1;display:flex;width:min(780px,100%);max-height:88vh;overflow:hidden;
+  background:#fff;border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.45);
   font-family:"Cairo",system-ui,-apple-system,"Segoe UI",sans-serif;color:#12233f}
+.mm-modal__scroll{display:flex;gap:22px;padding:22px;overflow:auto;width:100%;max-height:88vh;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .mm-modal__x{position:absolute;top:10px;inset-inline-end:10px;z-index:2;width:40px;height:40px;border:0;border-radius:50%;
   background:#0b1e46;color:#fff;font:700 22px/1 system-ui;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .mm-modal__x:hover{background:#16295a}
@@ -242,7 +243,8 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
 .mm-modal__src a{color:#0b4bd8;text-decoration:none;border-bottom:1px solid rgba(11,75,216,.3)}
 @media(max-width:719px){
   .mm-modal{padding:0;align-items:flex-end}
-  .mm-modal__panel{flex-direction:column;gap:14px;width:100%;max-height:92vh;border-radius:20px 20px 0 0;padding:16px 16px 22px}
+  .mm-modal__panel{width:100%;max-height:92vh;border-radius:20px 20px 0 0}
+  .mm-modal__scroll{flex-direction:column;gap:14px;padding:16px 16px 22px;max-height:92vh}
   .mm-modal__media{flex:none;width:100%}
   .mm-modal__media img{width:100%;max-height:230px;object-fit:cover;object-position:top center;border-radius:14px}
   .mm-modal__name{font-size:22px}
@@ -1206,6 +1208,7 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
   <div class="mm-modal__scrim" data-mm-close></div>
   <div class="mm-modal__panel">
     <button class="mm-modal__x" type="button" data-mm-close aria-label="إغلاق">&times;</button>
+    <div class="mm-modal__scroll">
     <div class="mm-modal__media">
       <img src="assets/img/hero-mounir.webp" alt="محمد منير" width="1200" height="1200" loading="lazy" decoding="async">
     </div>
@@ -1222,6 +1225,7 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
       <ul class="mm-modal__works" data-mm-list></ul>
       <p class="mm-modal__src"></p>
     </div>
+  </div>
   </div>
 </div>
 <script>
@@ -1303,7 +1307,12 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
   function musicOn(){ var b=musicBtn(); return !!(b && b.getAttribute('aria-pressed')==='true'); }
   function pauseMusic(){
     var b=musicBtn(); if(!b) return;
-    if(musicOn()){ musicWasOn=true; b.click(); }
+    if(musicOn()){
+      musicWasOn=true; b.click();
+      /* الزرار بيحفظ «مقفولة» في localStorage — بنرجّع التفضيل مفتوح
+         عشان الموسيقى ما تفضلش مقفولة بعد ما الزائر يتنقل لصفحة تانية */
+      try{ localStorage.setItem('xmasMusicOnV2','1'); }catch(e){}
+    }
   }
   function resumeMusic(){
     var b=musicBtn(); if(!b){ musicWasOn=false; return; }
@@ -1377,11 +1386,51 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
   }, true);
 
   /* لو الصفحة اتخفت أو الزائر سابها: مفيش صوت يفضل شغال */
+  /* الفيديو بس هو اللي بيقف لو الزائر ساب الصفحة أو خفاها.
+     الموسيقى سايبينها للموقع نفسه: ما بنلمسهاش وقت التنقل عشان ما تقفش،
+     وبنحفظ مكانها بدل ما ترجع من الأول. */
   document.addEventListener('visibilitychange', function(){
-    if(document.hidden){ stopAll(); pauseMusic(); }
+    if(document.hidden){ stopAll(); saveMusicPos(); }
   });
-  window.addEventListener('pagehide', function(){ stopAll(); pauseMusic(); });
-  window.addEventListener('beforeunload', function(){ stopAll(); pauseMusic(); });
+  window.addEventListener('pagehide', function(){ stopAll(); saveMusicPos(); });
+  window.addEventListener('beforeunload', function(){ stopAll(); saveMusicPos(); });
+
+  /* ===== حفظ مكان الموسيقى بين الصفحات ===== */
+  var AUDIOS = window.__molsAudios || (window.__molsAudios = []);
+  (function(){
+    try{
+      var P = window.HTMLMediaElement && HTMLMediaElement.prototype;
+      if(!P || P.__molsPatched) return;
+      P.__molsPatched = true;
+      var origPlay = P.play;
+      P.play = function(){
+        try{ if(AUDIOS.indexOf(this) === -1) AUDIOS.push(this); }catch(e){}
+        try{
+          var raw = sessionStorage.getItem('mols.musicPos');
+          if(raw && this.currentTime < 2){
+            var o = JSON.parse(raw);
+            if(o && o.src && o.t > 3){
+              var cur = (this.currentSrc || this.src || '').split('?')[0];
+              var old = String(o.src).split('?')[0];
+              if(cur && old && (cur === old || cur.slice(-40) === old.slice(-40))) this.currentTime = o.t;
+            }
+          }
+        }catch(e){}
+        return origPlay.apply(this, arguments);
+      };
+    }catch(e){}
+  })();
+  function saveMusicPos(){
+    try{
+      for(var i=AUDIOS.length-1;i>=0;i--){
+        var a=AUDIOS[i];
+        if(a && !a.paused && a.currentTime > 3){
+          sessionStorage.setItem('mols.musicPos', JSON.stringify({src:(a.currentSrc||a.src||'').split('?')[0], t:Math.round(a.currentTime)}));
+          return;
+        }
+      }
+    }catch(e){}
+  }
 
   /* شبكة أمان: لو اتكوّن أكتر من إطار فيديو بأي طريقة، نسيب واحد بس */
   if(window.MutationObserver){

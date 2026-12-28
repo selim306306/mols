@@ -96,5 +96,13 @@
 </footer>
 <script src="assets/site-config.js?v=3"></script>
 <script src="assets/i18n.js?v=57"></script>
+<script>
+/* العنوان بترجعه مكتبة الترجمة للعنوان العام — بنثبته بعد ما تحمّل */
+(function(){
+  var T='الصفحة غير موجودة | مكتبة المدرسة';
+  function set(){ if(document.title!==T) document.title=T; }
+  set(); setTimeout(set,600); setTimeout(set,1500); setTimeout(set,3000);
+})();
+</script>
 </body>
 </html>

@@ -76,3 +76,53 @@
   window.addEventListener("hashchange", function () { scrolled = false; done = false; pending = false; tries = 0; setTimeout(tick, 80); });
   window.addEventListener("pageshow", function (e) { if (e && e.persisted) { done = false; pending = false; tries = 0; tick(); } });
 })();
+
+/* شاشة عرض الشهادة (اللايت‑بوكس): الصفحة اللي وراها بتقفل تمامًا وهي مفتوحة،
+   وسحب الصورة بالإيد مابيحرّكش الصفحة (نفس طريقة شاشة الدخول wl-open).
+   الملف مشترك وبيتحمّل في كل الصفحات، والكود ده بيشتغل بس في الصفحة اللي فيها #cert-lb. */
+(function () {
+  "use strict";
+  var lb = document.getElementById("cert-lb");
+  if (!lb) return;
+
+  if (!document.getElementById("cert-lb-lock")) {
+    var st = document.createElement("style");
+    st.id = "cert-lb-lock";
+    st.textContent =
+      "html.cert-lb-open,html.cert-lb-open body{overflow:hidden !important}" +
+      ".cert-lb{overscroll-behavior:contain;touch-action:pinch-zoom}" +
+      ".cert-lb img{-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none}";
+    (document.head || document.documentElement).appendChild(st);
+  }
+
+  var locked = false, y = 0;
+
+  function lock() {
+    if (locked) return;
+    locked = true;
+    y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    document.documentElement.classList.add("cert-lb-open");
+  }
+
+  function unlock() {
+    if (!locked) return;
+    locked = false;
+    document.documentElement.classList.remove("cert-lb-open");
+    var de = document.documentElement, bd = document.body;
+    var p1 = de.style.scrollBehavior, p2 = bd.style.scrollBehavior;
+    de.style.scrollBehavior = "auto";
+    bd.style.scrollBehavior = "auto";
+    try { window.scrollTo(0, y); } catch (e) {}
+    setTimeout(function () { de.style.scrollBehavior = p1; bd.style.scrollBehavior = p2; }, 60);
+  }
+
+  function sync() { if (lb.hasAttribute("hidden")) { unlock(); } else { lock(); } }
+
+  try {
+    new MutationObserver(sync).observe(lb, { attributes: true, attributeFilter: ["hidden"] });
+  } catch (e) {}
+  /* احتياطي لو المتصفح مافيهوش MutationObserver */
+  document.addEventListener("click", function () { setTimeout(sync, 0); }, true);
+  window.addEventListener("pageshow", function () { setTimeout(sync, 0); });
+  sync();
+})();

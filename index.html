@@ -262,6 +262,31 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
 .mp-close:hover{background:rgba(8,18,40,.95)}
 .mp-close:focus-visible{outline:3px solid #f3d77f;outline-offset:2px}
 </style>
+<style id="lib-certs-css">
+/* librarian certificates tab, right under the librarian card */
+.lib-certs{ margin:12px 14px 6px; scroll-margin-top:86px; }
+.lib-certs-tab{ display:flex; align-items:center; gap:12px; width:100%; text-align:start; cursor:pointer; font-family:inherit; border:0; border-radius:14px; padding:11px 13px; color:#0b2559; background:linear-gradient(180deg,#fbe7a3,#e3b53f); box-shadow:0 8px 20px rgba(9,31,82,.18), inset 0 1px 0 rgba(255,255,255,.75); transition:transform .15s, box-shadow .2s; }
+.lib-certs-tab:hover{ box-shadow:0 12px 24px rgba(9,31,82,.24), inset 0 1px 0 rgba(255,255,255,.8); }
+.lib-certs-tab:active{ transform:translateY(1px); }
+.lib-certs-tab:focus-visible{ outline:3px solid #0e2f70; outline-offset:2px; }
+.lct-ico{ flex:0 0 38px; width:38px; height:38px; border-radius:50%; display:grid; place-items:center; color:#f3d77f; background:linear-gradient(160deg,#1b4aa0,#0b2559); box-shadow:0 3px 8px rgba(9,31,82,.35); }
+.lct-ico svg{ display:block; }
+.lct-txt{ flex:1; min-width:0; display:grid; gap:2px; text-align:center; }
+.lct-txt, .lct-txt b, .lct-txt small{ text-align:center !important; }
+.lct-txt b{ font-size:16px; font-weight:900; line-height:1.35; }
+.lct-txt small{ font-size:12.5px; font-weight:700; color:#6d4b06; }
+.lct-arrow{ flex:0 0 auto; display:grid; place-items:center; transition:transform .25s; }
+.lib-certs-tab[aria-expanded="true"] .lct-arrow{ transform:rotate(180deg); }
+.lib-certs-body{ margin-top:12px; }
+.lib-certs-body[hidden]{ display:none; }
+.lib-certs-body .certs-wrap{ gap:14px; }
+.lib-certs-body .certs-info{ padding:16px; border-radius:14px; }
+.lib-certs-body .certs-info h3{ font-size:17px; margin-bottom:8px; }
+.lib-certs-body .certs-info ul{ gap:7px; font-size:14px; line-height:1.7; }
+.lib-certs-body .certs-info .muted{ margin-top:10px; font-size:13px; }
+.lib-certs-body .certs-grid{ gap:12px; }
+@media (max-width:420px){ .lib-certs{ margin-inline:10px; } .lib-certs-tab{ gap:9px; padding:10px 11px; } .lct-txt b{ font-size:15px; } .lct-txt small{ font-size:11.5px; } .lct-ico{ flex-basis:34px; width:34px; height:34px; } }
+</style>
 </head>
 <body class="home">
 
@@ -447,6 +472,37 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
           <div class="svc"><span class="svc-img i3" aria-hidden="true"><svg viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 41l3-10a17 17 0 1 1 7 7z"/></svg></span><p><a id="svc-wa" href="#" target="_blank" rel="noopener">تواصل مع أمين المكتبة عبر واتساب</a></p><span class="svc-date"><b id="svc-name">أمين المكتبة</b><small>للتواصل</small></span></div>
         </div>
         <div class="lib-card"><img src="site/librarian.webp" data-cfg-src="assets.librarian" alt="أمين المكتبة" width="715" height="710"><div class="lib-card-t"><strong id="lib-card-name">أمين المكتبة</strong><small>أمين المكتبة</small></div></div>
+        <div class="lib-certs" id="certs">
+          <button type="button" class="lib-certs-tab" id="lib-certs-btn" aria-expanded="false" aria-controls="lib-certs-body">
+            <span class="lct-ico" aria-hidden="true"><svg viewBox="0 0 48 48" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="18" r="9"/><path d="M17.5 24.5 15 43l9-4.5 9 4.5-2.5-18.5"/></svg></span>
+            <span class="lct-txt"><b data-i18n="lib_certs_tab">شهادات وإنجازات أمين المكتبة</b><small data-i18n="lib_certs_meta">٦ شهادات موثّقة</small></span>
+            <span class="lct-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="lib-certs-body" id="lib-certs-body" hidden>
+            <div class="certs-wrap">
+            <div class="certs-info">
+              <h3 data-i18n="lib_certs_ach">إنجازات موثّقة</h3>
+              <ul>
+                <li>المركز الخامس على مستوى الجمهورية في مسابقة الأخصائي المثالي، العام الدراسي 2023 / 2024.</li>
+                <li>إتمام تدريب eLibraryUSA، إبريل 2026.</li>
+                <li>المشاركة في برنامج المهارات الرقمية للجمهور المتخصص، المركز الأمريكي بالقاهرة، 25 و26 إبريل 2026.</li>
+                <li>شهادة مشاركة في مسابقة المدينة الباسلة، وزارة التربية والتعليم، ديسمبر 2026.</li>
+                <li>شهادة تقدير في مسابقة لغة الضاد، وزارة التربية والتعليم، ديسمبر 2026.</li>
+                <li>شهادة تقدير في المسابقة المعرفية «بلا استثناء… لأن الحقوق لا تُجزّأ»، وزارة التربية والتعليم، اليوم العالمي لحقوق الإنسان، ديسمبر 2026.</li>
+              </ul>
+              <p class="muted" data-i18n="lib_certs_hint">اضغط على أي شهادة لتكبيرها.</p>
+            </div>
+            <div class="certs-grid">
+              <figure class="cert cert-main"><button type="button" class="cert-btn" data-cert="assets/img/cert-1.webp" aria-label="تكبير شهادة الشكر والتقدير"><img src="assets/img/cert-1.webp" alt="شهادة شكر وتقدير من الإدارة العامة للمكتبات: المركز الخامس في مسابقة الأخصائي المثالي" loading="lazy"></button><figcaption>شهادة شكر وتقدير: المركز الخامس، الأخصائي المثالي 2023 / 2024</figcaption></figure>
+              <figure class="cert"><button type="button" class="cert-btn" data-cert="assets/img/cert-2.webp" aria-label="تكبير شهادة eLibraryUSA"><img src="assets/img/cert-2.webp" alt="شهادة إتمام تدريب eLibraryUSA" loading="lazy"></button><figcaption>شهادة إتمام تدريب eLibraryUSA</figcaption></figure>
+              <figure class="cert"><button type="button" class="cert-btn" data-cert="assets/img/cert-3.webp" aria-label="تكبير شهادة المركز الأمريكي بالقاهرة"><img src="assets/img/cert-3.webp" alt="شهادة مشاركة من المركز الأمريكي بالقاهرة في المهارات الرقمية" loading="lazy"></button><figcaption>شهادة مشاركة: المهارات الرقمية، المركز الأمريكي بالقاهرة</figcaption></figure>
+              <figure class="cert"><button type="button" class="cert-btn" data-cert="assets/img/cert-4.webp" aria-label="تكبير شهادة مشاركة مسابقة المدينة الباسلة"><img src="assets/img/cert-4.webp" alt="شهادة مشاركة من وزارة التربية والتعليم في مسابقة المدينة الباسلة" loading="lazy"></button><figcaption>شهادة مشاركة: مسابقة المدينة الباسلة — وزارة التربية والتعليم</figcaption></figure>
+              <figure class="cert"><button type="button" class="cert-btn" data-cert="assets/img/cert-5.webp" aria-label="تكبير شهادة تقدير مسابقة لغة الضاد"><img src="assets/img/cert-5.webp" alt="شهادة تقدير من وزارة التربية والتعليم في مسابقة لغة الضاد" loading="lazy"></button><figcaption>شهادة تقدير: مسابقة لغة الضاد — وزارة التربية والتعليم</figcaption></figure>
+              <figure class="cert cert-main"><button type="button" class="cert-btn" data-cert="assets/img/cert-6.webp" aria-label="تكبير شهادة تقدير المسابقة المعرفية لحقوق الإنسان"><img src="assets/img/cert-6.webp" alt="شهادة تقدير من وزارة التربية والتعليم في المسابقة المعرفية «بلا استثناء… لأن الحقوق لا تُجزّأ» بمناسبة اليوم العالمي لحقوق الإنسان" loading="lazy"></button><figcaption>شهادة تقدير: المسابقة المعرفية «بلا استثناء… لأن الحقوق لا تُجزّأ» — وزارة التربية والتعليم</figcaption></figure>
+            </div>
+            </div>
+          </div>
+        </div>
         <p class="hero-days" id="hero-days"></p>
       </article>
       <article class="panel">
@@ -625,40 +681,6 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
     </div>
   </section>
 
-  <!-- ===== Certificates ===== -->
-  <section class="section" id="certs">
-    <div class="container">
-      <div class="section-head">
-        <h2>شهادات وإنجازات أمين المكتبة</h2>
-        <p data-cfg="librarian.line"></p>
-      </div>
-      <details id="certs-tab" style="margin-top:6px">
-        <summary data-i18n="cert_tab" style="cursor:pointer;font-size:19px;font-weight:800;color:var(--navy);padding:8px 0">اعرض شهاداتي الست</summary>
-        <div class="certs-wrap" style="padding-top:8px">
-        <div class="certs-info">
-          <h3>إنجازات موثّقة</h3>
-          <ul>
-            <li>المركز الخامس على مستوى الجمهورية في مسابقة الأخصائي المثالي، العام الدراسي 2023 / 2024.</li>
-            <li>إتمام تدريب eLibraryUSA، إبريل 2026.</li>
-            <li>المشاركة في برنامج المهارات الرقمية للجمهور المتخصص، المركز الأمريكي بالقاهرة، 25 و26 إبريل 2026.</li>
-            <li>شهادة مشاركة في مسابقة المدينة الباسلة، وزارة التربية والتعليم، ديسمبر 2026.</li>
-            <li>شهادة تقدير في مسابقة لغة الضاد، وزارة التربية والتعليم، ديسمبر 2026.</li>
-            <li>شهادة تقدير في المسابقة المعرفية «بلا استثناء… لأن الحقوق لا تُجزّأ»، وزارة التربية والتعليم، اليوم العالمي لحقوق الإنسان، ديسمبر 2026.</li>
-          </ul>
-          <p class="muted">اضغط على أي شهادة لتكبيرها.</p>
-        </div>
-        <div class="certs-grid">
-          <figure class="cert cert-main"><button type="button" class="cert-btn" data-cert="assets/img/cert-1.webp" aria-label="تكبير شهادة الشكر والتقدير"><img src="assets/img/cert-1.webp" alt="شهادة شكر وتقدير من الإدارة العامة للمكتبات: المركز الخامس في مسابقة الأخصائي المثالي" loading="lazy"></button><figcaption>شهادة شكر وتقدير: المركز الخامس، الأخصائي المثالي 2023 / 2024</figcaption></figure>
-          <figure class="cert"><button type="button" class="cert-btn" data-cert="assets/img/cert-2.webp" aria-label="تكبير شهادة eLibraryUSA"><img src="assets/img/cert-2.webp" alt="شهادة إتمام تدريب eLibraryUSA" loading="lazy"></button><figcaption>شهادة إتمام تدريب eLibraryUSA</figcaption></figure>
-          <figure class="cert"><button type="button" class="cert-btn" data-cert="assets/img/cert-3.webp" aria-label="تكبير شهادة المركز الأمريكي بالقاهرة"><img src="assets/img/cert-3.webp" alt="شهادة مشاركة من المركز الأمريكي بالقاهرة في المهارات الرقمية" loading="lazy"></button><figcaption>شهادة مشاركة: المهارات الرقمية، المركز الأمريكي بالقاهرة</figcaption></figure>
-          <figure class="cert"><button type="button" class="cert-btn" data-cert="assets/img/cert-4.webp" aria-label="تكبير شهادة مشاركة مسابقة المدينة الباسلة"><img src="assets/img/cert-4.webp" alt="شهادة مشاركة من وزارة التربية والتعليم في مسابقة المدينة الباسلة" loading="lazy"></button><figcaption>شهادة مشاركة: مسابقة المدينة الباسلة — وزارة التربية والتعليم</figcaption></figure>
-          <figure class="cert"><button type="button" class="cert-btn" data-cert="assets/img/cert-5.webp" aria-label="تكبير شهادة تقدير مسابقة لغة الضاد"><img src="assets/img/cert-5.webp" alt="شهادة تقدير من وزارة التربية والتعليم في مسابقة لغة الضاد" loading="lazy"></button><figcaption>شهادة تقدير: مسابقة لغة الضاد — وزارة التربية والتعليم</figcaption></figure>
-          <figure class="cert cert-main"><button type="button" class="cert-btn" data-cert="assets/img/cert-6.webp" aria-label="تكبير شهادة تقدير المسابقة المعرفية لحقوق الإنسان"><img src="assets/img/cert-6.webp" alt="شهادة تقدير من وزارة التربية والتعليم في المسابقة المعرفية «بلا استثناء… لأن الحقوق لا تُجزّأ» بمناسبة اليوم العالمي لحقوق الإنسان" loading="lazy"></button><figcaption>شهادة تقدير: المسابقة المعرفية «بلا استثناء… لأن الحقوق لا تُجزّأ» — وزارة التربية والتعليم</figcaption></figure>
-        </div>
-      </div>
-      </details>
-    </div>
-  </section>
   <div class="cert-lb" id="cert-lb" hidden><button type="button" class="cert-x" aria-label="إغلاق">&times;</button></div>
 
 </main>
@@ -694,6 +716,35 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
 <script src="assets/contest.js?v=58"></script>
 <script src="assets/p2.js?v=3" defer></script>
 <script src="assets/i18n.js?v=59"></script>
+<script>
+/* librarian certificates tab: five-language labels + open/close */
+(function () {
+  var i = window.molsI18n;
+  if (i && i.dict) {
+    var T = {
+      lib_certs_tab: {ar:'شهادات وإنجازات أمين المكتبة', en:"The librarian's certificates and achievements", fr:'Certificats et réalisations du bibliothécaire', de:'Urkunden und Erfolge des Bibliothekars', es:'Certificados y logros del bibliotecario'},
+      lib_certs_meta: {ar:'٦ شهادات موثّقة', en:'6 documented certificates', fr:'6 certificats documentés', de:'6 dokumentierte Urkunden', es:'6 certificados documentados'},
+      lib_certs_ach: {ar:'إنجازات موثّقة', en:'Documented achievements', fr:'Réalisations documentées', de:'Belegte Erfolge', es:'Logros documentados'},
+      lib_certs_hint: {ar:'اضغط على أي شهادة لتكبيرها.', en:'Tap any certificate to enlarge it.', fr:'Appuyez sur un certificat pour l\'agrandir.', de:'Tippen Sie auf eine Urkunde, um sie zu vergrößern.', es:'Toca cualquier certificado para ampliarlo.'}
+    };
+    Object.keys(T).forEach(function (k) { Object.keys(T[k]).forEach(function (l) { if (i.dict[l]) i.dict[l][k] = T[k][l]; }); });
+  }
+  function wire() {
+    var btn = document.getElementById('lib-certs-btn'), body = document.getElementById('lib-certs-body');
+    if (!btn || !body || btn.getAttribute('data-wired')) return;
+    btn.setAttribute('data-wired', '1');
+    function set(open) { body.hidden = !open; btn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+    btn.addEventListener('click', function () { set(body.hidden); });
+    function fromHash() { if (location.hash === '#certs') set(true); }
+    window.addEventListener('hashchange', fromHash);
+    Array.prototype.forEach.call(document.querySelectorAll('a[href$="#certs"]'), function (a) {
+      a.addEventListener('click', function () { set(true); });
+    });
+    fromHash();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire); else wire();
+})();
+</script>
 <script src="assets/keep-top.js?v=8"></script>
 
 <!-- زينة محايدة: كونفيتي + زرار الموسيقى + السكربت -->

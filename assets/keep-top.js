@@ -118,6 +118,26 @@
 
   function sync() { if (lb.hasAttribute("hidden")) { unlock(); } else { lock(); } }
 
+  /* السحب بالإيد جوه الصورة مش «ضغطة» على الخلفية: لو الإيد اتحركت أكتر من ١٢ بكسل
+     الضغطة اللي بتيجي بعدها مابتقفلش الشاشة، عشان الصورة ماتقفلش غلط وقت السحب. */
+  var sx = 0, sy = 0, dragged = false;
+  function mark(x, y, start) {
+    if (start) { sx = x; sy = y; dragged = false; return; }
+    if (Math.abs(x - sx) > 12 || Math.abs(y - sy) > 12) dragged = true;
+  }
+  lb.addEventListener("touchstart", function (e) {
+    var t = e.touches && e.touches[0]; if (t) mark(t.clientX, t.clientY, true);
+  }, { capture: true, passive: true });
+  lb.addEventListener("touchmove", function (e) {
+    var t = e.touches && e.touches[0]; if (t) mark(t.clientX, t.clientY, false);
+  }, { capture: true, passive: true });
+  lb.addEventListener("pointerdown", function (e) { mark(e.clientX, e.clientY, true); }, true);
+  lb.addEventListener("pointermove", function (e) { mark(e.clientX, e.clientY, false); }, true);
+  lb.addEventListener("click", function (e) {
+    if (dragged && e.target === lb) { e.stopPropagation(); e.preventDefault(); }
+    dragged = false;
+  }, true);
+
   try {
     new MutationObserver(sync).observe(lb, { attributes: true, attributeFilter: ["hidden"] });
   } catch (e) {}

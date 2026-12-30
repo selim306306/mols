@@ -810,8 +810,54 @@
     $('#ai-messages').appendChild(box);
     scrollAi();
   }
+  /* بحث محلي في الفهرس: يشتغل لو المساعد رد إن الكتاب مش موجود */
+  var AI_GROUPS = [
+    ['فضاء', 'فضا', 'كون', 'كواكب', 'كوكب', 'نجوم', 'نجم', 'مجرات', 'مجره', 'شمس', 'قمر', 'فلك'],
+    ['بحر', 'بحار', 'محيط', 'محيطات', 'مياه', 'أسماك', 'سمك'],
+    ['طقس', 'مناخ', 'رياح', 'أعاصير', 'أمطار', 'سحاب', 'برق', 'رعد'],
+    ['زلازل', 'براكين', 'جبال', 'صخور', 'تربة', 'كهوف'],
+    ['حيوان', 'حيوانات', 'طيور', 'أسود', 'فيلة', 'حشرات', 'زواحف'],
+    ['نبات', 'نباتات', 'زرع', 'حدائق', 'أشجار', 'زهور'],
+    ['جسم', 'إنسان', 'أعضاء', 'قلب', 'دماغ', 'صحة', 'تغذية'],
+    ['دين', 'أنبياء', 'قرآن', 'سيرة', 'قصص دينية'],
+    ['طبخ', 'طعام', 'وصفات', 'مطبخ'],
+    ['حاسوب', 'كمبيوتر', 'إنترنت', 'برمجة', 'تقنية', 'معلومات']
+  ];
+  function aiNorm(s) {
+    return String(s || '').toLowerCase()
+      .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+      .replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+      .replace(/ؤ/g, 'و').replace(/ئ/g, 'ي');
+  }
+  function aiLocalBooks(q) {
+    var nq = aiNorm(q);
+    if (!nq) return [];
+    var keys = [];
+    AI_GROUPS.forEach(function (g) {
+      var hit = g.some(function (w) { return nq.indexOf(aiNorm(w)) !== -1; });
+      if (hit) g.forEach(function (w) { var k = aiNorm(w); if (keys.indexOf(k) === -1) keys.push(k); });
+    });
+    if (!keys.length) {
+      nq.split(/[\s،,.؟!?]+/).forEach(function (w) { if (w.length > 2 && keys.indexOf(w) === -1) keys.push(w); });
+    }
+    var scored = [];
+    state.books.forEach(function (b) {
+      var hay = aiNorm([b.title, b.topic, b.summary, b.author, b.series].join(' '));
+      var nt = aiNorm(b.title);
+      var score = 0;
+      keys.forEach(function (k) { if (k && hay.indexOf(k) !== -1) score += (nt.indexOf(k) !== -1 ? 3 : 1); });
+      if (score > 0) scored.push({ b: b, s: score });
+    });
+    scored.sort(function (a, b) { return b.s - a.s; });
+    var out = [], seen = {};
+    scored.forEach(function (x) {
+      var k = aiNorm(x.b.title);
+      if (out.length < 3 && !seen[k]) { seen[k] = 1; out.push(x.b); }
+    });
+    return out;
+  }
   function askAI(userText) {
-    var list = state.books.slice(0, 80);
+    var list = state.books.slice(0, 400);
     var payload = {
       mode: 'mols-pv',
       site: (window.SITE && window.SITE.config && window.SITE.config.id) || '',
@@ -819,7 +865,7 @@
       lang: (function () { try { var L = sessionStorage.getItem('mols.lang') || 'ar'; return { ar: 'العربية', en: 'English', fr: 'français', de: 'Deutsch', es: 'español' }[L] || 'العربية'; } catch (e) { return 'العربية'; } })(),
       nm: visitor.nm || '',
       rl: visitor.rl || 'visitor',
-      books: list.map(function (b, i) { return { id: String(i + 1), t: b.title || '', a: b.author || '', c: b.topic || '' }; })
+      books: list.map(function (b, i) { return { id: String(i + 1), t: b.title || '', a: b.author || '', c: b.topic || '', s: (b.summary || '').slice(0, 90) }; })
     };
     var ctl = window.AbortController ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 25000);
@@ -845,7 +891,12 @@
           if (b.title && b.title.length > 2 && j.a.indexOf(b.title) !== -1 && books.indexOf(b) === -1) books.push(b);
         });
       }
-      return { text: j.a, books: books.slice(0, 3), aid: j.aid || '' };
+      var replyText = j.a;
+      if (!books.length) {
+        books = aiLocalBooks(userText);
+        if (books.length) replyText = 'لقيت لك الكتب دي في فهرس المكتبة:';
+      }
+      return { text: replyText, books: books.slice(0, 3), aid: j.aid || '' };
     });
   }
 

@@ -287,6 +287,63 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
 .lib-certs-body .certs-grid{ gap:12px; }
 @media (max-width:420px){ .lib-certs{ margin-inline:10px; } .lib-certs-tab{ gap:9px; padding:10px 11px; } .lct-txt b{ font-size:15px; } .lct-txt small{ font-size:11.5px; } .lct-ico{ flex-basis:34px; width:34px; height:34px; } }
 </style>
+
+<style id="ny-style">
+/* ===== احتفال رأس السنة ٢٠٢٧ — شاشة تهنئة + زينة هيدر + تهنئة ثابتة ===== */
+#ny-splash{position:fixed;inset:0;z-index:9600;display:none;align-items:center;justify-content:center;padding:24px 18px;text-align:center;color:#FFF7DF;background:radial-gradient(120% 88% at 50% 16%,#143F86 0%,#0B2559 46%,#05122E 100%);transition:opacity .36s ease}
+#ny-splash.is-on{display:flex}
+#ny-splash.is-off{opacity:0;pointer-events:none}
+.ny-card{position:relative;z-index:3;max-width:660px;margin:0 auto}
+.ny-kick{margin:0 0 10px;font:800 12.5px/1.5 Tajawal,system-ui,sans-serif;letter-spacing:2px;color:rgba(243,215,127,.92)}
+.ny-title{margin:0;font:900 clamp(30px,8.6vw,54px)/1.2 Tajawal,system-ui,sans-serif;color:#FFF7DF;background:linear-gradient(180deg,#FFFCF0 0%,#F3D77F 48%,#D9A52C 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 3px 10px rgba(217,165,44,.32))}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){.ny-title{-webkit-text-fill-color:transparent}}
+.ny-school{margin:14px 0 0;font:800 clamp(14px,3.9vw,19px)/1.65 Tajawal,system-ui,sans-serif;color:rgba(255,255,255,.93)}
+.ny-year{margin:8px 0 0;font:900 clamp(24px,6.4vw,36px)/1 Tajawal,system-ui,sans-serif;color:rgba(243,215,127,.5);letter-spacing:3px;font-variant-numeric:tabular-nums}
+.ny-skip{position:absolute;bottom:16px;inset-inline-end:14px;z-index:5;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:1.5px solid rgba(255,247,223,.45);border-radius:999px;background:rgba(6,21,52,.6);color:#FFF7DF;font:800 14px/1 Tajawal,system-ui,sans-serif;cursor:pointer}
+.ny-skip:active{transform:scale(.97)}
+.ny-skip:focus-visible{outline:3px solid #F3D77F;outline-offset:2px}
+.ny-confetti{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}
+.ny-conf{position:absolute;top:-16px;width:6px;border-radius:2px;opacity:0;animation-name:ny-fall;animation-timing-function:linear;animation-fill-mode:forwards;will-change:transform,opacity}
+@keyframes ny-fall{0%{opacity:0;transform:translate3d(0,0,0) rotate(0)}12%{opacity:.95}78%{opacity:.7}100%{opacity:0;transform:translate3d(16px,86vh,0) rotate(400deg)}}
+.ny-fw{position:absolute;width:150px;height:150px;border-radius:50%;opacity:0;background:radial-gradient(circle,rgba(255,252,240,.85) 0%,rgba(243,215,127,.5) 26%,rgba(217,165,44,0) 62%);animation:ny-burst 1.9s ease-out 1 both}
+.ny-fw1{top:5%;inset-inline-start:3%;animation-delay:.15s}
+.ny-fw2{top:13%;inset-inline-end:5%;width:118px;height:118px;animation-delay:.65s}
+.ny-fw3{bottom:7%;inset-inline-start:10%;width:104px;height:104px;animation-delay:1.15s}
+@keyframes ny-burst{0%{opacity:0;transform:scale(.35)}18%{opacity:.8;transform:scale(.75)}55%{opacity:.4;transform:scale(1)}100%{opacity:0;transform:scale(1.2)}}
+/* زينة الهيدر: نجوم خفيفة على الأطراف + وهج ذهبي في الزوايا */
+.ny-deco{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.ny-deco .ny-glow{position:absolute;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(243,215,127,.28) 0%,rgba(243,215,127,0) 68%)}
+.ny-deco .ny-glow.g1{top:-92px;inset-inline-start:-46px}
+.ny-deco .ny-glow.g2{top:-92px;inset-inline-end:-46px}
+.ny-deco .ny-st{position:absolute;width:8px;height:8px;background:linear-gradient(180deg,#FFFCF0,#F3D77F 60%,#D9A52C);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);animation:ny-tw 3.4s ease-in-out infinite}
+.ny-deco .ny-st.s1{top:52px;inset-inline-start:15%;animation-delay:0s}
+.ny-deco .ny-st.s2{top:50px;inset-inline-end:17%;width:6px;height:6px;animation-delay:.7s}
+.ny-deco .ny-st.s3{top:66px;inset-inline-start:4%;width:5px;height:5px;animation-delay:1.4s}
+.ny-deco .ny-st.s4{top:62px;inset-inline-end:5%;animation-delay:2.1s}
+.ny-deco .ny-st.s5{bottom:6px;inset-inline-start:34%;width:6px;height:6px;animation-delay:1.1s}
+.ny-deco .ny-st.s6{bottom:8px;inset-inline-end:38%;width:5px;height:5px;animation-delay:2.6s}
+@keyframes ny-tw{0%,100%{opacity:.3;transform:scale(.82)}50%{opacity:1;transform:scale(1.14)}}
+/* التهنئة الثابتة تحت شريط السنة */
+.ny-greet{max-width:1100px;margin:14px auto 0;padding:0 14px}
+.ny-greet[hidden]{display:none}
+.ny-greet__in{position:relative;overflow:hidden;border:1.5px solid rgba(217,165,44,.5);border-inline-start:5px solid #D9A52C;border-radius:16px;background:linear-gradient(180deg,#FFFDF6 0%,#FFF7DF 100%);padding:15px 18px 16px;text-align:center;box-shadow:0 14px 30px -24px rgba(11,37,89,.55)}
+.ny-greet__kick{margin:0 0 4px;font:800 11.5px/1.4 Tajawal,system-ui,sans-serif;letter-spacing:1.6px;color:#a8853a}
+.ny-greet__h{margin:0 0 6px;font:900 clamp(19px,4.8vw,26px)/1.35 Tajawal,system-ui,sans-serif;color:#0B2559}
+.ny-greet__p{margin:0 auto;max-width:780px;font:600 clamp(13.5px,3.5vw,16px)/1.9 Tajawal,system-ui,sans-serif;color:#243b63}
+.ny-greet__sig{margin:10px 0 0;font:800 12.5px/1.5 Tajawal,system-ui,sans-serif;color:#0E2F70}
+@media (max-width:520px){
+  .ny-deco .ny-st.s3,.ny-deco .ny-st.s6{display:none}
+  .ny-greet{margin-top:10px}
+}
+/* الزينة القديمة تقف وقت شاشة الاحتفال (أداء على الموبايل) */
+html.ny-open .cb-conf,html.ny-open .cb-fw,html.ny-open .cb-spark,html.ny-open .cb-bal,html.ny-open .cb-lights .cb-b,html.ny-open .cb-foot .cb-b{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){
+  .ny-conf{display:none}
+  .ny-fw,.ny-deco .ny-st{animation:none!important}
+  .ny-fw{opacity:.3}
+  #ny-splash{transition:none}
+}
+</style>
 </head>
 <body class="home">
 
@@ -341,6 +398,21 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
 })();
 </script>
 
+
+<!-- شاشة احتفال رأس السنة: تظهر بعد «دخول»، مرة واحدة في الجلسة، وتختفي لوحدها أو بضغطة -->
+<div id="ny-splash" role="dialog" aria-modal="true" aria-labelledby="nyTitle" aria-describedby="nySchool">
+  <div class="ny-fw ny-fw1" aria-hidden="true"></div>
+  <div class="ny-fw ny-fw2" aria-hidden="true"></div>
+  <div class="ny-fw ny-fw3" aria-hidden="true"></div>
+  <div class="ny-confetti" aria-hidden="true"></div>
+  <div class="ny-card">
+    <p class="ny-kick" id="nyKick">من مكتبة مكة</p>
+    <h2 class="ny-title" id="nyTitle">كل سنة وأنتم بخير</h2>
+    <p class="ny-school" id="nySchool">مكتبة مدرسة مكة المكرمة الرسمية لغات</p>
+    <p class="ny-year" aria-hidden="true">2027</p>
+  </div>
+  <button class="ny-skip" id="nySkip" type="button" aria-label="تخطي التهنئة والدخول للموقع">تخطي ✕</button>
+</div>
 <header class="hdr-c" dir="rtl" id="top">
   <input type="checkbox" id="hdr-c-chk" class="hdr-c__chk">
   <div class="hdr-c__top">
@@ -355,6 +427,7 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
     <div class="cb-lights__bulbs"></div>
     <div class="cb-lights__stars"></div>
   </div>
+  <div class="ny-deco" aria-hidden="true"><span class="ny-glow g1"></span><span class="ny-glow g2"></span><span class="ny-st s1"></span><span class="ny-st s2"></span><span class="ny-st s3"></span><span class="ny-st s4"></span><span class="ny-st s5"></span><span class="ny-st s6"></span></div>
   <div class="hdr-c__band">
     <img class="hdr-c__logo" src="site/logo.webp" alt="شعار المدرسة" width="56" height="56">
     <div>
@@ -396,6 +469,14 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
       <span class="cb-main"><span class="cb-num" id="xmDays">0</span><span class="cb-unit" id="xmUnit">يوم</span><span class="cb-time" id="xmTime">00:00:00</span></span>
     </div>
     <span class="cb-year" id="xmYear">2027</span>
+  </div>
+</section>
+<section class="ny-greet" id="nyGreet" aria-labelledby="nyGH" hidden>
+  <div class="ny-greet__in">
+    <p class="ny-greet__kick" id="nyGK">من مكتبة مكة</p>
+    <h2 class="ny-greet__h" id="nyGH">كل سنة وأنتم بخير</h2>
+    <p class="ny-greet__p" id="nyGP">كل سنة وأنتم طيبين يا أبطال مكة وأساتذتنا الكرام. سنة جديدة مليانة كتب تفتح النفس، وأسئلة تكبر العقل، وحكايات تفضل معاكم — والمكتبة بابها مفتوح لكم على طول.</p>
+    <p class="ny-greet__sig" id="nyGS">مكتبة مدرسة مكة المكرمة الرسمية لغات</p>
   </div>
 </section>
 <a class="phb" href="production.html" aria-label="إنتاج المكتبة">
@@ -1519,5 +1600,124 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
   }
 })();
 </script>
+
+<script>
+/* ===== احتفال رأس السنة: شاشة التهنئة + التهنئة الثابتة (مرة واحدة في الجلسة) ===== */
+(function(){
+  "use strict";
+  var T = {
+    ar:{kick:'من مكتبة مكة', title:'كل سنة وأنتم بخير', school:'مكتبة مدرسة مكة المكرمة الرسمية لغات', skip:'تخطي ✕',
+        gp:'كل سنة وأنتم طيبين يا أبطال مكة وأساتذتنا الكرام. سنة جديدة مليانة كتب تفتح النفس، وأسئلة تكبر العقل، وحكايات تفضل معاكم — والمكتبة بابها مفتوح لكم على طول.'},
+    en:{kick:'From Makkah Library', title:'Happy New Year', school:'Makkah Official Language School Library', skip:'Skip ✕',
+        gp:'Happy New Year to every student and teacher at Makkah. A year full of books that open the mind, questions that grow it, and stories that stay with you — the library door is always open.'},
+    fr:{kick:'De la bibliothèque de Makkah', title:'Bonne année', school:'Bibliothèque de l’école officielle de langues de La Mecque', skip:'Passer ✕',
+        gp:'Bonne année à tous les élèves et enseignants de Makkah. Une année pleine de livres qui ouvrent l’esprit, de questions qui le font grandir et d’histoires qui restent — la bibliothèque vous est toujours ouverte.'},
+    de:{kick:'Aus der Makkah-Bibliothek', title:'Frohes neues Jahr', school:'Bibliothek der Offiziellen Sprachschule Makkah', skip:'Überspringen ✕',
+        gp:'Frohes neues Jahr allen Schülerinnen, Schülern und Lehrkräften in Makkah. Ein Jahr voller Bücher, die den Geist öffnen, Fragen, die ihn wachsen lassen, und Geschichten, die bleiben — die Bibliothek ist immer für euch offen.'},
+    es:{kick:'Desde la biblioteca de Makkah', title:'¡Feliz año nuevo!', school:'Biblioteca de la Escuela Oficial de Idiomas de La Meca', skip:'Saltar ✕',
+        gp:'Feliz año nuevo a todos los alumnos y profesores de Makkah. Un año lleno de libros que abren la mente, preguntas que la hacen crecer e historias que se quedan — la biblioteca siempre está abierta para vosotros.'}
+  };
+  var splash = document.getElementById('ny-splash');
+  if (!splash) return;
+  var skipBtn = document.getElementById('nySkip');
+  var greet = document.getElementById('nyGreet');
+  var q = { kick: document.getElementById('nyKick'), title: document.getElementById('nyTitle'),
+            school: document.getElementById('nySchool'), skip: skipBtn,
+            gk: document.getElementById('nyGK'), gh: document.getElementById('nyGH'),
+            gp: document.getElementById('nyGP'), gs: document.getElementById('nyGS') };
+  function lang(){ var l=(document.documentElement.lang||'ar').slice(0,2).toLowerCase(); return T[l]?l:'ar'; }
+  function paint(){
+    var t = T[lang()];
+    if(q.kick) q.kick.textContent = t.kick;
+    if(q.title) q.title.textContent = t.title;
+    if(q.school) q.school.textContent = t.school;
+    if(q.skip) q.skip.textContent = t.skip;
+    if(q.gk) q.gk.textContent = t.kick;
+    if(q.gh) q.gh.textContent = t.title;
+    if(q.gp) q.gp.textContent = t.gp;
+    if(q.gs) q.gs.textContent = t.school;
+  }
+  paint();
+  try { new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']}); } catch(e){}
+
+  var reduce = false;
+  try { reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch(e){}
+
+  /* نافذة الاحتفال: من ٣٠ ديسمبر لـ٤ يناير، و?ny=1 / ?ny=0 للتجربة */
+  function inWindow(){
+    var s = location.search || '';
+    if (/[?&]ny=0(&|$)/.test(s)) return false;
+    if (/[?&]ny=1(&|$)/.test(s)) return true;
+    var n = new Date(), m = n.getMonth(), d = n.getDate();
+    return (m === 11 && d >= 30) || (m === 0 && d <= 4);
+  }
+  var active = inWindow();
+
+  /* التهنئة الثابتة تحت شريط السنة */
+  if (greet && active) greet.removeAttribute('hidden');
+  if (!active) return;
+
+  function confetti(){
+    if (reduce) return;
+    var box = splash.querySelector('.ny-confetti');
+    if (!box || box.childNodes.length) return;
+    var small = window.innerWidth < 560;
+    var n = small ? 10 : 18;
+    var cols = ['#F3D77F','#FFF7DF','#D9A52C','#CFE0FF','#FFFFFF'];
+    for (var i=0;i<n;i++){
+      var s = document.createElement('span');
+      s.className = 'ny-conf';
+      s.style.left = (Math.random()*94 + 2).toFixed(1) + '%';
+      s.style.background = cols[i % cols.length];
+      s.style.height = (10 + Math.random()*10).toFixed(0) + 'px';
+      s.style.animationDuration = (2.6 + Math.random()*1.8).toFixed(2) + 's';
+      s.style.animationDelay = (Math.random()*0.8).toFixed(2) + 's';
+      box.appendChild(s);
+    }
+  }
+
+  var shown = false, timer = null, lastFocus = null;
+  function hide(){
+    if (!shown) return;
+    shown = false;
+    if (timer) { clearTimeout(timer); timer = null; }
+    splash.classList.add('is-off');
+    setTimeout(function(){
+      splash.classList.remove('is-on');
+      splash.classList.remove('is-off');
+      document.documentElement.classList.remove('ny-open');
+      try { if (lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true}); } catch(e){}
+    }, 380);
+  }
+  function show(){
+    if (shown) return;
+    try { if (sessionStorage.getItem('mols.ny2027') === '1') return; } catch(e){}
+    try { sessionStorage.setItem('mols.ny2027','1'); } catch(e){}
+    shown = true;
+    lastFocus = document.activeElement;
+    paint();
+    confetti();
+    splash.classList.remove('is-off');
+    splash.classList.add('is-on');
+    try { document.documentElement.classList.add('ny-open'); } catch(e){}
+    try { if (skipBtn) skipBtn.focus({preventScroll:true}); } catch(e){}
+    timer = setTimeout(hide, reduce ? 3000 : 4200);
+  }
+  splash.addEventListener('click', hide);
+  splash.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); hide(); }
+  });
+  if (skipBtn) skipBtn.addEventListener('click', function(e){ e.stopPropagation(); hide(); });
+
+  /* الشاشة تبدأ بعد ما شاشة الدخول تختفي فعلاً — الموسيقى تفضل شغالة من دوسة «دخول» نفسها */
+  var wl = document.getElementById('wl'), wlBtn = document.getElementById('wlBtn');
+  if (wl && wlBtn){
+    wlBtn.addEventListener('click', function(){ setTimeout(show, 420); });
+  } else {
+    setTimeout(show, 350);
+  }
+})();
+</script>
 </body>
 </html>
+

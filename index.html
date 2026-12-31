@@ -290,12 +290,13 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
 
 <style id="ny-style">
 /* ===== احتفال رأس السنة ٢٠٢٧ — شاشة تهنئة + زينة هيدر + تهنئة ثابتة ===== */
-#ny-splash{position:fixed;inset:0;z-index:9600;display:none;align-items:center;justify-content:center;padding:24px 18px;text-align:center;color:#FFF7DF;background:radial-gradient(120% 88% at 50% 16%,#143F86 0%,#0B2559 46%,#05122E 100%);transition:opacity .36s ease}
+#ny-splash{position:fixed;inset:0;z-index:9600;display:none;align-items:center;justify-content:center;overflow:hidden;padding:24px 18px;text-align:center;color:#FFF7DF;background:radial-gradient(120% 88% at 50% 16%,#143F86 0%,#0B2559 46%,#05122E 100%);transition:opacity .36s ease}
 #ny-splash.is-on{display:flex}
 #ny-splash.is-off{opacity:0;pointer-events:none}
 .ny-card{position:relative;z-index:3;max-width:660px;margin:0 auto}
 .ny-kick{margin:0 0 10px;font:800 12.5px/1.5 Tajawal,system-ui,sans-serif;letter-spacing:2px;color:rgba(243,215,127,.92)}
-.ny-title{margin:0;font:900 clamp(30px,8.6vw,54px)/1.2 Tajawal,system-ui,sans-serif;color:#FFF7DF;background:linear-gradient(180deg,#FFFCF0 0%,#F3D77F 48%,#D9A52C 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 3px 10px rgba(217,165,44,.32))}
+.ny-title{margin:0;font:900 clamp(28px,8.2vw,52px)/1.22 Tajawal,system-ui,sans-serif;color:#FFF7DF;background:linear-gradient(100deg,#D9A52C 0%,#F3D77F 18%,#FFFCF0 34%,#F3D77F 50%,#D9A52C 70%,#F3D77F 100%);background-size:220% 100%;background-position:0% 0;-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 3px 12px rgba(217,165,44,.38));animation:ny-shine 3.4s ease-in-out 1 both}
+@keyframes ny-shine{from{background-position:0% 0}to{background-position:100% 0}}
 @supports ((-webkit-background-clip:text) or (background-clip:text)){.ny-title{-webkit-text-fill-color:transparent}}
 .ny-school{margin:14px 0 0;font:800 clamp(14px,3.9vw,19px)/1.65 Tajawal,system-ui,sans-serif;color:rgba(255,255,255,.93)}
 .ny-year{margin:8px 0 0;font:900 clamp(24px,6.4vw,36px)/1 Tajawal,system-ui,sans-serif;color:rgba(243,215,127,.5);letter-spacing:3px;font-variant-numeric:tabular-nums}
@@ -326,10 +327,13 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
 /* التهنئة الثابتة تحت شريط السنة */
 .ny-greet{max-width:1100px;margin:14px auto 0;padding:0 14px}
 .ny-greet[hidden]{display:none}
-.ny-greet__in{position:relative;overflow:hidden;border:1.5px solid rgba(217,165,44,.5);border-inline-start:5px solid #D9A52C;border-radius:16px;background:linear-gradient(180deg,#FFFDF6 0%,#FFF7DF 100%);padding:15px 18px 16px;text-align:center;box-shadow:0 14px 30px -24px rgba(11,37,89,.55)}
+.ny-greet__in{position:relative;overflow:hidden;border:0;border-radius:24px;background:radial-gradient(120% 150% at 50% -30%,#FFFCF0 0%,#FFF8E6 42%,#FDF1D6 100%);padding:20px 20px 22px;text-align:center;box-shadow:0 22px 48px -34px rgba(11,37,89,.55),0 0 0 1px rgba(217,165,44,.28)}
+.ny-greet__in::before{content:"";position:absolute;inset-inline:18%;top:0;height:3px;border-radius:0 0 6px 6px;background:linear-gradient(90deg,rgba(217,165,44,0),#D9A52C 30%,#F3D77F 50%,#D9A52C 70%,rgba(217,165,44,0))}
+.ny-greet__in::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;top:-150px;inset-inline-start:50%;transform:translateX(-50%);background:radial-gradient(circle,rgba(243,215,127,.5) 0%,rgba(243,215,127,0) 70%);pointer-events:none}
 .ny-greet__kick{margin:0 0 4px;font:800 11.5px/1.4 Tajawal,system-ui,sans-serif;letter-spacing:1.6px;color:#a8853a}
-.ny-greet__h{margin:0 0 6px;font:900 clamp(19px,4.8vw,26px)/1.35 Tajawal,system-ui,sans-serif;color:#0B2559}
-.ny-greet__p{margin:0 auto;max-width:780px;font:600 clamp(13.5px,3.5vw,16px)/1.9 Tajawal,system-ui,sans-serif;color:#243b63}
+.ny-greet__h{margin:0 0 8px;font:900 clamp(20px,5vw,27px)/1.35 Tajawal,system-ui,sans-serif;background:linear-gradient(180deg,#0E2F70 0%,#0B2559 70%);-webkit-background-clip:text;background-clip:text;color:#0B2559}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){.ny-greet__h{-webkit-text-fill-color:transparent}}
+.ny-greet__p{margin:0 auto;max-width:720px;font:600 clamp(14px,3.6vw,16.5px)/1.95 Tajawal,system-ui,sans-serif;color:#1F3557;text-wrap:pretty}
 .ny-greet__sig{margin:10px 0 0;font:800 12.5px/1.5 Tajawal,system-ui,sans-serif;color:#0E2F70}
 @media (max-width:520px){
   .ny-deco .ny-st.s3,.ny-deco .ny-st.s6{display:none}
@@ -337,6 +341,7 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
 }
 /* الزينة القديمة تقف وقت شاشة الاحتفال (أداء على الموبايل) */
 html.ny-open .cb-conf,html.ny-open .cb-fw,html.ny-open .cb-spark,html.ny-open .cb-bal,html.ny-open .cb-lights .cb-b,html.ny-open .cb-foot .cb-b{animation-play-state:paused!important}
+#ny-fw-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9998}
 @media (prefers-reduced-motion:reduce){
   .ny-conf{display:none}
   .ny-fw,.ny-deco .ny-st{animation:none!important}
@@ -1689,12 +1694,68 @@ html.ny-open .cb-conf,html.ny-open .cb-fw,html.ny-open .cb-spark,html.ny-open .c
       try { if (lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true}); } catch(e){}
     }, 380);
   }
+  /* ===== صواريخ احتفال: كانفس خفيف بيشتغل ثواني وبعدها بيتشال من الصفحة ===== */
+  function fireworks(ms){
+    try{
+      if (reduce) return;
+      if (document.getElementById('ny-fw-canvas')) return;
+      var cv = document.createElement('canvas');
+      cv.id = 'ny-fw-canvas';
+      cv.setAttribute('aria-hidden','true');
+      document.body.appendChild(cv);
+      var ctx = cv.getContext('2d');
+      if (!ctx) { cv.remove(); return; }
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      function size(){ cv.width = Math.floor(window.innerWidth*dpr); cv.height = Math.floor(window.innerHeight*dpr); }
+      size();
+      window.addEventListener('resize', size);
+      var parts = [], last = 0, endAt = Date.now() + (ms || 6500), iv = 0, raf = 0;
+      var COLORS = ['#F3D77F','#FFF7DF','#D9A52C','#CFE0FF','#FFFFFF','#FFC46B'];
+      function burst(x,y){
+        var c = COLORS[(Math.random()*COLORS.length)|0];
+        var n = window.innerWidth < 520 ? 24 : 36;
+        for (var i=0;i<n;i++){
+          var a = (Math.PI*2*i)/n + Math.random()*0.25, sp = 1.5 + Math.random()*2.3;
+          parts.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,c:c,r:1.5+Math.random()*1.6});
+        }
+        if (parts.length > 230) parts.splice(0, parts.length-230);
+      }
+      function launch(){
+        burst(window.innerWidth*(0.16+Math.random()*0.68), window.innerHeight*(0.14+Math.random()*0.36));
+      }
+      launch(); setTimeout(launch, 300); setTimeout(launch, 900);
+      iv = setInterval(launch, 750);
+      function frame(t){
+        var dt = Math.min(32, (t-last) || 16)/16; last = t;
+        ctx.clearRect(0,0,cv.width,cv.height);
+        for (var i=parts.length-1;i>=0;i--){
+          var p = parts[i];
+          p.x += p.vx*dt*1.9; p.y += p.vy*dt*1.9; p.vy += 0.045*dt; p.vx *= 0.985; p.vy *= 0.985;
+          p.life -= 0.016*dt;
+          if (p.life <= 0){ parts.splice(i,1); continue; }
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.fillStyle = p.c;
+          ctx.beginPath(); ctx.arc(p.x*dpr, p.y*dpr, p.r*dpr, 0, 6.2832); ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        if (Date.now() < endAt || parts.length) { raf = requestAnimationFrame(frame); }
+        else {
+          clearInterval(iv);
+          try { window.removeEventListener('resize', size); } catch(e){}
+          if (cv.parentNode) cv.parentNode.removeChild(cv);
+        }
+      }
+      raf = requestAnimationFrame(frame);
+    }catch(e){}
+  }
+
   function show(){
     if (shown) return;
     try { if (sessionStorage.getItem('mols.ny2027') === '1') return; } catch(e){}
     try { sessionStorage.setItem('mols.ny2027','1'); } catch(e){}
     shown = true;
     lastFocus = document.activeElement;
+    fireworks(3800);
     paint();
     confetti();
     splash.classList.remove('is-off');
@@ -1710,6 +1771,7 @@ html.ny-open .cb-conf,html.ny-open .cb-fw,html.ny-open .cb-spark,html.ny-open .c
   if (skipBtn) skipBtn.addEventListener('click', function(e){ e.stopPropagation(); hide(); });
 
   /* الشاشة تبدأ بعد ما شاشة الدخول تختفي فعلاً — الموسيقى تفضل شغالة من دوسة «دخول» نفسها */
+  fireworks(6500);
   var wl = document.getElementById('wl'), wlBtn = document.getElementById('wlBtn');
   if (wl && wlBtn){
     wlBtn.addEventListener('click', function(){ setTimeout(show, 420); });

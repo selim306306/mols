@@ -756,28 +756,44 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
 
   /* ---------- نصوص العداد بلغات الموقع (بيتزامن مع مبدّل اللغة بتاعهم) ---------- */
   var T = {
-    ar:{lbl:'باقي على السنة الجديدة', unit:'يوم'},
-    en:{lbl:'Days to the New Year', unit:'days'},
-    fr:{lbl:'Jours avant la nouvelle année', unit:'jours'},
-    de:{lbl:'Tage bis zum neuen Jahr', unit:'Tage'},
-    es:{lbl:'Días para el año nuevo', unit:'días'}
+    ar:{lbl:'باقي على السنة الجديدة', unit:'يوم', greet:'كل سنة وأنتم بخير 🎉'},
+    en:{lbl:'Days to the New Year', unit:'days', greet:'Happy New Year 🎉'},
+    fr:{lbl:'Jours avant la nouvelle année', unit:'jours', greet:'Bonne année 🎉'},
+    de:{lbl:'Tage bis zum neuen Jahr', unit:'Tage', greet:'Frohes neues Jahr 🎉'},
+    es:{lbl:'Días para el año nuevo', unit:'días', greet:'¡Feliz Año Nuevo! 🎉'}
   };
-  var lblEl=document.getElementById('xmLbl'), unitEl=document.getElementById('xmUnit');
+  var lblEl=document.getElementById('xmLbl'), unitEl=document.getElementById('xmUnit'), yearEl=document.getElementById('xmYear');
+  var xmMode='count';
   function lang(){ var l=(document.documentElement.lang||'ar').slice(0,2).toLowerCase(); return T[l]?l:'ar'; }
-  function paintLang(){ var t=T[lang()]; if(lblEl) lblEl.textContent=t.lbl; if(unitEl) unitEl.textContent=t.unit; }
+  function paintLang(){
+    var t=T[lang()];
+    if(lblEl) lblEl.textContent = (xmMode==='greet') ? t.greet : t.lbl;
+    if(unitEl) unitEl.textContent = (xmMode==='greet') ? '' : t.unit;
+  }
   paintLang();
   try { new MutationObserver(paintLang).observe(document.documentElement,{attributes:true,attributeFilter:['lang']}); } catch(e){}
 
-  /* ---------- العداد التنازلي: ١ يناير من السنة القادمة ---------- */
+  /* ---------- شريط السنة: تهنئة من ١ لـ٣ يناير، وباقي السنة عدّ تنازلي لـ١ يناير الجاي ---------- */
   var dEl=document.getElementById('xmDays'), tEl=document.getElementById('xmTime');
-  function tick(){
-    var now=new Date(), target=new Date(now.getFullYear()+1,0,1,0,0,0);
+  function setMode(m){ if(xmMode===m) return; xmMode=m; paintLang(); }
+  function tick(nowArg){
+    var now=nowArg||new Date();
+    if(now.getMonth()===0 && now.getDate()<=3){
+      setMode('greet');
+      if(dEl) dEl.textContent='🎉';
+      if(tEl) tEl.textContent='';
+      if(yearEl) yearEl.textContent=now.getFullYear();
+      return;
+    }
+    setMode('count');
+    var target=new Date(now.getFullYear()+1,0,1,0,0,0);
     var s=Math.max(0,Math.floor((target-now)/1000));
     var d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60), sec=s%60;
     if(dEl) dEl.textContent=d;
     if(tEl) tEl.textContent=(h<10?'0':'')+h+':'+(m<10?'0':'')+m+':'+(sec<10?'0':'')+sec;
+    if(yearEl) yearEl.textContent=target.getFullYear();
   }
-  tick(); setInterval(tick,1000);
+  tick(); setInterval(function(){ tick(); },1000);
 
   /* ---------- الموسيقى: تلقائية من أول تفاعل، مع زرار للتحكم ---------- */
   /* المقطوعة: «Carol of the Bells (Shchedryk)» — لحن Mykola Leontovych (١٩١٦) بأداء

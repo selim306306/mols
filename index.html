@@ -1724,7 +1724,8 @@ html.ny-open .cb-conf,html.ny-open .cb-fw,html.ny-open .cb-spark,html.ny-open .c
         burst(window.innerWidth*(0.16+Math.random()*0.68), window.innerHeight*(0.14+Math.random()*0.36));
       }
       launch(); setTimeout(launch, 300); setTimeout(launch, 900);
-      iv = setInterval(launch, 750);
+      iv = setInterval(function(){ if (Date.now() < endAt) { launch(); } else { clearInterval(iv); } }, 750);
+      setTimeout(function(){ clearInterval(iv); }, (ms || 6500) + 200);
       function frame(t){
         var dt = Math.min(32, (t-last) || 16)/16; last = t;
         ctx.clearRect(0,0,cv.width,cv.height);

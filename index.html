@@ -342,6 +342,9 @@ html.wl-open,html.wl-open body{overflow:hidden!important}
 /* الزينة القديمة تقف وقت شاشة الاحتفال (أداء على الموبايل) */
 html.ny-open .cb-conf,html.ny-open .cb-fw,html.ny-open .cb-spark,html.ny-open .cb-bal,html.ny-open .cb-lights .cb-b,html.ny-open .cb-foot .cb-b{animation-play-state:paused!important}
 #ny-fw-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10000}
+/* وضع التهنئة: نخفي الإيموجي الكبيرة القديمة (خانة الأيام) لأن التهنئة نفسها فيها 🎉 */
+.cb-band.is-greet .cb-num{display:none!important}
+.cb-band.is-greet .cb-main{min-height:0}
 @media (prefers-reduced-motion:reduce){
   .ny-conf{display:none}
   .ny-fw,.ny-deco .ny-st{animation:none!important}
@@ -1770,6 +1773,23 @@ html.ny-open .cb-conf,html.ny-open .cb-fw,html.ny-open .cb-spark,html.ny-open .c
     if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); hide(); }
   });
   if (skipBtn) skipBtn.addEventListener('click', function(e){ e.stopPropagation(); hide(); });
+
+  /* وضع التهنئة في شريط السنة: نضيف كلاس للشريط لما العد يبقى تهنئة (من غير لمس منطق العد) */
+  (function(){
+    var band = document.querySelector('.cb-band');
+    var lbl = document.getElementById('xmLbl');
+    if (!band || !lbl) return;
+    function sync(){
+      var t = (lbl.textContent || '');
+      if (t.indexOf('كل سنة') > -1 || t.indexOf('Happy New Year') > -1 || t.indexOf('Bonne année') > -1 || t.indexOf('Frohes') > -1 || t.indexOf('Feliz') > -1) {
+        band.classList.add('is-greet');
+      } else {
+        band.classList.remove('is-greet');
+      }
+    }
+    sync();
+    try { new MutationObserver(sync).observe(lbl, {childList:true, characterData:true, subtree:true}); } catch(e){}
+  })();
 
   /* الشاشة تبدأ بعد ما شاشة الدخول تختفي فعلاً — الموسيقى تفضل شغالة من دوسة «دخول» نفسها */
   fireworks(6500);

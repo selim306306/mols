@@ -110,6 +110,7 @@
   }
 
   function renderBoard(b) {
+    if (b && b.archive && b.archive.length) mergeArchive(b.archive);
     var hide = cfg.hidden || [];
     function rows(list, withCert) {
       list = (list || []).filter(function (e) { return hide.indexOf(e.id) < 0; });
@@ -128,7 +129,7 @@
     var out = w;
     out += cur ? '<h3 class="cn-h">' + tr('cn_top_week', 'المتصدرون هذا الأسبوع') + '</h3>' + cur : '<p class="cn-empty">' + tr('cn_empty', 'لا توجد نتائج بعد هذا الأسبوع. كن أول المشاركين!') + '</p>';
     if (last) out += '<h3 class="cn-h">' + tr('cn_last_week', 'أبطال الأسبوع الماضي') + '</h3>' + last;
-    if (cur || last) out += renderArchive();
+    if (cur || last || (ARCHIVE.weeks || []).length) out += renderArchive();
     if (cur || last) out += '<p class="cn-note cn-board-line"><b>' + tr('cn_opt_head', 'المشاركة اختيارية:') + '</b> ' + tr('cn_opt_body', 'يُعرض اسم الطالب وفصله بعد المشاركة، ويُحذفان بطلب ولي الأمر في أي وقت.') + '</p>';
     return out;
   }
@@ -431,6 +432,21 @@
   }
   function bindBoardCerts() { var bd = $('#cn-board'); if (bd) bindCert(bd, 'appreciation'); }
   function dmy2(iso) { var p = String(iso || '').split('-'); return p.length === 3 ? p[2] + '/' + p[1] : iso; }
+  /* أرشيف الأسابيع السابقة ييجي من العامل (b.archive) — أسماء الفائزين محفوظة في KV ولا تُحذف.
+     ملف data/cert-archive.json يفضل شغال كمان لو حطّينا فيه أسطر بإيدينا. */
+  function mergeArchive(list) {
+    if (!ARCHIVE.weeks) ARCHIVE.weeks = [];
+    var have = {};
+    ARCHIVE.weeks.forEach(function (e) { have[(e.week || '') + '|' + (e.track || 'students') + '|' + (e.name || '')] = 1; });
+    (list || []).forEach(function (e) {
+      if (!e || !e.name) return;
+      var trk = (e.track === 't' || e.track === 'teachers') ? 'teachers' : 'students';
+      var k = (e.week || '') + '|' + trk + '|' + e.name;
+      if (have[k]) return; have[k] = 1;
+      ARCHIVE.weeks.push({ week: e.week, name: e.name, klass: e.klass, score: e.score, total: e.total, track: trk });
+    });
+    ARCHIVE.weeks.sort(function (a, b) { return String(b.week || '').localeCompare(String(a.week || '')); });
+  }
   function renderArchive() {
     var list = (ARCHIVE && ARCHIVE.weeks) || [];
     if (!list.length) return '';
